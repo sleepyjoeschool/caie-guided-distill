@@ -1,8 +1,9 @@
 # caie-guided-distill
+
 A Language Model dataset for guided learning distillation from DeepSeek V4.1 Flash. Focuses on Cambridge International (CAIE) past papers.
 
-This repository makes use of a custom version of the MIT license. You may wish to verify whether your project is eligible.
+This repository is licensed under **`mitnc-legal1.0-caie`** (`LicenseRef-mitnc-legal1.0-caie`), a custom source-available license derived from `MITNC-1.0` (not a standard OSI-approved MIT license). Please review the `license` file to verify whether your project is eligible.
 
-This repository has an exception to the license restriction for internal research, with any educational entities, including, but not limited to, secondary schools, universities and future education institutions (Institute of Future Education). As long as it does not go against the legal requirements of China and Australia. 
+Under Section 4.1 and Section 3(f) of the license, an exception to the Anthropic Endpoint restriction applies to Qualifying Academic or Non-Commercial Research—including internal educational research conducted by universities, secondary schools, the Institute of Future Education, and other recognized educational entities (excluding Anthropic, PBC and its Affiliates)—provided that the use complies with applicable, in-force substantive export-control and sanctions restrictions of the People's Republic of China and the Commonwealth of Australia under Sections 4.2–4.4.
 
-Refer to the license for a more detailed explanation.
+Refer to the `license` file for complete and controlling terms.
