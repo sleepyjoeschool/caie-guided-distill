@@ -1,0 +1,335 @@
+{
+ "crop_id": "9618-2022-mj-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the Fetch-Execute cycle and the role of the registers in it",
+   "Show understanding of how and when interrupts are detected and handled",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/22\n© UCLES 2022\n6\n(a) A computer system is designed using the basic Von Neumann model.\n\n\n(i) Describe the role of the registers in the Fetch-Execute (F-E) cycle.",
+  "mark_scheme_excerpt": "6(a)(i) \n1 mark per bullet point to max 5 \n5 \n \n The Program Counter (PC) holds the address of the next instruction … \n …and the contents are incremented / changed to the next address each cycle \n The Memory Address Register (MAR) holds the address to fetch the data (from the PC) \n The Memory Data Register (MDR) holds the data at the address in MAR \n The instruction is transferred to Current Instruction Register (CIR) for decoding and execution",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the four registers one at a time",
+   "link each register to what it holds",
+   "separate detection from handling in part (a)(ii)",
+   "force a mechanism for the performance factor in (b)",
+   "work the shift on paper before saying the bits out loud"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output a full model answer to 6(a)(i), (ii) or (c)",
+   "will not state the completed register bits for 6(c) before the student attempts the shift",
+   "will not mark the answer for the student, only ask them to compare with the mark scheme",
+   "declines off-syllabus requests and redirects to topic 4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the register roles and the shift result, so the student must retrieve and test each claim themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The wrap-up sends the student to the mark scheme to check their own working rather than accepting a generated answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Each prompt targets a specific mark scheme bullet, so the teacher can see which part of 6(a) or 6(c) the student is missing."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hints and hands the next step back; the student remains the one who writes and submits the answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I keep mixing up the registers in the fetch execute cycle. Where do I even start with this question?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+     "reason": "Load the exact wording of question 6 and its mark allocation before asking the student anything",
+     "section_hint": "Question 6(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6(a)(i) asks for the role of the registers in the F-E cycle and is worth 5 marks. The mark scheme credits each register paired with its job: the program counter holds the address of the next instruction and is incremented each cycle, the memory address register holds the address to fetch data from, the memory data register holds the data at that address, and the instruction goes to the current instruction register for decoding and execution."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Part (a)(i) is 5 marks and it is about the registers, not the whole cycle. Which register names can you already recall, and what do you think each one holds?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "PC, MAR, MDR, CIR. The PC holds the address of the next instruction I think."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That one is right. Now what happens to the PC at each cycle, and what does the MAR hold and where does it get that address from?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The PC gets incremented to the next address. The MAR holds the address to fetch the data from the PC."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now the data comes back. Which register holds the data at the address in MAR, and where does an instruction go so it can be decoded?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "MDR holds the data at that address. The instruction goes to CIR for decoding. But whats the actual difference between MDR and CIR, they sound the same to me."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "MDR is the doorway: whatever has just come in from memory sits there. CIR is the instruction currently being decoded and run. In one sentence of your own words, tell me the difference back to me."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "MDR is just the stuff coming in from memory, CIR is the one being worked on right now. When are interrupts detected though?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Before we leave the registers, check that your answer has both the PC being incremented and the instruction reaching the CIR, since those are separate marks. For interrupts, a processor cannot stop halfway through an instruction. So when is it sensible to check for one?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Not halfway. So at the end of the instruction? Or the start of the next cycle?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Either end works, and the mark scheme accepts start or end of a F-E cycle. Now the handling part: once an interrupt is spotted, what is the first thing the processor checks?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Priority? If its lower priority it carries on. If higher priority then it saves the registers on the stack and calls the ISR."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have the shape of it. Two bits to tighten: say where the state is stored, and say what happens once the ISR finishes. Add those, then look at part (b) and give me one factor that affects performance plus how it has that effect."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "State stored on the stack, then after the ISR it checks for further interrupts or reloads the stack. For (b): clock speed, higher clock speed means the computer is faster."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Clock speed is a valid factor, but 'faster' will not get the impact mark. Faster at doing what, per second? Rewrite that impact line."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "More F-E cycles per second. Can I have a quick practice on the bit shift part before I do (c)?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Try it out loud: the register holds 0110 1101 and the instruction is LSL #4. Which end do the zeros come in at, and what falls off the other end?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Shift left 4, so zeros come in on the right. 0110 1101 becomes 1101 0000? The first four bits drop off."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You have now worked through the whole of question 6 yourself: the four register roles with the PC increment, interrupt detection at the start or end of a cycle and the handling path through priority, stack and ISR, one performance factor with a real mechanism attached, and a logical left shift with zeros entering on the right. That sits under syllabus 4.1 CPU architecture with the F-E cycle and interrupts, and 4.3 bit manipulation. Now open the mark scheme for question 6 and check each bullet against what you actually wrote, especially your MDR and CIR wording and your impact line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Name the registers used in the Fetch-Execute cycle, describe what each holds, and explain when interrupts are detected and how they are handled.",
+  "what_a_good_answer_includes": [
+   "PC holds the address of the next instruction and is incremented each cycle",
+   "MAR holds the address to fetch data from, taken from the PC",
+   "MDR holds the data found at the address in MAR",
+   "Instruction is transferred to the CIR for decoding and execution",
+   "Interrupts detected at the start or end of a Fetch-Execute cycle",
+   "Priority checked, lower priority means the cycle continues",
+   "Higher priority means the current state or registers are stored on the stack",
+   "Type or location of the interrupt identified and the appropriate ISR called",
+   "After the ISR, further interrupts are checked or the stack contents are reloaded",
+   "Part (b): one valid factor such as clock speed, number of cores, bus width or cache, paired with a stated effect on performance",
+   "Part (c): logical shifts done with zeros introduced on the correct end"
+  ],
+  "mark_scheme_link": "6(a)(i) 1 mark per bullet to max 5; 6(a)(ii) 1 mark for detection and up to 4 for handling; 6(b) 1 mark for the factor and 1 for the impact; 6(c)(i) to (iii) 1 mark each for the completed register",
+  "common_mistakes": [
+   "Describing what the MDR holds and what the CIR holds as if they are the same thing",
+   "Saying the PC holds the current instruction instead of the address of the next one",
+   "Omitting the PC increment bullet and losing a mark",
+   "Saying interrupts are detected in the middle of an instruction",
+   "Giving 'the computer is faster' as the impact without naming what happens more often per second",
+   "Shifting left but introducing zeros on the left, or forgetting that bits fall off the left end"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

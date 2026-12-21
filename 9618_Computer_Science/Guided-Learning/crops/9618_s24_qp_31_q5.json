@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618-2024-mj-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2024,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms and how they can be represented",
+   "Show understanding of Reverse Polish Notation and the use of a stack to evaluate expressions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_31_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "5\n9618/31/M/J/24\n© UCLES 2024\n[Turn over\n5\n(a) Write this Reverse Polish Notation (RPN) in infix form:\n\n\n5 2 + 9 3 - / 3 *\n ......................................................................................................\n[3]\n\n(b) Write this infix expression in RPN:\n\n\n((7 + 3)",
+  "mark_scheme_excerpt": "5(a) \n5(b) \n9618/31 \n \n \n===== PAGE 8 =====\nMay/June 2024 \n4 \nMarks \nwww.dynamicpapers.com\n12 \n \n \n \n \n \n \n \n \n \n120 \n10 \n \n \n \n \n \n \n \n \nCambridge International AS & A Level - Mark Scheme \n120 \n \n \n \n \nPUBLISHED \n \n \n \n \nAnswer \nPage 8 of 14 \n12 \n3 \n7 \n \n \nOne mark per ring (Max 4)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the tokens left to right",
+   "treat each operator as taking the two most recent results",
+   "bracket the infix line before removing brackets",
+   "show the stack after every operator, one snapshot at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the full three-part answer",
+   "will not give a mark total before the student has attempted each part",
+   "declines non-syllabus requests and returns to RPN and stacks"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student converts and evaluates the expressions and checks each step against the RPN rule rather than copying a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed answer and asks the student to compare their own working with the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence follows the mark scheme structure for parts (a), (b) and (c) and leaves the final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor frames its hints as prompts to be verified, and the student and teacher remain responsible for the submitted work."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 5 of paper 31 and it's all RPN. What does Reverse Polish Notation actually mean? I've never seen it before."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We'll take it in three parts, one at a time. Before I explain anything I'll pull the actual question and mark scheme so we work from the real wording. While I do that, tell me one thing you already remember about a stack, even if it's only how items go in and out."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+     "reason": "Need the exact wording of question 5 parts a, b and c before prompting the student",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 3, 9618/31 May/June 2024, Question 5. Part (a) asks for the infix form of the RPN 5 2 + 9 3 - / 3 *, worth 3 marks. Part (b) asks for the RPN form of ((7 + 3) - (2 * 8)) / 6, worth 2 marks. Part (c) gives a b - c d + * e / with a = 17, b = 5, c = 7, d = 3, e = 10 and asks for the changing contents of the stack, worth 4 marks with one mark per correct stack snapshot."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Right. RPN simply puts the operator after its two operands, so no brackets are needed. Looking at the start of part (a), the tokens are 5, 2, +. If + comes after 5 and 2, what calculation is that first group asking for?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "So 5 plus 2? That's 7."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, 7. The next group is 9 3 -, and a / comes after that. What does the 9 3 - give you, and which two values does the / then divide?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "9 take away 3 is 6. So the / divides 7 by 6? Then there's the 3 * at the end and I'm not sure what that does."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That's the shape of it. Write that as one infix line with brackets round each calculation, and leave the times 3 outside for the moment. Where does the times 3 attach when you write it like that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "(5 + 2) / (9 - 3) * 3 ... I've written it like that but I'm not sure if the 3 goes with the 6 or with the whole thing."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test it against the RPN rule: each operator takes the two most recent results. When the final * is reached, what are the two values waiting for it? Then for part (b), which bracket in ((7 + 3) - (2 * 8)) / 6 is the innermost one?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The 7 over 6 and the 3. And for part b, innermost is (7 + 3). Do I scan the infix from right to left?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "No, keep reading left to right, the brackets give you the order. Convert the innermost bracket first. What do the tokens 7 + 3 become in RPN, and what do 2 * 8 become?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "7 3 + for the first. Then 2 8 * for the second. Then the minus joins those two, so is it 7 3 + 2 8 * -?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You're building it correctly. Put the / 6 in at the end and read your finished line left to right to check it. Then move to part (c): the stack starts empty and the first two symbols are a and b. Before any operator runs, what is on the stack, and which value is on top?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "17 goes in first, then 5 on top. The - pops both and pushes 12, I think. How many boxes am I meant to draw for the stack in the answer? And could you give me a short one to practise after this?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the important ideas yourself: an operator sits after its two operands, brackets in infix decide the conversion order, and a stack pushes operands then pops two values to push the result. That is topic 19.1, algorithms, in particular RPN and stack evaluation. Show the stack contents after each operator so the examiner can follow your working, then compare your three answers with the mark scheme yourself rather than taking my word for it. For your practice item, try 3 4 + 2 * on your own afterwards and bring it to the next session."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Convert 5 2 + 9 3 - / 3 * to infix, convert ((7 + 3) - (2 * 8)) / 6 to RPN, and evaluate a b - c d + * e / with a = 17, b = 5, c = 7, d = 3, e = 10, showing the stack.",
+  "what_a_good_answer_includes": [
+   "Part (a) infix equivalent of (5 + 2) / (9 - 3) * 3, with the division of the two bracket results done before multiplying by 3",
+   "Part (b) RPN of 7 3 + 2 8 * - 6 / with no brackets and no extra operators",
+   "Part (c) a stack trace that pushes 17 then 5, pops both for the subtraction leaving 12, pushes 7 then 3, pops both for the addition leaving 12 and 10 on the stack, multiplies to 120, pushes 10, then divides to give 12",
+   "Stack contents shown after every operator, one snapshot per mark, up to four marks"
+  ],
+  "mark_scheme_link": "Part (a) 3 marks, part (b) 2 marks, part (c) 4 marks with one mark per correct ring of stack contents, maximum 4.",
+  "common_mistakes": [
+   "Subtracting in the wrong order, for example 5 minus 17 instead of 17 minus 5",
+   "Dropping the brackets so the multiply by 3 is applied to the wrong result",
+   "Converting infix to RPN by scanning right to left instead of following bracket order left to right",
+   "Only writing the final value in part (c) and not the changing stack contents after each operator",
+   "Showing the stack after only some operators and so losing the snapshot marks"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_31.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_source_is_ocr_noisy",
+   "mark_scheme_excerpt_dash_normalised"
+  ]
+ }
+}

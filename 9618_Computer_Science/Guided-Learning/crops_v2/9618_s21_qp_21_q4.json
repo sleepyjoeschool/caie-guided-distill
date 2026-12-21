@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618_s21_qp_21_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a pre-condition loop",
+   "Use pseudocode to write a count-controlled loop",
+   "Implement and write pseudocode to manipulate strings using the supplied string functions",
+   "Dry run a given algorithm and trace the values of variables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_21_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/21\n© UCLES 2021\n4\nStudy the following pseudocode. Line numbers are for reference only.\n\n10 FUNCTION Convert(Name : STRING) RETURNS STRING\n\n11\n\n12   DECLARE Flag: BOOLEAN\n\n13   DECLARE Index : INTEGER\n\n14   DECLARE ThisChar : CHAR\n\n15   DECLARE NewName : STRING\n\n16\n\n17   CONSTANT SPACECHAR = ' '\n\n18\n\n19   Flag  TRUE\n\n20   Index  1\n\n21   NewName  \"\"      // formatted name string\n\n22\n\n23   WHILE Index <= LENGTH(Name)\n\n24      ThisChar  MID(Name, Index, 1)\n\n25      IF Flag = TRUE THEN\n\n26         NewName  NewName & UCASE(ThisChar)\n\n27         IF ThisChar <> SPACECHAR THEN\n\n28            Flag  FALSE\n\n29         ENDIF",
+  "mark_scheme_excerpt": "4(a) \n5 \nName \nFlag \nIndex \nNewName \nThisChar \n \n \n \n \n\"∇in∇a∇∇Cup\" \n \nTRUE \n1 \n\"\" \n \n \n \n \n \n'∇' \n \n \n \n \n\"∇\" \n \n \n2 \n \n'i' \n \nFALSE \n \n \n\"∇I\"",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the draft answer back against the numbered pseudocode before judging it",
+   "Use the insert entry for LCASE to test what happens to non letters",
+   "Trace only the two adjacent space characters rather than the whole name",
+   "Ask the student to state the new position relative to a neighbouring line instead of an absolute number"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Does not write out the completed answer for 4(c)(i) or 4(c)(ii) in the dialogue",
+   "Declines to produce the full trace table for 4(a)",
+   "Redirects off topic requests such as general coding help back to the Convert function and part (c)"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft by tracing two adjacent spaces and checking the LCASE entry in the insert, rather than accepting a corrected answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks the student's own written lines and leaves the final wording and line numbers for the student to write and verify against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence targets the specific lines the mark scheme rewards and keeps the teacher in control of when the answer is confirmed."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the submitted answer; the tutor only prompts and never produces the final two lines."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've typed up my answers for part (c) and I want to check them before I write them out neatly. For (c)(i) I put line 26 changed to LCASE(ThisChar) instead of UCASE, and for (c)(ii) I said move line 33 to just after line 27. Are those close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+     "reason": "The student has pasted draft answers for part (c); I need the exact pseudocode and line numbers for the function Convert to check the line references.",
+     "section_hint": "Question 4, FUNCTION Convert, lines 10 to 41"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 gives the function Convert with a WHILE loop running from line 23 to line 37. Line 24 sets ThisChar using MID(Name, Index, 1). Line 26 appends UCASE(ThisChar) to NewName when Flag is TRUE. Line 27 checks whether ThisChar is not a space and, if so, sets Flag to FALSE. Line 31 appends ThisChar unchanged when Flag is FALSE. Line 33 checks for a space and sets Flag to TRUE. Line numbers are for reference only."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the pseudocode in front of me now. Start with (c)(i). What is line 26 doing for the first letter that comes after a space?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It upper cases it. That is why I thought swapping UCASE for LCASE there would make the whole name lower case."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Test that swap on the example in part (a). If line 26 used LCASE, what would the C in Cup come out as?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A lower case c. That can't be right, the C needs to stay a capital. So line 26 is the wrong place."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So the lower casing belongs somewhere else. Which branch of the IF handles characters that are not the first one after a space, and what does the insert say LCASE does to a space before you commit to that line?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The ELSE branch, line 31. And the insert says LCASE returns characters that are not upper case letters unchanged, so a space stays a space. LCASE(ThisChar) on line 31 looks safe."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now (c)(ii). Your draft moves line 33. Take the name from part (a), with those two spaces in a row at positions 6 and 7. What ends up in NewName at each of those two spaces with the code as it stands?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "At the first space line 26 adds a space, then line 33 sets Flag TRUE. At the second space line 26 adds another space, so I get two. So line 33 is not the line that needs to move."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Agreed, the extra space comes from an append. Which line appends to NewName while Flag is TRUE, and what would have to be true about ThisChar for that append to be skipped?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Line 26. It should only run when ThisChar is not a space, so it has to go inside the IF at line 27. So move line 26, not 33."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Say exactly where inside that IF it goes. Does it matter whether it sits before line 28 or after it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "After line 27 or after line 28, I think either works. Either way the append only happens when ThisChar is not a space, and the letter still gets upper cased because Flag is still TRUE when line 26 runs."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have checked your own draft and found the parts that needed changing. You worked out that line 26 must keep the upper case call, because the first letter after a space has to stay a capital, and you moved the lower casing to line 31 after checking in the insert that LCASE leaves spaces alone. Then you traced the double space, saw the second space being appended, and decided that line 26 is the line to move, placed inside the IF at line 27 so a repeated space is not added. That is topic 11.2, constructs and IF with ELSE, inside a string loop. Put your two final lines next to the mark scheme for 4(c) and check the wording yourself, especially the line numbers you wrote."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 4(c)(ii), which line of Convert should be moved, where should it go, and why does that change stop two spaces appearing in NewName?",
+  "what_a_good_answer_includes": [
+   "Names line 26 as the line to move",
+   "Gives a new position inside the IF at line 27, either after line 27 or after line 28",
+   "Explains that the append then only runs when ThisChar is not a space",
+   "Keeps the upper case call for the first letter after a space",
+   "For 4(c)(i), uses LCASE either on line 24 with MID or on line 31 in the ELSE branch, not on line 26"
+  ],
+  "mark_scheme_link": "4(c)(i) one mark for a modified line that lower cases non first characters; 4(c)(ii) one mark for the line number and one mark for the new position, accepted as after line 27 or after line 28.",
+  "common_mistakes": [
+   "Moving line 33 or line 34 instead of line 26",
+   "Putting line 26 before the IF at line 27, so the space is still appended",
+   "Changing UCASE to LCASE on line 26, which also lower cases the first letter after a space",
+   "Giving an absolute line number for the new position and losing the description mark",
+   "Forgetting that line 31 also receives space characters and that LCASE leaves them unchanged"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s21_in_21.pdf"
+  ],
+  "parent_crop_id": "9618_s21_qp_21_q4",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

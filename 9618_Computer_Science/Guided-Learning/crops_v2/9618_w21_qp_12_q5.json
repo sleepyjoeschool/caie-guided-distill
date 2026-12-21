@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618_w21_qp_12_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of how data for a vector graphic are stored",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/21 5 Riya has created the following logo as a vector graphic. R (a) Complete the table by writing a description of each vector graphic term and give an example for this logo. Term Description Example from logo Property Drawing list [4] (b) Riya takes a photograph using a digital camera. The photograph is stored as a bitmap image. (i) Describe two differences between a vector graphic and a bitmap image.",
+  "mark_scheme_excerpt": "5(a) 1 mark for each description, 1 mark for each valid example. Term Description Example from logo e.g. data about the shapes black line // white fill // black fill // defines one aspect of the Property // solid (line) // font of letter // appearance of the drawing colour of triangle object e.g. the list of shapes involved in triangle // capital letter R // an image Drawing rectangle // line",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall of pixel definition before marking the draft",
+   "compare one pair of differences at a time",
+   "prompt for the effect of scaling on each image type",
+   "turn the lossy definition into a method and then into the bit-counting reason",
+   "invite the student to reword mark scheme points themselves"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the final table or the full four-mark answer",
+   "will not confirm a wrong draft without the student testing it first",
+   "declines off-syllabus or non-educational requests and returns to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own pasted draft, spots the reversed definitions, and rebuilds each difference from the mark scheme wording rather than copying it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Feedback points back to the student's own working and the published mark scheme instead of supplying finished exam sentences."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the sequence of scaffolding on the 5(b)(i) then 5(b)(ii) order and leaves final judgement of the answer to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the written answer and is told to check every sentence against the mark scheme before submitting."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have done part (b)(i). My answer says a bitmap is made up of shapes and a vector graphic stores colours for each pixel. Is that right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will get to your wording, but first one word in it needs pinning down: pixel. Tell me what a pixel actually is, and which of the two image types is built from them."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_12.txt",
+     "reason": "to check the published wording of the differences between a vector graphic and a bitmap before giving feedback on the student's draft",
+     "section_hint": "5(b)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme 5(b)(i) gives 4 marks for two differences, with 1 mark per bullet and a maximum of 2 marks for each difference. The paired points cover what each image is made from (pixels versus a set of instructions for drawing shapes), what happens when each is enlarged, which file is usually larger, and how well each compresses."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "A pixel is one small block of colour in a picture, and bitmaps are made of those. I think I wrote it the wrong way round."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You spotted the swap yourself, which is worth more than me spotting it. Rewrite that first line now: one sentence saying which type is a grid of pixels with a colour stored for each one, and one sentence saying which type stores instructions for drawing shapes."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Bitmap is a grid of pixels, and each pixel has its colour stored. Vector stores instructions, like draw a rectangle, then draw a line."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is difference one. Now the second one: Riya blows her logo up to four times the size on screen, and the photograph is enlarged by the same amount. What happens to the edges of the photograph, and what happens to her logo?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The photo goes blocky. What is the proper word for that? And can I have two practice questions on this once we finish?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "The word you want is in the mark scheme and starts with p. Use it in a sentence about the enlarged photograph yourself, then tell me which of the two file types is normally the smaller file and what the reason is."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Pixelated, the photo pixelates. Vector is the smaller file because you store the instructions and not colour data for every single pixel."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Write that down as your second difference, including how the two types compress, since the mark scheme pairs that with file size. Bitmaps shrink a lot, and vectors have little repeated data to remove. Once that is written, what does part (b)(ii) ask Riya to do?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It asks for two lossy methods to compress the photo before emailing. Can I just say she zips it?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Test that one: when you zip a file, does any of the picture data get thrown away, or is it all restored when it is unzipped? If nothing is lost, which kind of compression is a zip? Then say what lossy does mean for the pixels."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Nothing is lost with a zip, so that is lossless. Lossy means some quality goes but the file gets smaller. She could cut down the number of colours in the palette."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Follow that through to the bits. If the palette has fewer colours, what happens to the number of bits needed to store the colour of each pixel? And what would reducing the bit depth change?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Fewer colours means fewer bits are needed for each colour. Reducing bit depth means fewer bits per colour, or per pixel, so there is less binary to store."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You have done the work here yourself. You defined a pixel, noticed your draft had bitmap and vector the wrong way round, and rewrote both differences from the instruction side and the pixel side. You linked enlargement to pixelation, and you explained file size from the amount of stored data. For compression you separated lossless from lossy, then turned fewer colours and lower bit depth into a reason about bits per pixel. This sits in Information representation, in the multimedia graphics and compression sections. Go through the mark scheme for 5(b)(i) and 5(b)(ii) with your own sentences in front of you and see which bullets your wording already matches."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Give two differences between a vector graphic and a bitmap image, then describe two lossy methods Riya could use to compress the photograph.",
+  "what_a_good_answer_includes": [
+   "bitmap is made of pixels with colour data stored for each pixel, vector stores a set of instructions for drawing the shapes",
+   "bitmap pixelates when enlarged, vector is recalculated and does not pixelate",
+   "bitmap files are usually larger because data is stored for every pixel, vector files are smaller as they hold only instructions",
+   "bitmap compresses well with a large reduction, vector does not compress well because it has little redundant data",
+   "lossy method 1: reduce bit depth, which means fewer bits per colour or pixel",
+   "lossy method 2: reduce the colour palette, so fewer bits are needed for each colour, or reduce image resolution so fewer pixels need storing"
+  ],
+  "mark_scheme_link": "5(b)(i) 4 marks, 1 per bullet, max 2 per difference. 5(b)(ii) 4 marks, 1 per bullet, max 2 per method.",
+  "common_mistakes": [
+   "swapping the definitions so that a bitmap is said to be made of shapes and a vector of pixels",
+   "describing enlargement without saying the bitmap pixelates while the vector is recalculated",
+   "giving file size as a bare statement with no reason about stored pixel data versus instructions",
+   "offering zipping or file compression in general for a lossy method",
+   "naming a method such as reducing resolution or bit depth without saying how it cuts the binary stored"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_12_q5",
+  "variant": 2
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "crop_id": "9618_s23_qp_33_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Boolean Algebra and Logic Circuits",
+  "syllabus_sections": [
+   "15.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Produce truth tables for logic circuits including half adders and full adders",
+   "Use Karnaugh maps to simplify Boolean expressions",
+   "Use Boolean algebra to simplify Boolean expressions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/23\n© UCLES 2023\n7\n(a) Complete the Karnaugh map (K-map) for the following Boolean expression.\nZ = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D\n00\nAB\nCD\n00\n01\n11\n10\n01\n11\n10\n\n[2]\n\n(b) Draw loop(s) around appropriate group(s) in the K-map to produce an optimal\nsum-of-products.\n[2]\n\n(c) Write the Boolean logic expression from your answer to part (b) as a simplified\nsum-of-products.\nZ =  .............................................................................................................................................",
+  "mark_scheme_excerpt": "7(a) \nTwo marks if no errors present \nOne mark if one error present \n \n7(b) \nOne mark for each correct loop (Max 2) \n2 \n\n7(c) \nOne mark for each mark point (Max 2) \nAny correct Boolean term \nBoolean terms and operator correct and no other terms present \n7(d) \nOne mark for simplest form (Max 1)",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "prompt to describe the loops the student actually drew",
+   "rule linking loop size to number of letters in a term",
+   "prompt to recheck cells before writing a term",
+   "request to test a factorisation by expanding it back",
+   "reference to part marks and mark allocation"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the finished sum-of-products for part (c)",
+   "will not give the final factorised expression for part (d)",
+   "will not mark the student's work for them",
+   "declines non-syllabus requests and redirects to K-map simplification"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft against a rule about loop size and term length rather than accepting a corrected answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is checked through prompting and self-testing, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequences hints around the mark allocation and the K-map rules, leaving the teaching judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final loops, terms and factorisation, and is told to compare with the mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 7(c) and 7(d) at home and want a check before I hand them in. For (c) I wrote Z = ABC + ACD. For (d) I wrote the same thing, because it looked like part (d) just repeats part (c)."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will look at it with you, but you make the judgement on it. Start with (c). How many cells did each loop you drew in part (b) cover? That number decides how many letters a term can have."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Need the exact wording and mark allocation for question 7 parts (a) to (d) so the check matches the paper",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 has four parts worth 7 marks. Part (a): complete the 4-variable K-map for a six-term expression, 2 marks, two for no errors and one for a single error. Part (b): draw loops for an optimal sum-of-products, 2 marks, one per correct loop. Part (c): write the simplified sum-of-products, 2 marks. Part (d): use Boolean algebra to give the simplest form, 1 mark."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So (b) carries one mark per loop and (c) carries two marks for terms plus operator. Back to your draft then: how many cells did each of your two loops cover?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Two cells each I think. I paired a 1 with the one next to it. I was not sure whether the corners count as neighbours."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Corners can be grouped, so check that on your own map before you move on. For now take a pair of two cells. Out of A, B, C and D, how many of them can still appear in the term once the one that changes is dropped?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Two? Because you drop the one that changes and keep the two that stay the same."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Then a three letter term like ABC would have to sit in a loop of how many cells? Compare that with the loops you actually drew, then write both terms again."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Eight, and mine were two. So my terms are too long. I redid it and got AC and BC."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That fits the loop sizes. Now the last part. (d) asks for the simplest form for 1 mark. Is AC + BC as short as it gets, or can you factor something out? Try a factorisation and expand it back to check it matches (c)."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "I get C(A + B). Expanding gives CA + CB, same as AC + BC. But is that what (d) wants, or should I leave it as a sum of products?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out what a loop size does to the length of a term, corrected both terms, and tested a factorisation by expanding it back. That is topic 15.2, Boolean algebra and logic circuits, covering Karnaugh maps and simplification. Now read the mark scheme for 7(a) to 7(d) beside your own map, loops and algebra, and decide for yourself where each of your marks would land."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A 4-variable K-map has two loops of four cells. Explain how the number of cells in a loop fixes the number of letters in the product term, and say why part (d) can be shorter than part (c).",
+  "what_a_good_answer_includes": [
+   "a loop of 2 cells leaves 3 variables, a loop of 4 leaves 2, a loop of 8 leaves 1",
+   "only the variables that stay the same across the looped cells are kept",
+   "the term lists the kept variables, with the changed ones removed",
+   "part (c) is a sum of products built straight from the loops",
+   "part (d) takes a common variable out of the terms and writes it as a factor, then the bracket can be expanded back to the part (c) form"
+  ],
+  "mark_scheme_link": "7(a) two marks with no errors, one mark with one error. 7(b) one mark per correct loop. 7(c) one mark for any correct term and one for terms and operator correct with no extra terms. 7(d) one mark for the simplest form.",
+  "common_mistakes": [
+   "writing a term with more letters than the loop size allows",
+   "looping a single 1 and calling it a group",
+   "forgetting to check corner cells and edge neighbours before looping",
+   "copying the part (c) answer into part (d) without factorising",
+   "taking out a common factor and never expanding it back to check"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_33_q7",
+  "variant": 2
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618_s26_qp_12_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Complete a truth table for a logic circuit",
+   "Write a logic statement from a truth table"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_12_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/26\n© Cambridge University Press & Assessment 2026\n8\n(a) Complete the truth table for the given logic circuit.\n\nX\nA\nB\nY\nZ\nX\nY\nZ\nworking space\nA\nB\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1\n1\n1\n0\n1\n1\n1\n\n[2]\n15\n9618/12/M/J/26",
+  "mark_scheme_excerpt": "8(a) \n1 mark for A column and 1 mark for B column \n2  \n \nX \nY \nZ \nWorking space \nA \nB \n \n0 \n0 \n0 \n0 \n0 \n \n0 \n0 \n1 \n0 \n0 \n \n0 \n1 \n0 \n0 \n0 \n \n0 \n1 \n1 \n0 \n1 \n \n1 \n0 \n0 \n0 \n0 \n \n1 \n0 \n1 \n0 \n1 \n \n1 \n1 \n0 \n1 \n0 \n \n1 \n1 \n1 \n1 \n0 \n8(b) \n1 mark for a correct answer \n1 Accept any correct Boolean notation",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "test one truth table row at a time",
+   "name the intermediate circuit columns before the output",
+   "connect matching input rows to a Boolean rule",
+   "ask for a one sentence justification before accepting a draft",
+   "hold the final expression for the student to write and check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "requests to give the final Boolean expression outright",
+   "requests to fill the whole truth table for the student",
+   "off-syllabus or non-educational requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the pasted draft against selected truth table rows instead of accepting the Boolean expression on sight."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student keeps ownership of the working; the tutor withholds the finished expression and directs the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme rule that any correct Boolean notation is accepted and sequences questions through intermediate columns, output values and XOR meaning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor does not certify the final answer; the student and teacher remain responsible for checking the table and expression."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did part (b) first and wrote P = (NOT A AND NOT B) OR (A AND B). I know C is missing so it is probably wrong. Can you check it before I start part (a)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+     "reason": "Need the exact part (a) truth table layout and part (b) truth table so I can question the student accurately",
+     "section_hint": "Question 8, parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8 has two parts. Part (a) is a truth table for a logic circuit with inputs A and B and intermediates X and Y leading to output Z. Part (b) is a truth table for output P with inputs A, B and C; P is 1 for rows 000, 001, 110 and 111, and 0 for the other four rows. The mark scheme accepts any correct Boolean notation. No final expression is included here."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Do not decide your draft is wrong just because C is absent. Test one row where C is 1: A=0, B=1, C=1, and the table gives P=0. What does your expression give for A=0 and B=1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "NOT A is 1, NOT B is 0, so the first bracket is 0. A AND B is 0. 0 OR 0 is 0. It matches."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now try A=0, B=0, C=1, which has P=1, and A=1, B=1, C=0, which also has P=1. What does your draft give for those two rows, and what is happening to C in them?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "For 0,0,1 I get 1 AND 1 OR 0, so 1. For 1,1,0 I get 0 OR 1, so 1. Both match. C is changing but P stays 1, so maybe C does not affect it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the point to settle. What do all the P=1 rows have in common for A and B, and does that mean C has to appear in the expression? Keep it to one sentence."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "When P is 1, A and B are either both 0 or both 1. C is not affecting P, so the expression can leave C out."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now part (a). The table has X and Y before Z. For one row only, tell me which column you fill first and why you cannot jump straight to Z."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I fill X and Y first because Z is the final gate output and depends on them. If I jump to Z I do not know the inputs to the final gate."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Quick concept check before you use XOR. What does an XOR gate output when both inputs are 1? Say it before you write anything."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Is it 1 because both are true? I always get XOR and OR mixed up."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "OR would give 1 there. XOR is exclusive OR, so it gives 1 only when the inputs are different. With A=1 and B=1, are the inputs different?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "No, they are the same, so XOR gives 0. Then if I want 1 when A and B are the same, I could write NOT (A XOR B). For 0 and 1, XOR is 1 and NOT makes it 0, which matches P=0."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You tested your draft against rows where C changed, decided C is irrelevant to P because the P=1 rows depend on A and B matching, and you planned part (a) by filling X and Y before Z. You also checked XOR against the both-inputs-1 case and wrote a candidate using NOT of XOR, then tested it on one row. This is syllabus 3.2, Logic Gates and Logic Circuits. Check your own working against the mark scheme for parts (a) and (b), especially the accepted Boolean notations, and make sure every row of your part (a) table is filled gate by gate."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What Boolean expression matches the P truth table, and how do you know C is not needed?",
+  "what_a_good_answer_includes": [
+   "P is 1 when A and B are the same and 0 when they differ",
+   "C can change without changing P, so C is not needed in the expression",
+   "A correct notation such as NOT (A XOR B) or (NOT A AND NOT B) OR (A AND B)",
+   "A check against all four rows where P is 1 and at least one row where P is 0"
+  ],
+  "mark_scheme_link": "Part (b) accepts any correct Boolean notation, including NOT (A XOR B) and the equivalent sum of products.",
+  "common_mistakes": [
+   "thinking every input variable must appear in the Boolean expression",
+   "treating XOR as the same as OR",
+   "jumping straight to Z before working out X and Y",
+   "testing only rows where P is 1 and ignoring the 0 rows"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s26_qp_12_q8",
+  "variant": 2
+ }
+}

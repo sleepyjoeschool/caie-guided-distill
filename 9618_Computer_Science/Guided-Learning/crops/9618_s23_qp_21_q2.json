@@ -1,0 +1,353 @@
+{
+ "crop_id": "9618-2023-mj-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Declare and assign variables of an appropriate data type using 9618 pseudocode"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21_q2.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "A program contains an algorithm to output a string of a specified length containing identical characters. (a) The algorithm is described as follows: 1. prompt and input a character and store in MyChar 2. prompt and input an integer and store in MyCount 3. generate a string consisting of MyChar repeated MyCount times 4. output the string. Draw a program flowchart to represent the algorithm.",
+  "mark_scheme_excerpt": "2(a) One mark per point: 1 Both prompts 2 Both inputs using correct identifiers as given in question, MyChar and MyCount 3 Initialise MyString to empty string and subsequent output after loop 4 Loop MyCount iterations including decrement MyCount 5 Use of Concatenate or equivalent pseudocode statement inside loop Max 4 Marks",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the four numbered steps in the students own words before drawing anything",
+   "ask the student to name each flowchart symbol before adding content to it",
+   "test loop behaviour with a single value such as MyCount = 1",
+   "separate declaration from assignment in part (b) and rehearse each line on its own",
+   "point back to the identifiers exactly as they appear in the question"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw or dictate the completed flowchart for the student",
+   "will not write out the finished declaration and assignment lines as a model answer",
+   "declines off-topic or non educational requests and returns to topic 9 algorithm design",
+   "will not list the mark scheme points as a checklist before the student has attempted the work"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the model flowchart and makes the student justify loop order, condition and output placement by testing small values."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply a completed diagram or a finished pseudocode pair, so the graded work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher sets the order of the questioning and can step in with direct instruction; the crop never replaces the teacher's judgement about marking."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check of the flowchart and pseudocode against the mark scheme stays with the student and the teacher, not with the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 2(a). I have to draw a flowchart that outputs the same character a set number of times. Can I just put MyChar repeated MyCount times in one box and go straight to END?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not yet. Read the four numbered steps in part (a) again. Which of those steps has to happen more than once if you build the string one character at a time?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Step 3 I suppose, the generate step. But it says generate a string, so it sounds like one go."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21_q2.txt",
+     "reason": "Need the exact wording of the four algorithm steps and the START and END frame before questioning the student.",
+     "section_hint": "Question 2(a)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 2(a): four steps. Prompt and input a character into MyChar. Prompt and input an integer into MyCount. Generate a string of MyChar repeated MyCount times. Output the string. Answer space is a flowchart frame with START at the top and END at the bottom, worth 4 marks."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_21_q2",
+     "part": "2(a)"
+    }
+   }
+  },
+  {
+   "turn": 7,
+   "role": "tool",
+   "text": "2(a): one mark per point, maximum 4 marks. Points cover both prompts, both inputs using the identifiers MyChar and MyCount, initialising MyString to an empty string plus an output after the loop, a loop of MyCount iterations that includes a decrement of MyCount, and a concatenate statement inside the loop."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So the string is built up inside a loop, one character at a time. Before that loop starts, what should MyString hold so the first character can be joined onto it?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "An empty string? MyString = \"\""
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That covers part of one listed point. Now the loop. You need MyCount characters. What could you do to MyCount on each pass so the loop can finish?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Subtract one each time until it reaches 0. But does changing MyCount break the count I was given?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The scheme lists the decrement of MyCount, so it is expected. Inside the loop body, does the concatenate step come before or after the decrement? Test it out loud with MyCount = 1."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Before. If I decrement first, a count of 1 becomes 0 and the character never gets added."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now where does the output sit, inside the loop body or after the loop finishes?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "After. If it was inside, it would print the string MyCount times."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Then sketch the whole flowchart, including the two prompts and two inputs at the top. Which identifiers do you use, spelled exactly as the question gives them, and what is your loop condition? Tell me when it is drawn."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "MyChar and MyCount. Condition is MyCount > 0. Drawn it. Part (b) I am stuck on. Can I just assign \"15/11/2005\" to StartDate as a string?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_21_q2",
+     "part": "2(b)"
+    }
+   }
+  },
+  {
+   "turn": 19,
+   "role": "tool",
+   "text": "2(b): 3 marks. One mark for the declaration, marked as DECLARE StartDate : DATE. One mark for each underlined part of the assignment line, the function name SETDATE and the three arguments 15, 11, 2005."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Two separate lines are marked here, a declaration and an assignment, and a date is not a string type. What would your declaration line be if the type is DATE and the name must be exactly StartDate?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "DECLARE StartDate : DATE"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That should take the declaration mark. For the assignment, the marks sit on the function name and on the arguments. What separates the three numbers, what order do they go in for 15/11/2005, and which assignment symbol does 9618 pseudocode use?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Commas, day then month then year, so 15, 11, 2005. The symbol is the left arrow. StartDate ← SETDATE(15, 11, 2005)."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "You worked the shape out yourself. For part (a) that meant two prompts and two inputs using the names exactly as given, an empty MyString before the loop, a loop that adds one character and then decrements MyCount, and a single output after the loop. For part (b) you decided a date is typed DATE rather than a string, then wrote a declaration line and an assignment that calls SETDATE with three comma separated arguments in day, month, year order. This is 9618 topic 9, Algorithm Design and Problem-solving, with computational thinking skills and algorithms. Go through the mark scheme point by point against your own flowchart and your two lines, and see which points are exact and which are nearly there."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Draw the program flowchart for part (a) and write the declaration and assignment lines for StartDate in part (b).",
+  "what_a_good_answer_includes": [
+   "a prompt and an input for the character using the identifier MyChar and a prompt and an input for the count using MyCount",
+   "MyString initialised to an empty string before the loop begins",
+   "a loop that runs while MyCount is greater than 0, containing a concatenate statement that adds MyChar to MyString and a step that decrements MyCount by 1",
+   "a single output of MyString placed after the loop and before END",
+   "a declaration written as DECLARE StartDate : DATE",
+   "an assignment that calls SETDATE with the three arguments 15, 11, 2005 in that order, using the 9618 assignment arrow"
+  ],
+  "mark_scheme_link": "2(a) maximum 4 marks from the five listed points; 2(b) 3 marks split between the declaration and the underlined parts of the SETDATE assignment.",
+  "common_mistakes": [
+   "initialising MyString inside the loop or not initialising it at all",
+   "placing the output inside the loop so the string prints on every pass",
+   "forgetting the decrement of MyCount so the loop never ends",
+   "declaring MyCount as a character or MyChar as an integer",
+   "altering the identifiers such as using MyString for the input character",
+   "declaring StartDate as a string and assigning the date as text instead of a DATE type with SETDATE"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21_q2.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s23_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

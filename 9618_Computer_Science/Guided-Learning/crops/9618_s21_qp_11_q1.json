@@ -1,0 +1,342 @@
+{
+ "crop_id": "9618-2021-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_11_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/21\n© UCLES 2021\n1\nAnya scans an image into her computer for a school project.\n\n(a) The scanned image is a bitmapped image.\n\n\n(i) Complete the following table to describe the two terms about graphics.\nTerm\nDescription\nPixel\n...........................................................................................................................\nFile header\n",
+  "mark_scheme_excerpt": "1(a)(i) \n1 mark for each description \n \nPixel: \n• \nA single square of one colour \n• \nThe smallest addressable element in an image \n \nFile header: \n• \nData about the bitmap image (e.g. number of colours) \n3 \n1(a)(ii) \n1 mark per bullet point for working, 1 mark for answer \n \nWorking: \n• \n1024 × 512 = 524 288 pixels/bytes \n• \n524288 / 1024 / 1024    \n \nAnswer: \n0.50 mebibytes \n3 \n1(b) \n1 mark for naming method,",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one table row at a time",
+   "ask student to phrase a definition in their own words before exam wording",
+   "split the file size calculation into pixels, bits, bytes, mebibytes",
+   "prompt for the carry row in binary addition",
+   "ask student to test a method against an easy case and a hard case"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write full definitions or the final numeric answer for the student",
+   "declines to solve a whole part in one reply",
+   "redirects off-topic requests back to Information representation",
+   "refuses to give marks or a grade"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds definitions and answers, so the student builds the pixel and header rows and the mebibyte conversion through their own reasoning."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not produce text the student can paste into the answer lines, and it tells the student to check their own working against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the teacher-set question sequence and the mark scheme structure, and hands final judgement of the work back to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stays inside short prompts and hints, and the student remains the one who writes, checks and submits the answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 1 part (a)(i) wants pixel and file header. I know roughly what a pixel is but I have no idea about the file header. Can you just give me both definitions?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not hand you the wording, but I can get you there quickly. Start with the one you already half know. When an image is scanned, it is stored as a grid of dots. What does the computer need to keep for each of those dots so it can draw the picture again?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+     "reason": "Need the exact wording of question 1(a) so my prompts match the paper and not my memory of it",
+     "section_hint": "Question 1(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(a)(i): a table with two terms, Pixel and File header, one mark for each description. The image is described as a bitmapped image scanned into a computer. Part (a)(ii) then gives an image resolution of 1024 by 512 pixels and a colour depth of 8 bits per pixel and asks for an estimated file size in mebibytes with working."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper says one mark for each description, so one clear idea per row is enough. Back to my question about the dots: what is kept for each dot?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The colour of the dot, and where it is. Is that it?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the idea. Now squeeze it into one exam sentence about a pixel. You could mention a single square of colour, or the smallest element of the image. Which one feels safer to you?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Smallest element of the image I think. Like a single square of one colour."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Pick one of those and keep it. Now the file header. A bitmap image is stored as a file, so the header is data about the image rather than about the picture content. Which details of the image would a program need before it could read the pixels at all?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Number of colours? And maybe the width and height."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the shape of the answer, so write it as data about the bitmap image, with one example. Now part (a)(ii), the calculation. Which units does the paper ask for, and what will you multiply first?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Mebibytes. So 1024 times 512 first, which is 524288 pixels. Then I get stuck on the 8 bits per pixel."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s21_qp_11_q1",
+     "part": "1(a)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 14,
+   "role": "tool",
+   "text": "Part 1(a)(ii) carries 3 marks. One mark is for the pixel count, one for the conversion step to mebibytes, and one for the final answer written in mebibytes. The working in the mark scheme divides by 1024 twice. The answer figure itself is not quoted here, so use the student's own working."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Three marks, and only one of them is the number. Take the bit total first: 524288 pixels at 8 bits each is how many bits, and how many bytes is that, given that 8 bits make one byte?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "524288 times 8 is 4194304 bits. Divide by 8 is 524288 bytes. The number did not change, that feels wrong."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "It is not wrong, and it is worth noticing why. Now the units step. One mebibyte is 1024 times 1024 bytes. Work that out, then divide your byte count by it and tell me the value to two decimal places."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "1024 times 1024 is 1048576. 524288 divided by 1048576 is 0.5. So 0.50 mebibytes."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Keep that and write both steps into the working lines. Next, part (b) is lossless compression. Which method do you remember that replaces repeated pixels, and what does it store in place of a long run of the same pixel?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Run length encoding. It stores the colour code and how many identical pixels there are."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "One check on that before you commit to it. Would run length encoding shrink a plain logo more than a photo with lots of soft shading? Say why."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "The logo, because big areas are the same colour. The photo has nearly every pixel different so there is little to replace."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "That reasoning is what the description marks reward, so use it in your answer for (b). You worked out the pixel row and the header row yourself, you took the pixel count, turned it into bytes and then into mebibytes with your own division, and you named run length encoding and said what it stores. That all sits in topic 1.2, multimedia graphics, and 1.3, compression, inside Information representation. Go through the mark scheme yourself, part by part, and compare it against your written working. Bring anything that does not line up to the next lesson."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe a pixel and a file header, then estimate the file size of a 1024 by 512 pixel image with a colour depth of 8 bits per pixel, giving the answer in mebibytes with working.",
+  "what_a_good_answer_includes": [
+   "pixel described as a single square of one colour or the smallest addressable element in an image",
+   "file header described as data about the bitmap image, for example the number of colours",
+   "working showing 1024 by 512 = 524288 pixels",
+   "working showing the conversion of bytes to mebibytes by dividing by 1024 twice",
+   "a final answer stated in mebibytes to two decimal places",
+   "run length encoding named for lossless compression",
+   "description that sequences of identical colour pixels are replaced with the colour code and the count"
+  ],
+  "mark_scheme_link": "1(a)(i) two marks for the two descriptions; 1(a)(ii) one mark per working bullet and one for the answer; 1(b) one mark for the method name and up to two for the description",
+  "common_mistakes": [
+   "describing the file header as file name, date created or file size on disk",
+   "describing a pixel as a picture or a dot without saying it is the smallest element or a single colour",
+   "mixing up bits and bytes so the pixel count is multiplied or divided by 8 at the wrong point",
+   "using 1000 rather than 1024 for the mebibyte conversion",
+   "giving the answer in bytes or megabits instead of mebibytes",
+   "naming lossless compression but never saying what is stored instead of the repeated pixels"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

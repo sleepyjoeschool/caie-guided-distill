@@ -1,0 +1,337 @@
+{
+ "crop_id": "9618-2023-mj-q311-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of how an abstract data type can be implemented using an array and using two stacks"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q11",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 11,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/23 © UCLES 2023 11 Pseudocode is to be written to implement a queue Abstract Data Type (ADT) with items of the string data type. This will be implemented using the information in the table. Identifier Data type Description FrontPointer INTEGER points to the start of the queue RearPointer INTEGER points to the end of the queue Length INTEGER the current size of the queue",
+  "mark_scheme_excerpt": "11(a) One mark per mark point (Max 3) correctly defined constant correctly defined array three correctly defined integers CONSTANT MaxSize = 60 DECLARE Queue : ARRAY[1:60] OF STRING // DECLARE Queue : ARRAY[0:59] OF STRING // DECLARE Queue : ARRAY[1:MaxSize] OF STRING DECLARE FrontPointer : INTEGER DECLARE RearPointer : INTEGER DECLARE Length : INTEGER",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identifier table from the question",
+   "pseudocode declaration syntax reminder",
+   "one line at a time completion of part (b)",
+   "contrast between last in first out and first in first out",
+   "pop and push vocabulary prompt for part (c)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the completed pseudocode or the full answer",
+   "declines to write the part (b) function or the part (c) explanation for the student",
+   "declines off topic or non Computer Science requests and redirects to topic 19"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each completed line against the queue behaviour and justifies the Length check before any line is confirmed."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished pseudocode, so work handed in stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 mark points and the declaration syntax but leaves the judgement about correctness to the student and their teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to compare their working with the published mark scheme rather than to treat the tutor as the authority."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 11 part (a). It wants declarations for MaxSize, FrontPointer, RearPointer, Length and Queue. I do not know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the table in the question, not with the pseudocode. Which of those five identifiers is the constant, and what data type is each of the other four? Name them for me."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Need the exact identifier table and wording of question 11 before scaffolding part (a)",
+     "section_hint": "Question 11 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 11 asks for pseudocode for a queue ADT holding STRING items. Part (a) needs a constant MaxSize set to 60, a 1D STRING array Queue, and INTEGER identifiers FrontPointer, RearPointer and Length. The table describes FrontPointer as the start of the queue, RearPointer as the end, and Length as the current size."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The file confirms MaxSize is 60 and Queue is a 1D STRING array. Write only the constant line for now. Which keyword comes first, and what symbol sits between the name and the value?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "CONSTANT MaxSize = 60. Does the array go next?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. For the array, which two bounds go inside the brackets if there are 60 items and the first item sits at index 1? Then say which of the identifiers need INTEGER."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "CONSTANT MaxSize = 60 / DECLARE Queue : ARRAY[1:60] OF STRING / DECLARE FrontPointer : INTEGER / DECLARE RearPointer : INTEGER / DECLARE Length : INTEGER"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That gives a constant, an array and three integers. One check before we leave part (a): why would ARRAY[1:MaxSize] still be correct? Then look at part (b). The blank sits just before > 0 THEN. Which identifier belongs there, and what does it measure?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Because MaxSize is 60, so 1:MaxSize is the same as 1:60. The blank is Length, it is how many items are in the queue."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Suppose Length is 0 and you still try to remove an item. What would Queue[FrontPointer] give you at that moment, and why does the function need an ELSE branch at all?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Nothing useful, it would be an empty slot or old data. So the ELSE prints the error message and sets the item to an empty string."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now write the lines inside the THEN. Which pointer marks the front, which line reads the item, and which updates keep the pointer and the size in step?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Item ← Queue[FrontPointer], then FrontPointer ← FrontPointer + 1 and Length ← Length - 1."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the pattern. Two things are left in part (b): when should FrontPointer be reset to 1, and which branch handles the reset once Length reaches 0? Answer those, then we start part (c)."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "IF FrontPointer > MaxSize THEN FrontPointer ← 1. The Length = 0 branch calls Initialise. Part (c) is the two stacks one and I do not really get it."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_33_q11",
+     "part": "c"
+    }
+   }
+  },
+  {
+   "turn": 18,
+   "role": "tool",
+   "text": "Part (c) carries 4 marks. The mark points reward the role of the second stack and the order of the pop and push operations around adding a new element to the queue."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Forget the queue for a moment. A stack is last in first out. If you pushed 1, then 2, then 3 onto stack 1, what order comes out if you pop them straight away?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "3, 2, 1. So it comes out backwards, but a queue needs 1 to come out first. Can you explain how two stacks fix that?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You can get there yourself. If stack 2 is used to reverse the order, describe the steps in sequence. What do you do to stack 1 before the new element is pushed, which stack does the new element go onto, and what do you do afterwards? Use the words pop and push."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Pop all the items from stack 1 and push them onto stack 2, push the new element onto a stack, then pop everything from stack 2 back onto stack 1."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You have now worked through the whole question: the constant and the array, the three integer variables, the Length check, the item read, the pointer and length updates, the wrap-around, and the pop and push sequence that lets two stacks behave like a queue. This sits in topic 19, computational thinking and problem solving, with section 19.1 on algorithms and abstract data types. Go through the mark scheme for question 11 and compare it line by line with your own working, including the alternative array bounds it accepts."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a queue ADT is declared and implemented with a 1D array, and how a new element is added when the queue is built from two stacks.",
+  "what_a_good_answer_includes": [
+   "MaxSize declared as a constant with the value 60",
+   "Queue declared as a 1D STRING array with bounds covering 60 items",
+   "FrontPointer, RearPointer and Length each declared as INTEGER",
+   "Dequeue guarded by IF Length > 0",
+   "the front item read from Queue[FrontPointer], FrontPointer incremented and Length decremented",
+   "FrontPointer set back to 1 when it passes MaxSize, with Initialise called when Length reaches 0",
+   "two stacks used because a stack reverses order, items transferred from stack 1 to stack 2 before the new element is pushed, then transferred back"
+  ],
+  "mark_scheme_link": "Question 11 parts (a), (b) and (c) mark points, 3 plus 4 plus 4 marks",
+  "common_mistakes": [
+   "declaring MaxSize as a variable instead of a constant",
+   "writing ARRAY[1:60] without OF STRING",
+   "testing FrontPointer > 0 instead of Length > 0",
+   "forgetting Length ← Length - 1 after the removal",
+   "pushing the new element onto stack 1 without first moving the existing items to stack 2"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

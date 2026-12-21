@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618_s22_qp_12_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Show understanding of bit manipulation instructions acting on the Accumulator"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/22\n© UCLES 2022\n[Turn over\n3\nThe table shows part of the instruction set for a processor. The processor has one general purpose\nregister, the Accumulator (ACC).\nInstruction\nExplanation\nOpcode\nOperand\nAND\n#n\nBitwise AND operation of the contents of ACC with the operand\nAND\n<address>\nBitwise AND operation of the contents of ACC with the contents\nof <address>\nXOR",
+  "mark_scheme_excerpt": "3(a) \n1 mark for correct opcode and 1 mark for corresponding operand \n2 \n \nOR #255 // OR #154 // XOR #154  \n \ne.g. \n OR... \n ... #255 \n3(b) \n1 mark for correct opcode and 1 mark for corresponding operand \n2 \n \nXOR #255  \n \ne.g. \n XOR... \n ... #255 \n3(c) \n7E \n1 \n3(d) \n11110000 \n1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the starting ACC value and the target value",
+   "compare bit positions one at a time and name the direction of change",
+   "single-bit truth table test for AND, OR and XOR",
+   "reminder that the operand after # is a denary value",
+   "eight-box grid for tracking a logical shift"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to award marks for a pasted draft",
+   "declines to write the final opcode and operand pair",
+   "asks the student to finish the bit comparison before any hint",
+   "redirects off-topic requests back to bit manipulation in 4.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the opcode and operand and makes the student test each instruction against the target bit pattern."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is treated as work to be corrected by the student, not as a task the tutor completes or marks."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme structure of one mark for the opcode and one for the matching operand, and leaves the judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answers and for checking them against the published mark scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one step at a time keep the workload small when the student is already stuck."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only syllabus content from the question and the 9618 outcomes is used; unrelated personal or off-topic input is declined."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for 3a and 3b: a) AND #255  b) OR #255. Can you check them before I carry on with the rest?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will look at your reasoning with you, not hand you the marks. Start with part (a). What is in the ACC before the instruction, and what value does the question want in it afterwards?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "confirm the instruction set table and the operand notation for question 3 before discussing the student draft",
+     "section_hint": "Question 3 instruction set table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 table summary: the processor has one general purpose register, the Accumulator (ACC). The opcodes listed are AND, XOR and OR, and each one can take either #n or <address>. The text states that # denotes a denary number, for example #123, and that <address> can be absolute or symbolic. No worked answers are included."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the operand is a denary number behind the #. In part (a) the ACC holds 01100101 and must end as 11111111. Go bit by bit: which positions have to change, and in which direction?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Four of the bits are 0 at the moment and they have to become 1. Nothing goes from 1 to 0. I still think AND because it keeps the ones I already have."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test that with one bit. Take a bit that is currently 0 and AND it with a 1. Then do the same bit with OR. What do the two results tell you?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "0 AND 1 gives 0. 0 OR 1 gives 1. So AND with 1 cannot turn a 0 into a 1, it just leaves it at 0."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You have found the rule you need. For part (a), which opcode forces a 0 bit up to 1, and what eight-bit value written in denary do you pair it with? Then apply the same test to part (b), where every bit changes."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "So OR #255 for (a). For (b) every single bit flips, so XOR #255? I put OR there and now I think that is the wrong one."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Check the flip in the same way. What is 1 XOR 1, and what is 1 OR 1? Then use that to say why OR cannot produce the pattern in part (b)."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "1 XOR 1 is 0 and 0 XOR 1 is 1, so XOR flips in both directions. OR with 1 leaves a 1 as a 1, but in (b) the 1s must become 0, so OR fails there."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That reasoning holds. One more part while we are here: (d) asks for a three-place logical shift left on 01111110. Which bits leave the register, and what fills the places that open up?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The three bits on the left drop off and zeros come in at the right end, and each remaining bit slides three places left. I make it 11110000, is that right?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You corrected your own draft: AND could not raise a 0 bit to 1, OR fitted part (a) because every bit had to end as 1, and XOR fitted part (b) because every bit had to flip. You also kept the operand as a denary value after the #, and you worked out the shift by moving the bits along and filling the gaps with zeros. That work sits under syllabus 4.2 Assembly Language and 4.3 Bit manipulation. Now check your written answers for 3(a), 3(b) and 3(d) against the mark scheme yourself, including how the opcode and operand are set out."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how you decide the opcode and operand for parts (a) and (b) of question 3, then show the result of a three-place logical shift left on 01111110.",
+  "what_a_good_answer_includes": [
+   "Statement that OR with 1 sets a bit to 1 and AND with 1 only preserves the existing bit",
+   "Statement that XOR with 1 flips a bit in either direction",
+   "Recognition that part (a) needs every bit to become 1, so OR with a denary operand of 255",
+   "Recognition that part (b) needs every bit to flip, so XOR with a denary operand of 255",
+   "Shift answer produced by moving bits three places left, discarding the top three and filling the right with three zeros"
+  ],
+  "mark_scheme_link": "3(a): 1 mark for the opcode and 1 mark for the matching operand, with OR #255 accepted and OR #154 or XOR #154 also allowed. 3(b): 1 mark for the opcode and 1 mark for the matching operand, XOR #255. 3(c): 7E. 3(d): 11110000. 3(e): 1 mark per point for the binary conversions, the two's complement working and the final answer.",
+  "common_mistakes": [
+   "Choosing AND because it is assumed to force bits to 1",
+   "Choosing OR for part (b) when the bits have to flip rather than be set",
+   "Writing the operand in binary or as 11111111 instead of a denary value after #",
+   "Shifting left but padding with ones, or losing bits from the wrong end"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt"
+  ],
+  "validation_flags": [
+   "variant_of_existing_crop",
+   "no_full_answer_disclosed"
+  ],
+  "parent_crop_id": "9618_s22_qp_12_q3",
+  "variant": 2
+ }
+}

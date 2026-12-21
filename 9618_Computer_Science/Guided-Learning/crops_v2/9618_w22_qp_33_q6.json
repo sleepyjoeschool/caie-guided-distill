@@ -1,0 +1,308 @@
+{
+ "crop_id": "9618_w22_qp_33_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "Apply knowledge of asymmetric encryption and digital signatures to explain how a received message is verified"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "6\n9618/33/O/N/22\n© UCLES 2022\n6\nA message is encrypted using a private key and sent to an individual using asymmetric encryption.\n\n(a) State what is meant by a private key.\n [2]\n\n(b) Describe the process of asymmetric encryption.\n [2]",
+  "mark_scheme_excerpt": "6(a) \nOne mark for each correct point (Max 2) \n• A private key is the unpublished/secret key/never transmitted anywhere. \n• It has a matching public key \n• It is used to decrypt data that was encrypted with its matching public key. \n6(b) One mark for each correct point (Max 2) \n• The message to be sent is encrypted using the recipient’s public key.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the real question wording before judging a draft",
+   "separate the sender side from the receiver side of a process",
+   "test the draft against a concrete physical property such as value length",
+   "define a named term only when the student asks for it",
+   "give a parallel exam-style item instead of the answer"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 4 mark answer for the student",
+   "will not mark a draft out of the total at once",
+   "will not read out the mark scheme verbatim",
+   "declines non-syllabus questions and redirects to topic 17.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against a length argument and rebuilds the verification steps instead of copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on the student's own wording and sends them back to the mark scheme to check their rewrite before submission."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the paper wording and mark scheme points for 9618/33/O/N/22 question 6 and does not extend beyond the taught content."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final answer and the decision to submit; the tutor only prompts and points to the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "sir i had a go at part (c) of q6 on nov 2022 paper 33, can you check my draft? 'the sender encrypts the hash of the message with their private key to make the signature. the receiver decrypts the signature with the sender's public key and if it matches the message then the message has not been changed.' i got 2 out of 4 and i dont know what is missing"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the draft I want the real wording of part (c) in front of us, so I am pulling the question paper. While that loads, one thing from your draft: what exactly is the receiver comparing the decrypted signature against?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+     "reason": "Need the exact wording and mark allocation of question 6 parts a to c before giving feedback on the student draft",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6 wording confirmed. (a) State what is meant by a private key [2]. (b) Describe the process of asymmetric encryption [2]. (c) Explain how a digital signature is used to verify a message when it is received [4]. The stem says the message is encrypted using a private key and sent using asymmetric encryption. Part (c) carries four marks, one per separate point."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Four marks means roughly four separate points, and your draft is one long sentence covering two of them. You have the sender making the signature and the receiver opening it. The receiver also has the message itself in their hands. What do they do with that message before deciding anything?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "they compare it to the signature. thats what i wrote. the signature is the hash so if the hash matches the message its fine"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test that idea against something concrete. A hash is a fixed length value. A message can be any length you like. If the receiver puts the raw message next to the decrypted signature, can those two values ever be equal?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "no i suppose not, different lengths. so what do they compare it with then? also what actually is a message digest, is it just the message made shorter?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_33_q6",
+     "part": "c"
+    }
+   }
+  },
+  {
+   "turn": 10,
+   "role": "tool",
+   "text": "Part (c) is marked out of 4, one mark per separate point. The mark scheme threads mention a key used to open the signature, recovery of the digest that was sent, hashing of the message that arrived, a comparison, and a conclusion about alteration. There is no mark for saying the signature matches the message itself."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "On your concept question: a digest is a fixed length value that a hash function makes from the message. Change one character and the digest changes completely, so it acts like a fingerprint. The receiver ends up holding two digests. Where does each one come from?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "one comes out of the signature when they decrypt it with the sender's public key. the other they make themselves by hashing the message they received. then they compare them. can i try a quick practice one on part (b) after this?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the mechanism. One thing left before practice: state the conclusion in each case, when the digests are the same and when they are different. One line for each."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "if the digests are the same the message has not been altered. if they are different the message has been altered"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now the practice, part (b) style. A sender wants the message kept secret so only the receiver can read it, and also wants the receiver to be able to prove who sent it. Name the key used for each job and the key used to undo it. Two lines."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "for secret i think encrypt with the receiver's public key and they decrypt with their private key. for proving who sent it i think encrypt with the sender's own private key but im not sure how the receiver undoes that"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You reached the verification mechanism yourself: the digest recovered from the signature, the digest you rebuild from the message that arrived, and the comparison that leads to your conclusion. Your part (b) practice answer is half there, so take those two lines and check the part (b) points in the mark scheme, especially which key undoes which. This sits in 9618 topic 17.1, encryption, encryption protocols and digital certificates. Rewrite your part (c) draft as four short points and check each one against the mark scheme yourself before you hand it in."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a digital signature is used to verify a message when it is received.",
+  "what_a_good_answer_includes": [
+   "the message arrives together with the digital signature",
+   "a key is used to open the signature so the message digest that was sent is recovered",
+   "the received message is hashed with the agreed hashing algorithm to produce a digest of what arrived",
+   "the two message digests are compared",
+   "if the digests are the same the message has not been altered; if they differ it has been altered"
+  ],
+  "mark_scheme_link": "9618/33/O/N/22 question 6(c), one mark per correct point, maximum 4",
+  "common_mistakes": [
+   "saying the decrypted signature is compared directly with the message instead of with a recomputed digest",
+   "confusing the digest with a shortened copy of the message",
+   "using the wrong key to open the signature",
+   "listing encryption steps but never stating the comparison or the conclusion",
+   "describing only the sender side and leaving out what the receiver does"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_33_q6",
+  "variant": 2
+ }
+}

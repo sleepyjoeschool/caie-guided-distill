@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618_s23_qp_31_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "4\nTwo descriptions of user-defined data types are given.\n\nGive appropriate type declaration statements for each, including appropriate names.\n\n(a) A data type to hold a set of prime numbers below 20. These prime numbers are:\n\n\n2, 3, 5, 7, 11, 13, 17, 19\n ...................................................................................................................................................\n",
+  "mark_scheme_excerpt": "4(a) \nOne mark per mark point (Max 2) \n2 \n TYPE Prime  \n = (2, 3, 5, 7, 11, 13, 17, 19) \n \nExample answer \nTYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19) \n4(b) \nOne mark per mark point (Max 2) \n2 \n TYPE TDayPointer  \n = ^STRING //^DayOfWeek  \nExample answer \nTYPE TDayPointer = ^STRING // ^DayOfWeek \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question wording before looking at syntax",
+   "compare the student's draft line with what the question asks the type to hold",
+   "separate the name of the type from the values it holds",
+   "treat the two parts as independent small tasks",
+   "check each line against the mark scheme point by point"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished declaration for the student",
+   "will not confirm a line as correct before the student checks it against the mark scheme",
+   "will not give both mark points of a part in one turn",
+   "will not answer off-topic requests, redirects to topic 13.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds confirmation of the student's two draft lines and makes the student test them against the question wording and the mark scheme."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Feedback stays at the level of prompts and pointers so the declarations the student submits remain the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 pseudocode conventions for set and pointer type declarations and the wording of the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps the decision about the final lines; the tutor only asks the next question and points to the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at question 4 and want you to check it. For (a) I wrote TYPE PrimeSet = ARRAY[1:8] OF INTEGER and for (b) TYPE DayPointer = ^INTEGER. Are these close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+     "reason": "Feedback on the student's two draft declarations must quote the exact wording of question 4",
+     "section_hint": "Question 4 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4(a) asks for a type declaration for a data type holding a set of the prime numbers below 20, listed as 2, 3, 5, 7, 11, 13, 17, 19. Question 4(b) asks for a type declaration for a data type that points to a day in the week, for example Monday. Each part is worth 2 marks. No insert and no diagram are used."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the paper wording in front of me. Put your two lines to one side for a moment. Part (a): in the paper's own words, what is this data type meant to hold?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "A set of prime numbers below 20. It lists them all in the question, 2 up to 19."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the type holds those eight named values. Your line described storage with eight numbered slots instead. Since a set is not indexed, what should the declaration show in place of slots?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The values themselves I suppose. Not how many of them there are."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Write that out as a declaration, with a name for the type, and then tell me which two pieces of that line you expect to earn the 2 marks."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "TYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19). One mark for the name and one for the list?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Check that line against part (a) of the mark scheme before you trust it, including the punctuation. Then to (b). Your line was ^INTEGER. What does a pointer type hold?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "That is the bit I never really got. What is a pointer type for? I assumed it stored a number that points somewhere, so INTEGER looked right."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "A pointer type holds a reference to a value of a named type. In 9618 the name written after the caret is the type being pointed at, not a position. If Monday is held as a word, what type of value is being pointed at?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "So I name that type after the caret, not a number. Then it would be ^STRING, because a day name like Monday is text."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have reworked part (a) so the declaration lists the values themselves rather than array slots, and you worked out that part (b) has to name the type being pointed at rather than a number. That sits in topic 13.1, user-defined data types, with set and pointer types in particular. Now write both lines out cleanly and check each one against the mark scheme for question 4, looking at the type name and the punctuation before you commit them to paper."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write a type declaration for a set of the primes below 20, and a type declaration for a pointer to a day of the week.",
+  "what_a_good_answer_includes": [
+   "A TYPE declaration with an appropriate name for the set type",
+   "The eight prime values listed inside brackets after the equals sign",
+   "A TYPE declaration with an appropriate name for the pointer type",
+   "A caret followed by a suitable type, such as STRING or a named day type"
+  ],
+  "mark_scheme_link": "9618/31 May/June 2023 mark scheme, question 4 parts (a) and (b), one mark per mark point, maximum 2 per part",
+  "common_mistakes": [
+   "Using ARRAY[1:8] OF INTEGER for the set instead of listing the members",
+   "Giving no type name, or a name that does not describe the data type",
+   "Declaring the pointer as ^INTEGER when a day name is not a whole number",
+   "Leaving out the caret in the pointer declaration",
+   "Mixing the parts, for example putting a pointer inside the set declaration"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_31_q4",
+  "variant": 2
+ }
+}

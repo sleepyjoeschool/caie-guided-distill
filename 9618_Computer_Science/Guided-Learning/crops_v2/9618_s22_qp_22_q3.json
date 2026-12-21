@@ -1,0 +1,311 @@
+{
+ "crop_id": "9618_s22_qp_22_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n3\n(a) The module headers for five modules in a program are defined in pseudocode as follows:\nPseudocode module header\nFUNCTION Mod_V(S2 : INTEGER) RETURNS BOOLEAN\nPROCEDURE Mod_W(P4 : INTEGER)\nPROCEDURE Mod_X(T4 : INTEGER, BYREF P3 : REAL)\nPROCEDURE Mod_Y(W3 : REAL, Z8 : INTEGER)\nFUNCTION Mod_Z(F3 : REAL) RETURNS INTEGER",
+  "mark_scheme_excerpt": "3(a)(i) \nOne mark per red annotation \n3 \n \n \n3(a)(ii) \n3 \nLabel \nModule name \nA \nHead \nB \nMod_W \nC \nMod_X \nD \nMod_V \nE \nMod-Z \nF \nMod_Y",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the exact module headers before checking any table row",
+   "identify the calling module before placing children",
+   "separate procedure headers from function headers",
+   "match parameter types to decide child placement",
+   "sort decomposition benefits into understanding, testing and people"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the A to F module names for the student",
+   "will not complete the structure chart on the student's behalf",
+   "will not give the three part (b) benefits as a finished list"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks a wrong row order and has to resolve the caller and callee conflict using the chart rules."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to mark the table by simply naming the correct module for each label, so the student keeps ownership of the answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequences the hints from the Head sentence to parameter types, keeping the final table out of reach."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking their own table and benefits against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried 3(a)(ii) and got A = Mod_V, B = Mod_W, C = Mod_X, D = Head, E = Mod_Z, F = Mod_Y. Can you mark it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can check the reasoning with you, but I will not hand over the correct rows. First I need the exact module headers and the sentence about Head. While I fetch it, find the line that says what Head does."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+     "reason": "Need the exact five module headers and the Head sentence to check the student's A to F mapping",
+     "section_hint": "Question 3(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary: Part 3(a) gives five module headers and says Head() repeatedly calls three modules in sequence. A partial structure chart has labels A to F. Part (a)(ii) asks for the module name for each label, with instructions not to label parameters and not to write module names on the chart. Part (b) asks for three benefits of decomposition."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your A is Mod_V. Why did you put that one at the top?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Because it is a function and returns a value. I thought the main module is the one that returns something."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "A structure chart tracks who calls whom, not who returns a value. If Head calls three modules, which box belongs at the very top?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Head, because it does the calling. So my D is wrong."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now the three calls in sequence. Which headers are procedures and which are functions?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Mod_W, Mod_X and Mod_Y are procedures. Mod_V and Mod_Z are functions."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Use parameter types next. Which header takes an INTEGER and returns BOOLEAN, and which takes a REAL and returns INTEGER?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Mod_V takes INTEGER and returns BOOLEAN. Mod_Z takes REAL and returns INTEGER."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "If a parent passes an INTEGER down, which of those two could receive it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Mod_V, since S2 is INTEGER."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That gives you one child placement, not the whole table. Leave the chart for now. For part (b) you wrote faster, less memory and shorter code. Which of those is a benefit of splitting a complex problem into sub-problems?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Maybe understanding the problem? And testing the smaller parts?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Add one more about people. Once the problem is split, who can work on the sub-problems?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Different programmers with different skills, or different teams."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that the top of the structure chart is the module doing the calling, that the headers split into procedures and functions by their return, and that parameter types decide which child fits under a parent. You also moved part (b) away from speed and memory towards understanding, testing and sharing work between programmers. This is syllabus 12.2, program design with structure charts. Now compare your A to F table and your three benefits with the mark scheme yourself, line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a structure chart for part 3(a), why is Head at the top and how do parameter types decide the child boxes?",
+  "what_a_good_answer_includes": [
+   "Names the caller as the top box",
+   "Separates procedure headers from function headers",
+   "Matches passed parameter types to child module parameter types",
+   "Gives benefits such as easier understanding, easier testing or maintenance, and work split between programmers"
+  ],
+  "mark_scheme_link": "3(a)(ii) label table; 3(b) one mark per valid benefit",
+  "common_mistakes": [
+   "Putting a function at the top because it returns a value",
+   "Using module names on the chart when the instruction says not to",
+   "Listing faster execution or less memory as decomposition benefits"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "syllabus_9618_12.2"
+  ],
+  "validation_flags": [
+   "variant_of_existing_crop",
+   "no_full_answer_in_dialogue"
+  ],
+  "parent_crop_id": "9618_s22_qp_22_q3",
+  "variant": 2
+ }
+}

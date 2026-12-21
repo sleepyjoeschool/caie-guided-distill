@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_w22_qp_33_q10-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors",
+   "Show understanding of the fetch-execute cycle and pipelining in RISC processors"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "10 Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) are\ntwo types of processor.\n\n(a) Tick (3) one box in each row to show if the statement applies to RISC or CISC processors.\nStatement\nRISC\nCISC\nuses a smaller instruction set\nuses single-cycle instructions and limited addressing modes\nuses fewer general-purpose registers\nuses both hardwired and micro-coded control unit\nuses a system where cache is split between data and\ninstructions\n\n[2]",
+  "mark_scheme_excerpt": "10(a) \nTwo marks for all five rows correct \n2 \nOne mark for four rows correct \n \nStatement \nRISC \nCISC \n✓ \nuses a smaller instruction set \n \n✓ \nuses single-cycle instructions and limited addressing modes \n \n✓ \nuses fewer general-purpose registers \n \n✓ \nuses both hardwired and micro coded control unit \n \nuses a system where cache is split between data and \n✓ \n \ninstructions",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the command word and mark allocation",
+   "separate the two processor types before comparing them",
+   "define pipelining against parallel cores",
+   "name the stage order before describing overlap",
+   "distinguish per-instruction time from overall throughput"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not supply a finished 4 mark description of pipelining",
+   "will not confirm a full table of ticks",
+   "declines non-syllabus requests and redirects to topic 15.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests their own draft against the command word and mark allocation instead of accepting a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never produces the model description; student rewrites the draft in their own words and checks it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning sequence and hint order follow the teacher's reading of the mark scheme for 10(b), with staff able to switch to direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains the author of the final two sentences and decides which scheme points their wording actually covers."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Small steps and short turns keep the task manageable for a student who is stuck part way through a question."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the paper text and mark scheme are used; off-topic or personal input is redirected to topic 15.1."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did part (a) of question 10 but I am going round in circles on part (b). Here is my draft: pipelining means two instructions are executed at the same time on different cores. The processor fetches one instruction while decoding another, and each instruction finishes quicker than it would without pipelining."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read your draft back and pick the one sentence you trust least. Which sentence is it, and what made you put it in?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt",
+     "reason": "Check what the published mark scheme actually rewards in 10(b) before giving any feedback on the draft",
+     "section_hint": "Question 10(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "10(b) carries 4 marks, one mark per correct point, maximum 4. Scheme points: instructions are divided into subtasks or five stages; naming instruction fetch, instruction decode, operand fetch, execute and write back; each subtask completed during one clock cycle; no two instructions can be in the same stage in the same clock cycle; the second instruction begins in the second clock cycle while the first has moved to its second subtask; the third instruction begins in the third clock cycle as the first and second move on."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The scheme says nothing about cores. So what is the difference between pipelining and running instructions on separate cores? Two or three sentences is enough."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Cores are actually parallel, separate processors working at once. Pipelining is overlapping inside one processor. But then each instruction still takes the same time, doesn't it?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Think about the stages an instruction passes through. If fetch, decode, operand fetch, execute and write back each had their own unit, what could a second instruction be doing while the first one is being decoded?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It could be fetched. So fetch happens for instruction 2 while instruction 1 is decoding. But would they not clash if both wanted to fetch?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That clash is the useful bit, it tells you the rule about stages and clock cycles. Now your draft said each instruction finishes quicker. Is it the single instruction that gets faster, or the total time to work through a long list of them?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Probably the total. Like throughput, more instructions finish in the same time, but one on its own still needs all five stages."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Use that. Now write two sentences in your own words, the first on the stages and the second on what happens in clock cycle two."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Instructions are split into five subtasks, fetch, decode, operand fetch, execute and write back. Each subtask takes one clock cycle and no two instructions use the same stage in the same cycle, so instruction 2 starts fetching in cycle 2 while instruction 1 is decoding."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You did most of this yourself. You saw that your draft confused pipelining with separate cores, you moved it to overlapping stages inside one processor, and you corrected the speed claim so that it is the overall rate rather than one instruction that improves. You also named the stages and stated the clock cycle rule. That is topic 15.1, RISC and CISC processors and pipelining. Put your two sentences beside the mark scheme for 10(b) and check which points your wording covers, and while you are there, look back at the ticks you made in part (a)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the process of pipelining during the fetch-execute cycle in RISC processors.",
+  "what_a_good_answer_includes": [
+   "instructions split into a fixed set of subtasks or stages",
+   "the stages named: instruction fetch, instruction decode, operand fetch, execute, write back",
+   "each subtask completed within one clock cycle",
+   "no two instructions in the same stage during the same clock cycle",
+   "the next instruction entering fetch in the following cycle while earlier instructions move on to later stages",
+   "the benefit stated as overall rate or throughput, not the speed of a single instruction"
+  ],
+  "mark_scheme_link": "10(b) is 4 marks, one mark for each correct point, maximum 4, drawn from the published points listed in the mark scheme for 9618/33/O/N/22.",
+  "common_mistakes": [
+   "saying instructions run in parallel on separate cores",
+   "claiming pipelining makes a single instruction complete faster",
+   "listing stages in the wrong order or leaving out write back",
+   "forgetting the one clock cycle per subtask rule",
+   "allowing two instructions to occupy the same stage in the same cycle"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_33_q10",
+  "variant": 2
+ }
+}

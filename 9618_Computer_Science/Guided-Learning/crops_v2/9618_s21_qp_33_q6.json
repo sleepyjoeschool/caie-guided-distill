@@ -1,0 +1,322 @@
+{
+ "crop_id": "9618_s21_qp_33_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of circuit switching",
+   "Show understanding of packet switching",
+   "Compare circuit switching and packet switching in terms of benefits and drawbacks"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_33_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/21\n© UCLES 2021\n6\nGive two benefits and two drawbacks of packet switching.\nBenefit 1  ...........................................................................................................................................\n ..........................................................................................................................................................\nBenefit 2  ...........................................................................................................................................",
+  "mark_scheme_excerpt": "6 \nOne mark for each correct benefit (Max 2) \n4 \n• \nAccuracy",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "sort the student draft into which switching method each line belongs to",
+   "turn a description into a benefit or drawback",
+   "test a wrong claim about dedicated lines and speed",
+   "prompt for the receiver action when a packet goes missing",
+   "prompt for exam wording for real time traffic"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the four final answers for the student",
+   "will not mark the draft with ticks and marks",
+   "will not confirm a benefit or drawback without the student justifying it",
+   "will not answer off-topic requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own draft line by line and decides which switching method each line describes."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints only, so the final four answers stay the student's own written work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme wording for question 6 and topic 14.2, and stays inside that scope."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for judging which points are valid benefits or drawbacks before writing them."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The task is split into small steps so a blank page does not turn into a long stuck moment."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the supplied question paper and mark scheme files are used, and off-topic input is redirected."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at question 6. Here is my draft. Benefit 1 it uses a dedicated line so it is faster. Benefit 2 nothing gets lost because everything travels the same way. Drawback 1 it is an old method. Drawback 2 you need to dial up a connection. Can you tell me what to fix?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I react to the draft, sort out your terms. Your first benefit describes a path kept open for one user only. Name the switching method that keeps a path open for the whole call, and the one that does not."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_33.txt",
+     "reason": "Need the question 6 mark split before hinting at what the scheme accepts",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6 is worth 4 marks. The split is Max 2 for correct benefits and Max 2 for correct drawbacks, one mark per point. Naming packet switching on its own earns nothing."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So four marks sit in two pairs. Back to your draft: a dedicated line kept for one user is circuit switching. Tell me in one sentence what packet switching does with a file instead."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It chops the file into packets and each packet finds its own way across the network."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now rewrite Benefit 1 from that idea. Think about what happens to the path while your packets are travelling."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Benefit 1 other users can share the same path at the same time, so the link is not tied up by one person. Is that a real benefit or just a description?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is a benefit and the scheme accepts it, so keep it. Your Benefit 2 said nothing gets lost. Test that claim: if one packet goes missing on the way, what does the receiving end do?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It waits forever? Actually I think it just carries on with the rest."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Carrying on would leave a hole in the file. Which end notices the gap, and what can it ask for?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The receiver notices and asks for the missing packet to be sent again. So completeness is the benefit. That is my Benefit 2."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Now the drawbacks. Your Drawback 1 was that it is an old method, which is not a drawback of packet switching. Think about what all those separate routes and re-send requests cost the user."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Delay? Some packets arrive later than others."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Yes, delays while errors get sorted out. Give me one more drawback that follows from all the work the protocols have to do keeping track of packets."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It needs complicated protocols for delivery. Also maybe it is bad for live video? I am not sure how to word that one."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You are close. Say it in exam words: if a stream must arrive in order with no waiting, what is packet switching unsuitable for?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Real time transmission, like a live stream or a phone call."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You took your own draft apart and rebuilt it. You moved the dedicated line point into circuit switching, turned the shared path into a benefit, worked out that a missing packet is detected and re-sent, then found delays and complex protocols, and worded real time transmission yourself. This sits in 9618 topic 14, communication and internet, section 14.2 on circuit switching and packet switching. Now open the mark scheme for question 6 and check each of your four points against it using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Give two benefits and two drawbacks of packet switching.",
+  "what_a_good_answer_includes": [
+   "Two valid benefits, one mark each, written in the student's own words",
+   "Two valid drawbacks, one mark each",
+   "Benefits drawn from accurate delivery, completeness after a re-send, resilience when routes change, shared use of a path, or security of hashed packets on different routes",
+   "Drawbacks drawn from delays while errors are corrected, the need for complex delivery protocols, or unsuitability for real time transmission"
+  ],
+  "mark_scheme_link": "9618/33 May/June 2021 mark scheme, question 6, Max 2 benefits and Max 2 drawbacks",
+  "common_mistakes": [
+   "Describing circuit switching features, such as a dedicated line, as benefits of packet switching",
+   "Claiming packet switching is faster because of a direct connection",
+   "Saying data never goes missing without mentioning detection and re-sending",
+   "Giving a drawback that is not a property of packet switching, such as needing a phone line",
+   "Writing three benefits and no drawbacks, which cannot score the full 4 marks"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_33_q6",
+  "variant": 2
+ }
+}

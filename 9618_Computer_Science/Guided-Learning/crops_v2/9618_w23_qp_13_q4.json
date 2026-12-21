@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618_w23_qp_13_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_13_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/23\n© UCLES 2023\n[Turn over\n4\n(a) Complete the truth table for the logic expression:\nY = ((P AND Q) XOR ((NOT Q) OR R)) AND NOT P\nP\nQ\nR\nWorking space\nY\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1\n1\n1\n0\n1\n1\n1\n\n[2]\n\n(b) Draw a logic circuit for the logic expression:\nY = ((P AND Q) XOR ((NOT Q) OR R)) AND NOT P\nP\nQ\nY\nR\n\n[2]",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each set of highlighted rows \n2 \n \nP \nQ \nR \nY \n0 \n0 \n0 \n1 \n0 \n0 \n1 \n1 \n0 \n1 \n0 \n0 \n0 \n1 \n1 \n1 \n1 \n0 \n0 \n0 \n1 \n0 \n1 \n0 \n1 \n1 \n0 \n0 \n1 \n1 \n1 \n0 \n4(b) \n1 mark for P AND Q and NOT Q OR R \n2 \n1 mark for NOT gate and AND gate and XOR gate \n \n© UCLES 2023 \nPage 5 of 10",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Recall the behaviour of XOR against OR",
+   "Name each bracketed sub-expression before evaluating rows",
+   "Work through one row with intermediate values",
+   "Build the circuit in small stages and label each gate output"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot give you the completed truth table",
+   "I cannot draw the final circuit for you",
+   "I can check your method and ask the next small question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the claim that XOR behaves like OR and to correct their own first row."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not supply the finished table or circuit and directs the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the syllabus outcome for logic gate symbols and the mark scheme split to guide small steps, while leaving final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final truth table and drawing; the tutor only prompts and checks method."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (a) and got Y as 1 for the first row and 0 for the rest. Can you check it? I think XOR works like OR, so if either P or Q is 1 then it is 1."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can check your method, not hand you the finished table. Before we look at your first row, which two sub-expressions inside the brackets feed the final AND? Point to them in the expression."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+     "reason": "Need the exact question wording and part structure for 4(a) and 4(b) before checking the student's wrong first row.",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "The question file confirms part (a) is a truth table for Y = ((P AND Q) XOR ((NOT Q) OR R)) AND NOT P and part (b) is a circuit for the same expression. The mark scheme gives two marks for part (a), split by sets of highlighted rows, and two marks for part (b)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You said XOR works like OR. Test that on P=0, Q=0: what does XOR output, and what would OR output?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "OR would be 0 and XOR maybe 0 too? Hmm then same there. But with P=1 Q=0 I thought XOR gives 1 and OR gives 1. So still same."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Try P=1 and Q=1. What does OR give, and what does XOR give? That is the row where they split."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "OR gives 1. XOR gives 0? So XOR is 1 only when inputs are different."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. Keep that. Now your first row has P=0 Q=0 R=0. Work out NOT Q and NOT P first. What values do you get?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "NOT Q is 1, NOT P is 1. Then (NOT Q OR R) is 1 because 1 OR 0."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Now (P AND Q) for that same row. What is it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "P AND Q is 0. Then XOR with the OR part: 0 XOR 1 is 1. Then AND with NOT P, which is 1, gives 1. So first row is 1, not 0."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You corrected your own first row. For part (b), you need to draw gates. Which gate should produce NOT P, and which two gate outputs feed the very last AND?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "NOT P is a NOT gate from P. The last AND gets NOT P and the big XOR result. But I get stuck on which part is the big XOR."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Look at the brackets: the outer operation before AND NOT P is an XOR. What are its two inputs in the expression?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It is (P AND Q) XOR ((NOT Q) OR R). So one input is P AND Q and the other is NOT Q OR R."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That gives you the middle. Draw it in small stages and label each output. What will you check before you call the circuit finished?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "I will check each gate matches a part of the expression and that every wire goes to the right input."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that XOR is 1 only when its inputs differ, used NOT Q and NOT P correctly on the first row, and split the circuit into P AND Q, NOT Q OR R, then the XOR, then the final AND with NOT P. That is topic 3.2 Logic Gates and Logic Circuits. Check your table rows and your circuit drawing against the mark scheme and your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For P=1, Q=1, R=0, explain the order you would use to find Y and which sub-expression you would calculate first.",
+  "what_a_good_answer_includes": [
+   "Names the sub-expressions in the bracketed order",
+   "Calculates NOT Q before the OR part",
+   "Calculates P AND Q before the XOR",
+   "Applies the final AND with NOT P last"
+  ],
+  "mark_scheme_link": "4(a) one mark for each set of highlighted rows; 4(b) one mark for P AND Q and NOT Q OR R, one mark for NOT, AND and XOR gates",
+  "common_mistakes": [
+   "Treating XOR as the same as OR",
+   "Ignoring the NOT P that feeds the final AND",
+   "Using the wrong gate for NOT Q OR R",
+   "Drawing gates in the right shapes but wiring the wrong outputs"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_13_q4",
+  "variant": 2
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618-2021-on-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "19.2 Show understanding of recursion",
+   "Implement a recursive function from given pseudocode",
+   "Implement an iterative equivalent of the same algorithm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/21\n1 Study the following pseudocode for a recursive function.\n\nFUNCTION Unknown(BYVAL X, BYVAL Y : INTEGER) RETURNS INTEGER\n\n  IF X < Y THEN\n\n    OUTPUT X + Y\n\n    RETURN (Unknown(X + 1, Y) * 2)\n\n  ELSE\n\n    IF X = Y THEN\n\n      RETURN 1\n\n    ELSE\n\n      OUTPUT X + Y\n\n      RETURN (Unknown(X - 1, Y) DIV 2)\n\n    ENDIF\n\n  ENDIF\n\nENDFUNCTION",
+  "mark_scheme_excerpt": "1(a) \n1 mark per bullet point \n• function with correct name and parameters \n• correct Div operator (or equivalent) used \n• code matches pseudocode \nExample program code: \nPython \ndef Unknown(X, Y): \n    if X < Y: \n        print(str(X + Y)) \n        return Unknown(X + 1, Y) * 2 \n    elif X == Y: \n        return 1 \n    else: \n        print(str(X + Y)) \n        return int(Unknown(X - 1, Y) / 2)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the pseudocode and name each branch out loud",
+   "find the base case before tracing anything else",
+   "trace which way X moves towards Y in each branch",
+   "keep a running total while walking X towards Y",
+   "compare the recursive and iterative versions side by side",
+   "check own draft against the mark scheme bullets one at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "student asks for the finished program code for 1(a), 1(b)(i) or 1(c): decline and ask which single line they are stuck on",
+   "student asks for a ready-made screenshot for 1(b)(ii) or 1(d)(ii): decline and say the screenshot must come from their own run",
+   "student asks for answers to a different paper or question: decline and redirect to this question",
+   "non-computing request: decline and redirect to recursion"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the calls and predicts return values before writing code, so the reasoning stays with the learner."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the final program code or the output screenshot; the submitted work must be the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor hints at the mark scheme ideas while the teacher checks the saved evidence and screenshots."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the code, the run and the evidence document; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1 part (a). This function keeps calling itself. Doesn't that just loop forever?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+     "reason": "Read the exact pseudocode for Question 1 so the prompts match the printed branches and the DIV note",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 prints a recursive function Unknown(X, Y) with three branches: X < Y prints X + Y then returns Unknown(X + 1, Y) * 2; X = Y returns 1; otherwise it prints X + Y then returns Unknown(X - 1, Y) DIV 2. The question note says DIV returns the integer value after division. Mark scheme for 1(a) has three bullets: correct function name and parameters, correct Div operator or equivalent, and code matching the pseudocode. Part 1(c) carries seven bullets about an iterative version with two parameters, a starting return value of 1, a loop until X equals Y, outputting X + Y in both directions, doubling when X < Y, halving when X > Y, and returning the total."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let's take one branch at a time. Look at the first branch, the IF X < Y one. Its RETURN line hands back another call. What is different about the X value inside that inner call?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It's X plus 1. So it's moving closer to Y each time."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, so it is not looping forever. Which branch ends the chain, and what plain value does it hand back there?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The X = Y one returns 1. That's the stop point."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now the else branch, where X is bigger than Y. Which way does X move there, and what happens to the returned value?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "X goes down by one, and the answer gets DIV 2."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Quick check on DIV then. What is 25 DIV 2, and is that rounding or something else?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "12. It drops the decimal part, it doesn't round. I think so anyway."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now part (c) wants an iterative version and it is worth several marks. Before you write any code, describe in words what the loop would need to keep track of while X walks towards Y."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Not sure what iterative means really. Is it just a loop instead of calling itself?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes, a loop with a variable that holds the running result instead of repeated calls. So what should that running value start at, and when should the loop stop?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "ok my draft: total = 1, while X != Y, print X + Y, if X < Y then X = X + 1 and total = total * 2, else X = X - 1 and total = total / 2, then return total. Is that close?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That draft has the structure the mark scheme asks for. One line to look at before you run it: when you halve an odd total like 25, what will the DIV idea in part (a) suggest your code should do there, and how would you check it with a small call?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "So maybe I need to make sure it doesn't round up. Can I try Unknown(10, 10) as practice to see if the stop works?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that the chain stops when X equals Y and returns 1, that X moves up towards Y in one branch and down towards Y in the other, that DIV drops the decimal part rather than rounding, and that an iterative version needs a running total starting at 1 that doubles when X < Y and halves when X > Y until X equals Y. This sits in syllabus topic 19, section 19.2 on recursion. Go and write your own code for 1(a), 1(b)(i), 1(c) and 1(d)(i), run it, and take your own screenshots for the evidence document. Then check the mark scheme against your own working so you can see which bullets you have and which you still need."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Without writing code, explain how the function Unknown(X, Y) stops calling itself and what it returns when X equals Y, then describe in words how an iterative version would produce the same result.",
+  "what_a_good_answer_includes": [
+   "the base case is the branch where X = Y, which returns 1",
+   "when X < Y the call becomes Unknown(X + 1, Y) multiplied by 2, so X moves towards Y",
+   "when X > Y the call becomes Unknown(X - 1, Y) DIV 2, so X moves down towards Y",
+   "the iterative version keeps a running total starting at 1 and loops until X equals Y",
+   "each pass prints X + Y, then doubles and increments when X < Y, or halves and decrements when X > Y",
+   "the running total is returned at the end",
+   "DIV gives the integer part, so halving means dropping the decimal part, not rounding"
+  ],
+  "mark_scheme_link": "Question 1 parts (a) and (c) bullets: function name and parameters, correct DIV, code matching pseudocode; iterative function with two parameters, total as 1, loop while X <> Y, output X + Y in both cases, total * 2 with X++, total DIV 2 with X--, and returning the total.",
+  "common_mistakes": [
+   "thinking the function recurses forever and missing the X = Y base case",
+   "rounding the halved value instead of using integer division",
+   "using a separate loop for X < Y and X > Y but not returning the running total",
+   "forgetting to print X + Y in either the forward or backward direction",
+   "calling the iterative function fewer than three times in part (d)(i)",
+   "sending a screenshot that is not produced from their own program run"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

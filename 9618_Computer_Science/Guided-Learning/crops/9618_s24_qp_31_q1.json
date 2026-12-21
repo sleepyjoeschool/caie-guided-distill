@@ -1,0 +1,316 @@
+{
+ "crop_id": "9618-2024-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/24\n© UCLES 2024\n1\nReal numbers are stored in a computer system using floating-point representation with:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\ntwo’s complement form for both the mantissa and the exponent.\n\n(a) Calculate the denary value of the given normalised floating-point number.\n\n\nShow your working.",
+  "mark_scheme_excerpt": "1(a) \n1(b) \n9618/31 \n \n===== PAGE 5 =====\nMay/June 2024 \n2 \n2 \n2 \nMarks \nwww.dynamicpapers.com",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split the 16 bits into a 10-bit mantissa and a 6-bit exponent",
+   "check the sign bit before converting the mantissa",
+   "place the binary point after the sign bit in the mantissa",
+   "read the exponent as a two's complement power of two",
+   "use working lines for the shift and the exponent change",
+   "check normalisation by looking at the first two bits"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not give the final denary value or the final bit pattern in the dialogue.",
+   "Will not write a full worked answer for the student.",
+   "Will not answer requests outside 9618 Paper 3 floating-point representation."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to split the bits, check the sign and justify each step instead of copying a result."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final calculation with the student and tells them to check their working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the syllabus topic, the question wording and the mark scheme structure to frame short prompts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer and for checking it with their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't get how to start question 1. The bit table looks random."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start by naming the two fields. How many bits go in the mantissa, and how many in the exponent? Tell me where you would split the 16 bits."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+     "reason": "Get the exact wording and bit layout for question 1 before guiding the student.",
+     "section_hint": "Question 1, floating-point representation, parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 is on Paper 31, May/June 2024. It uses a 10-bit mantissa and a 6-bit exponent, both in two's complement. Part (a) gives a 16-bit pattern and asks for the denary value with working. Part (b) asks for the normalised representation of -102.75 in the same system. Each part is worth 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So first 10 bits are mantissa and last 6 are exponent? Then part a is 0010011111 and 000100."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes. For part (a), do not convert the exponent yet. What does the first mantissa bit tell you about the sign, and where does the binary point sit in a 10-bit two's complement mantissa?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "First bit is 0 so positive. Binary point after the sign bit? So 0.010011111? But it doesn't look normalised because it starts 00."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good catch. Normalised positive values should start 01, so check the printed table against the paper rather than trusting the extracted digits. For the method, treat the mantissa as a fraction with the binary point after the sign bit, then convert the fraction to denary. What place values do the bits after the point have?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "1/2, 1/4, 1/8 down to 1/512. I added the bits with 1s and got about 0.31. The exponent 000100 is +4."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the right shape. Multiply that mantissa fraction by 2 to the power of the exponent. Do the multiplication carefully and keep the working lines. What do you get before you write the final answer?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I get a value near 5, but is that right if the mantissa was not normalised?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Use the bit pattern printed in the actual paper. If it is 0010011111, say in your working how you split the bits and show the fraction and the exponent before stating the answer. Now part (b): what is -102.75 in binary first?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "102 is 1100110, so 102.75 is 1100110.11. Negative is just a minus sign."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The binary value is a start. For storage you need two's complement and normalisation. In a negative normalised mantissa, should the bit after the sign be 0 or 1?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "For negative normalised it starts 1.0? So shift 1100110.11 left until 1.10011011? Then exponent is 7? But mantissa needs 10 bits."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have shifted the point. Now the key is the two's complement mantissa for the negative fraction, and the matching exponent. How do you form the 10-bit two's complement mantissa without changing the value?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Can you give me a quick practice one with a positive number to check the method?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Try 0.375 with the same 10 and 6 layout. First write it as a normalised binary fraction, then form the mantissa and exponent. What do you get, and which step still feels shaky?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "0.375 is 0.011 so normalised 0.11? exponent -1? I'm still shaky on the two's complement step."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You split the 16 bits into a 10-bit mantissa and a 6-bit exponent, used the sign bit and the binary point, and started normalising -102.75 by shifting the point. That is the method for Topic 13.3 Floating-point numbers. Check your own working against the mark scheme for question 1, parts (a) and (b), and compare each working line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How do you convert a normalised two's complement floating-point number to denary, and how do you normalise -102.75 into a 10-bit mantissa and 6-bit exponent?",
+  "what_a_good_answer_includes": [
+   "splitting the 16 bits into the 10-bit mantissa and 6-bit exponent",
+   "checking the sign bit before converting the mantissa",
+   "placing the binary point after the sign bit and using place values",
+   "reading the exponent as a two's complement power of two",
+   "normalising -102.75 by shifting the binary point and adjusting the exponent",
+   "forming a 10-bit two's complement mantissa and a 6-bit two's complement exponent",
+   "showing working lines for both parts"
+  ],
+  "mark_scheme_link": "Question 1(a) and 1(b), 9618/31/M/J/24, 3 marks each",
+  "common_mistakes": [
+   "treating the exponent as unsigned binary",
+   "forgetting that the mantissa is two's complement",
+   "putting the binary point in the wrong place",
+   "rounding the denary value instead of calculating from the bits",
+   "normalising by changing the value rather than shifting the point and adjusting the exponent"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618_s21_qp_41_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm, including object-oriented programming",
+   "Write program code to declare a class with private attributes and methods",
+   "Write code to perform file-processing operations",
+   "Use exception handling to deal with a file that cannot be found"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/41/M/J/21\n© UCLES 2021\n3\nA computer game requires users to travel around a world to find and open treasure chests. Each\ntreasure chest has a mathematics question inside. The user enters the answer. The number of\npoints awarded depends on the number of attempts before the user gives the correct answer.\n\nThe program will be created using object-oriented programming (OOP).",
+  "mark_scheme_excerpt": "Function checkAnswer taking in the parameter, returning Boolean \nComparing parameter to that objects answer \nreturning True if correct and False otherwise \npublic Boolean checkAnswer(Integer answerP){ \nif (answer == answerP){ \nreturn true; \n}else{ \nreturn false; \n}",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Return to the exact wording of the part before judging the draft",
+   "One mark scheme bullet at a time, prompted as a question",
+   "Ask the student to name the attribute the constructor actually created",
+   "Use the question's own worked example (100 points, 2 attempts) to unpack DIV",
+   "Ask for the branch order before any code is written"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not paste a complete method or full program for the student",
+   "Will not confirm a draft as finished; only asks which mark scheme bullet it satisfies",
+   "Declines non-syllabus requests and redirects to OOP or file handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student compares their own draft against the question wording and decides what to change, rather than accepting generated code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor hints at mark scheme bullets but never supplies the finished methods, so evidence work copied into the evidence document stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme order for 3(c)(ii) and 3(c)(iii) and leaves the class checking to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps responsibility for writing and testing the code; the tutor only asks the next question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at part 3(c)(ii). Here's my checkAnswer:\n\ndef checkAnswer(self, userAnswer):\n    if self.answer == userAnswer:\n        print(\"Correct\")\n    else:\n        print(\"False\")\n\nIs this close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_41.txt",
+     "reason": "Need the exact wording of part 3(c)(ii) and part 3(c)(iv) to check the student's draft against",
+     "section_hint": "Question 3(c)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Part 3(c)(ii) asks for the method checkAnswer() in class TreasureChest. It takes the user's answer as a parameter, returns True if the answer is correct and False otherwise, and is worth 3 marks. Mark scheme bullets: a function taking in the parameter and returning Boolean, comparing the parameter to that object's answer, returning True if correct and False otherwise. Attributes are private and were declared in part 3(a). Part 3(c)(iv) needs a loop that repeats until the answer is correct."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I react to the draft, read the sentence in 3(c)(ii) that describes checkAnswer. Which verb there tells you what the method has to give back to whatever called it?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It says returns True if the answer is correct. So it's return, not print?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the gap worth fixing. Think about part 3(c)(iv): the main program repeats the question until the user gets it right. What is that loop testing on each pass? With that in mind, write the two lines your if and else should hold instead of print."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "return True and return False. Different problem though, someone told me private attributes can't be used inside the class at all. Is that right?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "No. Private limits access from outside the class, not from inside it, so the object's own methods can still read its own attributes. Your draft compares self.answer. In part 3(a) you recorded the attributes as private. What name did your constructor actually give that attribute?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I put self.__answer in the constructor, and a comment in 3(a). So the method needs to compare self.__answer, otherwise it's a different name."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Keeping the name consistent is one of the bullets. Now to getPoints() in 3(c)(iii). You said your draft printed 50.0 for the 2 attempt case. The question gives its own example: 100 points, 2 attempts, 50 awarded. What does DIV mean in that example, and which Python operator does the same job?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "DIV is integer division, it drops the remainder. So points // 2, not points / 2."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Right. Now list the four outcomes the question asks for, in order from 1 attempt upwards, and say what your method must return when the attempt count reaches 5."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "1 attempt returns points, 2 returns points // 2, 3 or 4 returns points // 4, and anything else returns 0, so 5 attempts gives 0."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out three things yourself: checkAnswer has to return True or False rather than print, the method must use the same private attribute name your constructor created, and getPoints needs integer division with a branch order that ends in a 0 case. That sits in 9618 topic 20.1 on programming paradigms and 20.2 on file processing and exception handling. Put your own code next to the mark scheme for 3(c)(ii) and 3(c)(iii) and tick the bullets you already hit, then come back for the file handling in 3(b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For part 3(c)(iii), a chest is worth 90 points. The user answers correctly on the 3rd attempt. What does getPoints() return, and how did you get there?",
+  "what_a_good_answer_includes": [
+   "Recognises that 3 attempts falls in the 3 or 4 branch",
+   "Applies integer division by 4, so 90 // 4",
+   "Returns 22 and explains that the remainder is discarded, not rounded",
+   "States that an attempt count outside 1, 2, 3 and 4 returns 0"
+  ],
+  "mark_scheme_link": "3(c)(iii): parameter for attempts and integer return type; attempts 1 returns points; attempts 2 returns points DIV 2; attempts 3 or 4 returns points DIV 4; otherwise returns 0. One mark per bullet point.",
+  "common_mistakes": [
+   "Printing the result inside the method instead of returning a value",
+   "Using / instead of // so a decimal is returned",
+   "Comparing against the parameter name rather than the object's own attribute",
+   "Using self.answer when the constructor created self.__answer",
+   "Returning points for every attempt count instead of ending with a 0 default"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_ms_41.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_41_q3",
+  "variant": 2
+ }
+}

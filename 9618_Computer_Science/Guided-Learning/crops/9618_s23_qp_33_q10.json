@@ -1,0 +1,320 @@
+{
+ "crop_id": "9618-2023-mj-q310-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use sequential file handling: opening, reading, writing and closing a text file",
+   "Check for end of file when reading line by line"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "10\n10 The pseudocode algorithm shown copies an active accounts text file ActiveFile.txt to an\narchive accounts text file ArchiveFile.txt, one line at a time. Any blank lines found in the\nactive accounts text file are replaced with the words \"Account not present\" in the archive\naccounts text file.\n\nComplete this file-handling pseudocode.\n\nDECLARE Account : STRING",
+  "mark_scheme_excerpt": "10 \nOne mark for each correctly completed line (Max 5) \n \nDECLARE Account : STRING \nOPENFILE \"ActiveFile.txt\" FOR READ \nOPENFILE \"ArchiveFile.txt\" FOR WRITE \nWHILE NOT EOF(\"ActiveFile.txt\") \n   READFILE \"ActiveFile.txt\", Account \n   IF Account = \"\" THEN \n      WRITEFILE \"ArchiveFile.txt\", \"Account not present\" \n   ELSE \n      WRITEFILE \"ArchiveFile.txt\", Account \n   ENDIF \nENDWHILE",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the purpose of the algorithm in the student's own words",
+   "identify each blank and what kind of statement belongs there",
+   "one blank at a time with a short prompt",
+   "test a guess against the question wording before accepting it",
+   "explain back the full sequence at the end"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to hand over a full five-line answer in one turn",
+   "declines off-topic or non-syllabus requests and redirects to topic 20.2 file processing",
+   "asks the student to attempt a line before it is confirmed"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student predicts the loop condition, then tests that prediction against the wording of the question instead of being told the answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Each completed line is produced by the student and checked against the mark scheme afterwards, so the work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequences the blanks in the order a teacher would, and the final check of the marked answer stays with the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stops short of writing the model answer and hands the checking step back to the student and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 10, the file-handling one. Five blanks to complete and I have read it twice and I still do not know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Need the exact wording of Question 10 before giving any hints",
+     "section_hint": "Question 10"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "File loaded: 9618_s23_qp_33, Question 10, worth 5 marks. It is a pseudocode completion task that copies ActiveFile.txt into ArchiveFile.txt one line at a time, replacing blank lines with the words \"Account not present\". The algorithm declares Account as a STRING, opens ArchiveFile.txt for writing, loops, writes inside an IF and ELSE, then closes ArchiveFile.txt. Five lines are missing: a file open, the loop condition, two write statements and one file close. Mark scheme gives one mark per correctly completed line, max 5."
+  },
+  {
+   "turn": 4,
+   "role": "student",
+   "text": "So it is just filling gaps. Fine. Where do I start though?"
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Ignore the blanks for now. Read the first sentence of the question and tell me in your own words what the algorithm does with the two files."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It reads ActiveFile.txt and copies each line into ArchiveFile.txt. And if a line is blank it puts the words \"Account not present\" in the archive file instead."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the job of the program. Now before a program can read from a file, what has to happen to that file first?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "You have to open it. But I only see one OPENFILE and it opens ArchiveFile.txt for write. So ActiveFile.txt never gets opened anywhere?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Which blank would that missing statement sit in, and what would the whole line say? Give me the file name and the mode keyword you would need for reading only."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It must be the blank straight after the DECLARE line, before the OPENFILE for writing. So OPENFILE \"ActiveFile.txt\" FOR READ"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is one blank done. Next is the WHILE condition. It says WHILE NOT and then a blank. What do you think is being checked there? Guess first, then we will test it."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "WHILE NOT Account = \"\" ? Because blank lines get replaced, so maybe the loop stops when it hits a blank line?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Test that against the question. The blank lines still have to be written to the archive, so the loop cannot stop when it finds one. What else could tell the program there are no more lines left in a file?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Oh, end of file. So WHILE NOT EOF(\"ActiveFile.txt\")"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Right. Now inside the loop there are two WRITEFILE blanks, one in the IF branch and one in the ELSE branch. What exactly goes in each of them?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "For the IF, when Account is empty, it writes the literal string from the question: WRITEFILE \"ArchiveFile.txt\", \"Account not present\". For the ELSE, it writes the line that was read, so WRITEFILE \"ArchiveFile.txt\", Account"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Four blanks covered. One blank is left, the line after ENDWHILE and just before CLOSEFILE \"ArchiveFile.txt\". What does a program normally do with a file it has finished reading?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Close it. So CLOSEFILE \"ActiveFile.txt\". That feels pointless though, we never wrote anything to that file."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Hold that thought and say the five lines back to me in order, from the first blank to the last, without looking at your notes."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Open Active for read, WHILE NOT EOF on Active, write the \"Account not present\" string in the IF, write Account in the ELSE, close Active at the end."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "On your closing comment: closing a file releases it back to the system so nothing else is left holding it, and the mark scheme expects both files closed. You worked out that the read file must be opened before the loop starts, that EOF() ends the loop and not a blank line, which statement goes in each branch, and that the read file gets closed after the loop. That is topic 20.2, file processing and sequential file handling. Now open the mark scheme for Question 10 and check each of your five lines against it yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Complete the five missing lines in the pseudocode that copies ActiveFile.txt to ArchiveFile.txt, replacing blank lines with \"Account not present\".",
+  "what_a_good_answer_includes": [
+   "OPENFILE \"ActiveFile.txt\" FOR READ placed before the OPENFILE that writes ArchiveFile.txt",
+   "WHILE NOT EOF(\"ActiveFile.txt\") as the loop condition",
+   "WRITEFILE \"ArchiveFile.txt\", \"Account not present\" inside the IF branch",
+   "WRITEFILE \"ArchiveFile.txt\", Account inside the ELSE branch",
+   "CLOSEFILE \"ActiveFile.txt\" after ENDWHILE, before or alongside closing ArchiveFile.txt"
+  ],
+  "mark_scheme_link": "9618/33 May/June 2023 mark scheme, Question 10: one mark for each correctly completed line, maximum 5 marks.",
+  "common_mistakes": [
+   "using Account = \"\" as the loop condition instead of EOF(\"ActiveFile.txt\")",
+   "forgetting to open ActiveFile.txt FOR READ at all",
+   "writing the WRITEFILE without the file name, or with the wrong file name",
+   "putting quote marks around the variable Account in the ELSE branch",
+   "leaving out the CLOSEFILE for the file that was read"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

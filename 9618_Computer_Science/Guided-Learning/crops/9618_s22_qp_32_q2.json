@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2022-mj-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm",
+   "Recognise a declarative language and read and write facts and goals in it"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_32_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/22\n© UCLES 2022\n2\nA declarative language is used to represent the following facts about a school.\n\n01 teaches(alan, mathematics).\n\n02 teaches(ioana, geography).\n\n03 teaches(nina, history).\n\n04 teaches(alan, statistics).\n\n05\n\n06 studies(ahmed, history).\n\n07 studies(freya, history).\n\n08 studies(kim, history).\n\n09 studies(freya, geography).\n\n10 studies(hua, mathematics).",
+  "mark_scheme_excerpt": "2(a) \n2(b) \n2(c) \n \n \n===== PAGE 5 =====\nMay/June 2022 \n \n \n4 \n2 \n5 \n4 \nMarks \nMarks \nNetwork Access (Interface) // (Data) Link // Physical (1)  Handles how data is physically sent (1) \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the meaning table beside the clause before writing anything",
+   "read a clause back in plain English to check argument order",
+   "use the worked example output to infer the required list order",
+   "link two predicates through a shared variable one step at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the finished clauses or the finished goal",
+   "declines non-syllabus requests and redirects to the declarative language facts",
+   "asks the student to test their own clause against the meaning table instead of confirming it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Every clause the student writes is checked by reading it back against the meaning table, so the student does the checking, not the tutor."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished clause or goal, and the student is told to test their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the order of the paper parts and the argument positions used in the given facts, matching how the topic is normally taught."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final draft of part (c) and for deciding when their answer is complete."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "What does declarative language mean here? Is it just writing facts out like these teaches and studies lines?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "The question only asks you to read and write the clauses, not to explain the paradigm. Take line 01 and its meaning in the table: teaches(alan, mathematics) means Alan teaches mathematics. Looking at line 06 next to its meaning, what job does the first name inside the brackets do?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+     "reason": "Need the exact clause list and the wording of parts a, b and c so the prompts quote the paper accurately",
+     "section_hint": "question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "9618/32 May/June 2022 question 2. Facts listed: teaches(alan, mathematics), teaches(ioana, geography), teaches(nina, history), teaches(alan, statistics), studies(ahmed, history), studies(freya, history), studies(kim, history), studies(freya, geography), studies(hua, mathematics), studies(hua, statistics), studies(hua, geography), tutors(alan, kim), tutors(alan, hua), tutors(alan, freya), tutors(nina, ahmed). Part (a) has blank lines 18 and 19 for 2 marks with the new facts Sam studies history and Nina is his tutor. Part (b) gives studies(Student, geography) for 1 mark and shows the earlier output as Student = freya, ahmed, kim. Part (c) is 4 marks and asks for a goal using X to find all students who have a tutor that teaches them, with Hua and Alan as the worked example."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The clause list is confirmed. Now for part (a): Sam studies history. Write that one clause yourself and put it in front of me exactly as you would on line 18."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "studies(history, sam). the subject goes first right?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Read your own clause back using the table wording. Does studies(history, sam) say Sam studies history, or history studies Sam?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "aha, that reads backwards. so studies(sam, history). For the tutor one I think tutors(nina, sam)?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Test the tutor clause the same way. Line 14 is tutors(alan, kim) and means Alan is Kim's tutor. Read tutors(nina, sam) back in that wording and tell me who is the tutor and who is the student."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "nina is the tutor and sam is the student, so tutors(nina, sam) is right. both clauses done for part (a)."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Then part (b). The goal studies(Student, geography) runs. Go down the studies list and tell me which lines match when geography sits in the second position."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "line 09 is freya and line 12 is hua. so Student = freya, hua. does the order matter?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Compare with the example output in the question, Student = freya, ahmed, kim. Is that list alphabetical, and if not, what is it following?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "not alphabetical, it goes in the order the lines appear. so I write Student = freya, hua."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now part (c), the 4 mark one. The goal has to find every student who has a tutor who also teaches them. Which clause types must the goal link, and what has to be the same across them?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "tutors and teaches I think, and the person has to match, because hua has alan as tutor and alan teaches maths. do I need studies as well? and can we do a practice one after this?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out that each clause puts the person first and the second name in the matching position, and you wrote both new facts for part (a) by checking them against the meaning table. For part (b) you picked out the two geography students and worked out that the output follows the order of the lines rather than the alphabet. For part (c) you had started linking tutors and teaches through a shared person, and you were still deciding whether studies belongs in the goal. This is topic 20.1, programming paradigms, declarative languages. Check your own finished goal against the mark scheme and compare the argument positions with the fact list, and when you want practice, swap in a different student and teacher pair and write the same goal again."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the two additional clauses for part (a), give the output for studies(Student, geography), and write a goal using variable X that finds every student who has a tutor who also teaches them.",
+  "what_a_good_answer_includes": [
+   "Part (a): two clauses that keep the same argument order as the existing facts, with the student or the tutored person named first in each case",
+   "Part (b): Student = freya, hua, listed in the order the clauses appear in the fact list",
+   "Part (c): a single goal that links tutors(Tutor, Student), teaches(Tutor, Subject) and studies(Student, Subject)",
+   "a shared variable in the tutor position and a shared variable in the student position, with X used for the student so every match is returned",
+   "each predicate kept in the same argument positions that the given facts use"
+  ],
+  "mark_scheme_link": "9618/32 May/June 2022, question 2: mark scheme sections 2(a) worth 2 marks, 2(b) worth 1 mark, 2(c) worth 4 marks",
+  "common_mistakes": [
+   "swapping the arguments in studies so the subject is written first",
+   "writing the student before the tutor in the tutors clause",
+   "listing the part (b) names in alphabetical order instead of clause order",
+   "using one variable for both the tutor and the student in part (c)",
+   "leaving studies out of the part (c) goal so the subject is never checked against the student"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

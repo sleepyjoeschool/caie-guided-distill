@@ -1,0 +1,332 @@
+{
+ "crop_id": "9618_s23_qp_21_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a count-controlled loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/23\n© UCLES 2023\n6\nA video-conferencing program supports up to six users. Speech from each user is sampled and\ndigitised (converted from analogue to digital). Digitised values are stored in array Sample.\n\nThe array Sample consists of 6 rows by 128 columns and is of type integer. Each row contains\n128 digitised sound samples from one user.",
+  "mark_scheme_excerpt": "Mark as follows: \n1 \nDeclaration and initialisation before inner loop of Count and Total  \n2 \nOuter Loop for 128 iterations \n3 \n \nInner loop for six iterations \n4 \n \n \nTest for sample > 10 in a loop \n5 \n \n \nand if true sum Total and increment Count \n6 \nCalculate average value and assign to Result array after inner loop \nand within outer loop",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify divisor from ignored values",
+   "trace effect of reset placement",
+   "state the condition and the two updates",
+   "locate the average assignment",
+   "explain back the loop order"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "requests for complete pseudocode",
+   "requests to ignore the mark scheme",
+   "off-topic questions"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to trace reset placement and predict the effect before accepting a correction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the complete procedure and keeps the student as the author of the pseudocode."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses mark scheme point boundaries to sequence feedback without reading out the full answer."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Tutor tells the student to check their own final pseudocode against the mark scheme and teacher feedback."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my draft for Mix: PROCEDURE Mix() DECLARE Total, ThisUser, ThisSample : INTEGER Total = 0 FOR ThisSample = 1 TO 128 FOR ThisUser = 1 TO 6 Total = Total + Sample[ThisUser, ThisSample] NEXT ThisUser Result[ThisSample] = INT(Total / 6) NEXT ThisSample ENDPROCEDURE. I know I left out the ignore bit and I am not sure where it goes."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+     "reason": "Check the exact Sample array dimensions and the ignore rule before feeding back on the student draft",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source Q6: Sample is 6 rows by 128 columns of integers; Result is a 1D integer array. Mix must average each column, ignore sample values of 10 or less, store the average in the corresponding Result position, and repeat for all 128 columns."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft has the right two loops and the right arrays. Work on the ignore rule first. If a sample is 10 or less, should it be part of the average?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "No, it should be left out. That is why I got stuck."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Then the divisor is not always six. Imagine a column where two users are ignored. How many values are left to average?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Four."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So what is wrong with dividing by six every time, and what do you need to count instead?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It makes the average too small. I need to count only the values I add."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Your draft also resets Total before the outer loop. Trace column 2 if Total is not reset inside. What total do you start with?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It still has column 1's total, so it keeps adding up."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Right. Where should Total and the count be reset, and what test decides whether to add a sample?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Reset both just inside the outer loop, before the inner loop. Test IF Sample[ThisUser, ThisSample] > 10 THEN."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "When that test is true, what two updates happen inside the inner loop?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Total = Total + Sample[ThisUser, ThisSample], and Count = Count + 1."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Now the average. Your draft puts Result inside the inner loop and divides by six. Where should the assignment go, and what should it divide by?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "After the inner loop, still inside the outer loop. Result[ThisSample] = INT(Total / Count)."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Before you stop, what variables does this version need declared at the top?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Count, Total, ThisUser and ThisSample."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Explain the order back to me in three sentences, starting with the outer loop."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Outer loop goes through the 128 columns. Inside it I reset Total and Count, then the inner loop goes through six users and adds only samples above 10. After the inner loop I store INT(Total / Count) in Result for that column."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You built the fix from your own draft. You spotted that ignored samples must not be counted, you reset Total and Count once per column inside the outer loop, you added the test for samples above 10, and you placed the integer average in Result after the inner loop. This is the structured programming topic, procedures with 2D arrays and nested loops. Check your final pseudocode against the mark scheme and your teacher's feedback."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for procedure Mix() using global Sample[1..6, 1..128] and Result[1..128].",
+  "what_a_good_answer_includes": [
+   "Procedure heading and ending for Mix()",
+   "Local declarations for Count, Total, ThisUser and ThisSample",
+   "Outer count-controlled loop from 1 to 128",
+   "Inner count-controlled loop from 1 to 6",
+   "Reset Count and Total inside the outer loop before the inner loop",
+   "IF Sample[ThisUser, ThisSample] > 10 THEN",
+   "When true add the sample to Total and increment Count",
+   "After the inner loop set Result[ThisSample] to the integer average Total / Count"
+  ],
+  "mark_scheme_link": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+  "common_mistakes": [
+   "Dividing by 6 when some samples are ignored",
+   "Resetting Total and Count before the outer loop",
+   "Adding every sample before checking whether it is above 10",
+   "Assigning Result inside the inner loop"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s23_in_21.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_21_q6",
+  "variant": 2
+ }
+}

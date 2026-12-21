@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_s21_qp_33_q9-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_33_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/21\n© UCLES 2021\nPermission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible opportunity.",
+  "mark_scheme_excerpt": "9(a) \nOne mark for each correct marking point (Max 2) \n \n• \nImperative languages use variables \n• \n… which are changed using (assignment) statements \n• \n… they rely on a method of repetition / iteration. \n• \nThe statements provide a sequence of commands for the computer to perform \n• \n… in the order written / given  \n• \n… each line of code changes something in the program run.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning with student self-correction",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to define the term before checking the table label",
+   "use a what is true versus how to do it test",
+   "ask for evidence from the code itself",
+   "separate a high-level loop from low-level mnemonics",
+   "delay confirmation until the student commits to a reason"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not supply the completed 9(c) table",
+   "does not write full 9(a) or 9(b) descriptions for the student",
+   "does not confirm all four paradigm labels in one turn",
+   "declines non-syllabus requests and redirects to topic 20.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each table label before any confirmation, so the student tests their own reasoning against the code examples."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed table and asks the student to check their own final labels against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses syllabus topic 20.1 and the mark scheme wording to choose hints, while leaving the final judgement to the student and teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the answers they submit; the tutor only prompts reasoning and self-checking."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 9(c) and pasted my table below. For the first row I put declarative, second procedural, third procedural, fourth declarative because it starts with public class. Can you check it? I have not tried part (a) yet."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+     "reason": "Student pasted a draft answer for 9(c) and I need the exact code examples and part structure before questioning each label.",
+     "section_hint": "Question 9 parts (a), (b) and (c) table"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 9 has three parts. 9(a) asks for a description of an imperative (procedural) language for 2 marks. 9(b) asks for a description of a declarative language for 2 marks. 9(c) is a four-row table of code examples: Prolog-style facts, a FOR loop, low-level mnemonics with Start, LDD, INC, STO, and a class with a private field and constructor. The mark scheme awards one mark per correct paradigm in 9(c)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the exact rows now. You have already labelled all four, so let us test one label first. You put declarative for the class row because it starts with public class. In programming paradigms, what does declarative mean to you, and what job is the word class doing there?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I thought declarative just means you declare something, like a class or a variable. So a class definition must be declarative. Is that not what it means here?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the trap. A class declaration is declaring something in the language, but the paradigm label is about how the program expresses a solution. Look at the first row, male(john). Is it giving steps to solve a goal, or is it stating something that is true?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It is stating a fact. It is not saying how to do anything. So the first row is declarative, and my class row might be wrong because a class is not just a fact."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You have a useful test now: is the code stating what is true, or is it giving how to do it? Apply that to the FOR loop row. What is the loop doing to X, and does that feel like a sequence of commands?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The loop repeats and changes X by multiplying it each time. That is a sequence of commands, so procedural. I think that one is right."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Keep the evidence in your answer. Now the assembly row. You called it procedural because it has steps. What is different about Start, LDD, INC and STO compared with a FOR loop in a high-level language?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The assembly uses LDD, INC and STO, which look like low-level instructions and accumulators. A FOR loop is high-level. So maybe assembly is not procedural in the same way?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That difference matters. The mark scheme treats the assembly row as its own low-level case, not as the same answer as the FOR loop. Without naming it for you, what label would you put in the third row now, and why?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I would change the third row to low-level or assembly. It is not the same as procedural because it uses mnemonics and registers, not a high-level loop. So my table had two mistakes: third and fourth rows."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now the class row. You already saw that declarative is about facts and rules, not about declaring a class. What features in the Vehicle code point to an object with state and a constructor, and which paradigm name fits that?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The class has private speed and a constructor that sets speed to 0. That is an object with state, so object oriented. I had that wrong. What about part (a) and (b)? I still need to describe imperative and declarative."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You corrected your own table reasoning: you separated the meaning of declarative from the everyday word declare, you used the what is true versus how to do it test, and you spotted that the assembly row is a low-level case rather than the same as the FOR loop. That is section 20.1, Programming Paradigms. Check your final table against the mark scheme, then write your own two mark descriptions for (a) and (b) and bring them back for feedback."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For each row of the 9(c) table, what evidence in the code points to the paradigm you chose?",
+  "what_a_good_answer_includes": [
+   "The Prolog-style facts state facts and rules rather than a sequence of steps",
+   "The FOR loop uses repetition and changes X through assignment statements",
+   "The assembly row uses low-level mnemonics and registers, so it is a low-level case separate from a high-level procedural loop",
+   "The Vehicle class has private state and a constructor, so it fits an object-oriented paradigm"
+  ],
+  "mark_scheme_link": "9(c) one mark for each correct programming paradigm, maximum 4 marks",
+  "common_mistakes": [
+   "Treating declarative as meaning that a class or variable is declared",
+   "Calling assembly procedural only because it contains steps",
+   "Calling the class declarative because a class is declared",
+   "Describing imperative only as high-level code and ignoring sequence and assignment"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_33.txt"
+  ],
+  "validation_flags": [
+   "variant_dialogue",
+   "full_answer_withheld"
+  ],
+  "parent_crop_id": "9618_s21_qp_33_q9",
+  "variant": 2
+ }
+}

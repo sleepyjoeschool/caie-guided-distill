@@ -1,0 +1,311 @@
+{
+ "crop_id": "9618-2021-on-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how an interpreter can execute programs without producing a translated version",
+   "Use BNF notation and syntax diagrams to describe the syntax of a programming language"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_31_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "4\nThe following syntax diagrams for a particular programming language show the syntax of:\n•\na digit\n•\na capital letter\n•\na character.\n0\ndigit\n1\n2\n3\n4\n5\n6\n7\n8\n9\nA\ncapital letter\nE\nI\nO\nU\n$\ncharacter\n%\n&\n*\n#\n\n(a) Write the Backus-Naur Form (BNF) notation of the syntax diagram for character.",
+  "mark_scheme_excerpt": "4(a) \nOne mark for each marking point (Max 2) \n• \n<character>::= \n• \n$|%|&|*|#  \nComplete answer \n<character>::= $|%|&|*|# \n4(b)(i) \nFor example: $A9E3 \n1 \n4(b)(ii) \nOne mark for each marking point (Max 4) \n• \n<password>::=<character> … \n• \n… <code>  \n• \n<code>::= … \n• \n… <digit>|<capital_letter>",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the diagram aloud before writing anything",
+   "name the rule, then the definition symbol, then the alternatives",
+   "separate alternatives only when the student asks what divides them",
+   "use one invented rule for the repeated tail instead of a full answer",
+   "ask the student to say back each symbol in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full answer in one turn",
+   "declines off-topic requests and redirects to 9618 topic 16 syntax notation",
+   "declines to predict mark allocations before the student's own attempt"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the completed BNF rules and makes the student check each symbol against the supplied syntax diagrams before writing."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the rules themselves in the chat and is told to verify against the mark scheme rather than copy the tutor."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Staff can review the question sequence and swap to direct mode for teaching the same BNF content."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stops at a hint on the recursive tail rule and leaves the final judgement of correctness to the student and teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have the three syntax diagrams open. For part (a) can I just copy the five symbols after <character> and be done?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Copying the symbols is the easy half. The mark is for how a BNF rule is laid out. Tell me what you remember about the shape of a BNF rule. What goes on the left of the ::=, and what wraps the name?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+     "reason": "Need the exact wording of question 4 and the contents of the digit, capital letter and character diagrams before prompting.",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 gives three syntax diagrams. digit is 0 to 9. capital letter is only A, E, I, O or U in this language. character is only $, %, &, *, #. Part (a) asks for the BNF of character for 2 marks. Part (b)(i) asks for one valid password for 1 mark. Part (b)(ii) asks for the BNF of password, where the password begins with a character and is followed by one or more digits or capital letters, for 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at the character diagram. How many arrows come out of the word character, and what are the five symbols you can reach? Say them back to me before you write the rule."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Five arrows. So $, %, &, * and #. Also the capital letter one is only A E I O U, which seems a bit narrow."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "It is narrow on purpose, so keep to those five vowels later on. Now write the left side of the part (a) rule with the definition symbol, then tell me what you are putting between the five alternatives."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "<character> ::= $ % & * # ... is the | meant to go in there? I always forget."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the one. The bar separates one alternative from the next, so a reader can see where each option ends. Put your five symbols back in with the bars and say the whole rule out loud."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "<character> ::= $|%|&|*|#   Done, that reads properly now."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Keep that rule in front of you for part (b)(i). A password begins with a character and is followed by one or more digits or capital letters. Give me one valid password and tell me which diagram each symbol came from."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A9E3 should work."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check your first symbol against the password description and against the character diagram. What does a password have to begin with, and where does A actually come from?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Ah, A is a capital letter, not a character. So it would be $A9E3."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That one starts with a character and the rest are allowed. Now part (b)(ii). The phrase one or more is the awkward part. How many digits or capital letters can follow the first symbol?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Any number, I think. But is there a repeat symbol in BNF? I am not sure how you write one or more without listing it forever."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "There is no repeat symbol, so the repeating has to be built into a rule. Suppose you invent a rule called <code> that means the tail of the password. What is the shortest possible tail, and can <code> appear inside itself?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "<code> ::= <digit>|<capital letter>|<digit><code>|<capital letter><code> ... would that keep repeating properly?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You have worked out most of this yourself. You read the character diagram and kept only its five symbols, you fixed the shape of a BNF rule with the angle brackets, the definition symbol and the bars between alternatives, and you corrected your own password so that it starts with a character rather than a capital letter. You also reached the idea that one or more has to be handled by a rule that can call itself, not by listing symbols a fixed number of times. That sits in 9618 topic 16, System Software, section 16.2 on translation software, BNF and syntax diagrams. Now compare your written password rule against the mark scheme for 9618_w21_ms_31 question 4 and check each symbol against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A password begins with a character and is followed by one or more digits or capital letters. Write the BNF rule for a name <code> that represents that tail, and then write the full rule for <password>.",
+  "what_a_good_answer_includes": [
+   "angle brackets round the rule name followed by the definition symbol",
+   "each alternative separated by the bar symbol",
+   "only the five character symbols in the character rule",
+   "a separate rule standing for the repeated tail of the password",
+   "that tail rule able to contain itself so the tail can grow",
+   "password defined as a character followed by the tail rule in angle brackets"
+  ],
+  "mark_scheme_link": "9618_w21_ms_31 question 4(a), 4(b)(i) and 4(b)(ii)",
+  "common_mistakes": [
+   "leaving out the bars between alternatives",
+   "copying the dots or ellipsis from the diagram instead of the listed symbols",
+   "starting a password with a digit or a capital letter",
+   "using capital letters outside A, E, I, O and U",
+   "trying to express one or more by writing the tail out a fixed number of times",
+   "defining the tail rule once and never letting it refer to itself"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

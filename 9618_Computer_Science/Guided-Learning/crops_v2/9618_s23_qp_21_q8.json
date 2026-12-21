@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_s23_qp_21_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use pseudocode to write a 'pre-condition' loop",
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause",
+   "Define and use a function or procedure with parameters and a return value"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/23\n© UCLES 2023\n8\nA computer shop assembles computers using items bought from several suppliers. A text file\nStock.txt contains information about each item.\n\nInformation for each item is stored as a single line in the Stock.txt file in the format:\n\n<ItemNum><SupplierCode><Description>\n\n(b) A new module has been defined:\nModule CheckNewItem()\n• called with a parameter of type string representing a line of item information\n• checks to see whether an item with the same ItemNum already exists in the file\n• returns TRUE if the ItemNum is not already in the file, otherwise returns FALSE\n\nWrite efficient pseudocode for module CheckNewItem().",
+  "mark_scheme_excerpt": "8(a) \n   DECLARE Index : INTEGER \n   DECLARE ThisChar : CHAR \n \n   IF LENGTH(ThisString) <> 5 THEN \n      RETURN FALSE        // invalid SupplierCode length \n   ENDIF \n \n   IF SuppExists(ThisString) THEN \n      RETURN FALSE        // SupplierCode already exists \n   ENDIF \n \n   FOR Index   1 TO 5 \n      ThisChar   TO_LOWER(MID(ThisString, Index, 1)) \n      IF ThisChar < 'a' OR ThisChar > 'z'THEN \n         RETURN FALSE \n      ENDIF \n   NEXT Index \n \n   RETURN TRUE   \nENDFUNCTION \n \nMark as follows: \n \n1 \nCheck ThisString is exactly 5 characters in length \n2 Use of SuppExists() with a string of 5 characters as a parameter",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the module table before writing any code",
+   "use the insert list of string functions rather than inventing one",
+   "take one mark-scheme idea at a time and match it to a line of the draft",
+   "trace the loop with a made-up NewLine to test the stop condition"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the finished pseudocode for 8(a) or 8(b)",
+   "will not give a mark total for a draft",
+   "declines off-topic or non-educational requests and returns to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft against the wording of the question and the file ordering instead of accepting a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The dialogue never produces the model answer, so any work submitted stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark-scheme mark points in order, leaving the teacher to confirm the final code."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for testing the loop condition and the return value."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you look at my draft for 8(b)? FUNCTION CheckNewItem(NewLine : STRING) RETURNS BOOLEAN, DECLARE Found : BOOLEAN, DECLARE NewItemNum : STRING, DECLARE ThisItemNum : STRING, DECLARE ThisLine : STRING, Found <- FALSE, OPENFILE \"Stock.txt\" FOR READ, NewItemNum <- LEFT(NewLine, 4), WHILE NOT EOF(\"Stock.txt\"), READFILE(\"Stock.txt\", ThisLine), ThisItemNum <- LEFT(ThisLine, 4), IF ThisItemNum = NewItemNum THEN Found <- TRUE ENDIF, ENDWHILE, RETURN NOT Found, ENDFUNCTION. I read every line to be safe. Is that enough for the 7 marks?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I say anything about marks, look again at the instruction line in 8(b). It asks for efficient pseudocode. Your loop always reads to the end of the file. What is that word asking you to cut out?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+     "reason": "Need the 8(b) mark points so hints stay on the source and do not go past the mark scheme",
+     "section_hint": "8(b) function CheckNewItem and its mark list"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "8(b) mark scheme summary. Credit is given for opening Stock.txt in READ mode and closing it afterwards, extracting NewItemNum from the parameter, a conditional loop that can end on EOF or on the item being found or on the file value passing the new value, reading a line and extracting ThisItemNum inside that loop, setting a flag and stopping when the two item numbers match, and returning a Boolean. The function heading and ENDFUNCTION must be present, otherwise the answer is capped at 6 of the 7 marks. The model answer's WHILE condition has three parts joined with AND."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the loop has three reasons to stop, and you have only one of them. What does the ascending order of ItemNum in the file give you as another one?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Because the file goes up in order, if I read an item number bigger than the one I am looking for, it cannot be further down the file. So I can stop there."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the point of \"efficient\" in this question. Name the two values you would compare for that test, and say how they would sit in your WHILE line."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "ThisItemNum and NewItemNum, so WHILE NOT EOF(\"Stock.txt\") AND ThisItemNum < NewItemNum. But ThisItemNum has not been given a value yet when the loop first runs."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You spotted that yourself. The comment in the question says ItemNum runs from \"0001\" to \"5999\" inclusive. What value could you put into ThisItemNum before the loop so the first check never blocks you?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "\"0000\"? It is smaller than any real item number, so the first pass always goes ahead."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the rogue value the mark scheme mentions. Now the flag. You already set Found inside your IF. Where does the loop need to look at Found, so that finding the item actually stops the search?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Put Found = FALSE in the WHILE condition as well, so the loop ends when it becomes TRUE. But my draft has no CLOSEFILE. Do I have to close it before the RETURN?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You opened the file, so decide what a tidy function does with it before it returns. While you are there, check your NewItemNum line. Where do the four item number characters sit inside the line?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "They are at the start of the line, so LEFT(NewLine, 4) is right. And I will put CLOSEFILE \"Stock.txt\" in before the RETURN."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have done the thinking on this one yourself: you found that the ascending ItemNum lets the loop stop early, you chose \"0000\" as a value smaller than any real item number, you placed the flag in both the IF and the WHILE condition, you pulled the item number off the front of the line with LEFT, and you remembered to close the file before returning the Boolean. That is structured programming in pseudocode, syllabus section 11.3 with the loops and selection in 11.2. Now compare your redrafted function against the 8(b) mark list yourself and see which mark points your lines match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In module CheckNewItem(), why can the loop stop before the end of Stock.txt, and why is ThisItemNum given a value before the loop starts?",
+  "what_a_good_answer_includes": [
+   "Stock.txt is in ascending order of ItemNum, so a value greater than the new item number means the item cannot appear later in the file",
+   "a conditional loop combining NOT EOF, a not-found flag and ThisItemNum < NewItemNum",
+   "ThisItemNum set to a rogue value smaller than any real ItemNum such as \"0000\" so the first comparison cannot stop the loop",
+   "NewItemNum extracted with LEFT(NewLine, 4)",
+   "file opened for READ and closed, then the Boolean flag returned"
+  ],
+  "mark_scheme_link": "8(b) mark list: conditional loop until EOF, or NewItemNum found, or ThisItemNum < NewItemNum; read and extract inside the loop; set flag when equal; return Boolean after a reasonable attempt",
+  "common_mistakes": [
+   "looping to EOF every time and ignoring the ascending order of ItemNum",
+   "declaring ThisItemNum but leaving it empty before the first READFILE",
+   "missing the flag from the WHILE condition so the loop never stops on a match",
+   "forgetting CLOSEFILE",
+   "omitting the FUNCTION heading or ENDFUNCTION, which caps the answer at 6"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s23_in_21.txt"
+  ],
+  "validation_flags": [
+   "no_full_answer_in_dialogue",
+   "tool_call_before_first_explanation",
+   "variant_of_existing_crop"
+  ],
+  "parent_crop_id": "9618_s23_qp_21_q8",
+  "variant": 2
+ }
+}

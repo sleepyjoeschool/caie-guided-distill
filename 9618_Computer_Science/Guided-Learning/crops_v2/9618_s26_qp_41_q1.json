@@ -1,0 +1,281 @@
+{
+ "crop_id": "9618_s26_qp_41_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of algorithms and how they are implemented as program code",
+   "Implement a linear queue ADT using an array with head and tail pointers",
+   "Write, test and evaluate program code that solves a stated problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_41_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 1,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/41/M/J/26\n© Cambridge University Press & Assessment 2026\n1\nA program stores integer data in a linear queue.\n\nThe queue is created as a global 1D array with space for 10 elements.\n\nThe queue has a global head pointer, initialised to -1, that points to the first element in the queue.",
+  "mark_scheme_excerpt": "1(a) \n1 mark each \n3  \n• \n(Global) array of 10 integers \n• \n(Global) head pointer and tail pointer both initialised to -1 \n• \nQueue values are initialised to -1 \n© Cambridge University Press & Assessment 2026",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Ask the student to name which end of the queue items leave from",
+   "Ask the student to compare their draft against the wording of the task",
+   "Ask the student to trace their own code on the paper's test data",
+   "Ask the student to state the empty case as a comparison between the two pointers",
+   "Ask the student to explain back in one line before running the program"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete Dequeue function for the student",
+   "Will not supply the full answer to 1(a), 1(b), 1(c), 1(d) or 1(e)",
+   "Will not produce the evidence-document screenshots for the student",
+   "Declines non-syllabus requests and redirects to topic 19.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the task wording and traces it on the paper's data instead of accepting a supplied function."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished Dequeue code so the program pasted into the evidence document stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning inside topic 19.1 and the published mark scheme points for 1(d)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the person who runs, tests and decides whether the code is correct."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (d), the Dequeue function. Mine is: if TailPointer == -1 then return -1, else value = Queue[TailPointer], return value. It runs on the test data but I don't trust it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Good instinct, checking beats trusting. Part (d) is the linear queue ADT from topic 19.1. Start with the basics: when a queue removes an item, which item should come out first?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+     "reason": "Need the exact wording of part (d) so the student can compare it with their draft",
+     "section_hint": "Question 1(d) Dequeue"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(d) of 9618/41/M/J/26 states that Dequeue returns -1 if the queue is empty and otherwise updates the pointer(s) and returns the next item from the queue. It is worth 6 marks. The mark scheme rewards an empty check, the value that is returned, and the pointer update, assessed separately."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper says Dequeue returns the next item in the queue and updates the pointer(s). In your draft, which array index do you read the value from, and which pointer is that index coming from?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "TailPointer. So the last one I put in. Is that not the next item then?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test it on the paper's own data in part (e). Enqueue 100, 10, 5, 6, so after those four the tail sits at index 3 and the head sits at index 0. Run your Dequeue once. Which value comes back, and which value does the test output expect first?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Mine would give 6. The expected output starts with 100. So I'm reading the wrong end of the array."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now look at the pointer rather than the value. In your draft, does HeadPointer ever change? If it never changes, can your queue ever report itself as empty?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No, head just sits at 0 or -1 forever, so it would never look empty. I have to move head up by one after I take the value out."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Two quick checks before you run it. First, a queue holding a single item has head 0 and tail 0. Call Dequeue twice and say what each call returns. Second, give me the empty test in one line using the two pointers."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "First call returns that item and head becomes 1. Second call, head is 1 and tail is 0, so head has gone past tail, so it returns -1. Empty test is head greater than tail, or tail still -1 if nothing was ever added."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out three things yourself: that Dequeue takes from the head end and not the tail end, that HeadPointer has to move once the value is read, and that the empty case is caught by comparing the pointers rather than by looking at the tail alone. That is the linear queue ADT in 19.1, written as program code for part (d). Run your version against the part (e) data, then check your own working against the mark scheme for 1(d) and 1(e) before you paste it into the evidence document."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State why a Dequeue function for a linear queue must read from the head pointer and must change HeadPointer before returning.",
+  "what_a_good_answer_includes": [
+   "The queue is first in, first out, so the item at the head pointer leaves first",
+   "The value read from the head pointer is stored so it can be returned",
+   "HeadPointer is incremented before returning so the next call sees the next item",
+   "An empty queue is detected by comparing the pointers, for example head greater than tail, or tail still at -1, and -1 is returned"
+  ],
+  "mark_scheme_link": "1(d) mark scheme: Dequeue header with no parameter, empty check, return of -1, access at head pointer, return of that value, increment of HeadPointer before any return",
+  "common_mistakes": [
+   "Reading the value from the tail pointer, which treats the queue as a stack",
+   "Forgetting to increment HeadPointer so the same item is returned again",
+   "Testing emptiness only with TailPointer equal to -1, which misses a queue that has been fully dequeued",
+   "Returning -1 instead of the stored value, or incrementing HeadPointer after the return statement so it never runs"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_ms_41.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s26_qp_41_q1",
+  "variant": 2
+ }
+}

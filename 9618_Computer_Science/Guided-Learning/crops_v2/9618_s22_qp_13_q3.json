@@ -1,0 +1,308 @@
+{
+ "crop_id": "9618_s22_qp_13_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Show understanding of bit manipulation, including bitwise operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/22\n© UCLES 2022\n3\n(a) The table shows part of the instruction set for a processor. The processor has one general\npurpose register, the Accumulator (ACC).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the\ngiven address to ACC\nLDI\n<address>\nIndirect addressing. The address to be used is at the given\naddress.",
+  "mark_scheme_excerpt": "3(a) \n1 mark for each correct value \n3 \n \nInstruction \nAccumulator \nLDM #103 \n103 \nLDD 102 \n104 \nLDI 103 \n101 \n \n© UCLES 2022 \nPage 4 of 10 \n \n3(b) \n1 mark for group name, 1 mark for appropriate description  \n4 \n\ne.g. \nInput and output of data \nTakes an input from the user // outputs the character of the binary number",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "memory table split into address column and contents column",
+   "indirect addressing as a two step address chain",
+   "group name plus description sentence frame",
+   "truth table prompt for XOR before applying to the byte",
+   "one column at a time before completing a whole bitwise result"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for full worked answers",
+   "redirects requests to copy the mark scheme into a prompt to self checking",
+   "declines off topic questions and returns to Processor Fundamentals"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks a draft answer, traces an indirect address chain and states the XOR rule before any result is confirmed."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the complete table or bitwise lines; the student is told to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the printed memory table, instruction set and mark scheme facts rather than inventing extra examples."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written values and matching lines; the tutor only asks checking questions."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (a) already. I got LDM #103 = 103, LDD 102 = 104, LDI 103 = 100. Can you check the last one? I think I followed the address but maybe not."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+     "reason": "Need the memory table and instruction set to check the student's part (a) values",
+     "section_hint": "Question 3(a) memory addresses 100 to 104 and instruction table"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3(a): memory contents are 100:101, 101:67, 102:104, 103:100, 104:68. The instruction table says LDM #n loads number n to ACC, LDD <address> loads contents of the given address to ACC, LDI <address> uses the address at the given address and loads contents of that second address to ACC."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your first two values fit the memory table. For LDI 103, check what the operand 103 is used for. Does the processor load the contents of address 103 straight into ACC, or does it use address 103 to find another address?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It uses 103 to find another address. Address 103 holds 100, so then I go to address 100. Address 100 holds 101. So the answer should be 101, not 100."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, you corrected the chain. Tell me in one sentence what indirect addressing does with its operand, so I know the rule is clear."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Indirect addressing treats the operand as a pointer. It goes to that address to get the real address, then loads the value stored at the real address."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now part (b). You need two instruction groups other than data movement. Name one group you have met, then add what that group does."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Arithmetic operations. It does addition and subtraction on values in the accumulator."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is one group with a description. What is a second group, and what does it do? Think about instructions that deal with the outside world or with jumping."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Input and output. It takes input from the user and outputs a character. Could also mention unconditional and conditional instructions? They move to another instruction."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Keep one clear group for each numbered line, name plus description. For part (c), the instruction XOR B11110000 is applied to 00111101. Before you draw any line, what does bitwise mean here?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Bitwise means you work on each bit column separately, not the whole byte as a number. I am not sure what XOR does though."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "For XOR, compare two bits in one column. What result do you get when the bits are different, and what result when they are the same?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Different gives 1, same gives 0. So 0 xor 1 is 1."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Apply that rule to the first two columns of 00111101 and 11110000, then say what the first two result bits are. Do not do all eight yet."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "First column 0 and 1 gives 1. Second column 0 and 1 gives 1. So it starts 11."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You corrected the LDI chain by seeing that indirect addressing uses 103 to reach 100 and then loads the value at 100. You named arithmetic operations and input and output groups with descriptions. You also stated the XOR rule, different bits give 1 and same bits give 0, and started applying it one column at a time. That is topic 4, Processor Fundamentals, covering assembly language and bit manipulation. Check your table and matching lines against the mark scheme using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how indirect addressing differs from direct addressing, using the memory table from question 3(a).",
+  "what_a_good_answer_includes": [
+   "LDI operand is an address that holds another address",
+   "processor performs a two step lookup before loading ACC",
+   "LDD uses the operand address directly to load contents into ACC",
+   "correct comparison with LDI 103 reaching address 100 and loading 101"
+  ],
+  "mark_scheme_link": "3(a) LDI 103 = 101",
+  "common_mistakes": [
+   "stopping at address 103 and giving 100",
+   "treating LDI as if it were LDD",
+   "using address 102 because it holds 104",
+   "treating XOR as whole number addition instead of bitwise comparison"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_13_q3",
+  "variant": 2
+ }
+}

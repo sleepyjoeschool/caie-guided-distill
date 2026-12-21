@@ -1,0 +1,316 @@
+{
+ "crop_id": "9618_s23_qp_32_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm",
+   "Show understanding of the concepts of object-oriented programming, including encapsulation, inheritance and polymorphism"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_32_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "4\nDraw one line from each Object‑Oriented Programming (OOP) term to its most appropriate\ndescription.\n\nOOP term\nDescription\nSetters\nPolymorphism\nGetters\nEncapsulation\nmethods used to update the value of\na property\nenables the defining of a new class\nthat inherits from a parent class\nallows methods to be redefined for\nderived classes\nmethods used to return the value of\na property\nthe process of putting data and\nmethods together as a single unit\n\n[4]",
+  "mark_scheme_excerpt": "4 \nOne mark for each correct line connecting an OOP term to its description \n(Max 4). \nOOP term \nDescription \nmethods used to return the value of a \nproperty \nEncapsulation \nthe process of putting data and \nmethods together as a single unit \nGetters \nmethods used to update the value of \na property \nPolymorphism \nallows methods to be redefined for \nderived classes",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one clue at a time from the descriptions",
+   "ask the student to define a term in their own words before matching",
+   "count the terms against the descriptions to find the leftover one",
+   "prompt the student to test each line against an example class"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not list all four matching lines for the student",
+   "will not supply a finished answer to paste into the paper",
+   "declines non-computer-science questions and redirects to the task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each line with a definition before accepting it, so the matching comes from the student's reasoning."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to produce the four links and instead tells the student to check their own lines against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints stay inside syllabus 20.1 and the wording of the printed descriptions, leaving the teacher to confirm the final answers in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final lines and the check against the mark scheme; the tutor only prompts the next step."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns are short and the matching is broken into single links so a confused student is not overloaded."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor asks only for the OOP matches, not for personal or unrelated information, and keeps the chat on the question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is what I drew for question 4. Setters to methods used to return the value of a property. Getters to methods used to update the value of a property. Encapsulation to enables the defining of a new class that inherits from a parent class. Polymorphism to the process of putting data and methods together as a single unit. Can you mark it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not mark it straight away, because the paper credits your reasoning. Something is off in the encapsulation line. What does the word encapsulation bring to mind for you: hiding things, or joining things together?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+     "reason": "Need the exact list of OOP terms and descriptions printed in question 4 so the student's draft can be checked against the wording",
+     "section_hint": "Question 4, OOP term and Description columns"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 on 9618/32 May/June 2023 gives four terms: Setters, Polymorphism, Getters, Encapsulation, and five descriptions: methods used to update the value of a property; enables the defining of a new class that inherits from a parent class; allows methods to be redefined for derived classes; methods used to return the value of a property; the process of putting data and methods together as a single unit. Four marks, one per correct line."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So there are four terms and five descriptions. That means one description has no home. Look at the line you drew from Encapsulation to the inheritance description, then read the description about putting data and methods together as a single unit. Which of those two sounds like something a class itself does?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The single unit one I think. But when I look at a class, it also contains other classes, so inheritance feels like part of the class too."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "A class does hold variables and methods in one place. If I asked you to name that bundling on its own, without any parent or child class involved, which of the two descriptions would you pick?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The putting data and methods together one. So Encapsulation goes there and the inheritance one is the spare?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Say that back to me as a full line: Encapsulation is the process of what?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Encapsulation is the process of putting data and methods together as a single unit. Now I have the spare description but I am not sure Polymorphism fits where I put it, because bundling and redefining methods do not sound the same."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "20",
+     "subtopic": "Programming Paradigms"
+    }
+   }
+  },
+  {
+   "turn": 12,
+   "role": "tool",
+   "text": "Syllabus 20.1 Programming Paradigms covers object-oriented programming concepts, including encapsulation, inheritance and polymorphism, at the level of understanding what each term means."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Keep that in mind for polymorphism. Think of one parent class with a method, and two derived classes that each want that method to behave differently. What is happening to the method?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It gets used again but changed in the child classes. Is that what allows methods to be redefined for derived classes means?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the idea: the same method name, different behaviour in a derived class. Now in your own words, not mine, what does polymorphism allow?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Polymorphism allows methods to be redefined for derived classes. So my two lines are swapped. Can you give me a short practice one on getters and setters to test me?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Practice question: a class has a private property called Balance. Write the job of one setter and one getter for that property in a sentence each, and say which one returns a value. Back to your draft: you swapped your setters and getters lines, but you then worked out for yourself that encapsulation is the bundling of data and methods, that polymorphism is about redefining methods in derived classes, and that the inheritance description is the one left over. This is syllabus 20.1 Programming Paradigms, OOP terms. Check each of your four lines against the question 4 mark scheme and compare your wording with the printed descriptions."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the Q4 matching, four OOP terms must be linked to four of five descriptions. How would you justify each link using your own definition of the term?",
+  "what_a_good_answer_includes": [
+   "Encapsulation linked to putting data and methods together as a single unit",
+   "Getters linked to returning the value of a property",
+   "Setters linked to updating the value of a property",
+   "Polymorphism linked to allowing methods to be redefined for derived classes",
+   "Recognition that the inheritance description is not used, because inheritance is not one of the four terms listed"
+  ],
+  "mark_scheme_link": "9618/32 May/June 2023 Question 4: one mark for each correct line connecting an OOP term to its description, maximum 4",
+  "common_mistakes": [
+   "Swapping getters and setters",
+   "Matching encapsulation to the inheritance description",
+   "Matching polymorphism to the encapsulation description",
+   "Trying to use all five descriptions when only four lines are needed",
+   "Ignoring that a method that returns a value is a getter, not a setter"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_32_q4",
+  "variant": 2
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2023-mj-q33-6-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how an interpreter can execute programs without producing a translated version",
+   "Show understanding of how translation software uses notation such as Backus-Naur Form and syntax diagrams to describe the syntax of a language"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "Several syntax diagrams are shown. A digit diagram (0 to 9), an operator diagram (+ - * /), a symbol diagram ($ % & @ #), a letter diagram (A D P R Y) and a password diagram built from letter, digit and symbol boxes with loop-back arrows. (a) State whether each of the following passwords is valid or invalid and give a reason: DPAD99$, DAD#95, ADY123? [3] (b) Complete the Backus-Naur Form (BNF) for the syntax diagrams shown: <symbol> ::= ..., <letter> ::= ... [1] (c) An identifier begins with one or more letters, followed by zero digits or one digit or more digits. Draw a syntax diagram for an identifier. [4]",
+  "mark_scheme_excerpt": "6(a) One mark per correct valid/invalid and reason combination (Max 3). DPAD99$ Valid. Reason: 4/multiple letters followed by 2/multiple digits followed by a symbol. DAD#95 Invalid. Reason: The symbol comes before the digits, it should be after. ADY123? Invalid. Reason: The ? is not a valid symbol. 6(b) 1 mark: <symbol> ::= ... | ... | ... 6(c) One mark per mark point (Max 4): begins with a letter; letter can repeat and digit present; digit can repeat or can be bypassed; correct structure with name, boxes and arrows in and out.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read a syntax diagram left to right from start arrow to end arrow",
+   "name what a loop-back arrow allows and what a bypass arrow allows",
+   "test each password against the same ordered set of checks",
+   "BNF reminder: ::= means is defined as, | means or",
+   "sketch the skeleton of a diagram before drawing boxes and arrows"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for the finished diagram or a full list of mark scheme answers",
+   "declines requests to skip the reasoning and jump to the final answer",
+   "declines off-topic or non-educational requests and redirects to topic 16.2",
+   "declines to write assessed work or coursework for the student"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace each diagram and justify valid or invalid, so the judgement stays with the student rather than being supplied."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never produces the completed syntax diagram or the BNF lines for the student to copy, and points them to their own working and the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 mark points for part (a), (b) and (c) while leaving pacing and final checking to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for drawing and checking the diagram; the tutor only prompts the next small step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have opened question 6 and I can't read these syntax diagrams at all. What is the arrow that goes backwards for?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Need the page 6 diagram content and the three password parts before prompting the student",
+     "section_hint": "question 6, page 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6 of 9618/33 May/June 2023. Page 6 shows five syntax diagrams: digit (0 to 9), operator (+ - * /), symbol ($ % & @ #), letter (A D P R Y), and a password diagram built from a letter box, a digit box and a symbol box with loop-back arrows. Part (a) asks the student to judge DPAD99$, DAD#95 and ADY123? as valid or invalid with a reason, worth 3 marks. Part (b) asks for BNF for <symbol> and <letter>, worth 1 mark. Part (c) describes an identifier and asks for a syntax diagram, worth 4 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read any one of these diagrams from the start arrow to the end arrow, left to right. A loop that goes back to an earlier point means that item can repeat. In the password diagram, what is the first box, and can that first item happen more than once?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It starts with a letter I think. The loop goes round the letter box so maybe it repeats. Then digit and symbol come after, once each?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Test that. Where exactly does the letter loop rejoin the line, and does the digit box have a loop of its own? So how many letters and how many digits can a password have?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The loop comes back to just after the start, so letters repeat. The digit one loops too, so digits repeat. The symbol is once at the end."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now run all three passwords through the same checks: at least one letter first, then at least one digit, then one symbol at the end, and the symbol has to be one of the symbols in the symbol box. Which of the three pass and which fail, and why?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "DPAD99$ passes, four letters then two digits then a dollar, and dollar is in the symbol box. DAD#95 I think fails but I can't say it properly."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Look at where the # sits inside DAD#95 and compare it with the order of the boxes in the diagram. Which order does the diagram force? And what about the ? at the end of ADY123?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The symbol box is after the digit boxes, so a # in the middle breaks the order. The ? is not in the symbol list at all, so ADY123? fails too. Can I ask about part (b)? How do I write BNF for symbol and letter?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_33_q6",
+     "part": "b and c"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Part (b) is 1 mark for both BNF lines together, written exactly from the boxes in the diagrams using ::= and |. Part (c) has four mark points: the identifier begins with a letter; the letter can repeat and a digit is present; the digit can repeat or the digit path can be bypassed; the structure is correct with a name, boxes, and arrows in and out. It does not give the symbols or letters themselves."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "BNF uses ::= for is defined as and | for or. Write one line for <symbol> using the contents of the symbol box, one line for <letter> using the letter box, then tell me how you would start the part (c) diagram, and I will check your working."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "<symbol> ::= $ | % | & | @ | # and <letter> ::= A | D | P | R | Y. For part (c) I would start with a letter box that loops back, then the digit part, but I am not sure how to show zero digits."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out what the loop arrows allow, checked all three passwords with reasons, and wrote both BNF lines from the diagram boxes. You have also spotted the hard bit of part (c): the identifier can have no digits at all, so the digit section needs a way past it. That is topic 16.2, Translation Software, BNF and syntax diagrams. Finish your own diagram with a name, clear boxes and arrows in and out, then compare it mark point by mark point against the mark scheme rather than trusting my word for it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Using the password syntax diagram, how would you decide whether DAD#95 is valid, and what BNF would you write for <symbol> and <letter>?",
+  "what_a_good_answer_includes": [
+   "a statement that the diagram is read left to right and a loop-back arrow means repetition",
+   "recognition that the valid order is letters, then digits, then one symbol",
+   "DAD#95 marked invalid because the symbol appears before the digits",
+   "ADY123? marked invalid because ? is not one of the symbols in the symbol box",
+   "DPAD99$ marked valid because several letters are followed by several digits and then a listed symbol",
+   "BNF lines using ::= and | that copy exactly the symbols in the symbol box and the letters in the letter box",
+   "for part (c) a diagram with a name, a repeating letter box, a digit section that can repeat or be bypassed, and arrows in and out"
+  ],
+  "mark_scheme_link": "One mark per correct valid/invalid with a matching reason (max 3); one mark for both BNF lines; four mark points for the identifier syntax diagram.",
+  "common_mistakes": [
+   "treating a loop-back arrow as a single item instead of repetition",
+   "saying DAD#95 is valid without noticing the position of the symbol",
+   "calling ADY123? valid and ignoring that ? is not in the symbol box",
+   "writing BNF with items that are not in the diagram boxes or leaving out the | separators",
+   "drawing part (c) with a digit that is always required, so no bypass for zero digits",
+   "forgetting the identifier name or the in and out arrows on the part (c) diagram"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

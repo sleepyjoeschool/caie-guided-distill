@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618-2022-on-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Convert between binary, denary, hexadecimal and binary coded decimal",
+   "Show understanding of two's complement representation and binary addition"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22 (a) (i) Convert the two’s complement binary integer into denary. 10010110 [1] (ii) Convert the unsigned binary integer into hexadecimal. 10010110 [1] (iii) Convert the unsigned binary integer into Binary Coded Decimal (BCD). Show your working. 10010101 [2] (b) Perform the following binary addition. 10001100 + 01000110 [1]",
+  "mark_scheme_excerpt": "2(a)(i) -106 [1] 2(a)(ii) 96 [1] 2(a)(iii) 1 mark for each bullet point: • 149 decimal • 0001 0100 1001 [2] 2(b) 1101 0010 [1]",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "column value table for an 8-bit byte",
+   "sign column worth -128",
+   "split byte into two nibbles of four bits",
+   "write denary digits of a value before coding each as four bits",
+   "work an addition right to left, tracking the carry"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the final numeric answers outright",
+   "declines off-topic or non-syllabus requests and redirects to number representation",
+   "declines to write full solutions for the student to copy"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks each column value and carry themselves instead of being handed the conversions."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a finished set of answers, so work submitted stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The line of questioning follows the teacher's method for two's complement, nibble conversion and BCD."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides and records the final values; the tutor only prompts."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one part at a time keep the load low for a student who is stuck."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Turns stay inside the question and syllabus content; unrelated input is redirected."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 2 part a i. It's two's complement 10010110 into denary. I wrote -22 and I don't think that's right."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Leave the number for a second. In an 8-bit two's complement number, what does the leftmost bit tell you, and what is that column actually worth?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+     "reason": "Check the exact wording and mark allocation of question 2 before guiding the student",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2 has four parts. (a)(i) converts 10010110 read as two's complement into denary, 1 mark. (a)(ii) converts the same bits 10010110 as an unsigned integer into hexadecimal, 1 mark. (a)(iii) converts 10010101 into BCD and asks for working, 2 marks. (b) is a binary addition of 10001100 and 01000110, 1 mark. The mark scheme gives a single value for each of (a)(i), (a)(ii) and (b), and two bullet points for (a)(iii)."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It tells you the sign. If the leftmost bit is 1 the number is negative. But I've only ever used 128, 64, 32 down to 1 as column values."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Those are the unsigned values. In two's complement only the leftmost column changes, from +128 to -128. Go along 10010110 and tell me which columns hold a 1 and what each one is worth."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "So -128, then 16, then 4 and 2. That gives -106. Is that the answer then?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You tell me why it comes out negative, in one sentence. Then look at part a ii. Same bits, but unsigned and asked for as hex. What is your first move on those bits?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Because the leftmost bit is 1, so it's a negative value. For hex I'd split the byte into two groups of four. Why four though, not eight?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Because one hex digit stands for exactly four bits, so one nibble gives one digit. Inside a nibble the place values run 8, 4, 2, 1 from the left. What does the left nibble 1001 come to, and which hex digit is that?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "8 plus 1 is 9, and 9 is 9 in hex. The right one is 0110, that's 4 plus 2, so 6. So the answer is 96."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now part a iii switches to 10010101 and wants BCD, and it carries two marks. What do you do before you write any four-bit groups, and what do you think the second mark is for?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Denary first I think. 128 plus 16 plus 4 plus 1 is 149. Then each denary digit becomes four bits, so 0001 0100 1001. Did I need to show that as working?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have the method, keep the spaces so the nibbles stay readable. Part b is the addition of 10001100 and 01000110. Work right to left and tell me which column first gives you a carry."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "I got 1100 1000 the first time. Then I went back over the columns and I think I missed the carry into the 8s column, so now I make it 1101 0010."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the sign column in two's complement, split a byte into nibbles for hex, moved from denary digits to BCD groups with working, and tracked the carry through the addition. The topic is Information representation, section 1.1 Data Representation. Take your written answers and compare them line by line with the mark scheme for question 2, part by part, then tell me which step you would check first next time."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how you convert an 8-bit two's complement integer to denary, and how you convert the same byte to hexadecimal and to BCD.",
+  "what_a_good_answer_includes": [
+   "the leftmost column in two's complement is worth -128 rather than +128",
+   "add the values of the columns holding a 1, and the result is negative when the leftmost bit is 1",
+   "hex uses one digit per nibble, so each group of four bits becomes one hex digit",
+   "BCD converts to denary first, then each denary digit becomes its own four-bit code, with working shown",
+   "binary addition is worked right to left with a carry passed into the next column"
+  ],
+  "mark_scheme_link": "2(a)(i) -106; 2(a)(ii) 96; 2(a)(iii) 149 decimal and 0001 0100 1001; 2(b) 1101 0010",
+  "common_mistakes": [
+   "treating the leftmost column as +128 in two's complement and getting a positive value",
+   "flipping all the bits and adding one but losing track of the column values",
+   "splitting the byte into two groups of different lengths for hex",
+   "writing the denary value of 149 as one long binary string instead of per-digit BCD groups",
+   "adding left to right and dropping the carry"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Papers/9618_w22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

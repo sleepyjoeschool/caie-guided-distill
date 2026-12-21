@@ -1,0 +1,328 @@
+{
+ "crop_id": "9618-2022-mj-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.4"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an ADT is a collection of data and a set of operations on those data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/22\n© UCLES 2022\n4\nA stack is created using a high-level language. Memory locations 200 to 207 are to be used to\nstore the stack.\n\nThe following diagram represents the current state of the stack.\n\nTopOfStack points to the last value added to the stack.\nStack\nPointer\nMemory\nlocation\n200\n201\n202\n203\n'F'\n TopOfStack\n204\n'C'\n205\n'D'\n206\n'E'\n207\n'H'",
+  "mark_scheme_excerpt": "4(a) \nOne mark per row \n2 \n \nAnswer \nThe value that has been on the stack for the longest time. \n'H' \nThe memory location pointed to by TopOfStack if three \n206 \nPOP operations are performed.",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "revisit what TopOfStack means before any counting",
+   "reason from memory address order",
+   "track POP and PUSH one operation at a time",
+   "predict the pointer before writing values",
+   "explain back in the student's own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the completed stack table for the student",
+   "will not give both part (a) answers in a single turn",
+   "declines non-syllabus requests and redirects to topic 10.4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "the student predicts which way the pointer moves and checks it against the address order before any value is confirmed"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "the final table stays with the student, who is told to compare their own rows with the mark scheme"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "prompts follow the mark scheme order for 4(a) then 4(b) and link back to outcome 10.4"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "the tutor only asks and hints, and the student keeps ownership of the stack state"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "im stuck on q4. the table in part a wants the value thats been on the stack the longest and i dont know where to look"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the diagram rather than the wording. What do you think the TopOfStack pointer is telling you about one of those memory locations?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+     "reason": "Need the exact stack diagrams and memory locations for question 4 parts (a) and (b)",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 from 9618/21/M/J/22. Part (a) diagram: locations 200 to 202 are empty, 203 holds 'F' with TopOfStack pointing at it, 204 holds 'C', 205 holds 'D', 206 holds 'E', 207 holds 'H'. Part (b) diagram: 202 holds 'W' with TopOfStack pointing at it, 203 holds 'Y', 204 holds 'X', 205 holds 'Z', 206 holds 'N', 207 holds 'P'."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The tool gave us the exact diagram. Looking at where the arrow sits, which value went on most recently, and which value went on before all the others?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "ok so F is on top because the arrow points at 203, so F went on last. then H at 207 was the first one? also why do my notes call a stack an ADT, its just an array with a pointer isnt it"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "10.4",
+     "subtopic": "Introduction to Abstract Data Types"
+    }
+   }
+  },
+  {
+   "turn": 8,
+   "role": "tool",
+   "text": "Syllabus 10.4 Introduction to Abstract Data Types. The outcome asks you to show understanding that an ADT is a collection of data and a set of operations on those data. A stack is the example ADT, with PUSH and POP as its operations."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So this sits under outcome 10.4. From that wording, what two parts make up an ADT?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "the data and the operations you can do on the data, like push and pop on the stack"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the definition. Back to the diagram now. When a POP happens, what does it do to the TopOfStack pointer?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "it takes the top value off. then the pointer moves to the next one but i cant tell if that means up or down the memory"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Use the addresses you already found. 'F' is newest at 203 and 'H' is oldest at 207, so where were the older values stored before 'F' arrived?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "theyre further along at bigger addresses. so the stack fills downward and a pop moves the pointer to a bigger number"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Now apply that. After one POP, which location does the pointer point to? After two? After three?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "one pop removes F so pointer at 204, then 205, then 206. so the second row of the table is 206?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Part (b) starts with the pointer on 'W' at 202. Run the first two POPs, then PUSH 'A' and PUSH 'B'. Where does each new value land and where does the pointer end up?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "W and Y come off, pointer goes to 204 on X. then A in 203 and B in 202, pointer on B"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now finish the list of operations: POP, then PUSH 'C', then PUSH 'D'. Tell me where the pointer ends and which cells keep their old values."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "the pop takes B off so pointer back to 203. C goes in 202 and D in 201, pointer on D. 204 to 207 still have X, Z, N, P. did i get the order right or have i flipped something"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out for yourself that in these two diagrams the stack fills from a higher memory address down to a lower one, so the newest value sits where the pointer is and the oldest value sits furthest away from it. You also worked out that a POP moves the pointer to the next higher location and a PUSH writes into the next free lower location, and you left the cells below the new top untouched. That is syllabus topic 10.4, Abstract Data Types, where the data and the operations are described together. Check your own part (a) rows and your part (b) diagram against the mark scheme, cell by cell, and see which ones match your working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the part (b) diagram starting with TopOfStack on 'W' at 202, after POP, POP, PUSH 'A', PUSH 'B', POP, PUSH 'C', PUSH 'D', what does TopOfStack point at and which values sit at 201, 202 and 203?",
+  "what_a_good_answer_includes": [
+   "TopOfStack ends on 'D'",
+   "'D' is stored at 201, 'C' at 202 and 'A' at 203",
+   "the cells 204 to 207 keep 'X', 'Z', 'N' and 'P'",
+   "the reasoning that POP moves the pointer to a higher address and PUSH writes into the next free lower address"
+  ],
+  "mark_scheme_link": "4(b) awards one mark for TopOfStack pointing at 'D', one for 'D' in 201, one for 'C' and 'A' in 202 and 203, and one for 'X' to 'P' unchanged in 204 to 207",
+  "common_mistakes": [
+   "reading the pointer as the oldest value instead of the newest",
+   "moving the pointer to a lower address after a POP",
+   "overwriting the untouched cells 204 to 207",
+   "losing count of the POPs between the two PUSHes in part (b)",
+   "confusing PUSH with POP when the pointer is already mid stack"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_21.txt"
+  ],
+  "validation_flags": [
+   "no_final_answer_revealed",
+   "tool_call_before_explanation",
+   "syllabus_outcome_grounded"
+  ]
+ }
+}

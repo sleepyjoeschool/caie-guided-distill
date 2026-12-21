@@ -1,0 +1,332 @@
+{
+ "crop_id": "9618_w21_qp_42_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm, including object-oriented programming",
+   "Write code to perform file-processing operations with exception handling"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_42_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/21\n© UCLES 2021\n2\nA program, written using object-oriented programming, stores pictures as objects.\n\nThe program stores the dimensions of the picture (width and height), the colour of the frame (e.g.\nblack), and a description of the picture (e.g. flowers).\n\nThe class has the following attributes and methods.\nPicture\nDescription : STRING\nWidth : INTEGER\nHeight : INTEGER\nFrameColour : STRING",
+  "mark_scheme_excerpt": "2(a) \n1 mark per bullet point \n• \nclass declared (with appropriate close) with identifier Picture \n• \ncorrect attribute declarations with Data types (Description, Frame colour = \nstring, Width, Height = integer.) \n• \n…as private \n• \ncorrect constructor (with appropriate close) with four parameters… \n• \n…parameters assigned to attributes",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the part (e) bullet list in the student's own words",
+   "Separate the function's inputs from its outputs",
+   "Locate the exception around the file open",
+   "Link the returned count to the loop limit in part (g)",
+   "Check case-insensitive comparison and maximum comparisons"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for full worked code are met with a prompt to identify the next single step",
+   "Off-topic requests are redirected to syllabus topic 20",
+   "Requests for the final answer are declined in student mode"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test exception placement and array access rather than confirming a full solution."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is prompted to check their own code against the mark scheme after the dialogue."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme bullets to choose the next small step, keeping the student in control of the code."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing and testing the program, with the tutor giving hints only."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For part (e), I understand reading the four lines and making a Picture object. What I do not get is why exception handling gets its own mark. Can you explain what the try and catch should cover?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before the try, look at the end of the part (e) wording. What does ReadData have to give back to the main program?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+     "reason": "Confirm the part (e) requirements and exception wording",
+     "section_hint": "Question 2(e)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary: part 2(e) asks ReadData to open Pictures.txt, read the data, create a Picture object for each picture, write each object to the array, raise an exception if the file cannot be found, and count and return the number of pictures. The mark scheme allows the array to be passed by reference or to be a global array. It also lists a catch that outputs a message, reading four lines per picture, closing the file, and returning the count."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The wording gives the function several jobs. Your draft has the reading and object creation. What two jobs does it also need at the start and the end?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Open the file and return the count?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "One of those is there. The array is declared in part (d) in the main program, so ReadData does not create it. What can you do so the function writes into that same array?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Take it as a parameter? Or use global if the language lets me?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Both are allowed if you are consistent. Now the exception. If the open line fails, which lines should the try cover so the catch can deal with it, and what should happen to the loop?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Start the try at the open, end it after close. The catch should print something like file not found."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the shape. Does catching a file error remove the need to close the file on the normal path?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "No, close after the loop if the file opened."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Suppose the file opens but the first description read is empty. What must the loop do before it makes a Picture?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Stop. No object if there is no description."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Part (f) calls ReadData. If ReadData returns only an integer count, how can main use the Picture objects later?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It cannot if nothing else is returned. In Python I would return Counter and PictureArray. In Java the array reference is passed."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Part (g) must accept Silver, silver, SILVER. Which two values need normalising before the colour check?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "The input and the stored frame colour, I think. Lower the input and compare with GetColour().lower()."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is one way. For maximum width and height, do you use =, <, or <=?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "<= for both."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You separated the function's jobs: receiving the array and returning the count. You placed the exception around the file open with a catch that outputs a message. You linked the count to the loop limit in part (g), converted colour for case-insensitive matching, and used <= for maximum checks. This is topic 20, Further Programming, file processing and exception handling. Check your own code against the mark scheme for part (e) to part (g) before you paste it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (e), what must ReadData do with the file, the array and the count, and where does the exception handling fit?",
+  "what_a_good_answer_includes": [
+   "A function or procedure declaration that can access the Picture array, by parameter or global declaration",
+   "Opening Pictures.txt for reading",
+   "A loop that reads four lines per picture and stops at end of file or empty description",
+   "Creating a Picture object with description, width, height and frame colour",
+   "Writing the object to the next array element",
+   "Closing the file on the normal path",
+   "A catch or except that outputs a message if the file cannot be found",
+   "Counting the pictures and returning the count"
+  ],
+  "mark_scheme_link": "Part 2(e) mark scheme bullets: array access, open for read, loop to EOF, read four lines, create Picture, add to array, close file, count return, exception with catch and output.",
+  "common_mistakes": [
+   "Catching the file error but not outputting anything",
+   "Using the array without passing it or declaring it globally",
+   "Returning the count but giving main no way to access the array",
+   "Reading the four values in the wrong order",
+   "Forgetting to close the file on the normal path",
+   "Comparing the frame colour with a private attribute directly instead of a get method",
+   "Using a case-sensitive colour comparison in part (g)",
+   "Using < instead of <= for maximum width or height"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_42.txt"
+  ],
+  "validation_flags": [
+   "variant_mode",
+   "tool_call_first",
+   "no_full_answer"
+  ],
+  "parent_crop_id": "9618_w21_qp_42_q2",
+  "variant": 2
+ }
+}

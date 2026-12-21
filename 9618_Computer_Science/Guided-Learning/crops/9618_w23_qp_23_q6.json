@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618-2023-on-q36-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/23\n© UCLES 2023\n6\nA function TestNum() will take a six-digit string as a parameter.\n\nThe function will test whether the string meets certain conditions and will return an integer value\nas follows:\nReturn value\nCondition\nExample\n1\nThe last three digits are the same but non-zero.\n\"253444\"\n2\nThe last three digits are zero.\n\"253000\"\n3\nThe first three and last three digits are the same.\n\"410410\"",
+  "mark_scheme_excerpt": "6 \n6 \nFUNCTION TestNum(ThisNum : STRING) RETURNS INTEGER \n \n   IF LEFT(ThisNum,3) = RIGHT(ThisNum 3) THEN \n      RETURN 3 \n   ENDIF      \n \n   IF RIGHT(ThisNum, 3) = \"000\" THEN \n      RETURN 2 \n   ENDIF \n   \n   IF MID(ThisNum, 4, 1) = MID(ThisNum, 5, 1)__ \n      AND MID(ThisNum, 5, 1) = MID(ThisNum, 6, 1) THEN \n      RETURN 1 \n   ENDIF \n \n   RETURN 0 \n \nENDFUNCTION",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask for the function heading before any condition tests",
+   "ask the student to restate the three conditions and their return values in their own words",
+   "prompt a prediction with a test string such as \"444444\"",
+   "hint at the ordering idea behind the highest return value without writing the order",
+   "give feedback on a partial draft and ask for the missing comparison only"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete working function for question 6",
+   "will not state the final mark scheme code line by line",
+   "will not mark the student's work for them, only ask what their own trace shows"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the finished function; the student predicts the result of test strings, spots the ordering problem and traces their own code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to compare their own pseudocode with the mark scheme for question 6 rather than copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the six marking points of question 6 and the string functions listed in the insert, leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hands every decision back to the student and keeps the final check with the teacher and the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have read question 6 twice and I still do not know how to start the function. Do I have to test all three conditions?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the shape of the function before the tests. The question says it takes a six digit string and returns an integer. Write just the heading line in pseudocode, with the parameter and its type on the left and the return type on the right. What does your line look like?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w23_in_23.txt",
+     "reason": "The student needs the list of string functions available in the insert before writing the condition tests",
+     "section_hint": "String and character functions, page 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/23/O/N/23 page 2. LEFT(ThisString : STRING, x : INTEGER) RETURNS STRING returns the leftmost x characters, example LEFT(\"ABCDEFGH\", 3) returns \"ABC\". RIGHT(ThisString : STRING, x : INTEGER) RETURNS STRING returns the rightmost x characters, example RIGHT(\"ABCDEFGH\", 3) returns \"FGH\". MID(ThisString : STRING, x : INTEGER, y : INTEGER) RETURNS STRING returns a string of length y starting at position x, example MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". LENGTH(ThisString : STRING) RETURNS INTEGER returns the length of the string."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So the heading is FUNCTION TestNum(ThisNum : STRING) RETURNS INTEGER. And LEFT gives me the first three characters and RIGHT gives me the last three. MID looks confusing so can I ignore it?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Keep MID in your notes for later but do not use it yet. Next, put the three conditions into your own words and write the return value beside each one. Then tell me this: for the string \"444444\", which conditions are true?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Condition 1 is the last three digits the same and not zero, that returns 1. Condition 2 is the last three are zero, returns 2. Condition 3 is the first three and last three the same, returns 3. For \"444444\" the last three are the same and not zero so condition 1 is true. The first three and last three are the same so condition 3 is true too. So the function would return two different things, that is broken."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Nothing is broken. Re read the line about the highest possible value. If two conditions are true for the same string, what does that line force you to do with the order of your checks?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "So I test condition 3 first, then condition 2, then condition 1, and put RETURN 0 last. But once I hit a RETURN the function stops, so I do not need ELSE?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is worth checking against the mark scheme later. Now write the heading, the first two tests and the start of the third test. Stop in the middle of the third test and show me what you have so far."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FUNCTION TestNum(ThisNum : STRING) RETURNS INTEGER\n   IF LEFT(ThisNum, 3) = RIGHT(ThisNum, 3) THEN\n      RETURN 3\n   ENDIF\n   IF RIGHT(ThisNum, 3) = \"000\" THEN\n      RETURN 2\n   ENDIF\n   IF MID(ThisNum, 4, 1) = MID(ThisNum, 5, 1) ...\nENDFUNCTION\n\nThe third test is where I am stuck. How do I show that all three digits are the same?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Your heading has the parameter type and the return type, and the first two tests are in the right order. For the third test, one comparison only covers two digits, so you need a second comparison joined with AND. You already wrote the first one. What is the second comparison, and by the time the function reaches this test, can the last three digits all be zero?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "So IF MID(ThisNum, 4, 1) = MID(ThisNum, 5, 1) AND MID(ThisNum, 5, 1) = MID(ThisNum, 6, 1) THEN RETURN 1 ENDIF. And no zero check inside it, because \"000\" already returned 2 earlier. Can I test it with \"253000\" now?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Test it yourself first. Walk \"253000\" through your own code line by line, then try \"410410\" and \"253444\". This question comes from AS Paper 2, topic 11 Programming, subtopic 11.1 Programming Basics, and it asks for pseudocode for a function that handles strings. You worked out the function heading with a STRING parameter and an INTEGER return, the order of the three tests that gives the highest return value when a string satisfies more than one condition, and the two MID comparisons for the third test. Finish your pseudocode, including the final RETURN 0, then check it against the mark scheme for question 6 and see which of the six marking points your own working covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the function TestNum() that takes a six digit string, tests the three given conditions, returns the highest return value that applies, and returns 0 when no condition matches.",
+  "what_a_good_answer_includes": [
+   "FUNCTION heading with the parameter declared as STRING and RETURNS INTEGER, closed with ENDFUNCTION",
+   "a test using LEFT and RIGHT comparing the first three characters with the last three, returning 3",
+   "a test comparing RIGHT(ThisNum, 3) with \"000\", returning 2",
+   "a test that the last three characters are all equal, for example MID(ThisNum, 4, 1) = MID(ThisNum, 5, 1) AND MID(ThisNum, 5, 1) = MID(ThisNum, 6, 1), returning 1",
+   "the tests ordered so the highest value is returned when more than one condition is true",
+   "a final RETURN 0 reached when no condition matched"
+  ],
+  "mark_scheme_link": "9618/23 October/November 2023 mark scheme question 6: MP1 function heading and ending with parameter and return type, MP2 test for condition 1, MP3 test for condition 2, MP4 test for condition 3, MP5 return the highest value if more than one condition is satisfied, MP6 return zero if no condition matched.",
+  "common_mistakes": [
+   "testing condition 1 before condition 3, so the highest value is never returned",
+   "comparing only two of the last three digits instead of all three",
+   "building a chain of IF and ELSE that returns 0 too early",
+   "leaving out the parameter type or the return type in the heading",
+   "forgetting the final RETURN 0 after the last ENDIF",
+   "using MID with a start position of 3 when the last three digits start at position 4"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w23_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

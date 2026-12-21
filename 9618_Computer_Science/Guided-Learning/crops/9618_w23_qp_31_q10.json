@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618-2023-on-q3110-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "10\n9618/31/O/N/23\n10 A stack is to be set up using the information in the table.\nIdentifier\nData type\nDescription\nBasePointer\nINTEGER\npoints to the bottom of the stack\nTopPointer\nINTEGER\npoints to the top of the stack\nStack\nREAL\n1D array to implement the stack\n\nA constant, with identifier Capacity, limits the size of the stack to 25 items.",
+  "mark_scheme_excerpt": "10(a) \nOne mark per mark point (Max 3) \n3 \nMP1 \nCorrect constant declaration \nMP2 \nTwo correct variable declarations  \nMP3 \nCorrect array declaration \n \nExample answer: \nCONSTANT Capacity = 25 \nDECLARE BasePointer : INTEGER \nDECLARE TopPointer : INTEGER \nDECLARE Stack : ARRAY[1:25] OF REAL  \n10(b) \nOne mark for each correctly completed line (Max 5)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "split part (a) into constant, pointers and array",
+   "count array slots against Capacity before accepting bounds",
+   "prompt for the return type before the function body",
+   "use the empty stack case to test the IF condition",
+   "compare stack order with queue order using one worked example"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 5 mark Pop() function for the student",
+   "will not hand out the (c) comparison sentence as a model answer",
+   "declines requests outside syllabus topic 19 and redirects to stack and queue ADTs"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to count array slots, justify pointer movement and test the empty stack case instead of copying a finished algorithm."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the completed Pop() function or the (c) comparison, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor works from the 9618 mark points for Question 10 and leaves the final judgement and mark awarding to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking their pseudocode against the mark scheme; the wrap-up sends them there rather than confirming marks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 10 part (a) says write the pseudocode for the declarations. Do I just DECLARE all four things in the table?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not quite. Look at the table again. Three of those rows are identifiers you set up, and one is fixed by the question before the program runs at all. Which one do you think never changes value?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Need the exact table wording and the gaps printed in part (a) so the hints match the paper",
+     "section_hint": "Question 10"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 10 gives a table of BasePointer (INTEGER, points to the bottom of the stack), TopPointer (INTEGER, points to the top of the stack) and Stack (REAL, 1D array used to implement the stack). A constant called Capacity limits the stack to 25 items. Part (a) asks only for declarations, out of 3 marks. The mark scheme gives one mark for a correct constant declaration, one for two correct variable declarations and one for the array declaration."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So there are three separate mark points and you can earn them one at a time. Start with the constant. Which identifier is constant, and what value does the question give it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Capacity is the constant and it is 25, so CONSTANT Capacity = 25. The two pointers are INTEGER. For the array I put DECLARE Stack : ARRAY[0:25] OF REAL."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Two of those three look right. Check the array first. Count the slots in the bounds 0 to 25. How many items would that array actually hold, and how does that compare with Capacity?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "0 to 25 is 26 slots, so it holds one more than it should. The bounds have to be 1:25."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good, that is part (a) sorted. Now part (b). The function line itself carries a mark, and it is printed with a gap. What should Pop give back to whatever called it, and what data type is that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It gives back the item that was on top of the stack, and the items are REAL, so FUNCTION Pop() RETURNS REAL."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right. Now the line the paper already fills in for you, Item <- 0, before anything is checked. Why would the pseudocode start by putting 0 into Item?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Doesn't that just overwrite the real value? It looks pointless to me."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "It is a default, so the function still returns something sensible on the path where the stack is empty. Now the IF line. What has to be true about TopPointer for there to be an item available to pop, and which way does TopPointer move once you have taken it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "TopPointer has to be at or above BasePointer. So IF TopPointer >= BasePointer THEN, then Item <- Stack[TopPointer], then TopPointer <- TopPointer - 1 because the top item is gone. Then RETURN Item after the ENDIF."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Before you write that out cleanly, part (c) asks you to compare and contrast queue and stack ADTs for 2 marks. Start with one side only: in what order do items leave a stack, and in what order do they leave a queue?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "A stack is last in first out and a queue is first in first out. Can you give me a quick practice question on that so I can check it?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Try this one in your head. A queue holds A, then B, then C. One item is removed. Which item leaves, and what would have left first if the same three items had gone onto a stack instead?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "A leaves the queue. If it were a stack, C would leave first."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is the comparison side covered; the contrast marks in (c) usually come from the structure itself rather than the order, so think about ends and pointers when you write it. Today you worked out that Capacity is the only constant, that 0:25 would give 26 slots, that Pop must return a REAL, that the guard compares TopPointer with BasePointer, that the pointer counts down, and that a stack is LIFO while a queue is FIFO. The syllabus area is 9618 topic 19, algorithms and problem solving, working with stack and queue abstract data types. Check each of your three answers against the mark scheme for Question 10 yourself, part by part, and see which mark points you actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the stack in Question 10, describe what Pop() must do line by line, and give two differences between a stack ADT and a queue ADT.",
+  "what_a_good_answer_includes": [
+   "CONSTANT Capacity = 25",
+   "DECLARE BasePointer : INTEGER and DECLARE TopPointer : INTEGER as two separate declarations",
+   "Stack declared as an ARRAY[1:25] OF REAL",
+   "function header written as FUNCTION Pop() RETURNS REAL",
+   "a test that TopPointer >= BasePointer before popping",
+   "the top value copied into Item using Stack[TopPointer]",
+   "TopPointer decreased by 1",
+   "RETURN Item after the ENDIF",
+   "stack is LIFO or last in first out, queue is FIFO or first in first out",
+   "both ADTs can vary in size, a stack uses one accessible end and one pointer while a queue has two accessible ends and two pointers"
+  ],
+  "mark_scheme_link": "9618/31/O/N/23 Question 10: part (a) MP1 to MP3 out of 3, part (b) one mark per correctly completed line out of 5, part (c) MP1 to MP4 with a maximum of 2.",
+  "common_mistakes": [
+   "writing DECLARE Capacity instead of CONSTANT Capacity, or leaving out the value 25",
+   "using bounds 0:25 which gives 26 slots for a capacity of 25",
+   "omitting RETURNS REAL on the function line",
+   "adding 1 to TopPointer instead of subtracting 1",
+   "missing RETURN Item, so the function does not hand back the popped value",
+   "in part (c) describing only one ADT instead of comparing the pair"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

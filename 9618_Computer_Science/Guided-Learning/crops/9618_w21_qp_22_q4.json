@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618-2021-w21-q22-q4-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Add and amend pseudocode from a given design",
+   "Use pseudocode to write a count-controlled loop, a post-condition loop and a pre-condition loop",
+   "Write an IF statement including the ELSE clause",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/21\n4 The following is a procedure design in pseudocode.\nLine numbers are given for reference only.\n10 PROCEDURE Check(InString : STRING)\n11 DECLARE Odds, Evens, Index : INTEGER\n13 Odds <- 0\n14 Evens <- 0\n15 Index <- 1\n17 WHILE Index <= LENGTH(InString)\n18 IF STR_TO_NUM(MID(InString, Index, 1)) MOD 2 <> 0 THEN\n19 Odds <- Odds + 1\n20 ELSE\n21 Evens <- Evens + 1\n22 ENDIF\n23 Index <- Index + 1\n24 ENDWHILE",
+  "mark_scheme_excerpt": "4(a) \nAnswer \nA line number containing a variable being incremented \n19 / 21 / 23 \nThe type of loop structure \npre-condition \nThe number of functions used \n3 \nThe number of parameters passed to STR_TO_NUM() \n1 \nThe name of a procedure other than Check() \nResult \n\n4(b) One mark per point: Meaningful variable names; Indentation / white space / blank lines; Capitalisation of keywords \n4(c)(i) Structure: A count-controlled loop Justification: The number of iterations is known // repeats for the length of InString",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the table row by row as separate lookups",
+   "use the insert for function signatures",
+   "match the word CALL to procedure calls only",
+   "point back to the exact lines rather than paraphrase"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full table for the student",
+   "will not give the justification sentence ready-made",
+   "will not confirm a guess without the student showing the evidence from the code",
+   "declines non-syllabus requests and redirects to topic 11 loop structures"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must locate evidence in the pseudocode and the insert before any row is accepted, so reasoning is theirs."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to hand over the finished table and sends the student to the mark scheme to compare their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme points and the insert definitions, leaving judgement about the student's wording to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final decisions about the two removed line numbers stay with the student and the class teacher, not with the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've read part (a) about four times and I still don't know what goes in the first row. Five rows and I'm stuck on row one."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Treat the table as five separate lookups in the pseudocode, not one answer. Row one asks for a line number where a variable is being incremented. Before you scan the code, what does incremented mean to you?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+     "reason": "Confirm the exact lines of the Question 4 pseudocode and the function signatures used inside it before guiding the student",
+     "section_hint": "Question 4, lines 10 to 27"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary of the source file. Question 4 gives PROCEDURE Check(InString : STRING) with lines 10 to 27. Lines 13 to 15 assign starting values to Odds, Evens and Index. Line 17 is a WHILE loop whose test is Index <= LENGTH(InString). Line 18 calls MID(InString, Index, 1) inside STR_TO_NUM(...). Lines 19 and 21 change Odds and Evens, line 23 changes Index. Line 26 is CALL Result(Odds, Evens). The insert gives STR_TO_NUM(x : <data type1>) RETURNS <data type2> with one argument and MID(ThisString, x, y) RETURNS STRING with three arguments."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The insert shows STR_TO_NUM takes a single argument and MID takes three. Line 18 puts the whole MID(...) call inside the brackets of STR_TO_NUM. How many values are passed to STR_TO_NUM?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Just one value, the MID thing. So row four is 1?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "One it is. Row three asks for the number of functions used. In 9618 a function returns a value and is not called with the word CALL in front. Look at lines 17 and 18 and tell me which names produce a value, and what evidence you are using."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "I can see LENGTH, MID and STR_TO_NUM. But MID could be a procedure, it never says function anywhere. Does the word CALL decide it?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the right thing to test. Look at line 26: what word sits in front of Result there, and do any of the three names in line 18 have that word in front of them?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Line 26 has CALL Result. The ones in line 18 have no CALL. So Result is the procedure, and LENGTH, MID and STR_TO_NUM are all functions, that is three."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That covers rows three and five. Row one again, and think incremented rather than assigned. Lines 13 to 15 set starting values, lines 19, 21 and 23 add to a value that already exists. Which lines fit incremented, and while you are there, where is the test in the line 17 loop?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "19, 21 or 23, any of them. The WHILE test sits at the top before the body runs. Is that a pre-condition loop?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Test it: if the condition fails the very first time, does the body run at all? Give me the one word for row two, then move on to part (b). Three features make this pseudocode easier to read. Which things help you follow it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Pre-condition then. For part (b), Odds and Evens are meaningful names, and the indentation shows what is inside the loop body. Is the blank line at 12 and 16 one of the features?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Names and indentation are two solid points, and blank lines or white space count as a third style point in the mark scheme. So look at how the keywords are written compared with the identifiers for a different third feature. Then part (c)(i): the WHILE is said to be a poor choice here. What do you know about the number of repetitions before the loop begins?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "We know LENGTH(InString), so we know how many times it repeats. Is the count-controlled loop the answer, and is FOR the way to write it? And does that mean the counter lines go, so 15 and 23?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "In this session you worked the table out yourself: you counted the argument passed to STR_TO_NUM, you found lines where a variable is incremented, you named the loop type from where its test sits, and you used the word CALL to separate a procedure from functions. You also chose readability features and argued that a count-controlled loop suits a known number of repetitions, then reasoned about which counter lines a FOR loop makes unnecessary. This is 9618 topic 11, Programming, sections 11.2 Constructs and 11.3 Structured Programming. Take your written answers for 4(a), 4(b), 4(c)(i) and 4(c)(ii) to the mark scheme and check each row, each feature and each line number against what you wrote, then note any row where your wording was close but not exact."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Question 4, give the line where a variable is incremented, the loop type, the number of functions, the parameters passed to STR_TO_NUM, the name of a procedure other than Check, three readability features, the more appropriate loop with a justification, and the two lines that are removed.",
+  "what_a_good_answer_includes": [
+   "A line number containing a variable being incremented: 19, 21 or 23",
+   "The type of loop structure: pre-condition",
+   "The number of functions used: 3, from LENGTH, MID and STR_TO_NUM",
+   "The number of parameters passed to STR_TO_NUM(): 1",
+   "The name of a procedure other than Check(): Result",
+   "Three readability points such as meaningful variable names, indentation or white space or blank lines, and capitalisation of keywords",
+   "c(i): a count-controlled loop, justified because the number of iterations is known, it repeats for the length of InString",
+   "c(ii): lines 15 and 23"
+  ],
+  "mark_scheme_link": "4(a) five-row table, 4(b) three points, 4(c)(i) structure plus justification, 4(c)(ii) two line numbers",
+  "common_mistakes": [
+   "Naming line 13, 14 or 15 for the incremented variable, when those are assignments of starting values",
+   "Calling MID a procedure because it is nested inside another call",
+   "Writing post-condition for the loop because Index is increased inside the body",
+   "Naming the structure in c(i) without a justification, or a justification that ignores the known number of iterations",
+   "Giving only one of the two removed line numbers in c(ii)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w21_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

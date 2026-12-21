@@ -1,0 +1,299 @@
+{
+ "crop_id": "9618_s21_qp_22_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "A procedure, FormatName():\n•\nis called with a string containing words and spaces as its parameter. In this context, a word is\nany sequence of characters that does not contain a space character.\n•\ncreates a new formatted string from this string with the following requirements:\n\n1.\nAny leading spaces removed (spaces before the first word).\n\n2.\nAny trailing spaces removed (spaces after the last word).",
+  "mark_scheme_excerpt": "7(a) \nTest string should contain: \n \n• \nAt least one leading space (before the first word) \n• \nat least one trailing space (after the last word) \n• \nat least one instance of multiple spaces between words \n• \nAt least one upper case character \n \nMark as follows: \nOne mark for one correct \nTwo marks for three correct \nThree marks for all correct",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the four formatting requirements one at a time",
+   "use the nabla symbol to make spaces visible in a written test string",
+   "separate the act of testing from the act of repairing",
+   "prompt with a concrete run outcome before naming debugger tools"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished test string for the student",
+   "will not list all accepted ways of exposing the fault in one turn",
+   "will not confirm a mark total before the student has checked their own working against the mark scheme",
+   "will not answer questions that are not about this syllabus topic, and redirects to 12.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the test string or the list of fault-finding techniques; the student has to test their own draft against the four requirements and judge which route exposes the fault."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the model answer and sends the student to the mark scheme only after the student has produced their own working, so the assessed work stays theirs."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the syllabus section 12.3 wording and stay inside the scope of Paper 2 black box testing, leaving the teaching sequence to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the decision maker on what counts as a valid test string and which debugging technique they would justify; the tutor only questions."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my part (a) attempt: john∇∇∇smith. Part (b) is where I'm stuck. Exposing the fault means going in and fixing it, doesn't it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Leave part (b) for a minute. Look at your string and read the two requirements about the ends of the string. What does your draft actually start with and finish with?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+     "reason": "I need the exact wording of the four formatting requirements and the part (b) fault statement before I prompt any further.",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 sets out four requirements for FormatName(): leading spaces removed, trailing spaces removed, multiple spaces between words reduced to a single space, and all characters converted to lower case. Part (b) states that the procedure should assign a value to the global variable FString and that a fault means the assignment does not always take place."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So four things have to be exercised. Which of those four does your string never touch?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The ends. Mine starts with a letter. And I used no capitals either, so lower case is not really being tested."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. Now rewrite the whole string on one line, using ∇ for every space, so that all four are exercised in a single call."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "∇∇John∇∇∇SMITH∇∇"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Point to the part of that string that does the work for the multiple-space requirement, then point to the part that does the work for lower case."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The ∇∇∇ between John and SMITH is the multiple spaces. And John and SMITH are capitals, so if it runs properly the result is john smith and the capitals have gone."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now back to part (b) and your idea that exposing means fixing. In testing, is your job to repair the code, or to make the bad behaviour show itself?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Make it show itself, I think. Fixing comes after. But we are told to test black box, so I'm not allowed to look inside the code. How am I supposed to find out where it goes wrong?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Black box is about how you choose test data, not a rule that keeps the code hidden from you forever. Suppose you run FormatName() with one of your strings and afterwards FString is still empty. What has that run told you, and what has it left you guessing?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It tells me that input failed. It doesn't tell me which line went wrong. So I'd push in lots of different values and see which ones fail and which ones come out fine?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is one accepted route. Now give me a different one. What could you set so the program pauses partway through and you can watch FString at each stage?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "A breakpoint on the assignment line, then run it and it stops there. Or step through one instruction at a time and watch the variable in a watch window to see if it ever gets set."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You corrected your own test string so it carries a leading space, a trailing space, a run of spaces between words and capitals. You separated testing from fixing, and you produced two different routes for exposing the fault, one by varying the test values and one by pausing the program and watching FString. That sits in 9618 topic 12.3, Program Testing and Maintenance, on ways of exposing faults. Now open the mark scheme and check your own two sentences for part (b) against it, and check whether your string really earns the top band in part (a)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Give one test string for FormatName() that exercises all four formatting requirements, then describe two ways of exposing the fault where FString is not always assigned.",
+  "what_a_good_answer_includes": [
+   "A single test string containing at least one leading space, at least one trailing space, at least one run of multiple spaces between words, and at least one upper case character",
+   "Correct use of the ∇ symbol so the spaces are unambiguous",
+   "Two distinct ways of exposing the fault, for example a hand trace or trace table, added output statements, a breakpoint with single stepping or a watch window, or running different test values to find which ones fail"
+  ],
+  "mark_scheme_link": "Part (a) marks the four elements of the test string with 1, 2 or 3 marks depending on how many are present. Part (b) gives one mark for each valid technique of exposing the fault, maximum 2 marks.",
+  "common_mistakes": [
+   "Writing a test string that only shows one or two of the four requirements, often missing leading or trailing spaces",
+   "Using a letter such as X to stand for a space instead of the ∇ symbol the question specifies",
+   "Confusing exposing a fault with correcting it, and describing a fix rather than a way of making the fault visible",
+   "Thinking black box testing forbids any inspection of the code or use of a debugger afterwards",
+   "Giving two versions of the same technique instead of two genuinely different ones"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s21_in_22.pdf"
+  ],
+  "parent_crop_id": "9618_s21_qp_22_q7",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

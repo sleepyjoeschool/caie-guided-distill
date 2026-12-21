@@ -1,0 +1,353 @@
+{
+ "crop_id": "9618-2022-on-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction and computational thinking skills",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "(a) An algorithm will process data from a test taken by a group of students. The algorithm will prompt and input the name and test mark for each of the 35 students. The algorithm will add the names of all the students with a test mark of less than 20 to an existing text file Support_List.txt, which already contains data from other group tests. (i) Describe the steps that the algorithm should perform. Do not include pseudocode statements in your answer.",
+  "mark_scheme_excerpt": "2(a)(i) One mark per step (or equivalent): 1 Open file in APPEND mode (and subsequent Close) 2 Prompt and Input a student name and mark 3 If mark greater than or equal to 20 jump to step 5 4 Write only the name to the file 5 Repeat from Step 2 for 35 times / the number of students 2(a)(ii) Data in a file is saved after the computer is switched off / stored permanently // no need to re-enter the data when the program is re-run 2(a)(iii)",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one prompt at a time",
+   "rephrase the task in student words",
+   "read the question wording back before answering",
+   "build the step list incrementally",
+   "check each step against the question wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not supply the finished five-step list for 2(a)(i)",
+   "Will not give the completed part (b) table rows",
+   "Will not write pseudocode when the question forbids it",
+   "Redirects off-topic requests back to algorithm design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student builds the ordered step list themselves and tests it against the question wording rather than copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the marked steps and the table rows so submitted work reflects the student own reasoning."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor questions stay inside the 9618 algorithm design outcomes and defer final judgement of quality to the class teacher and mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for checking their written answer against the official mark scheme before submission."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "2a i says describe the steps and no pseudocode. how much detail do they actually want"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before detail, put the job in one sentence. What is this algorithm meant to end up with in that file?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+     "reason": "Need the exact wording of question 2 so I quote the task accurately",
+     "section_hint": "Question 2(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2(a)(i) is worth 5 marks. It asks for the steps the algorithm performs when it inputs name and mark for 35 students and adds names of students with a mark less than 20 to an existing text file Support_List.txt. It states: do not include pseudocode. Part (a)(ii) is worth 1 mark and asks why storing names in a file may be better than an array. Part (a)(iii) is worth 1 mark and asks why WRITE mode cannot be used. Part (b) is worth 4 marks and is a state-transition diagram table."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the file gains names, it does not lose what is already there. First chunk: what two items are entered for each student, and how many times does that happen?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "name and mark, 35 times"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now the file. Support_List.txt already holds data from other group tests. Which mode do you open it in, and why that one?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "WRITE mode because we are writing names into it"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is exactly what part (a)(iii) is testing. If you open an existing file in WRITE mode, what happens to the names already inside it?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "are they replaced? like the file starts empty"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Something like that. So name the mode that keeps the existing data and adds to the end, and make it step one of your list."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "APPEND mode. open Support_List.txt in append mode"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is one step. Next, the decision. What test decides whether a name is written, and what exactly goes into the file for a student who passes the test?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "if mark < 20 write the name. do i also write the mark"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Read the sentence about Support_List.txt again. What does it say is added to the file?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "names. so only the name goes in"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "And a student with a mark of 25? What does the algorithm do with that student?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "skip them, nothing gets written"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Two things are still missing from your steps: the loop back and what happens at the very end. Write your full ordered list and I will check the sequence, not the wording."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "1 open the file in append mode 2 input name and mark 3 if mark >= 20 skip 4 write the name 5 repeat 35 times 6 close the file"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "The order holds together. In your step 5, which step does the repeat send the algorithm back to? Keep that exact."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "back to step 2, the input. for 2a ii i think because file data is saved and an array is lost when the program ends"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "That is the idea behind (a)(ii). Say it once more with the words saved or permanent in it, so it reads like one clear reason."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "data in a file is stored permanently so there is no need to re-enter it when the program runs again"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Fine. Part (b) now. Look at the arrow leaving S2 that carries Input-B. Where does that arrow point, and what appears on it?"
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "goes to S3 and shows Output-W i think"
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out the append mode reasoning, the mark less than 20 test, writing only the name, skipping the rest, the repeat back to input and the close at the end, and you gave the permanence reason for storing names in a file. This sits under topic 9, Algorithm Design and Problem-solving, with 9.1 computational thinking skills and 9.2 algorithms as a sequence of defined steps. Trace the rest of the part (b) table yourself using the diagram, then check your written answers against the mark scheme so you can see which steps scored and which needed tightening."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (a)(i), why does the algorithm open Support_List.txt in append mode and not in write mode?",
+  "what_a_good_answer_includes": [
+   "The file already contains data from other group tests",
+   "Write mode would overwrite or replace that existing data",
+   "Append mode keeps the existing content and adds new records at the end",
+   "The file is closed after the loop finishes"
+  ],
+  "mark_scheme_link": "2(a)(i) step 1 open file in APPEND mode and subsequent close; 2(a)(iii) so that existing file data is not overwritten",
+  "common_mistakes": [
+   "Adding the mark as well as the name to the file",
+   "Writing pseudocode when the question forbids it",
+   "Forgetting the repeat back to the input step for 35 students",
+   "Forgetting to close the file",
+   "Saying file data is faster or safer instead of permanent after the computer is switched off"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+   "Inserts/9618_w22_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

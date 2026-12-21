@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_s21_qp_32_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms and the way a data structure supports an algorithm",
+   "Apply knowledge of expression representation to evaluate a given expression",
+   "Show understanding of how a stack is used when an expression is evaluated"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_32_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/21\n© UCLES 2021\n4\n(a)  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of\nexpressions.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................\n ..................................................................................................................................... [2]\n\n\n(ii) Identify, with reasons, a data structure that could be used to evaluate an expression\nin RPN.",
+  "mark_scheme_excerpt": "4(a)(i) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nReverse Polish Notation provides an unambiguous method of \nrepresenting an expression \n• \n… reading from left to right \n• \n…without the need to use brackets  \n• \n…with no need for rules of precedence / BODMAS  \n© UCLES 2021 \nPage 5 of 10 \n \n===== PAGE 6 =====\n9618/32 \nCambridge International AS & A Level - Mark Scheme \nMay/June 2021",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Ask the student to read the expression one symbol at a time",
+   "Ask how many values each operator needs before it can act",
+   "Ask which values are still unused at the point an operator appears",
+   "Ask the student to write the order of the two divisions with numbers substituted",
+   "Ask the student to state the meaning of a single mark scheme word in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write out the full worked evaluation for part (d)",
+   "Will not give the model answer for parts (b) or (c) in one message",
+   "Will not say how many marks a student would score for their draft",
+   "Will not answer questions outside the 9618 syllabus topic and will redirect to it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student diagnoses their own faulty part (d) working instead of being handed the correct evaluation, and tests the left to right chaining idea against the operator rule."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the final answer and sends the student back to compare their wording with the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme split of one mark for structure and one for substitution, and stay inside topic 19 of the 9618 syllabus."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The wrap-up leaves the judgement of correctness with the student and the class teacher, not with the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (d) and got 0.0347. My working: 17 + 3 = 20, then 20 / 48, then / 12. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I look at the number, sort out the operators. In a b + c d / /, which operator runs first and which values does it need?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+     "reason": "Check the exact wording and given values for part 4(d) before discussing the student's working",
+     "section_hint": "Question 4(d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 4(d) reads: Evaluate the RPN expression a b + c d / / where a = 17, b = 3, c = 48 and d = 12. Show your working. Two marks. No insert and no diagram for this part."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper confirms a = 17, b = 3, c = 48 and d = 12. You used 20 and 48 at the first divide. In RPN an operator takes the two most recent values that are still unused. After a b + is done, which values are still sitting there untouched?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "c and d then. So 48 and 12, not 20 and 48."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s21_qp_32_q4",
+     "part": "4(d)"
+    }
+   }
+  },
+  {
+   "turn": 8,
+   "role": "tool",
+   "text": "4(d) carries 2 marks. One mark is for a correct structure, meaning the operations applied to the right operands in the right order, and one mark is for correct substitution of 17, 3, 48 and 12. The mark scheme shows the structure first and the substituted version second."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So the structure mark is about the order the divisions happen. Write both divisions out in that order with the numbers in place, and tell me the final value."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "48 / 12 = 4, then 20 / 4 = 5. So the answer is 5, not 0.0347."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That holds together. Now to part (a)(i), which asks why RPN is used. The mark scheme uses the word unambiguous. What does unambiguous mean when it is applied to an expression?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Not really sure. Maybe it means there is only one way to work it out?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Partly. Think of a normal infix expression such as a + b * c. Name the two things a reader needs before they can be sure which answer is meant."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Brackets, and which sign you do first."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You checked your own part (d) working and found the flaw. You had chained the divisions left to right, when each operator should take the two most recent unused values, so the divisions became 48 / 12 and then 20 / 4. You also started on why RPN is unambiguous by naming brackets and order of operations. This sits in topic 19, computational thinking and problem-solving, where a data structure such as a stack supports the algorithm. Now compare what you wrote against the mark scheme for 4(a)(i) and 4(d) and see which of your points match the wording there."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Evaluate a b + c d / / where a = 17, b = 3, c = 48 and d = 12, showing the structure and the substitution, and explain why RPN removes the need for brackets.",
+  "what_a_good_answer_includes": [
+   "The structure (a + b) / (c / d) stated as the order in which the operations are applied",
+   "The substitution (17 + 3) / (48 / 12) shown before any arithmetic",
+   "The final value 5 reached by doing 48 / 12 = 4 and then 20 / 4",
+   "For 4(a)(i): RPN is unambiguous, is read left to right, needs no brackets and needs no rules of precedence or BODMAS"
+  ],
+  "mark_scheme_link": "4(d) awards one mark for correct structure and one mark for correct substitution; 4(a)(i) awards two marks from the marking points about unambiguous representation, left to right reading, no brackets and no precedence rules.",
+  "common_mistakes": [
+   "Chaining divisions left to right and dividing 20 by 48 then by 12",
+   "Treating RPN as if it were an infix expression and applying BODMAS",
+   "Applying an operator to operands in the wrong order, for example d / c instead of c / d",
+   "Writing only the final number for 4(d) and losing the structure or the substitution mark"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_32_q4",
+  "variant": 2
+ }
+}

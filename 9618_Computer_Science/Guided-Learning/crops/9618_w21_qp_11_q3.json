@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2021-on-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Read and complete logic circuits built from those gate symbols"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_11_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/21\n© UCLES 2021\n3\nA logic circuit is shown:\nA\nB\nC\nX\n\n(a) Write the logic expression for the logic circuit.\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) Complete the truth table for the given logic circuit.\nA\nB\nC\nWorking space\nX\n",
+  "mark_scheme_excerpt": "3(a) \n1 mark per bullet point \n \n• \nA AND B … \n• \n… XOR C … \n• \n… OR NOT B \n \n((A AND B) XOR C) OR NOT B \n© UCLES 2021 \nPage 4 of 9",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the circuit from output X backwards towards the inputs",
+   "name each gate from its shape before writing any expression",
+   "treat each gate output as a chunk and bracket it",
+   "use one truth table row at a time and write the intermediate values in the working space",
+   "reuse the six gate symbols list from section 3.2 for part (c)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full logic expression for part (a) on the student's behalf",
+   "will not fill in the eight truth table rows for part (b)",
+   "will not state which gate the student must choose in part (c)",
+   "declines non-syllabus requests and redirects to section 3.2 logic gates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads the gate shapes and tests each chunk against the circuit rather than copying an expression from the tutor."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished expression, truth table or gate symbol, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 3(a) to 3(c) mark structure and leaves the judgement of the final answer to the teacher and the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to compare their own written expression, rows and symbol against the mark scheme before accepting any result."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 3 has a circuit with A, B and C going into X. The diagram is really small in my paper. What do the three parts actually want?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+     "reason": "Need the full wording of question 3 and the gate layout before guiding the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3 (9618/11/O/N/21): part (a) asks for the logic expression for the circuit with inputs A, B, C and output X, worth 3 marks. Part (b) is an eight row truth table with a working space column, worth 2 marks. Part (c) asks for one logic gate not used in the circuit, its symbol and a two input truth table, worth 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Three parts, and part (a) is the one the rest hangs on. Work backwards from X. How many gates does the signal pass through before it reaches X, and which one touches X directly?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Looks like three gates. The one on the right touches X."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That last gate has two inputs. Say which input has the small circle on it, and tell me what you think a circle on an input does to that input."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The circle is on B. Is it inverting just B? I always mix that up with inverting the whole gate."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "A circle sitting on one input line inverts only that input, so keep it as NOT B for now. Go to the left end instead. Which two inputs feed the first gate, and what shape is that gate?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "A and B go in. I think it's OR."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Test that before you commit. If it were OR and A = 0, B = 0, a 1 would pass forward. Look at the drawing: does the first gate have the curved input side of OR or the flat back of AND?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Flat back, so AND. Then that output goes into a gate with C, and that one has the extra curved line so it's XOR. I've got (A AND B) XOR C and then OR NOT B, but I'm not sure about the brackets."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Brackets should follow the order the signal travels. Which operation happens first, which happens last, and does NOT apply to B alone or to everything on that branch?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "NOT is only on B, there's nothing after the circle. So the AND goes first, then the XOR, then the OR at the end. I'll write it as ((A AND B) XOR C) OR NOT B."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You check that against the circuit, not me. For part (b), take the row A = 1, B = 1, C = 1 and run each stage in order. What does the NOT B branch give you, and what does X end up as?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "NOT B = 0. A AND B = 1, then 1 XOR 1 = 0, then 0 OR 0 = 0. So X = 0 for that row. Do I really need all eight rows?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Yes, and part (b) only scores when every row in a set of four is right, so the working space column is there for exactly those steps. Last part now: which of the six gates does not appear anywhere in this circuit, and what would its two input truth table look like?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "NAND and NOR aren't in the circuit I think. I'll pick NOR. It's OR and then NOT, so the output is 1 only when both inputs are 0."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that the circuit should be read from X backwards, gate by gate, and that the circle applies to B alone. You decided the bracket order should follow the path the signal takes, and you tested one truth table row stage by stage in the working space. You also chose a gate the circuit does not use and described its truth table. This is syllabus 3.2 Logic Gates and Logic Circuits, AO2 applying knowledge to read and complete a circuit. Now put your written expression, your eight rows and your gate symbol next to the mark scheme and check them line by line yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the logic expression for the circuit in 3(a) and explain why your brackets are ordered the way they are. Then give the X value for the row A = 0, B = 1, C = 1.",
+  "what_a_good_answer_includes": [
+   "the expression is built in three chunks, one per mark: A AND B, then XOR C, then OR NOT B",
+   "brackets follow the order the signal passes through the gates, with the AND evaluated first",
+   "the NOT is applied to B only, not to the whole expression",
+   "for A = 0, B = 1, C = 1 the answer X = 1, reached through the intermediate values written in the working space"
+  ],
+  "mark_scheme_link": "9618/11/O/N/21 mark scheme 3(a) awards 1 mark per bullet, final form ((A AND B) XOR C) OR NOT B; 3(b) awards 1 mark for each set of four rows; 3(c) awards 1 mark for the gate, 1 for the matching symbol and 1 for the matching truth table",
+  "common_mistakes": [
+   "writing the expression without brackets and losing the order of operations",
+   "applying NOT to both A and B instead of to B alone",
+   "confusing the AND and OR gate shapes when reading the drawing",
+   "filling the truth table rows without working out the intermediate gate outputs",
+   "naming NAND or NOR in part (c) but drawing the wrong symbol or giving a truth table that does not match the named gate"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

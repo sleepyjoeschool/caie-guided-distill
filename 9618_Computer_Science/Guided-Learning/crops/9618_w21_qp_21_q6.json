@@ -1,0 +1,328 @@
+{
+ "crop_id": "9618-2021-w21-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as structured English",
+   "11.2 Use pseudocode to write a count-controlled loop and a conditional loop",
+   "11.3 Define and use a procedure and a function, including parameters and return values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21\n© UCLES 2021\n6\nA mobile phone has a touchscreen. The screen is represented by a grid, divided into 800 rows\nand 1280 columns.\n\nThe grid is represented by a 2D array Screen of type INTEGER. An array element will be set to 0\nunless the user touches that part of the screen.\n\nMany array elements are set to 1 by a single touch of a finger or a stylus.\n\nThe following diagram shows a simplified touchscreen.",
+  "mark_scheme_excerpt": "6(a) \nPROCEDURE SetRow(Row, SkipNum, SetNum : INTEGER) \n  DECLARE Col : INTEGER \n    \n  // array is 1280 x 800 \n   \n  FOR Col <- SkipNum + 1 TO SkipNum + SetNum \n     Screen[Row, Col] <- 1 \n  NEXT Index \n \nENDPROCEDURE \n \nALTERNATIVE 1: \n \n  FOR Col <- 1 TO SetNum \n     Screen[Row, SkipNum + Col] <- 1 \n  NEXT Col",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the module description in the student's own words",
+   "Trace SetRow(3, 8, 5) by hand against the diagram before writing code",
+   "Split part (a) into heading, declaration, loop bounds, loop body",
+   "Split part (b) into direction, step, loop condition, return value"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to hand over a full written pseudocode solution to part (a) or part (b)",
+   "Redirects off-topic requests back to the touchscreen 2D array task",
+   "Refuses to guess mark allocations beyond what the student has already worked out"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student trace SetRow(3, 8, 5) and count skipped pixels rather than copy loop bounds."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished pseudocode, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme structure for parameters, declarations, loop bounds and return values."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the final wording and checks it against the published mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 6 part a, the SetRow one. The three parameters make no sense to me and I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before any code, let's pin down those parameters. The module table says SetRow is called with a row number, the number of pixels skipped starting from column 1, and the number of pixels to set to 1. In SetRow(3, 8, 5), which parameter tells you where the 1s begin in that row?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "Need the exact module descriptions and the SetRow(3, 8, 5) example wording for question 6",
+     "section_hint": "Question 6 module table and part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Loaded question 6. The screen is a grid of 800 rows and 1280 columns held in a 2D array Screen of type INTEGER, elements are 0 unless touched and 1 when touched. SetRow takes a row number, pixels skipped from column 1, and the number of pixels set to 1. SetRow(3, 8, 5) produces row 3 as drawn in the diagram. Part (a) is worth 5 marks and asks for pseudocode for SetRow."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the row is 3, 8 pixels are skipped counting from column 1, then 5 pixels become 1. Using that, which column numbers in row 3 end up set to 1?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Columns 8 to 12 I think, because 8 are skipped and then 5 are set."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test that against the counting. If you skip 8 pixels starting at column 1, which columns have you already passed before you set the first 1? Count them on your fingers and tell me the first column that gets set to 1."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Oh, columns 1 to 8 are skipped, so the first set is 9. Then 9, 10, 11, 12, 13. So 9 to 13."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That matches the diagram. Now turn it into a loop. Using the parameter names SkipNum and SetNum, what is the start value of the loop counter and what is the stop value?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Start is SkipNum + 1 and stop is SkipNum + SetNum. Then inside the loop it's Screen[Row, Col] <- 1."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "The loop body is there. The marks are not only for the loop though. Write your procedure heading with the parameter names and types, then say which variable inside needs declaring and where the declaration goes."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "PROCEDURE SetRow(Row, SkipNum, SetNum : INTEGER) then DECLARE Col : INTEGER before the FOR, then FOR Col <- SkipNum + 1 TO SkipNum + SetNum, Screen[Row, Col] <- 1, NEXT Col, ENDPROCEDURE. Is that enough?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check two things yourself: the counter name after NEXT matches the one in your FOR, and every variable you use has a declared type. Both are there. Now part b. SearchInRow is given a start column of either 1 or 1280. What does that argument tell the function about which way to move along the row?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It gives the starting point, but I don't see how the same code can search left to right and right to left."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w21_qp_21_q6",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 16,
+   "role": "tool",
+   "text": "Part (b) is worth 8 marks. Marking points cover a function heading with a return type and matching ending, deciding direction from StartCol, a step value of 1 or -1, correct end values for the loop, a loop that reads a Screen element and compares it with 1, saving or returning the column when a 1 is found, and returning the column or -1. Loops must stop once an element equal to 1 is found. A maximum of 7 marks applies if the function heading or ending is wrong or incomplete."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Take the idea of moving by a fixed amount each time. If you add the same step value to your column index on every pass, the loop can walk right or walk left. What value would that step need when the start column is 1, and what value when it is 1280?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Step is 1 when it starts at 1, and -1 when it starts at 1280. So if StartCol = 1 then Step <- 1 else Step <- -1. And the loop must stop when ThisCol goes past the end, or when it finds a 1."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Good. Two loose ends. What is the end value of the column index for each direction, so the loop stops instead of running off the grid? And what does the function return if the whole row has no element set to 1?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Going right it should stop at 1281, going left at 0. And if nothing is found it returns -1, so I need a Found flag to remember whether anything was found before I decide."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out the meaning of the three SetRow parameters, corrected your off-by-one so the loop runs from SkipNum + 1 to SkipNum + SetNum, and wrote a procedure with a typed heading, a declared local counter and a matching ending. For SearchInRow you worked out that StartCol sets the direction, that a step of 1 or -1 lets one loop move both ways, that the walk stops at 1281 or 0, and that -1 is returned when nothing is found. This sits in 9618 topic 11 Programming, mainly 11.2 constructs and 11.3 structured programming, using a 2D array and subprograms. Now compare your own written pseudocode for 6(a) and 6(b) against the mark scheme and see which marking points your wording already covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In SetRow(Row, SkipNum, SetNum : INTEGER), explain what SkipNum and SetNum mean, and state the start and stop values of the loop counter that sets the required elements of Screen to 1.",
+  "what_a_good_answer_includes": [
+   "A procedure heading with the three parameters typed as INTEGER and a matching ENDPROCEDURE",
+   "A local declaration of an INTEGER variable for the column counter",
+   "SkipNum means pixels skipped counting from column 1, so the first set column is SkipNum + 1",
+   "A count-controlled loop running from SkipNum + 1 to SkipNum + SetNum",
+   "Assigning 1 to Screen[Row, Col] inside the loop"
+  ],
+  "mark_scheme_link": "6(a) marking points 1 to 5: heading and ending with parameters, local INTEGER declaration, count-controlled loop with meaningful start, correct stop number, Screen element set to 1 inside the loop.",
+  "common_mistakes": [
+   "Looping from SkipNum to SkipNum + SetNum, which sets one column too few at the correct place",
+   "Looping from 1 to SetNum and forgetting to add SkipNum to the column index",
+   "Missing the local declaration or giving the counter no type",
+   "Mismatched counter names between FOR and NEXT",
+   "Treating SetRow as a function with a return value when it is a procedure"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

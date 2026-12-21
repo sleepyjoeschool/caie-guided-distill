@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618_s22_qp_33_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching",
+   "methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_33_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/22\n© UCLES 2022\n5\nPart of a program’s calculations uses the integer variables j, k, m, n and p.\n\n\nj = 3\n\n\nk = 2\n\n\nm = 10\n\n\nn = (j + k)/(j - k)\n\n\np = m * (m - j * k)\n\n(a) Write the Reverse Polish Notation (RPN) for the expression:\n\n\n(j + k)/(j - k)",
+  "mark_scheme_excerpt": "5(b)(ii) \n5(b)(i) \n9618/33 \n5(a) \n5(c)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question wording before judging a draft",
+   "test an RPN draft by counting waiting values",
+   "build the stack table one token at a time",
+   "say the push and pop rule in own words",
+   "link part (c) to a familiar non-arithmetic example"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the complete RPN expression or the full completed stack table for you.",
+   "Give me the next token or the next small step and we can test it together.",
+   "If you ask for all parts at once, I will ask you to pick one part first."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test a pasted RPN draft and justify operator placement instead of confirming it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student keeps ownership of the written answer and is told to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays within 9618 question 5 and can hand over to teacher direct mode when needed."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stops before a full worked answer so the student remains responsible for the final response."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "Non-educational queries and requests for the full answer are declined and redirected to the next step in question 5."
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my answer for 5(a): j k + / j k -. Can you check it? I don't want to start the stack bit until I know if that part is right."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I react to the draft, remind me what an operator does in RPN compared with normal infix. Where does it sit relative to the values it uses?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+     "reason": "Need the exact wording and parts for question 5 before giving feedback on the student's RPN draft.",
+     "section_hint": "Question 5, parts (a), (b)(i), (b)(ii) and (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 uses integer variables j, k, m, n and p. Part (a) asks for the RPN of (j + k)/(j - k). Part (b)(i) gives the RPN m m j k * - * and asks for the changing stack contents. Part (b)(ii) asks for the main steps in evaluating the RPN expression using a stack. Part (c) asks for two other uses of a stack. The mark scheme groups answers by 5(a), 5(b)(i), 5(b)(ii) and 5(c)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your draft has the division too early. Test it by counting values: after j k +, how many results are waiting for the slash?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Only one, so the slash has nothing to divide by yet. It needs both bracket groups finished first."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the check I wanted. Build the first bracket group in your head, then the second, then place the operator so it uses both results. Tell me where the division belongs, without writing the whole expression yet."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "At the end, after both j k groups. I nearly put it in the middle again though."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now say why that placement works when the stack evaluator reaches the slash. How many values should it pop?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Two. It pops the two results and pushes the answer. But now I'm stuck on 5(b)(i), the table with m m j k * - *."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "We will build that table one token at a time. Ignore the whole string for now. What is in the stack after you push the first m?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Just m. After the second m it is m, m."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Next is j, then k. Push j and k, then the multiplication operator arrives. Which two items does it use, and what goes back on the stack?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It uses k and j, so j*k, and that result is pushed. The stack then has m, m, j*k."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Pause there. For 5(b)(ii), what are the two stack actions you would describe in words, using push and pop?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Push each number as it comes. When an operator comes, pop the top two, apply it, then push the result."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now part (c). Give me one real use of a stack outside this arithmetic, and one sentence why it fits last in, first out."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Undo in a text editor? The last change is the first one undone."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You checked your own draft and spotted that the division could not run until both bracket results were on the stack. You then started the stack table for m m j k * - * and put the push and pop rule into your own words. That is topic 19.1, algorithms, with RPN and stack evaluation. Now compare your written steps with the mark scheme for question 5 and check each part against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "When an operator is read during RPN evaluation with a stack, what should happen before the result is stored again?",
+  "what_a_good_answer_includes": [
+   "for part (a), operators are placed after the operands they need and the division uses both bracket results",
+   "for part (b)(i), the stack contents are shown changing one token at a time",
+   "for part (b)(ii), operands are pushed, an operator pops the top two values, and the result is pushed back",
+   "for part (c), two valid last in, first out uses such as undo, recursion, nested brackets or interrupt handling"
+  ],
+  "mark_scheme_link": "9618/33 May/June 2022 question 5, mark scheme groups 5(a), 5(b)(i), 5(b)(ii) and 5(c)",
+  "common_mistakes": [
+   "placing division before the second bracket group has produced a value",
+   "leaving infix brackets in the RPN answer",
+   "popping only one value for an operator",
+   "forgetting that the result must be pushed back onto the stack"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_33.txt"
+  ],
+  "validation_flags": [
+   "variant_2",
+   "contains_tool_call",
+   "no_full_answer_written_by_tutor"
+  ],
+  "parent_crop_id": "9618_s22_qp_33_q5",
+  "variant": 2
+ }
+}

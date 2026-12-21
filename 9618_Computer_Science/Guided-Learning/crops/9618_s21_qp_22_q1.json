@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2021-mj-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/21\n© UCLES 2021\n1\n(a) (i) Complete the following table by giving the appropriate data type in each case.\nVariable\nExample data value\nData type\nName\n\"Catherine\"\nIndex\n100\nModified\nFALSE\nHoliday\n25/12/2020\n\n[4]",
+  "mark_scheme_excerpt": "1(a)(i) \n4 \nVariable \nExample data value \nData type \nSTRING \nName \n\"Catherine\" \nINTEGER \nIndex \n100 \nBOOLEAN \nModified \nFALSE \nDATE \nHoliday \n25/12/2020 \n \nOne mark per data type \n \n1(a)(ii) \n4 \nExpression \nEvaluates to \nFALSE \nModified OR Index > 100 \n18 \nLENGTH(\"Student: \" & Name) \n102 \nINT(Index + 2.9) \n\"Cat\" \nMID(Name, 1, 3) \n \nOne mark per value",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Recall primitive data type names before choosing one",
+   "Evaluate each expression one step at a time",
+   "Check comparison operators and strict inequality",
+   "Separate selection, assignment and iteration by purpose"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not give the completed data type table",
+   "Will not write the full evaluated expression table",
+   "Will not solve the part (b) ticks for the student"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each data type and test each expression step by step instead of accepting a copied table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed answers and asks the student to compare their own working with the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor prompts on syllabus terms such as primitive data types and STRING functions, leaving judgement to the teacher and student."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking the final table and ticking part (b) against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 1 of 9618/22/M/J/21. For part (a)(i), I don't know whether to write the example value or the data type in the third column."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "You are filling the data type column. Before I point you anywhere, what type would you use for a person's name and for a whole number?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+     "reason": "Need the exact table rows and insert notes on data types before guiding.",
+     "section_hint": "Question 1(a)(i) data type table; insert STRING function notes"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(a)(i) has four rows: Name with \"Catherine\", Index with 100, Modified with FALSE, Holiday with 25/12/2020. It asks for the appropriate data type in each case. The insert also shows data types such as STRING, INTEGER, BOOLEAN, REAL and CHAR in its function descriptions."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So look at row one. \"Catherine\" is text. Which type name does the syllabus use for text? And for 100, is it a whole number or a decimal?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "String for Catherine. Integer for 100. For FALSE I think Boolean. But Holiday is 25/12/2020, I wrote string because it has slashes."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That slash is part of a date format, not a string operation. What type would a variable hold if it stores a calendar date? Keep it to one word."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Date? Then part (a)(ii) first expression is Modified OR Index > 100. I think it's TRUE because 100 is not greater than 100 but OR makes it true? Actually Modified is FALSE, so maybe false?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Check both sides separately. What is Modified? What does Index > 100 give when Index is exactly 100? Then apply OR."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Modified is FALSE. Index > 100 is false because 100 > 100 is false. So FALSE OR FALSE is FALSE."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Next, LENGTH(\"Student: \" & Name). First, what does the & do, and what is the full string after it runs?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It joins \"Student: \" and \"Catherine\" to make \"Student: Catherine\". LENGTH should count characters. I get 18? Wait, does the colon and space count?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes, every character counts, including the colon and the space. Now try INT(Index + 2.9). Does INT round or cut off the decimal part?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "INT cuts off, I think. Index is 100, plus 2.9 is 102.9, so INT gives 102. For MID(Name, 1, 3), is it \"Cat\" or \"Catherine\"? I think \"Cat\" but do I need quotes?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You are checking the right detail. What does the mark scheme require for string results in this table? Look at the wording in your answer and decide if quotes and capital C matter."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It says quotation marks must be present and capital C, so \"Cat\". Then part (b): I always mix up selection and iteration. IF Modified = TRUE THEN is selection, right? But ENDWHILE is iteration? And Index ← Index + 1 is assignment?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You are close. Explain back why IF is selection and ENDWHILE is iteration in one sentence each. Do not tick the table yet."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "IF chooses whether to run a block, so selection. ENDWHILE marks the end of a loop, so iteration. Index ← Index + 1 stores a new value, so assignment."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked through the four data types, evaluated each expression step by step, and sorted the three pseudocode statements into selection, assignment and iteration. This is topic 10.1, Data Types and Records, under Data Types and Structures. Now check your own table against the mark scheme, especially the row with the calendar date and the exact format of the MID result."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Which data type would you choose for a calendar date, and why are quotation marks needed around the MID result?",
+  "what_a_good_answer_includes": [
+   "Names a primitive data type for each of the four values, including DATE for Holiday",
+   "Evaluates each expression with correct precedence and STRING functions",
+   "Sorts the three statements by purpose: assignment, selection and iteration"
+  ],
+  "mark_scheme_link": "1(a)(i), 1(a)(ii), 1(b)",
+  "common_mistakes": [
+   "Writing STRING for the date value because it contains slashes",
+   "Treating 100 > 100 as true",
+   "Rounding 102.9 to 103 instead of truncating",
+   "Omitting quotation marks or using lowercase c for the MID result",
+   "Calling IF selection but ENDWHILE iteration without being able to explain why"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "Inserts/9618_s21_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

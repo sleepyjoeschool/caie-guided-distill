@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618_s21_qp_23_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including an ELSE clause",
+   "Use pseudocode to write a pre-condition loop (WHILE) and a count-controlled loop",
+   "Read and amend given pseudocode by changing a single line or relocating a line"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n4\nStudy the following pseudocode. Line numbers are for reference only.\n\n10 FUNCTION Convert(Name : STRING) RETURNS STRING\n\n12   DECLARE Flag: BOOLEAN\n\n13   DECLARE Index : INTEGER\n\n14   DECLARE ThisChar : CHAR\n\n15   DECLARE NewName : STRING\n\n17   CONSTANT SPACECHAR = ' '\n\n23   WHILE Index <= LENGTH(Name)\n\n24      ThisChar",
+  "mark_scheme_excerpt": "4(a)\n5\nName Flag Index NewName ThisChar\n\"∇in∇a∇∇Cup\"\nTRUE 1 \"\"\n'∇'\n\"∇\"\n2 'i'\nFALSE \"∇I\"\n3 'n'\n\"∇In\"\n4 '∇'\nTRUE \"∇In∇\"\nMark as follows: One mark for each of columns 2 to 5 (condone missing final 11); one mark for final row all correct",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read one line at a time and say what it changes",
+   "trace two consecutive spaces through lines 33 and 34 before judging any fix",
+   "ask which line writes to NewName before asking where it should sit",
+   "turn the move into a line number plus a new position before the student writes"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the complete changed pseudocode or the final line number and position for the student",
+   "will not fill in a trace table row for the student",
+   "will not give a mark total or say how many marks a draft would earn",
+   "will not answer off-syllabus requests and redirects to topic 11 pseudocode work"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own proposed move by tracing two spaces through the existing loop instead of being handed the correct line."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the answer line, so the working the student submits is their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme order for parts (a), (b) and (c), so the teacher can see the student's reasoning rather than a copied outcome."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the line number and new position and checks it against the published mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I got through the trace table in (a) and I think I got (b) and (c)(i). I am stuck on (c)(ii). My attempt was move line 33 to just after line 26. Can you look at that before I write it in?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "Need the exact pseudocode lines for Convert so the student can point at real line numbers rather than guessing.",
+     "section_hint": "question 4, lines 23 to 37, and parts (c)(i) and (c)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4, Paper 2 variant 3, May/June 2021. Convert takes a STRING called Name and returns a STRING. Lines 23 to 37 are a WHILE loop controlled by Index <= LENGTH(Name). Line 24 sets ThisChar with MID(Name, Index, 1). Lines 25 to 32 are an IF with an ELSE: the IF branch appends UCASE(ThisChar) at line 26 and sets Flag to FALSE at line 28 when ThisChar is not a space; the ELSE at line 31 appends ThisChar unchanged. Lines 33 to 35 set Flag to TRUE when ThisChar is a space. Line 36 increments Index. Part (a) asks for a trace table for Convert(\"∇in∇a∇∇Cup\"). Part (b) asks for a more appropriate loop structure and a justification. Part (c)(i) asks for one modified line. Part (c)(ii) asks for one line number and its new position."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Right, we stay on (c)(ii) and we test your draft rather than swap it. Read lines 33 and 34 and tell me what Flag holds after the first of two spaces that sit next to each other."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Line 33 checks if it is a space and 34 sets Flag TRUE. So after the first space it is TRUE, and after the second space it is still TRUE."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So nothing changes between those two spaces. Now find the line that actually adds something onto NewName while Flag is TRUE, and tell me which characters it runs for at the moment."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "That is line 26, the UCASE one. It is before the IF at line 27 so it runs for every character, even spaces."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. If line 26 only ran for a character that is not a space, what would stop the second space being added? Name the line it would need to sit after."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It would have to go inside the IF on line 27, so after line 27 or after line 28. Then a space never reaches it."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now back to your draft. You moved line 33 up instead. Trace the second space with 33 sitting after line 26: which line still appends it, and what has your move actually changed?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Line 26 still appends it. Moving 33 just sets Flag earlier, it does not change what gets added to NewName at all."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So the move has to involve an appending line, not the flag line. Give me the line number and the new position in your own words, then say what happens to the single space at the start of the name once that line has moved."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Line 26, moved to after line 27, inside the IF. With that move the first space is never appended by line 26, and the ELSE branch only runs when Flag is FALSE, so the spaces after the first character come through one at a time."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked that out yourself. You found that line 26 is the only line writing to NewName, that moving the flag line 33 changes nothing about what is appended, and that line 26 belongs inside the IF at line 27 so spaces are skipped there and handled by the ELSE at line 31. That is the 9618 topic 11 Programming work on constructs and editing given pseudocode, with the pre-condition loop from part (b) sitting next to it. Write your line number and new position into your answer book, then check them against the mark scheme for 4(c)(ii) and see whether your wording matches theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (c)(ii), which single line of Convert needs to move, where does it move to, and why does moving it replace multiple spaces with a single space?",
+  "what_a_good_answer_includes": [
+   "names line 26 as the line that appends UCASE(ThisChar) to NewName",
+   "states that it moves to after line 27 or after line 28, so it sits inside the IF that tests ThisChar <> SPACECHAR",
+   "explains that this line then never runs for a space, so a second space is not appended",
+   "explains that the ELSE at line 31 appends the character unchanged only when Flag is FALSE, which keeps a single space after the first character",
+   "gives the line number and the new position as two separate pieces of information"
+  ],
+  "mark_scheme_link": "4(c)(ii): one mark for line number 26, one mark for the new position after line 27 or line 28",
+  "common_mistakes": [
+   "moving line 33 or line 34, which only sets Flag and never changes NewName",
+   "placing line 26 after line 31 or outside the IF, so it still runs for spaces",
+   "changing several lines when the question asks for one line to move",
+   "giving only the new position without the original line number",
+   "confusing this change with the lower case change in (c)(i), which is done by editing line 24 or line 31"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_23.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_23_q4",
+  "variant": 2
+ }
+}

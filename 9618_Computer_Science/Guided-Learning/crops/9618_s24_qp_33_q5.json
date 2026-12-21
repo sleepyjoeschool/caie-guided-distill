@@ -1,0 +1,327 @@
+{
+ "crop_id": "9618-2024-mj-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms and their representation",
+   "Show understanding of linear and binary searching methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_33_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "5\n9618/33/M/J/24\n© UCLES 2024\n[Turn over\n5\n(a) Write this Reverse Polish Notation (RPN) in infix form:\n\n\n5 2 + 9 3 - / 3 *\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) Write this infix expression in RPN:\n\n\n((7 + 3) - (2 * 8)) / 6",
+  "mark_scheme_excerpt": "5(a) \n5(b) \n9618/33 \n \n \n===== PAGE 8 =====\nMay/June 2024 \n4 \nMarks \nwww.dynamicpapers.com\n12 \n \n \n \n \n \n \n \n \n \n120 \n10 \n \n \n \n \n \n \n \n \nCambridge International AS & A Level",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall what infix and postfix mean",
+   "model the stack one token at a time",
+   "ask for a partial draft before feedback",
+   "use part (c) rows as a check",
+   "keep operator order explicit for subtraction and division"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the full answer immediately are redirected to a smaller prompt.",
+   "Off-topic requests are declined and returned to 19.1 algorithms."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must test each stack step and operator order rather than accept a finished expression."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final answer out of the dialogue and sends the student to the mark scheme to check their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme structure for parts (a), (b) and (c) to choose prompts and check misconceptions."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the stack table and the final expressions; the tutor only prompts the next check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "What do infix and postfix even mean? I am stuck on Q5."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what you already know. In normal maths, where does the operator sit compared with the two values?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+     "reason": "Need the exact wording and parts for Q5 before guiding the student",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source check: Q5 has three parts. Part (a) asks for RPN 5 2 + 9 3 - / 3 * in infix form, 3 marks. Part (b) asks for infix ((7 + 3) - (2 * 8)) / 6 in RPN, 2 marks. Part (c) asks for stack contents while evaluating a b - c d + * e / with a=17, b=5, c=7, d=3, e=10, 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "For part (a), first token is 5, then 2, then +. When + arrives, which two values does it combine, and what goes back on the stack?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "5 and 2, so 7 goes on the stack. Then 9 and 3 go on, and - gives 6."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Keep the stack picture. After 5 2 + 9 3 - you have two values on the stack. What are they, and in what order?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "7 and 6? I think 7 is lower."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. Now the next token is /. Which two values does / use, and which one is the numerator? Say what you thought first, then correct it."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I thought 7 divided by 3, but 3 is gone. So 7 divided by 6? That does not look like the first line."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Use the stack order: the top item is the right operand. Write the infix for the / step only. What does it look like?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "7 / 6? Then * 3 gives (7/6)*3? Is that the answer for (a)?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is your draft for part (a). Keep it and check the bracket order later. Now part (b): in ((7 + 3) - (2 * 8)) / 6, what is the first small expression to convert, and why?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "7 + 3 becomes 7 3 +. Then 2 * 8 becomes 2 8 *. Then subtract and divide."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now put those pieces together in RPN order. What happens to the brackets in RPN?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "So 7 3 + 2 8 * - 6 /? That feels too short."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Test it with the stack. For part (c), show the first row only: a b - with a=17 and b=5. What is on the stack after those three tokens?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "17 5 - gives 12. Stack is 12."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now continue one operator at a time. What does c d + do to the stack, and what is the stack after it?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "c d + is 7 3 + = 10. So stack 12 and 10."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Then * uses those two. What is the stack after *? Keep the row by row table."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "12 * 10 = 120. Stack 120. Then e / means 120 / 10 = 12. Final stack 12."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out how stack order gives the infix form, how to convert bracketed infix into RPN, and how to track stack rows for evaluation. This is 19.1 Algorithms in Computational thinking and Problem-solving. Check your own working against the mark scheme, especially operand order and the stack rows."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Q5, explain how a stack is used to convert between RPN and infix and to evaluate an RPN expression.",
+  "what_a_good_answer_includes": [
+   "Part (a): an infix expression with subtraction and division operands in the correct stack order",
+   "Part (b): an RPN sequence with 7 3 + and 2 8 * before the minus and division operators",
+   "Part (c): a stack table with a row for each stage, showing the stored values and the final value after e /",
+   "Clear use of terms infix and postfix and correct operator precedence"
+  ],
+  "mark_scheme_link": "Mark scheme Q5 parts (a), (b), (c): 3, 2 and 4 marks; part (c) awards marks for the changing stack contents.",
+  "common_mistakes": [
+   "Reading RPN from right to left instead of using stack order",
+   "Reversing the operands for subtraction and division",
+   "Leaving brackets in the RPN answer",
+   "Not showing all stack rows in part (c)",
+   "Adding extra operators or terms to the RPN expression"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2023-on-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a CASE structure",
+   "Use pseudocode to write count-controlled, post-condition and pre-condition loops"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/23\n© UCLES 2023\n1\nThe following pseudocode represents part of the algorithm for a program:\n\n\nCASE OF ThisValue\n\n\n   < 30      : Level ← \"Low\"           // less than 30\n\n\n               Check ← 1\n\n\n   < 20      : Level ← \"Very Low\"      // less than 20\n\n\n               Check ← ThisValue / 2\n",
+  "mark_scheme_excerpt": "1(a) \nOne mark per row: \n4 \n \n \nAnswer \nThe value assigned to Level when ThisValue is 40 \n\"Medium\" \nThe value assigned to Check when ThisValue is 36 \n12 \nThe value assigned to Level when ThisValue is 18 \n\"Low\" \nThe number of elements in array Data that may be \n11 \nincremented \n",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the clauses in the order they are written",
+   "match a value to a single clause before calculating anything",
+   "separate the Level assignment from the Check calculation",
+   "use the division result to reason about data types"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full set of table answers for part (a)",
+   "will not state the unreachable assignment and its reason in one go",
+   "will not give final data type answers outright",
+   "declines non-syllabus requests and redirects to CASE constructs"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test clause order themselves instead of reading out the table answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the completed table or part (b) explanation, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions stay inside 9618 11.2 CASE constructs and the paper 2 mark scheme wording."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps the judgement call on each row, and the tutor points them to the mark scheme to verify."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on part (a). Four rows and I can't tell which CASE line it uses for each value."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+     "reason": "Need the exact CASE clauses, their written order and the four part (a) rows before prompting the student",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "9618/21 October/November 2023 Question 1. Pseudocode CASE OF ThisValue with four clauses written in this order: < 30 sets Level to \"Low\" and Check to 1; < 20 sets Level to \"Very Low\" and Check to ThisValue / 2; 30 TO 40 sets Level to \"Medium\", Check to ThisValue / 3 and increments Data[ThisValue]; > 40 sets Level to \"High\". Part (a) has four rows: Level for 40, Check for 36, Level for 18, and the number of elements in Data that may be incremented. Part (b) asks for the Level assignment that is never performed plus a reason. Part (c) adds OTHERWISE. Part (d) asks for data types of ThisValue, Check and Level. Mark scheme gives one mark per part (a) row."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the fetched clauses before you touch the numbers. They are tested in the order they are written. For ThisValue = 40, which clause matches, and does 40 also fit any clause above it?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The 30 TO 40 one? So Level is Medium."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Row two. 36 is not less than 30, so which clause runs for it, and what does that clause put into Check?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "36 is in 30 TO 40, so Check = 36 / 3 = 12. Is it 12 or 12.0 though?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Hold that thought, it belongs to part (d). Division can produce something like 12.5, so think about which data type holds a decimal. Now row three: what is your instinct for Level when ThisValue is 18?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Very Low? 18 is less than 20."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the trap in this question. Clauses are tested in the order written. Look at the fetched text again: which clause is reached first for 18, and does 18 satisfy it?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Oh. The first clause is < 30, and 18 is less than 30, so it stops there. Low."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Right. That same reasoning is what part (b) needs. One of the four Level assignments can never be performed. Which one, and what does clause order have to do with it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Level ← \"Very Low\" never runs, because anything under 20 is already caught by the < 30 clause above it, so the second clause is never tested."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out how clause order controls the result: 40 landing in the 30 TO 40 clause, 18 being caught by the first clause before < 20 is ever tested, and the unreachable assignment with your own reason. You also spotted that a division can give a decimal, which matters for the data type of Check. This is topic 11.2 Constructs, the CASE structure. For the rows you have not finished, especially part (c) OTHERWISE and part (d) data types, check the mark scheme against your own working and see where your wording differs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the CASE OF ThisValue pseudocode, work out the four part (a) rows, identify the Level assignment that is never performed with a reason, explain why OTHERWISE never runs, and give data types for ThisValue, Check and Level.",
+  "what_a_good_answer_includes": [
+   "Level is \"Medium\" when ThisValue is 40",
+   "Check is 12 when ThisValue is 36, from ThisValue / 3 inside the 30 TO 40 clause",
+   "Level is \"Low\" when ThisValue is 18 because the < 30 clause is tested first",
+   "11 elements of Data may be incremented, counting 30 to 40 inclusive",
+   "The assignment Level ← \"Very Low\" is never performed",
+   "Reason: clauses are checked in sequence and any value under 30 satisfies the first clause, so the < 20 clause is never tested",
+   "OTHERWISE is never performed because all possible values are already covered by the existing clauses",
+   "Data types: ThisValue INTEGER, Check REAL, Level STRING"
+  ],
+  "mark_scheme_link": "9618/21 October/November 2023 mark scheme, Question 1 parts (a) to (d): 4 marks, 3 marks, 1 mark, 3 marks",
+  "common_mistakes": [
+   "Saying \"Very Low\" for 18 because the < 20 clause is read before the < 30 clause",
+   "Missing that 30 TO 40 includes both 30 and 40",
+   "Counting Data elements as 10 instead of 11",
+   "Giving Check as INTEGER when division can produce a decimal",
+   "Explaining the unreachable assignment by saying the code is broken rather than by clause order"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w23_in_21.pdf"
+  ],
+  "validation_flags": [
+   "no_full_answers_in_dialogue",
+   "tool_call_before_first_explanation",
+   "single_topic_11_2"
+  ]
+ }
+}

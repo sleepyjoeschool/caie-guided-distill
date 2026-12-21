@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618-2022-on-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use the technical terms associated with arrays",
+   "Use one-dimensional arrays to store and process a set of related data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "A teacher is designing a program to perform simple syntax checks on programs written by students. Two global 1D arrays are used to store the syntax error data. Both arrays contain 500 elements. Array ErrCode contains integer values that represent an error number in the range 1 to 800. Array ErrText contains string values that represent an error description.",
+  "mark_scheme_excerpt": "7(a) One mark per point (Max 8): Declaration and initialisation of local integer for Count; Appropriate prompt and two inputs; (Conditional) loop while error number input is in range // error code 999 reached; ...and not end of array; Check if this ErrCode needs to be output in a loop; if so check for blank error text in a loop; Output in both cases; ....and increment count in a loop; OUTPUT of header and summary including count",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module description in the student's own words",
+   "trace the example output against the example array",
+   "build the loop condition before the loop body",
+   "separate the range test from the missing text test",
+   "check output format against the example line by line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full pseudocode for the student",
+   "declines to give mark allocations before the student has drafted the step",
+   "redirects off-topic requests back to arrays and pseudocode conventions"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests their own loop condition against the example output instead of copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the finished module, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher sets the pace and can replace the tutor prompts with their own questioning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the answer rests with the student and teacher, checked against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 7(a). Do I just loop through all 500 elements and print everything?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Two things happen before and after the loop: the module needs input, and the output needs a header and then a final count. Look at the example output in the question and tell me what the two prompts ask for and what the header line says."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+     "reason": "Need the exact wording of module OutputRange and the example output so the walkthrough is grounded in the question",
+     "section_hint": "Question 7(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(a): module OutputRange prompts for two error numbers, outputs the error numbers between them inclusive with the matching description, outputs a warning when the description is missing, and outputs a header plus a final count. Example array shows index 1 to 500, ErrCode 10, 20, 50, 60 and 999 for unused entries at the end, with ErrText blank at index 3. Example output header reads 'List of error numbers from 1 to 60' and ends with '4 error numbers output'. Part (a) is worth 8 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the arrays are indexed 1 to 500 and unused ErrCode entries hold 999 at the end. If you simply loop from 1 to 500, what goes wrong once you pass the last real error code?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It would keep going and print junk? So stop when ErrCode is 999?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That works, and the mark scheme allows a flag for passing the highest number the user asked for. Try just the loop condition on its own first, not the whole module. Which is easier to test each time round: ErrCode[Index] = 999, or ErrCode[Index] > Last?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "WHILE Index < 501 AND ErrCode[Index] <> 999. Is that ok? And I don't know where Count goes, do I declare it?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is close to two of the mark scheme points. Yes, Count needs declaring and setting to 0 before the loop. Inside the loop there are two separate tests before anything is printed. The first decides whether this error number is inside your range. What does the second test decide, and why is it not a test about whether to output?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The second test is about the description being empty. But I thought if the description is empty you skip it?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Check the example output again. Error 50 has a blank description, and it still appears in the list. So what is printed for error 50, and what does that tell you the second test is choosing?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It prints 'Error Text Missing' instead of the empty string. So the second test picks the text, not whether to output."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Exactly. Now write the OUTPUT line for the normal case and the OUTPUT line for the missing case, and say where Count is increased. Then explain back to me how your loop stops."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Header before the loop, then count after the loop. Loop stops when Index passes 500 or ErrCode[Index] > Last. Can you give me a quick practice one for part b(i) next?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "We will come back to b(i) next time, since it uses the same searching pattern. For now, look at what you worked out yourself: a counted loop over a fixed size array, a stop condition so you do not run past the last real value, one test for the range and a second test that chooses the description text, plus the header and the closing count line. That sits in 9618 topic 10, Data Types and Structures, section 10.2 on arrays. Write your pseudocode out in full and check it line by line against the mark scheme for 7(a) yourself, especially the declaration of Count and the placement of the header and summary output."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for module OutputRange() that lists error numbers between two input values with their descriptions, handles a missing description, and outputs a header and a final count.",
+  "what_a_good_answer_includes": [
+   "local declaration and initialisation of a Count variable",
+   "prompts for the two error numbers and reading both values",
+   "a loop that runs while inside the array and stops past the upper input value or at the 999 marker",
+   "a test that the current ErrCode lies within the input range",
+   "a separate test on ErrText that substitutes the missing text warning",
+   "output of the error number, a colon and the chosen description text",
+   "increment of Count for each output line",
+   "header output before the loop and a summary line including Count after the loop"
+  ],
+  "mark_scheme_link": "Mark scheme 7(a), one mark per point, maximum 8",
+  "common_mistakes": [
+   "looping to 500 without a stop condition and printing the unused 999 entries",
+   "skipping error numbers whose description is empty instead of printing the warning text",
+   "forgetting to declare or initialise Count",
+   "increasing Count outside the range test so the total is wrong",
+   "leaving the header or the final count line out of the output"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

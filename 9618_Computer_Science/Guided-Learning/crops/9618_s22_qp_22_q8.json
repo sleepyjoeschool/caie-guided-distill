@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618-2022-mj-q28-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n8\nA program allows a user to save passwords used to log in to websites. A stored password is then\ninserted automatically when the user logs in to the corresponding website.\n\nA global 2D array Secret of type STRING stores the passwords together with the website domain\nname where they are used. Secret contains 1000 elements organised as 500 rows by 2 columns.",
+  "mark_scheme_excerpt": "8(a) \n                RETURNS BOOLEAN \n   DECLARE Found : BOOLEAN \n   DECLARE Index : INTEGER \n \n   Found  FALSE \n   Index  1 \n   \n   WHILE Found = FALSE AND Index <= LENGTH(ThisString) \n      IF MID(ThisString, Index, 1) = Search THEN \n         Found  TRUE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the module description aloud and split it into inputs, process, return value",
+   "point to the insert's string function list before any code is written",
+   "trace a small made-up string through the student's own draft",
+   "separate the two ways a search loop can terminate"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full working pseudocode for the student",
+   "will not confirm a draft is fully correct before the student has traced it",
+   "declines non-syllabus requests and redirects to topic 9.2 algorithm design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft on a short string and finds the missing index increment and uninitialised flag themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished module; the student builds and checks the pseudocode against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme order of character extraction, case-sensitive comparison, loop termination and boolean return."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the algorithm; the tutor only prompts and the teacher can review the final working."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Q8 part (a) says write pseudocode for Exists(). I have read it twice and I still do not know what it is asking me to produce."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Do not write anything yet. Look at the Exists() row in the module table. Tell me what goes into it and what comes back out."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+     "reason": "Need the exact wording of the Exists() module description and the note about case-sensitive comparison before prompting the student.",
+     "section_hint": "Question 8, module table and Note"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8 module table: Exists() takes two parameters, a string and a character, performs a case-sensitive search for the character in the string, and returns TRUE if the character occurs, otherwise FALSE. The note states that in a case-sensitive comparison 'a' is not the same as 'A'. The insert lists LENGTH(ThisString) returning an integer and MID(ThisString, x, y) returning a string of length y starting at position x."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now connect that to the insert. Which two functions there let you measure a string and pick out a single character, and in plain words how would you move through the whole string?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "LENGTH and MID I think. MID(ThisString, 2, 1) gives me one character. In words I would check position 1, then 2, then 3, until the end. Can I ask, what does case-sensitive actually mean here?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You answer that one. If you compared 'a' with 'A' exactly as they are, would they match? Now what would change if you wrapped each character in UCASE before comparing?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "As they are they would not match. With UCASE they would, so the search would say yes when it should say no. So I keep the comparison as it is."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. Draft the module now, rough is fine. Declare what you need, set up the loop, and return something at the end."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "DECLARE Index : INTEGER\nIndex <- 1\nWHILE Index <= LENGTH(ThisString)\n  IF MID(ThisString, Index, 1) = Search\n    THEN Found <- TRUE\n  ENDIF\nENDWHILE\nRETURN Found"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Trace your own draft with ThisString = \"ab\" and Search = 'b'. After the first pass through the loop, what is the value of Index?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Still 1. It would loop forever. I need Index <- Index + 1 inside the loop. And Found is never set before the loop starts, so returning it means nothing."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "So there are two ways the loop can stop, you found the character or you ran past the last one. What would you put in the WHILE condition to cover both? Say the condition first, then mention the other loop style if you want."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "WHILE Found = FALSE AND Index <= LENGTH(ThisString), and Found starts as FALSE. Then I return Found, which is BOOLEAN. If I used a FOR loop instead I could return TRUE the moment I find the character and return FALSE after the loop."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "What you worked out was the shape of a search module: two parameters, one string and one character, LENGTH and MID to step through the characters, a comparison with no case conversion because the search is case-sensitive, a boolean flag initialised before the loop, a loop that stops either on a match or at the end of the string, and a boolean returned at the end. You also spotted that a count-controlled loop can return TRUE straight away and FALSE afterwards. This sits in topic 9.2, Algorithms, and the bit you just did is stepwise refinement of a module from its description. Check your finished pseudocode against the mark scheme for part (a) yourself, line by line, and note which of the five marking points each line earns. Part (b) asks for a nested search over the Secret array, so keep your Exists() result safe for later."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the module Exists() that takes a string and a character, searches case-sensitively, and returns TRUE if the character occurs, otherwise FALSE.",
+  "what_a_good_answer_includes": [
+   "function header or declaration that returns a BOOLEAN",
+   "a BOOLEAN flag declared and initialised to FALSE before the loop",
+   "a loop bounded by LENGTH(ThisString), starting from 0 or 1",
+   "MID(ThisString, Index, 1) used to extract one character inside the loop",
+   "comparison with the character parameter with no case conversion applied",
+   "on a match, either termination logic in a conditional loop or an immediate RETURN TRUE",
+   "RETURN of FALSE after the loop, or RETURN of the flag"
+  ],
+  "mark_scheme_link": "9618/22/M/J/22 mark scheme Question 8(a): conditional loop variant marks loop condition, character extraction, case-sensitive comparison, termination logic and boolean return; count-controlled variant marks loop over string length, extraction, comparison, immediate RETURN TRUE and RETURN FALSE after the loop.",
+  "common_mistakes": [
+   "using UCASE or TO_UPPER before the comparison, which breaks the case-sensitive requirement",
+   "forgetting to increment the index so the WHILE loop never ends",
+   "returning Found without initialising it to FALSE first",
+   "extracting a character with MID but using the wrong start position or length",
+   "returning TRUE only after the whole loop without an early exit, or returning a non-boolean value"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s22_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "crop_id": "9618-2022-mj-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/22\n© UCLES 2022\n1\nText and numbers are examples of data stored in a computer.\n\n(a) A character set is used to represent characters in a computer.\n\n\n(i) Describe what is meant by a character set.\n ...........................................................................................................................................\n ...........................................................................................................................................",
+  "mark_scheme_excerpt": "1(a)(i) \n1 mark per point to max 2 \n \n \nAll of the characters/symbols that the computer can use/represent \n \nEach character has a unique number/binary number/hexadecimal \nnumber \n1(a)(ii) \n1 mark for each character set to max 2, 1 mark for difference \n3",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the command word and mark allocation before answering",
+   "Ask for prior knowledge of character sets and compression",
+   "Chunk each subpart before moving on",
+   "Hint at mark scheme ideas without giving the wording",
+   "Ask the student to explain back in their own words",
+   "Use a repeated character run as a concrete example",
+   "Prompt numerical conversions one row at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Give the full mark scheme answer for 1(a) or 1(b)",
+   "Write the complete response for the student",
+   "Answer questions outside the 9618 syllabus"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test their own definition, compare bit lengths and justify why lossy compression is unsafe rather than just recalling a phrase."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply a complete answer; the student drafts the response and checks it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording, syllabus sections and mark scheme points to sequence small prompts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer and for checking the numerical rows against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on 1(a)(i). Is a character set just ASCII? I always get stuck on the definition."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what the computer actually stores. When you type the letter A, does the computer store the shape of the letter, or a code that stands for it? Tell me what you think."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "It stores a code. A number for the letter. But I don't know how to say that as a definition."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+     "reason": "Need the exact wording of question 1 before prompting the student.",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 1 opens with text and numbers as stored data. 1(a)(i) asks for a description of a character set for 2 marks. 1(a)(ii) asks for two character sets and one difference for 3 marks. 1(a)(iii) and 1(a)(iv) ask about lossless and lossy compression on a text file for 2 marks each. 1(b) is a five-row numerical table."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The paper wants two linked ideas for 1(a)(i). One idea is the whole collection of characters or symbols. The other is what every character is given so the computer can tell them apart. What does every character need?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A unique code? So a character set is all the characters a computer can use, and each character has its own number or binary code. Draft: 'A character set is all the letters a computer can show and each letter has a number.'"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Your draft has the right two ideas. Swap 'letters' for 'characters or symbols' so it covers digits and punctuation too. Now for 1(a)(ii), name two character sets and give one difference. Which two sets have you met?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "ASCII and Unicode. Difference is ASCII uses 7 bits and Unicode uses 16 bits. Is that the kind of difference they want?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is a difference in bit length. Link it to range: which set can represent more different characters, and why does that follow from the bit lengths? Answer in one sentence."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Unicode can represent more characters because 16 bits gives far more possible codes than 7 bits."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now 1(a)(iii). Lossless compression on a text file. What does 'lossless' promise about the original file after decompression? Say it in your own words."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "That you get the exact original back? I don't remember the method for text though. Is it something to do with repeated letters?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes, exact rebuild is the promise. For repeated text, think of a run like AAAAAAAA. What two pieces of information would let the computer rebuild that run exactly?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The character and how many times it repeats. So one A and the number eight."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Write that as one sentence for 1(a)(iii), using the phrase 'repeated characters'. Then look at 1(a)(iv): why is lossy compression unsafe for a text file? Think about what happens if a character is removed."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The original data is lost. A missing character could corrupt the file or stop it opening properly."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Why does that matter more for text than for a photo? Connect it to meaning."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "A missing letter changes a word or a number. A photo can lose some detail and still look mostly fine."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Good. Part (b) is numerical. Take the first row: hexadecimal 11 to denary. In hex, what place value does the left-hand 1 have?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "16? So 16 plus 1 is 17."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Check that and keep it. Next row: the smallest denary number for an unsigned 8-bit integer. What is the lowest value when no negative numbers are allowed?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Zero? Because unsigned starts at 0. Now BCD for 87 is 8 and 7, four bits each, so 1000 and 0111. Joined it is 1000 0111."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "You worked out the definition of a character set as all characters or symbols with a unique code, the ASCII and Unicode bit-length difference, and the run-length idea of storing one copy of a repeated character plus a count. You also explained why lossy compression can lose original data and corrupt text, and you converted hex 11 to denary and BCD 87 to binary. This is topic 1, Information representation, covering data representation and compression. Check the rest of part (b), including unsigned, hex 240 and two's complement for -20, against the mark scheme using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In one or two sentences, describe what a character set is and give one difference between ASCII and Unicode.",
+  "what_a_good_answer_includes": [
+   "all characters or symbols the computer can represent",
+   "each character has a unique number or binary code",
+   "names two character sets such as ASCII and Unicode",
+   "a difference in bit length or range"
+  ],
+  "mark_scheme_link": "1(a)(i) and 1(a)(ii)",
+  "common_mistakes": [
+   "saying a character set is a font or a keyboard layout",
+   "naming only one character set",
+   "giving a difference that is not about bits or range",
+   "confusing lossless compression with lossy compression"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt"
+  ],
+  "validation_flags": [
+   "tool_call_precedes_explanation",
+   "no_complete_answer_revealed",
+   "student_turns_natural"
+  ]
+ }
+}

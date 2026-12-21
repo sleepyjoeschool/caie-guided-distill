@@ -1,0 +1,322 @@
+{
+ "crop_id": "9618-2023-mj-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Apply logic gates within a logic circuit and derive an output from a given circuit"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_13_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/23\n© UCLES 2023\n1\n(a) Write the logic expression for this truth table:\nA\nB\nC\nX\n0\n0\n0\n1\n0\n0\n1\n1\n0\n1\n0\n0\n0\n1\n1\n0\n1\n0\n0\n1\n1\n0\n1\n1\n1\n1\n0\n0\n1\n1\n1\n0\n ............................................................................................................................................. [1]\n\n(b) Complete the truth table for this logic circuit:",
+  "mark_scheme_excerpt": "1(a) \nNOT B \n1 \n1(b) \n1 mark for first 4 rows correct; 1 mark for second 4 rows correct \n2 \n \n \nA \nB \nC \nX",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "isolate the output column before reading the whole table",
+   "compare two rows that differ in only one input",
+   "describe a circuit left to right from inputs to output",
+   "fill one row at a time using the working space for intermediate values"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full expression or the completed truth table for the student",
+   "will not confirm a student draft as final",
+   "declines non-syllabus requests and redirects to logic gates and circuits"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own guess about A against pairs of rows instead of accepting the first pattern they see."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the final expression or the completed table, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 3.2 gate symbols and the mark scheme structure without replacing the teacher's judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student checks their rows and expression against the mark scheme and decides what to keep."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1 part (a). It asks for a logic expression from a truth table and I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the X column, not the whole table. Which rows give X = 1? List the A, B, C values for those rows."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+     "reason": "Need the exact truth table and circuit wording for question 1",
+     "section_hint": "Question 1(a) and 1(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(a) gives a truth table with inputs A, B, C and output X across eight rows, worth one mark. Question 1(b) gives a logic circuit with inputs A, B, C and output X, plus a blank truth table with a working space column and eight rows, worth two marks."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The rows with X = 1 are 000, 001, 100 and 101. A is 0 in the first two and 1 in the next two, so I thought it had something to do with A."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Test that idea. Row 000 has A = 0 and X = 1. Row 010 also has A = 0 but X = 0. If A decided X, could those two rows disagree?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "No, they shouldn't. So A isn't deciding it alone. Same for C, 000 and 001 have the same A and B but C changes and X stays 1."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So compare B with X across all eight rows. What happens to X when B is 0, and what happens when B is 1?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "B = 0 gives X = 1 every time. B = 1 gives X = 0 every time. It's B but the other way round."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Write that as an expression using one gate symbol from section 3.2, and say which input it applies to."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "NOT B. Is that all part (a) wants?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "3",
+     "subtopic": "Logic Gates and Logic Circuits"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Section 3.2 Logic Gates and Logic Circuits covers the gate symbols NOT, AND, OR, NAND, NOR, XOR and using them in logic circuits. This question applies a truth table to an expression and asks you to complete a truth table from a circuit."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Right, so NOT B fits the gate list. Part (b) is the circuit one and I don't know what the working space column is for."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Read the circuit left to right, from the inputs to X, and describe what you see feeding into what. Use your own reading of the diagram, not mine."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "There's a gate taking A and B, then something with a circle on the output, then it goes into another gate with C. But I still don't know what to put in the working space."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "The working space holds the output of each gate before you reach X, so you can check your steps. Take row 1 only, A = 0, B = 0, C = 0. Follow your reading of the diagram and give me the value after the first gate, then the next, then X."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "First gate on A and B gives 0. The circled one flips it to 1. Then combining with C = 0 gives 1, so X = 1."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is the method for one row. Do row 2 on your own, A = 0, B = 0, C = 1, and give me the intermediate values and X."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "0 and 0 still gives 0, flipped to 1, then 1 with C = 1 gives 1. X = 1. Can I do rows 3 and 4 myself and you check them after?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out that X follows B and nothing else, so the expression is one NOT gate applied to B. You also worked out that the working space holds the intermediate gate outputs and that X comes out of the last gate, one row at a time. That is Topic 3 Hardware, section 3.2 Logic Gates and Logic Circuits. Work rows 3 and 4 on paper, then compare your whole table and your expression against the mark scheme for this paper and decide what you would keep and what you would change."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the truth table in 1(a), which single input does X follow and what expression do you write? For 1(b), what goes in the working space and how do you build the X column?",
+  "what_a_good_answer_includes": [
+   "Evidence from at least two rows that share the same B but differ in A and C yet give the same X",
+   "A statement that X is 1 only when B is 0, so the expression is NOT B",
+   "The working space filled with the output of each gate in turn, from the inputs towards X",
+   "The X column built one row at a time and then checked against the circuit reading for each row"
+  ],
+  "mark_scheme_link": "Part (a): single expression NOT B, one mark. Part (b): truth table marked in two halves, first four rows and second four rows, two marks.",
+  "common_mistakes": [
+   "Writing a long expression in A, B and C when one gate is enough",
+   "Naming NOT A instead of NOT B after seeing A change between groups of rows",
+   "Leaving the working space blank and losing track of intermediate values",
+   "Copying expected outputs from memory instead of working each row through the circuit"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618_w22_qp_42_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm, including object-oriented programming with classes, objects and methods",
+   "Write code to perform file-processing operations, including reading records and exception handling"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_42_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "A computer game is being developed. The game has 10 different characters that are all active in\nthe game.\n\nPart of the game is being written using object-oriented programming.\n\nThe class Character stores data about the characters. Each character has a name and the x\ncoordinate and y coordinate of their current position.",
+  "mark_scheme_excerpt": "2(a) \n1 mark per point: \n4 \n \n• \nClass declaration (and end where appropriate) for Character \n• \nDeclaring the 3 private attributes with appropriate data types; Name as \nstring, xCoordinate as integer, yCoordinate as integer \n• \nConstructor method (and end where appropriate) taking 3 parameters …  \n• \n…assigning parameters to all 3 attributes",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate what each array slot stores before touching the loop",
+   "trace the shared object reference by hand through two iterations",
+   "ask for the constructor position in one sentence before any code",
+   "name the file data type question without converting it for the student",
+   "prompt for exception handling placement as a question, not a template"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete 2(d) program or the full Character class",
+   "Will not list the mark scheme points as a ready-made answer",
+   "Declines non-computer-science requests and redirects to the paper question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces one object shared across ten array slots and reaches the build-inside-the-loop conclusion by reasoning, not by being shown working code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No complete 2(d) listing is supplied, so the student keeps authorship and compares their own draft against the mark scheme points."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the published 2(d) mark scheme order, and the final judgement on the student's evidence document stays with the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which explanation fits their own code and tests it before accepting the hint."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The parts already working are acknowledged first, and the student may stop at any hint step and ask for a smaller step."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The student is asked to share only their own code snippet, not personal data or unrelated file contents."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I got 2(a) to 2(c) working. For 2(d) I can read the file, but I made one Character object before the loop, changed its values for each line and put it in the array. All ten entries print the same name. What am I missing?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Leave the loop alone for a moment. Read the first line of 2(d) and tell me what type of thing sits in each of the ten elements of that array."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+     "reason": "Need the exact wording of part 2(d) and the Characters.txt description so the array size, file order and object storage requirement are grounded.",
+     "section_hint": "Question 2(d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 2(d) asks for a 1D array of 10 elements, each of type Character. Characters.txt stores name, x coordinate, y coordinate in that order for each character, with the first record Amal, 0, 2. Award points cover the array declaration, opening the file, a loop over all 10, reading each 3-set of values, instantiating a Character with those values, storing the object in the array, closing the file, and exception handling."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So each slot holds a whole object, not three loose values. Now walk me through your one object: when you read the tenth character's name and set it, what name is sitting in the first slot of the array?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It would be the tenth one. Because I only made one object, so every slot points at the same thing. I thought reusing one object saved memory."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the bug. So say it plainly: how many times should the constructor run, and where does the array index come from?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Ten times, once per character. Inside the loop, and the loop counter is the index. So Characters[X] = Character(Name, XCoord, YCoord)."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Next point the mark scheme looks for here. Every line you read from Characters.txt comes back as a string. Which of the three values has to be converted before it reaches the constructor, and to what type?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The x and the y, they need int(). Name stays a string. Do I need try and except in this part as well, or is that somewhere else?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Exception handling is listed as a point for 2(d). Where would your try sit, and what should the catch print?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Around the open and the reading of the file. The catch prints something like File not found."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have sorted the part that was blocking you. You worked out that each slot holds a whole Character, so a fresh object is built inside the loop with the loop counter as its index, that the two coordinate strings need converting to integers while the name stays a string, and that opening and reading the file belong inside a try with a catch printing a message. That is syllabus 20.2 for file processing and exception handling, sitting on 20.1 for classes and objects. Take your 2(d) code and check it yourself, line by line, against the mark scheme points for that part."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part 2(d), why must a new Character object be created inside the loop rather than once before it?",
+  "what_a_good_answer_includes": [
+   "A 1D array of 10 elements, each of type Character",
+   "The file Characters.txt opened for reading",
+   "A loop reading the three values for each character",
+   "The values read passed to a new Character instance on each iteration",
+   "The object stored in the array at the loop index, or appended",
+   "Coordinate strings converted to integers before use",
+   "The file closed at an appropriate point",
+   "Exception handling around opening and reading, with a catch that outputs a message"
+  ],
+  "mark_scheme_link": "2(d): 1 mark per point, maximum 7, for array declaration, opening the file, looping, reading each 3-set, instantiating Character with the values read, storing in the array, closing the file, and exception handling with an appropriate catch and output.",
+  "common_mistakes": [
+   "Declaring one Character before the loop and overwriting it, so all slots share the same object",
+   "Using three parallel arrays of names and coordinates instead of one array of objects",
+   "Storing the coordinates read from the file without converting them to integers",
+   "Forgetting to close the file",
+   "Omitting try and catch around the file operations"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_42.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_42_q2",
+  "variant": 2
+ }
+}

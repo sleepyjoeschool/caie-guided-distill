@@ -1,0 +1,282 @@
+{
+ "crop_id": "9618_s21_qp_13_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Show understanding of the behaviour of AND, OR, NOT, NAND, NOR and XOR gates"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_13_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/21\n© UCLES 2021\nPermission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible opportunity.",
+  "mark_scheme_excerpt": "8 \n1 mark per correct row \n3 \n \nStatement \nAND \nNAND \nNOR \nXOR \nOR \nThe output is 1 only when \n \n \n \n \nboth inputs are 1 \nThe output is 1 only when \n \n \n \n \nboth inputs are different \nThe output is 1 only when",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one table row at a time",
+   "truth table written on paper beside the question",
+   "test each gate with the input pair named in the statement",
+   "compare the gate's output on the other input pairs before ticking",
+   "leave the tick until the gate's behaviour has been checked"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not state the three correct ticks",
+   "does not fill in the table on the student's behalf",
+   "does not confirm a tick before the student tests the gate",
+   "declines off-syllabus requests and redirects to logic gate behaviour"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each gate against the stated input condition instead of accepting the first guess, and catches a wrong tick through contradiction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the three ticks; the student produces the final table and checks it against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequences the rows, chooses which misconception to test first, and keeps the reasoning inside syllabus 3.2."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains accountable for the ticks submitted, with the tutor only prompting the checking process."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I typed out my answer for question 8 before submitting it. Row 1 I ticked NAND, row 2 I ticked XOR, row 3 I ticked NOR. Can you look over it and tell me what is wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can see your three ticks. Before I comment, walk me through how you decided the first row. What did you picture the gate doing when both inputs are 1?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+     "reason": "Confirm the exact wording of the three statement rows in question 8 before giving feedback on the student's draft",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8 presents a three row table with five gate columns: AND, NAND, NOR, XOR, OR. Row 1 states that the output is 1 only when both inputs are 1. Row 2 states that the output is 1 only when both inputs are different. Row 3 states that the output is 1 only when both inputs are 0. The part is worth 3 marks, one mark per correct row."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The rows are worded exactly as you have them. Now test your first tick. Your row 1 tick is NAND, so put 1 and 1 into NAND and tell me what comes out."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "NAND is NOT AND, so it flips whatever AND gives. 1 with 1 gives 1 on AND, so NAND gives 0. That means my first tick cannot be right, does it?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You have found the contradiction yourself, so use the same test for the rest of that column. Which gate gives 1 for 1 and 1, then 0 for 0 and 0 and for 0 and 1? Try both before you answer."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "0 and 0 gives 0 on AND, and 0 and 1 gives 0 as well. So AND is only 1 when both inputs are 1. Row 1 should be AND, not NAND."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Leave row 1 as you have just worked it. Move to row 2, which says different. You ticked XOR there, so tell me what XOR gives for 0 and 0, and what it gives for 1 and 1."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "XOR with 0 and 0 is 0, and 1 and 1 is also 0. It only gives 1 when the two inputs are not the same, so 0 and 1 or 1 and 0. That is what row 2 describes."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now row 3. Earlier you said you were less sure about that one. Write down what OR gives for 0 and 0, then apply NOT to that result and tell me what you get."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "OR with 0 and 0 gives 0, and NOT of 0 is 1. So the combined gate gives 1 when both inputs are 0. For 0 and 1, OR gives 1, so the NOT makes it 0. That matches row 3."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You rebuilt each row from gate behaviour rather than from the name of the gate. You tested NAND with 1 and 1 and rejected it, checked XOR on same and different inputs, and derived the third row by running OR and then inverting it. This sits in topic 3.2, logic gates and logic circuits, where a written output condition has to be matched to the correct gate. Take your finished table and compare it, row by row, with the published mark scheme for question 8."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Which gate matches each of the three output statements in question 8, and how would you justify each tick?",
+  "what_a_good_answer_includes": [
+   "Row 1: AND, because the output is 1 only for the input pair 1 and 1",
+   "Row 2: XOR, because the output is 1 only for 0 and 1 or 1 and 0, that is, when the inputs differ",
+   "Row 3: NOR, because OR gives 0 only for 0 and 0 and the NOT inverts that to 1",
+   "Only one tick per row, with the other four columns left blank",
+   "Justification by testing the named input condition against the gate's behaviour"
+  ],
+  "mark_scheme_link": "1 mark per correct row, 3 marks total",
+  "common_mistakes": [
+   "Tick NAND for row 1 because the name sounds like the inverse of the required condition",
+   "Tick OR for row 2, treating OR as the gate that reacts to difference",
+   "Tick NAND for row 3, reading 'both inputs are 0' as a double negative",
+   "Ticking more than one box in a row",
+   "Choosing a gate without testing the other input pairs"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_13_q8",
+  "variant": 2
+ }
+}

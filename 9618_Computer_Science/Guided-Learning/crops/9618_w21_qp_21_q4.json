@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2021-on-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21\n© UCLES 2021\n[Turn over\n4\nA program controls the heating system in a sports hall.\n\nPart of the program involves reading a value from a sensor. The sensor produces a numeric value\nthat represents the temperature. The value is an integer, which should be in the range 0 to 40\ninclusive.\n\nA program function has been written to validate the values from the sensor.\n\n(a) A test plan is needed to test the function.\n\nComplete the table. The first line has been completed for you.",
+  "mark_scheme_excerpt": "4(a)\nTest\nTest data value\nExplanation\nExpected Outcome\n1\n23\nNormal Data\nData is accepted\n2\n0\nBoundary Data\nData is accepted\n3\n40\nBoundary Data\nData is accepted\n4\n>= 41\nAbnormal Data\nData is rejected\n5\n<= −1\nAbnormal Data\nData is rejected\n\nOne mark per row for rows 2 to 5.\n\n4(b)\n3\n\nOne mark for each label:\n\n•\nTemp < 10 (Heaters Off to Heaters On)\n•\nTemp > 20 (Heaters On to Heaters Off)\n•\non BOTH loops (non-contradictory values)",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall the valid range",
+   "identify normal data",
+   "define boundary data at inclusive edges",
+   "place abnormal values outside the range",
+   "connect conditions to state changes",
+   "use non contradictory loop labels"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot give the completed test table",
+   "I cannot draw or complete the state transition diagram for you",
+   "I cannot provide a full final answer",
+   "I cannot discuss topics outside the syllabus question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify why an edge value is accepted and why a value outside the range is rejected, rather than just copying rows."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed table and diagram and tells the student to check their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses syllabus topic 12.3 and the paper wording to guide test data selection and state transition labelling."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing the final table and diagram; the tutor only prompts and checks reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have Q4. For 4(a) I don't understand what to put in rows 2 to 5. I know 23 is normal data."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the sensor rule. What range does the question give for the sensor value, and is 23 inside that range?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "0 to 40 inclusive. 23 is inside, so it is normal data."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "Need the exact wording and table layout for Q4 before guiding test data rows",
+     "section_hint": "Question 4(a)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Q4(a) asks for rows 2 to 5 of a test table. The function validates integer sensor values in the range 0 to 40 inclusive. Row 1 is normal data 23 accepted. Rows 2 and 3 need boundary data, rows 4 and 5 abnormal data. Columns are Test, Test data value, Explanation and Expected outcome."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Row 1 is normal. For rows 2 and 3 the table wants boundary data. For an inclusive range, what does boundary mean, and which values are at the edges?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The edges are 0 and 40. But I thought the edges might be rejected because they are at the limit."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Check the word inclusive in the question. If a value is at the edge of an inclusive range, is it accepted or rejected? Then tell me what explanation and expected outcome rows 2 and 3 need."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Accepted. So rows 2 and 3 use 0 and 40, explanation boundary data, expected data is accepted. Is that right?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes. Now rows 4 and 5 are abnormal. Give one value just above 40 and one just below 0, and tell me the expected outcome for both."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "41 and -1? Both abnormal, rejected. But do I need the >= and <= signs in the value column?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Leave the values as 41 and -1 unless your teacher wants the notation. Now part (b). From Heaters Off, what temperature condition moves the system to Heaters On?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Temp < 10."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "From Heaters On, what condition moves it back to Heaters Off? And what should happen when the temperature is between 10 and 20?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Temp > 20 for On to Off. Between 10 and 20 maybe no change, so loops with Temp >= 10 and Temp <= 20? I am not sure about the loop labels."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that boundary test data sit at the inclusive ends of the sensor range and are accepted, while abnormal values sit outside the range and are rejected. For the state diagram you matched the change conditions to below 10 and above 20 and used self loops for the values in between. This is syllabus topic 12.3 Program Testing and Maintenance. Check your table and diagram against the mark scheme using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why is 40 boundary data but 41 abnormal data for this sensor?",
+  "what_a_good_answer_includes": [
+   "states the valid range is 0 to 40 inclusive",
+   "explains that 40 is at the edge of the accepted range so it is boundary data",
+   "explains that 41 is outside the accepted range so it is abnormal data",
+   "links each test value to the expected outcome accepted or rejected"
+  ],
+  "mark_scheme_link": "4(a) rows 2 to 5; 4(b) transition labels and both self loops",
+  "common_mistakes": [
+   "calling 0 and 40 abnormal because they are at the edge",
+   "using 39 and 41 as the boundary pair",
+   "forgetting the expected outcome column",
+   "labeling only one self loop instead of both",
+   "using contradictory loop labels that overlap the change conditions"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

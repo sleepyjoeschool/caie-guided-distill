@@ -1,0 +1,278 @@
+{
+ "crop_id": "9618-2021-mj-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2",
+   "12.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design",
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "Each of the following algorithms performs data validation.\n\nState the type of validation check that each of the algorithms performs.\n\n(a)\n\nINPUT x\n\nIF x < 0 OR x > 10 THEN\n\n  OUTPUT \"Invalid\"\n\nENDIF\n .................................................................................................................................................... [1]\n\n(b)\n\nINPUT x\n\nIF x = \"\" THEN",
+  "mark_scheme_excerpt": "6(a) \nRange (check) \n1 \n6(b) \nPresence (check) \n1 \n6(c) \nExistence (check) \n1 \n© UCLES 2021",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the IF condition aloud in your own words",
+   "name the property the condition is testing before naming the check",
+   "sort the three parts by what each one is asking about the data",
+   "compare two easily confused checks side by side"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the three check names as a list in one turn",
+   "declines off-topic or non-syllabus requests and redirects to data validation",
+   "declines to mark or grade the student's work, points to the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads each algorithm, decides what property is being tested, and only then names the check, instead of copying a list of check names."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The full three-part answer is never delivered in the dialogue; the student writes the response and checks it against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the mark scheme wording of one mark per part and stays inside the 12.2 program design outcome the class has covered."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor prompts and hints only; the final judgement about the wording used in the exam sits with the student and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 6 gives three little algorithms and I have to say which validation check each one is. I honestly can't tell them apart."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Then start with the reading, not the naming. Part (a) has an IF statement. Say out loud what that condition is testing about x before you think about check names. What is it comparing x against?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+     "reason": "Read the exact wording of question 6 and the three algorithms so the prompts match the paper",
+     "section_hint": "Question 6 parts a, b and c"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6 says each algorithm performs data validation and asks the student to state the type of validation check each performs. There are three parts, (a), (b) and (c), one mark each. Part (a) reads INPUT x then tests x < 0 OR x > 10. Part (b) reads INPUT x then tests x = \"\". Part (c) reads INPUT x then tests NOT(x = \"Red\" OR x = \"Yellow\" OR x = \"Blue\"). No insert and no diagram is used for this question."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So three separate one-mark answers. Stay on (a). The condition is x < 0 OR x > 10. In your own words, what kind of value is being rejected there?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Anything lower than 0 or higher than 10. So it's about limits, like the number has to sit between them."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good, limits. A validation check named after a set of limits has a name you already know. Say the name out loud, then tell me why it fits (a) and not (b)."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Range check? For (b) I put presence because x equals an empty string, so nothing was typed. Is presence right for (b)?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That one is fine, and notice why: the test is only asking whether anything was entered at all. Now watch the trap on (c). Two checks look alike here. One asks did you enter something, the other asks is this value one of my allowed values. Which of those is (c) doing?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It's the allowed values one, because Red Yellow Blue is a list it has to be in. What is that check actually called? I've forgotten the word."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "It is the check that the data exists in your list of permitted values. Take the verb to do with being in a list and turn it into the check name. Then explain back to me in one line each what (a), (b) and (c) are testing."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Existence check then. So (a) is testing limits, that's range. (b) is testing something was typed, that's presence. (c) is testing the value is in the allowed list, that's existence."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out that (a) tests whether a value sits inside limits, (b) tests whether anything was entered at all, and (c) tests whether the value is one of the permitted entries, and you named each check yourself. That sits under 12.2 Program Design, data validation as part of algorithm design. Now open the mark scheme for 9618/11/M/J/21 question 6 and compare its wording with the three names you just said, including whether it expects the word check after each name."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State the type of validation check performed by each of the three algorithms in question 6.",
+  "what_a_good_answer_includes": [
+   "(a) Range check, because the condition rejects any x below 0 or above 10",
+   "(b) Presence check, because the condition rejects an empty input",
+   "(c) Existence check, because the condition rejects any value that is not in the permitted list Red, Yellow, Blue",
+   "One mark per part, so three separate short answers with no explanation required"
+  ],
+  "mark_scheme_link": "9618/11/M/J/21 mark scheme, question 6: (a) Range (check) 1 mark, (b) Presence (check) 1 mark, (c) Existence (check) 1 mark",
+  "common_mistakes": [
+   "Calling (b) an existence check because the string looks empty",
+   "Calling (c) a presence check because it involves a string input",
+   "Writing length check or format check for (a) instead of range",
+   "Giving one check name for all three parts",
+   "Adding long explanations when the question only asks to state the type"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

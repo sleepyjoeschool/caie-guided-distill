@@ -1,0 +1,334 @@
+{
+ "crop_id": "9618-2024-mj-q34-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the methods of file organisation and select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_33_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "4\n9618/33/M/J/24\n© UCLES 2024\n4\n(a) Describe the sequential method of file access.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n .............................................................................................................................................",
+  "mark_scheme_excerpt": "4(a) \n4(b)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "cassette tape analogy for in-order access",
+   "separating file organisation from method of access",
+   "sentence frame for part (a): read from the start, one record after another, until the target record is reached",
+   "two-line frame for part (b), one line for serial organisation and one for sequential organisation",
+   "prompt to name the search on a serial file as a linear search"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answers for 4(a) or 4(b)",
+   "will not state mark allocations before the student has attempted each part",
+   "declines non-syllabus requests and redirects to outcome 13.2",
+   "will not confirm an answer the student has not first explained in their own words"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student separates file organisation from file access and justifies why a serial file needs a linear search while a key-ordered file can stop early."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply the 2 and 3 mark answers and requires the student to draft each part before any confirmation."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning stays inside 9618 outcome 13.2 and the actual wording of question 4, leaving judgement of the final answer with the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the written answer; the tutor only prompts and points to the mark scheme for self-checking."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Q4 on 9618/33/M/J/24. Can you just write out the answers for 4a and 4b? It is file access, two marks then three."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+     "reason": "Need the exact wording of question 4 parts (a) and (b) before questioning the student.",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4(a): Describe the sequential method of file access, 2 marks. Question 4(b): Explain how the sequential method of file access is applied to files with serial organisation and to files with sequential organisation, 3 marks. No insert and no diagram are used."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I will not write the answers, we will build them together. Two things get muddled here: how a file is organised and how it is accessed. In one sentence, what does accessing a file mean?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Reading a record out of it? Or writing one."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, getting to a record to read or write it. Now picture an old cassette tape with songs in order. You want the fifth song. What has to happen before you hear it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It plays the first four. You cannot jump straight to the fifth."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So use that. Give me your description for part (a) in two sentences. Say what happens from the start of the file, and what it costs you to reach record five."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "You read the records one after another from the start until you reach the one you want, so to get record 5 you have read records 1 to 4 first. But is that not just sequential organisation? It sounds like the same thing."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the confusion worth clearing. Organisation is how the records sit in the file. Access is how the program gets to one. Which of the two is part (a) asking you to describe?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Access. So organisation is the layout and access is the method of reaching a record."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Part (b) hands you two layouts. Take serial organisation first. What decides where a record sits in a serial file?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The order they arrive in, I think. There is no key field sorting."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s24_qp_33_q4",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 15,
+   "role": "tool",
+   "text": "Part (b) is worth 3 marks. The marks are for applying the access method to each of the two organisation types, so a definition of organisation on its own will not earn them."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "With records sitting in arrival order, how does the sequential access method actually find the record you want? What is compared at each step?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It reads each record in turn and compares the key field with the one it is looking for until they match. That is a linear search, so a big file takes a long time."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Keep that point about searching through the whole file, it is worth saying. Now the second layout, sequential organisation. How are records ordered there, and what does that let you do once you have gone past the record you wanted?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Ordered by the key field. So it can stop as soon as the key it is reading is greater than the target, because the target cannot be further on."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have both cases now. Write part (b) as two short lines, one for serial and one for sequential, in the way you would put it in the answer booklet."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Serial: records are stored in arrival order, so access starts at the beginning and reads each record comparing key fields until a match is found. Sequential: records are stored in key order, so access reads in key order and can stop once the key passes the wanted value."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You separated organisation from access, described reading in order from the start, and explained what the key field comparison does in each layout. That is outcome 13.2, file organisation and access. Check your two lines against the mark scheme for question 4 yourself and see which points in your own working match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the sequential method of file access and explain how it applies to a file with serial organisation and to a file with sequential organisation.",
+  "what_a_good_answer_includes": [
+   "access begins at the start of the file",
+   "records are read one after another in the order they are stored",
+   "to reach record n, records 1 to n minus 1 must be read first",
+   "serial organisation: records held in arrival order, so each record is read and its key field compared until a match is found",
+   "sequential organisation: records held in key field order, so access can stop once the key read passes the target",
+   "recognition that searching a serial file is effectively a linear search and gets slower as the file grows"
+  ],
+  "mark_scheme_link": "Question 4(a) is 2 marks and 4(b) is 3 marks. Mark scheme file: D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_33.txt, question 4.",
+  "common_mistakes": [
+   "treating file organisation and method of access as the same thing",
+   "claiming sequential access can jump straight to any record",
+   "describing serial organisation as being sorted by key field",
+   "omitting the comparison of a key field when explaining how a record is located",
+   "naming the two organisation types without explaining how access works in each"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_33.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_extract_minimal",
+   "no_insert_no_diagram"
+  ]
+ }
+}

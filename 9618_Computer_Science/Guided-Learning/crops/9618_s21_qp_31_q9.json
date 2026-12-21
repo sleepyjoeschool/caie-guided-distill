@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2021-mj-q31-q9-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm",
+   "Describe what is meant by an imperative (procedural) programming language",
+   "Describe what is meant by a declarative programming language",
+   "Identify the programming paradigm used in a given piece of program code"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_31_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/21\n© UCLES 2021\nPermission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every\nreasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the\npublisher will be pleased to make amends at the earliest possible",
+  "mark_scheme_excerpt": "9(a) \nOne mark for each correct marking point (Max 2) \n \n• \nImperative languages use variables \n• \n… which are changed using (assignment) statements \n• \n… they rely on a method of repetition / iteration. \n• \nThe statements provide a sequence of commands for the computer to \nperform \n• \n… in the order written / given  \n• \n… each line of code changes something in the program run.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to restate the task in their own words before any content is given",
+   "point the student back at the exact code snippet on the paper rather than describing it for them",
+   "offer a single mark-scheme idea at a time and let the student add the next one",
+   "use the student's own wording when reflecting their draft back to them"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out a full marked answer to part (a), (b) or (c)",
+   "will not name all four paradigms for part (c) in one turn",
+   "will not mark the student's work for them; it asks the student to compare with the mark scheme",
+   "declines non-computer-science requests and redirects to topic 20.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the paradigm names and makes the student test each snippet against the definition instead of guessing."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student builds their own descriptions and checks them against the published mark scheme rather than receiving a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 mark scheme wording for 9(a) and 9(b) and the accepted answers for 9(c)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the final written answer; the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 9 part (c). I put male(john) as procedural. Is that right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will test that properly in a minute. Before we do, tell me what you understand by the term programming paradigm."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+     "reason": "Need the exact wording and the four code snippets in question 9 so prompts match the paper",
+     "section_hint": "Question 9"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source 9618/31/M/J/21, Question 9. Part (a) asks candidates to describe an imperative (procedural) language, 2 marks. Part (b) asks for a description of a declarative language, 2 marks. Part (c) gives four code examples and asks for the programming paradigm of each, 1 mark each, 4 marks. The mark scheme allows one named paradigm per example in part (c), so each row stands alone. Syllabus section 20.1 Programming Paradigms."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Start with part (a), which is worth 2. Look at the FOR loop snippet. What does X = X * Counter actually do to X, and how does the computer move through those three lines?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "X gets multiplied by the counter and stored back in X. And it goes down the lines in order, top to bottom."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "So you have variables changed by assignment, and the statements run in the order they are written. That is close to two marks already. Imperative code also relies on repetition. Which part of that snippet shows it?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The FOR and NEXT. That is iteration. So that snippet is procedural, I got that one."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now go back to male(john). Is anything being assigned in that snippet, or repeated?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No, nothing changes. So it can't be procedural, but I don't know the name for it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "What kind of statement is male(john) here, and what does parent(john, ethel) give you that a loop would not?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It's a fact. And parent gives a relationship between two names. So it's declarative? That's part (b), and honestly I still don't get how a declarative program runs with no steps."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have the label, so let's earn the second mark in (b). If there are no steps, how does anyone get an answer out of a set of facts and rules? Think about what you would ask the program."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "You'd ask a query. Then it checks whether the facts and rules satisfy that goal. And the mark scheme lets it be logical or functional."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Right. Two snippets left in (c). The one with LDD, INC and STO, what family of code does that look like to you?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Assembly language, so low level. And the Vehicle class with private speed and a constructor is object oriented."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is the whole question worked through by you. You built the imperative description from variables, assignment, order and repetition, and the declarative description from facts and rules answered by queries. You tested your first guess on the fact snippet and changed it, then named the paradigm for the loop, the assembly instructions and the class. This sits under 20.1 Programming Paradigms. Now take your written answers and compare each point against the mark scheme yourself, line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe what is meant by an imperative language and by a declarative language, then identify the paradigm for each of the four code examples in part (c).",
+  "what_a_good_answer_includes": [
+   "imperative: variables changed by assignment statements",
+   "imperative: statements give a sequence of commands performed in the order written, each line changing something",
+   "imperative: reliance on repetition or iteration",
+   "declarative: states what needs to be done rather than how to do it",
+   "declarative: uses facts and rules, with queries used to satisfy goals",
+   "declarative: can be logical (logical relations) or functional (functions applied to arguments)",
+   "part (c): fact set is declarative, FOR/NEXT loop is procedural or imperative, LDD/INC/STO is low-level or assembly, Vehicle class is object oriented"
+  ],
+  "mark_scheme_link": "9618/31/M/J/21 mark scheme, Question 9 parts (a), (b) and (c), pages 9 and 10",
+  "common_mistakes": [
+   "calling the fact set procedural because it has no keyword or loop",
+   "describing imperative only as step by step with no mention of variables, assignment or iteration",
+   "confusing a query with a procedure call in a declarative answer",
+   "writing object oriented for the Vehicle class but leaving the LDD/INC/STO row blank",
+   "giving two paradigms for one row in part (c), which earns no extra mark"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_31.txt",
+   "9618 syllabus 2026 topic 20.1 Programming Paradigms"
+  ],
+  "validation_flags": []
+ }
+}

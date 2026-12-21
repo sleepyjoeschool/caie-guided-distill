@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618_s24_qp_32_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why a protocol is essential for communication between computers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n[Turn over\n2\n(a) Outline why protocols are essential for communication between computers.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [2]\n\n(b) State the names of two different protocols associated with the sending and receiving of\nemails between computers.\nSending  ....................................................................................................................................\nReceiving  ..................................................................................................................................",
+  "mark_scheme_excerpt": "2(a) \n2(b) \n9618/32 \n2(c) \n \n \n===== PAGE 5 =====\nMay/June 2024 \n4 \n3 \n2 \n4 \n \n \nMarks \nMarks \nMarks \nwww.dynamicpapers.com\nFred’s computer sends the cipher text to Sheila’s computer The cipher text can only be decrypted using Sheila’s \nprivate key // Sheila’s computer uses Sheila’s private key to decrypt the cipher text.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask student to point to the exact phrase in their draft",
+   "split the BitTorrent phrase into peer to peer and file sharing",
+   "ask student to test the central server assumption",
+   "prompt recall of one sending and one receiving email protocol",
+   "ask student to compress their draft into one sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot give the full answer or the mark scheme wording",
+   "I cannot write your final response for you",
+   "I cannot answer questions outside the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the full answer and asks the student to test the central server assumption against the words peer to peer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is asked to compare their own draft with the mark scheme instead of copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question parts and syllabus outcome to sequence short prompts and keep the student doing the reasoning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check stays with the student and teacher; the tutor does not certify marks or replace teacher judgement."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (c) and wrote: BitTorrent uses peer-to-peer, so one main server sends the file to lots of users. Can you tell me if that gets the marks?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I react to the whole sentence, point to the phrase that is doing the explaining. Which words in your draft actually say how the file sharing works?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Check the exact wording of question 2 parts a, b and c before giving feedback on the student draft",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source check: Question 2 has part (a) outline why protocols are essential [2], part (b) state names of two protocols for sending and receiving emails [2], part (c) explain 'BitTorrent protocol provides peer-to-peer file sharing' [3]. The mark scheme extract on this page is fragmentary, so the exact 2(a) to 2(c) mark points are not visible here."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your draft says one main server. In peer-to-peer, is there a single machine holding the file and handing it out?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I thought there had to be, otherwise where is the file kept?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the bit to test. If the file is kept on many peers, what might each peer be able to do with the pieces it has?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Send pieces to other people? So nobody has the whole thing at the start?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, that is closer. Now split the phrase into peer-to-peer and file sharing. Which half does your draft still leave vague?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "File sharing. I just said sends the file. Maybe I need to say peers share chunks, and a tracker helps them find each other?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Keep tracker as a coordination word, not a store of the file. Now look at part (a). Why can two computers not just send bytes with no agreed rules?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Because one might send data in a different format and the other won't understand? And errors?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the direction. Try to name two separate things a protocol agreement covers, not just one. What might go wrong if nothing is agreed about errors?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The receiver might not know something is missing. So protocols need rules for error checking and maybe order of messages?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Stay with that. For part (b), which protocol have you got for sending mail, and which for receiving?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "SMTP for sending. For receiving I only remember POP3, is IMAP also ok?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "The question asks for two different protocols, one sending and one receiving. If you choose POP3, what is its job compared with IMAP?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "POP3 downloads mail to the client, IMAP keeps it on the server? I think."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is enough to choose one. Before we stop, give me your one-sentence version of part (c) without saying main server."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "BitTorrent lets peers share pieces of a file directly with each other, and a tracker helps them find peers. That's peer-to-peer file sharing."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You moved from a central server idea to peers exchanging pieces, with a tracker only helping them find each other. You also linked protocols to agreed rules for format and errors, and recalled SMTP for sending and POP3 or IMAP for receiving. That sits under 14.1 Protocols. Check your own wording for 2(a), 2(b) and 2(c) against the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why protocols are essential, name a sending and a receiving email protocol, and explain what peer-to-peer file sharing means for BitTorrent.",
+  "what_a_good_answer_includes": [
+   "Part (a): a protocol is an agreed set of rules for communication, covering things such as data format, order of transmission and error detection or handling.",
+   "Part (b): a sending protocol such as SMTP and a receiving protocol such as POP3 or IMAP.",
+   "Part (c): peer-to-peer means peers act as both clients and servers with no central server holding the file; the file is split into pieces and peers exchange pieces; a tracker helps peers locate each other."
+  ],
+  "mark_scheme_link": "Question 2 parts (a) to (c) in 9618/32/M/J/24 mark scheme; the supplied extract is fragmentary, so use the official mark scheme points for 2(a), 2(b) and 2(c).",
+  "common_mistakes": [
+   "Saying one main server sends the whole file in BitTorrent",
+   "Mixing up sending and receiving email protocols",
+   "Writing that protocols are needed only for security",
+   "Giving only one reason in part (a) when two mark points are available"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "parent_crop_id": "9618_s24_qp_32_q2",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_s26_qp_12_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Apply number base conversion between denary, unsigned binary, hexadecimal and Binary Coded Decimal",
+   "Show understanding of two's complement representation and of logical and cyclic shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/26\n© Cambridge University Press & Assessment 2026\n5\n(a) Complete the table by calculating the missing values.\ndenary\nunsigned binary\nhexadecimal\nBinary Coded Decimal (BCD)\n160\n10100000\nA0\n100100001\n121\n001010001001\n2486\n9B6\n0010010010000110\n35123\n1000100100110011\n00110101000100100011",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each correctly completed value \n4  \nBinary Coded Decimal \ndenary \nunsigned binary \nhexadecimal \n(BCD) \n160 \n10100000 \nA0 \n0001 0110 0000 \n289 \n100100001 \n121 \n001010001001 \n2486 \n1001 1011 0110 \n9B6 \n0010010010000110 \n35123 \n1000100100110011",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to name the rule they used before checking any value",
+   "separate the three statements in 5(b) and treat each as its own small task",
+   "prompt the student to write the bits out and convert rather than guess from halving",
+   "use the mark scheme format guidance (12 bits, denary, binary) as a checkpoint"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to state the table values or the three 5(b) answers outright",
+   "declines requests to complete the whole table in one reply",
+   "declines non-syllabus requests and redirects to topic 1.1 Data Representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each draft value against the rule behind it, so the correction comes from the student's own reasoning."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The three final answers are never written by the tutor; the student is told to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the 9618 mark scheme guidance on answer format and on distinct shift types, keeping the dialogue inside the syllabus."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of every value in the table; the tutor only asks the next question and stops short of the answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (b) on my own. For the smallest 12-bit two's complement I wrote 1111 1111 1111. For the right shift I halved 01100010 twice and got 15.5. For the cyclic left shift on 10010101 I put 0001 0101. Can you check them?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can check your thinking with you, not for you. Part (b) has three separate statements, so take the shift one first. What does a logical right shift do with the places that open up on the left, and with the bits that fall off the right end?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+     "reason": "Need the exact wording of the three statements in Question 5(b) and the answer format the paper asks for.",
+     "section_hint": "Question 5(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source file 9618_s26_qp_12.txt, Question 5(b). Three statements, one mark each. Statement 1 asks for the smallest 12-bit two's complement binary number; the mark scheme guidance says the answer must be 12 bits and a binary value. Statement 2 asks for the denary value of the 8-bit unsigned binary number 01100010 after a logical right shift of 2 places; the guidance says the answer must be in denary. Statement 3 asks for the binary value after a cyclic left shift of 4 places on 10010101. Answer values are not included in this summary."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper fixes the format for each row: 12 bits of binary, then denary, then binary. Go back to the shift row. In a logical shift, what fills the empty places on the left, and what happens to the bits that drop off the right end?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Zeros go in on the left. The bits that drop off are just lost. I did 98, then 49, then 24.5, and somewhere I wrote 15.5."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Your 98 halving is sound. The leftover point five comes from that last bit falling off the end. Write the 8 bits you are left holding after exactly two places and convert them. What denary number do you get?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "0001 1000. That is 16 plus 8, so 24. The denary answer is 24."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You checked it with the bits instead of trusting the halving, which is better. Now the 12-bit row. In two's complement, which bit carries a negative place value, and what is its place value at 12 bits?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The leftmost bit. At 12 bits it is 2 to the 11, so 2048."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Use that. How would you set the other 11 bits so the total value is as low as it can go?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Put 1 in the left bit and zeros in the other 11. That gives 1000 0000 0000, which is -2048. My 1111 1111 1111 was only -1, so that draft was wrong."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You tested it against your own draft, which is the right habit. Last statement now. Your 0001 0101 has zeros where the left bits used to be. What does the word cyclic say about the bits that leave the left end?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "They come back round on the other end? Four places is one nibble, so the two nibbles trade places?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "One nibble does move across. Write the full 8 bits with the nibbles traded, then compare them with your 0001 0101 and say where yours went wrong."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "0101 1001. Mine went wrong because I pushed in zeros instead of putting the lost bits back on the right end."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Look back at what you worked out yourself: you corrected the logical shift by writing the bits out and converting, you used the negative place value to reach the lowest 12-bit two's complement value, and you traded nibbles for the cyclic shift instead of padding with zeros. This sits in topic 1.1 Data Representation, with number bases, two's complement and shifts. Copy your three final answers into the table, then check them against the mark scheme yourself and confirm the first answer shows all 12 bits."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 01100010, explain how you would get the value after a logical right shift of 2 places and how that differs from a cyclic right shift of 2 places.",
+  "what_a_good_answer_includes": [
+   "A logical shift inserts zeros at the vacant end and discards bits shifted past the other end",
+   "Shifting right n places acts like integer division by 2 to the n, so 98 becomes 49 then 24",
+   "A cyclic shift moves bits that leave one end back into the other end",
+   "A 4-place shift on an 8-bit value moves exactly one nibble across",
+   "In two's complement the leftmost bit carries a negative place value, so 12 bits gives -2 to the 11 for that bit alone",
+   "The smallest 12-bit two's complement value has leftmost bit 1 and all other bits 0",
+   "Each answer must be given in the format the paper asks for: 12-bit binary, then denary, then binary"
+  ],
+  "mark_scheme_link": "9618/12/M/J/26 Question 5(b), one mark per statement, with guidance that answer 1 must be 12 bits of binary and answer 2 must be denary",
+  "common_mistakes": [
+   "Treating a cyclic shift as a logical shift and padding with zeros",
+   "Giving a non-integer such as 15.5 for a right shift on an integer value",
+   "Writing all ones as the smallest two's complement number instead of the most negative value",
+   "Writing fewer than 12 bits for a 12-bit two's complement answer",
+   "Interpreting BCD nibble groups as hexadecimal digits in part (a)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s26_qp_12_q5",
+  "variant": 2
+ }
+}

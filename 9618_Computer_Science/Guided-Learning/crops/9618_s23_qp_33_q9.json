@@ -1,0 +1,299 @@
+{
+ "crop_id": "9618-2023-mj-q33-q9-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "Describe the purpose of asymmetric key cryptography using a public key and a private key",
+   "Identify benefits and drawbacks of quantum cryptography"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9\n9618/33/M/J/23\n© UCLES 2023\n[Turn over\n9\n(a) Encryption is used to alter data into a form that makes it meaningless if intercepted.\n\n\nDescribe the purpose of asymmetric key cryptography.",
+  "mark_scheme_excerpt": "9(a) \nOne mark per mark point (Max 2) \nMP1 To provide better security  \nMP2 … by using two different keys / a public key and a private key \nMP3 One of the keys is used to encrypt the message \nMP4 … the matching key is used to decrypt the message. \n4 \n9(b) \nOne mark per benefit (Max 2) \nMP1 Provides security based on laws of physics rather than mathematical \nalgorithms, so more secure.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the command word describe and separate purpose from mechanism",
+   "split part (a) two marks from part (b) four marks",
+   "recall the two key names before naming which key does which job",
+   "one sentence answer for (a) before moving to (b)",
+   "sort part (b) into two benefits and two drawbacks with a running tally",
+   "point at physics as the source of both the strengths and the weaknesses"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not hand over a full model answer or a list of mark points",
+   "will not write the answer for the student to copy",
+   "will not answer questions outside the 9618 syllabus, redirected to topic 17.1",
+   "will not mark the student's work as final, points them to the published mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the sentence. It asks the student to separate purpose from mechanism, to justify which key encrypts, and to sort quantum cryptography into strengths and limits themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No model answer is produced. The student writes their own two mark sentence and is told to check it against the published mark scheme rather than a generated one."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the wording of 9618/33/M/J/23 Q9 and topic 17.1, using the mark scheme only to decide which hint to give next."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the answer stays with the student and the teacher. The tutor frames its hints as prompts to check, not verdicts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 9 part (a) of June 2023 paper 33. It says describe the purpose of asymmetric key cryptography. I know there are two keys but I don't know what 'purpose' is asking for."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Notice the command word first. It says describe the purpose, so it wants why you would use asymmetric encryption, not a step by step walkthrough of the algorithm. Start with ordinary encryption before any keys come in. What does encryption do to data?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "It scrambles it so if someone intercepts it they can't read it."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Need the exact wording and mark allocation for question 9 parts (a) and (b) before tutoring it",
+     "section_hint": "Question 9"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 9(a): 'Describe the purpose of asymmetric key cryptography.' worth 2 marks. Question 9(b): 'Identify two benefits and two drawbacks of quantum cryptography.' worth 4 marks. No insert or diagram is used."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The file confirms 9(a) is only two marks and 9(b) is four, so (a) needs a short answer. Asymmetric means two keys. What are they called, and how do they relate to each other?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Public and private. They're a matching pair. But I always mix up which one encrypts."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That mix up is common. Picture a sender and a receiver. If the message should only be readable by the receiver, whose key should lock the message when it is sent?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The receiver's public key? Then the receiver unlocks it with their own private key."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the pairing working the right way round. Now say the whole purpose in one sentence in your own words, and make sure it carries both the security point and the key pair."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Asymmetric key cryptography uses a public key and a private key to give better security. The public key encrypts the message and the matching private key decrypts it."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Read that back against the two marks. Two separate ideas are in there and none of it is padding, so keep it and do not rewrite it. Move to (b). Quantum cryptography rests on physics rather than on maths. What does that buy you, and what does it cost you?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Physics like photons down fibre optic cables? So it's harder to hack, but the equipment is really expensive."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is one benefit and one drawback and you need two of each, so keep a tally as you go. Think about two more things: how far the signal travels, and what happens when somebody tries to eavesdrop on the photons."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Benefit: you can detect eavesdropping. Drawback: it only works over short distances. Is that four marks now?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Count them yourself: two benefits and two drawbacks on the lines, then stop. You worked out for yourself why a pair of keys is used and which key does which job, and you sorted quantum cryptography into strengths that come from physics and limits that come from it still being new technology. This is topic 17.1 in 9618, encryption protocols and digital certificates, sitting under how encryption works. Write your final answers on the paper and then check each of your points against the published mark scheme for question 9."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the purpose of asymmetric key cryptography, then identify two benefits and two drawbacks of quantum cryptography.",
+  "what_a_good_answer_includes": [
+   "9(a) a statement that asymmetric gives better security",
+   "9(a) the idea of two different keys, a public key and a private key, that match",
+   "9(a) one key encrypts the message and the matching key decrypts it",
+   "9(b) two separate benefits, for example security based on laws of physics rather than algorithms, protection of data over fibre optic cables, being effectively unhackable, or eavesdropping being detectable",
+   "9(b) two separate drawbacks, for example high purchase and maintenance cost, only working over short distances, high error rates, or polarisation of light changing in transit",
+   "9(b) exactly two benefits and exactly two drawbacks, one mark for each"
+  ],
+  "mark_scheme_link": "9(a) max 2 marks from mark points 1 to 4; 9(b) max 2 marks for benefits and max 2 marks for drawbacks, one mark per valid point",
+  "common_mistakes": [
+   "writing a full step by step explanation of how encryption works instead of the purpose",
+   "reversing the keys and saying the private key encrypts and the public key decrypts",
+   "giving three benefits and one drawback so the fourth mark is lost",
+   "treating quantum cryptography as the same thing as quantum computing",
+   "describing symmetric encryption because the word asymmetric was skimmed",
+   "leaving part (b) answers as single words with no explanation of what the benefit or drawback actually is"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

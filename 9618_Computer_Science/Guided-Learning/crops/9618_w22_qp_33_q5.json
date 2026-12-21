@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618-2022-w22-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion",
+   "Apply algorithm notation accurately when converting between infix and Reverse Polish Notation"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "5\n(a) Write the infix expression in Reverse Polish Notation (RPN).\n\n\n\na * b + b - d + 15\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) (i) Write the RPN expression in infix form.\n\n\n\na b - c d + * a /\n ...........................................................................................................................................\n ..................................................................................................................................... [1]",
+  "mark_scheme_excerpt": "5(a) \n1 \n(a - b) * (c + d) / a  \n5(b)(i) \n1 \n-39  \n5(b)(ii) \n1 \n© UCLES 2022 \nPage 7 of 15 \n \n \n===== PAGE 8 =====\n9618/33 \nCambridge International AS & A Level - Mark Scheme \nOctober/November 2022",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the notation before using it",
+   "one operator at a time",
+   "left to right for equal precedence",
+   "read the RPN back to self-check",
+   "bracket the two operands an operator takes",
+   "substitute values only after the structure is agreed"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a full worked solution to parts (a), (b)(i) and (b)(ii) in one turn",
+   "will not confirm a draft answer before the student has tested it by reading it back",
+   "will not answer questions outside 9618 syllabus content, redirects to the current question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student converts in both directions and self-checks the RPN by reading it back rather than accepting the tutor's verdict."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the final written answers for all three parts and asks the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the exchange inside Question 5 of 9618/33 and uses the teacher's chosen scaffold order for operator placement and precedence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays in control of each step and decides when a draft is finished; the tutor never presents a completed solution as final."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Part (a) wants a * b + b - d + 15 written in RPN. I know BODMAS but I've never actually converted anything into RPN before."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+     "reason": "need the exact wording of Question 5 parts (a) and (b) before guiding the student",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Paper 3 variant 3, Question 5. Part (a): write the infix expression a * b + b - d + 15 in Reverse Polish Notation, 1 mark. Part (b)(i): write the RPN expression a b - c d + * a / in infix form, 1 mark. Part (b)(ii): evaluate that infix expression when a = 5, b = 10, c = 27 and d = 12, 1 mark. No insert and no diagram."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with the name. In infix like a * b, the operator sits between its two operands. In postfix, which is the same as RPN, where does the operator go? Have a guess."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "After them? So a b * ?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That's the pattern. Now part (a): a * b + b - d + 15. Under normal precedence, which operation happens first, and then how do you apply the + b, the - d and the + 15 one at a time? Remember - and + are equal precedence, so they go left to right. Write the full RPN."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I got a b * b + d - 15 +. The a b * is a * b, then + b, then - d, then + 15 at the end."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Test it before you trust it. Read your own string left to right and say which two values each operator grabs, then check whether that rebuilds the original expression."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Reading it back the minus grabs b and d, then plus grabs that and 15, so it comes out as a * b + b - d + 15 again. I think (a) is fine. Can we look at (b)(i) now? For a b - c d + * a / the minus is easy but I can't place the *."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "By the time you reach an operator, everything to its left has already been reduced to one value. So at the moment you meet the *, what two values are waiting to be multiplied? Bracket them first, then put the * between them."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "So it's (a - b) * (c + d) / a. The * takes the two brackets, and the / takes that result and a."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You have the structure. Now part (b)(ii): substitute a = 5, b = 10, c = 27, d = 12 and work through it in the same order. Give me the value of each bracket before you combine them."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "a - b is -5 and c + d is 39. So -5 * 39 = -195, and -195 divided by 5 is -39."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out the operator position in RPN, kept the left to right rule for equal precedence, rebuilt the infix form from the postfix string by bracketing what each operator takes, and then substituted the values in that same order. That is the algorithms notation side of Computational thinking and Problem-solving, Paper 3. Check the mark scheme for 5(a), 5(b)(i) and 5(b)(ii) against your own working, line by line, and see where your layout matches and where it differs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Convert a * b + b - d + 15 into RPN, convert a b - c d + * a / back to infix, and evaluate that infix expression for a = 5, b = 10, c = 27, d = 12.",
+  "what_a_good_answer_includes": [
+   "Part (a): every operator placed after its two operands, with - and + applied left to right, giving a b * b + d - 15 +",
+   "Part (b)(i): the brackets that show what each operator takes, giving (a - b) * (c + d) / a",
+   "Part (b)(ii): a - b = -5 first, c + d = 39 next, then -5 * 39 = -195, then -195 / 5 = -39",
+   "Clear working order that shows the sub-expressions were reduced one at a time"
+  ],
+  "mark_scheme_link": "9618/33 October/November 2022, Question 5(a), 5(b)(i) and 5(b)(ii), 1 mark each",
+  "common_mistakes": [
+   "Putting operators in front of the operands instead of after them",
+   "Reading a postfix string left to right as if it were infix and pairing operators with the wrong operands",
+   "Assuming * must be done before - and + when converting, which breaks the left to right order of the two signs",
+   "Giving the - after b in part (a) the wrong partner, so b - d is placed after the 15",
+   "Losing the negative sign when dividing -195 by 5 and answering 39",
+   "Substituting the numbers before the bracket structure is settled in part (b)(i)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt_order_is_misaligned_in_the_supplied_text_due_to_pdf_parsing",
+   "part_a_final_string_derived_from_precedence_and_not_quoted_from_the_misaligned_mark_scheme"
+  ]
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "crop_id": "9618-2021-on-q41-1-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of recursion",
+   "Show understanding of how a recursive solution can be expressed iteratively",
+   "Design and program a solution to a given problem using appropriate constructs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_41_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/41/O/N/21\n© UCLES 2021\n1\nStudy the following pseudocode for a recursive function.\n\nFUNCTION Unknown(BYVAL X, BYVAL Y : INTEGER) RETURNS INTEGER\n\n  IF X < Y THEN\n\n    OUTPUT X + Y\n\n    RETURN (Unknown(X + 1, Y) * 2)\n\n  ELSE\n\n    IF X = Y THEN\n\n      RETURN 1\n\n    ELSE\n\n      OUTPUT X + Y\n\n      RETURN (Unknown(X - 1, Y) DIV 2)\n\n    ENDIF\n\n  ENDIF\n\nENDFUNCTION\n\nThe operator DIV returns the integer value after division e.g. 13 DIV 2 would give 6",
+  "mark_scheme_excerpt": "1(a) \n1 mark per bullet point \n• \nfunction with correct name and parameters \n• \ncorrect Div operator (or equivalent) used \n• \ncode matches pseudocode \n \nExample program code: \n \nPython \ndef Unknown(X, Y): \n    if X < Y: \n        print(str(X + Y)) \n        return Unknown(X + 1, Y) * 2 \n    elif X == Y: \n        return 1",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the pseudocode with small parameter values before rewriting",
+   "separate the two branches of the function and treat them one at a time",
+   "use the printed output lines as a visible trace for the screenshot parts",
+   "build the iterative version from a running total plus a loop condition",
+   "compare each draft against the wording of the question part before judging it"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete working program for part (a) or part (c)",
+   "will not give the full trace output for all three calls in one turn",
+   "will not confirm marks for a draft the student has not checked against the mark scheme",
+   "declines non-computer-science requests and redirects to the recursion topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the recursion and builds the iterative version themselves; the tutor only asks the next question."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies finished code for the assessed parts, so the submitted evidence stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor's prompts follow the published mark scheme bullets and syllabus 19.2, and the class teacher keeps control of the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check of the code against the mark scheme is handed back to the student, not decided by the model."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 1 on paper 41 October 2021. I can read the recursive function but I do not see what it is actually doing. Part (c) looks horrible."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let us take it a part at a time. There are four tasks here: define the function, call it three times, rewrite it as an iterative function, then call the new one. We start with what the original does, because part (c) is built on that. Which language are you coding in?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+     "reason": "Need the exact pseudocode and the mark allocation for parts (a) to (d) so the prompts match the printed question",
+     "section_hint": "question 1"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Loaded 9618_w21_qp_41.txt question 1. Parts: (a) write the function Unknown() [3]; (b)(i) main program running the three calls [3]; (b)(ii) screenshot of output [2]; (c) rewrite as an iterative function IterativeUnknown() [7]; (d)(i) amend the main program [1]; (d)(ii) screenshot of both outputs [1]. The pseudocode takes BYVAL X, Y : INTEGER and uses DIV on the return path."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at the first branch: if X < Y it outputs X + Y, then returns Unknown(X + 1, Y) multiplied by 2. Call it with X = 10 and Y = 15. What is the first value printed?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "25. Because 10 plus 15."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, 25. Then X becomes 11 and the same thing happens again. What gets printed next, and where does that side stop printing?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "26, 27, 28, 29, and then X is 15 and Y is 15 so it stops. So 25 to 29 get printed."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the trace you will screenshot later. When X equals Y the function returns 1, and that 1 comes back out through every multiply by 2. Five calls went down from 10 to 15, so what is the final return value for Unknown(10, 15)?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "1 times 2 five times, so 32."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That fits. Now the third call, X = 15 and Y = 10. This time the ELSE branch runs: it outputs X + Y, then returns Unknown(X minus 1, Y) DIV 2. Which way does X move, and what is the first number printed?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "25 printed first, then X goes 15, 14, 13 down to 10. So 25, 24, 23, 22, 21. Then DIV 2 five times. I got 0 because 1 DIV 2 is 0 and 0 stays 0."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Correct, and integer division is why it lands on 0 instead of a fraction. Now part (c). A loop needs a running total and a stopping condition. Write your first attempt at IterativeUnknown and paste it here, rough is fine."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "def IterativeUnknown(X, Y):\n    Total = 0\n    while X < Y:\n        print(X + Y)\n        X = X + 1\n        Total = Total * 2\n    return Total"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Two things to check before anything else in that draft. Total starts at 0, so whatever you multiply it by it stays 0. What return value does the original give at the base case, the X equals Y line? And your loop only runs while X is less than Y, but the third call starts with X bigger than Y. What loop condition would keep it going in both directions?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The base case returns 1, so Total should start at 1. And the loop could be while X is not equal to Y, with an if inside to decide which way X moves."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is the right skeleton. Two details left. Where should the print of X + Y sit compared with that if, and what has to happen to Total and to X inside each of the two branches?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Print before the if so it prints every time. If X is less than Y then X goes up by one and Total doubles, else X goes down by one and Total is halved with DIV. Then return Total after the loop."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now say back to me why the iterative version needs that Total variable at all, when the recursive one did not have one."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Because in the recursion the multiplications happen on the way back out of the calls. In a loop there is no coming back out, so Total has to carry the running value instead."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You have worked out the shape of both branches of the function, the printed traces for the first and third calls, the return values, and how a running total plus a two-way branch replaces the recursive calls. This sits in syllabus topic 19, computational thinking and problem-solving, subtopic 19.2 recursion. Now compare your own programs for parts (a) and (c), and your screenshots, against the published mark scheme and see which details you still need to tighten."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain in your own words how the recursive function Unknown() can be replaced by a single loop with a running total.",
+  "what_a_good_answer_includes": [
+   "the base case returns 1, so the running total starts at 1",
+   "a loop that continues while X is not equal to Y",
+   "an output of X + Y before branching, to match the recursive OUTPUT lines",
+   "when X is less than Y, X increases by 1 and the total doubles",
+   "when Y is less than X, X decreases by 1 and the total is halved using integer division",
+   "the total is returned after the loop ends",
+   "the two parameters are still passed into the iterative function"
+  ],
+  "mark_scheme_link": "1(c) is marked with seven bullet points covering the two parameters, the starting total, the loop condition, the output inside the loop, the doubling with X increment, the DIV halving with X decrement, and the returned total.",
+  "common_mistakes": [
+   "starting the running total at 0, so doubling keeps it at 0",
+   "looping only while X is less than Y, which skips the case where X starts greater than Y",
+   "printing X + Y only once outside the loop instead of every iteration",
+   "using ordinary division instead of integer division for the halving branch",
+   "forgetting to change X inside either branch so the loop never ends",
+   "returning the total inside the loop instead of after it"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

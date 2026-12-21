@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618_s23_qp_11_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 5,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "5.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain why a computer system requires an Operating System (OS)",
+   "Describe the key management tasks carried out by an OS, including hardware, process and file management",
+   "Show understanding of how utility software such as defragmentation can improve performance"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_11_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/23\n© UCLES 2023\n3\nA computer has an Operating System (OS).\n\n(a) Describe how the Operating System manages the peripheral hardware devices of the\ncomputer.\n(b) Hardware management is one key management task carried out by the Operating System. Identify two other key management tasks carried out by the Operating System.\n(c) The Operating System has utility software including defragmentation software. Explain how defragmentation can improve the performance of the computer.",
+  "mark_scheme_excerpt": "3(a)\n1 mark each to max 4\nExamples:\nInstalls device drivers\n… to allow communication between peripherals and computer\nSends data and receives data to and from peripherals\nHandles buffers for transfer of data\n… to ensure smooth transfer between devices that transmit and receive at different speeds\nManages interrupts / signals from the device\n3(b)\n1 mark each to max 2: Memory management, File management, Security management, Process management, Error checking and recovery",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the student's own draft back and ask them to sort each sentence into the right part of the question",
+   "Name the part of the machine that sits between the OS and a device, then let the student build the point",
+   "Use a speed mismatch example (keyboard slow, printer different rate) to prompt buffers without naming them",
+   "Use a running-process scenario to probe what the OS does when a device signal arrives",
+   "Ask the student to describe what happens to a file on disk before asking why defragmentation helps"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Does not write out a full four-mark answer to 3(a); prompts the student to build each point",
+   "Does not confirm or deny a mark count; points the student back to the mark scheme wording",
+   "Declines off-syllabus or non-educational requests and redirects to topic 5.1 Operating Systems"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft sentence by sentence against the wording of each part instead of receiving a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the four-mark answer unspoken so the work submitted is the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are tied to the published mark scheme wording for 3(a), 3(b) and 3(c), leaving judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which two tasks to name in 3(b) and checks their final wording against the mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my answer for 3(a): 'The OS manages the hardware by sending signals to the devices so they switch on and off, and it keeps the data from the devices safe on the hard drive.' It's worth four marks. Can you tell me which bits would score and which would not?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+     "reason": "Need the exact wording of question 3 parts a, b and c before giving feedback on the student's draft",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3 of 9618/11/M/J/23. Part (a) asks the student to describe how the OS manages the peripheral hardware devices of the computer, 4 marks. Part (b) asks for two other key management tasks, 2 marks, with hardware management given. Part (c) asks how defragmentation can improve the performance of the computer, 3 marks. Part (d) covers kibibyte versus kilobyte, BCD, hexadecimal, two's complement range, binary addition and a 3-place right logical shift."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have question 3 in front of me. Take your second sentence first, the one about keeping data safe on the hard drive. Is that the OS managing hardware, or is that file management?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "File management I think. So that half gets nothing?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "It is not wasted, it just belongs to a different bullet in part (b). Leave it there for now. Before the OS can exchange even one character with a printer, something has to sit between them. What is it, and what does it let the printer do?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A device driver. The OS installs it so the printer and the computer can communicate?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is your first point. Next, a keyboard delivers characters slowly and a printer takes them at a different rate. What does the OS set up in between so that no data is lost while the two speeds disagree?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "A buffer? An area that holds the data until the device is ready for it."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, buffers for a smooth transfer. Now a device wants attention while the CPU is busy with something else. What is the signal from the device called?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "An interrupt. Isn't that when I press Ctrl+Alt+Del and stop a program?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You raising Ctrl+Alt+Del is one kind of signal, but a device raises its own. When the OS accepts that signal in the middle of a running process, what does it do with the process?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Saves where it had got to, then goes back to it afterwards?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That gives you the fourth idea, and data being sent to and received from peripherals is already covered inside your driver point. Part (b) wants two other key management tasks, with file management used up. Which two can you name and defend?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Memory management and process management. I could add security but I'll stick with those two."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Fine. Now part (c). Before you say how defragmentation helps, tell me what a fragmented file actually looks like on a hard disk."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It gets split into pieces and those pieces end up spread around the disk, not next to each other."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Contiguous is the word the scheme uses, so the pieces get moved together. Why does a file in one unbroken stretch open more quickly? Think about what the read head has to do."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "It doesn't have to keep moving to find the next piece. Less head movement, so reading is faster."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You started with a draft that mixed up hardware management and file management. During this session you sorted that out yourself and worked out that the OS installs device drivers so peripherals and the computer can communicate, that buffers cope with devices running at different speeds, that interrupts are handled and the running process is saved so it can resume. You also named memory management and process management for part (b), and you explained fragmentation and contiguous blocks before linking that to less head movement. This sits in 9618 topic 5.1, Operating Systems. Now take your written answers and check each one against the published mark scheme, line by line, and see which of your points match the wording."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how the operating system manages peripheral hardware devices (4 marks), then say how defragmentation improves performance (3 marks).",
+  "what_a_good_answer_includes": [
+   "Installs device drivers so peripherals and computer can communicate",
+   "Sends data to and receives data from peripherals, with an example such as an input or output device",
+   "Handles buffers so devices that transmit and receive at different speeds transfer data smoothly",
+   "Manages interrupts and signals from the device",
+   "For defragmentation: rearranges blocks of individual files so they are contiguous, or moves free space together",
+   "Accessing each file is faster because the next fragment does not have to be searched for, so less head movement is needed"
+  ],
+  "mark_scheme_link": "9618/11/M/J/23 mark scheme, question 3 parts (a), (b) and (c), pages 5 and 6",
+  "common_mistakes": [
+   "Describing file management or security when part (a) asks about hardware management",
+   "Saying the OS physically switches devices on and off instead of installing drivers and handling data transfer",
+   "Treating an interrupt as only the user stopping a program with Ctrl+Alt+Del",
+   "Saying defragmentation deletes files or frees RAM rather than rearranging file blocks",
+   "Giving the speed benefit without saying why, such as less head movement or no searching for the next fragment"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_11_q3",
+  "variant": 2
+ }
+}

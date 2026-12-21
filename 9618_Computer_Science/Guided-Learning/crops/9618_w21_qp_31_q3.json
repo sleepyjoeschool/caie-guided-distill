@@ -1,0 +1,329 @@
+{
+ "crop_id": "9618-2021-w21-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "Show understanding of the use of user-defined data types, including enumerated and pointer types"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_31_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "3\n9618/31/O/N/21\n© UCLES 2021\n[Turn over\n3\nEnumerated and pointer are two non-composite data types.\n\n(a) Write pseudocode to create an enumerated type called Parts to include these parts sold in\na computer shop:\n\nMonitor, CPU, SSD, HDD, LaserPrinter, Keyboard, Mouse",
+  "mark_scheme_excerpt": "3(a) \nOne mark for each marking point (Max 2) \n2 \n \n• \nTYPE Parts =  \n• \n(Monitor, CPU, SSD, HDD, LaserPrinter, Keyboard, \nMouse) \n \nComplete answer \nTYPE Parts = (Monitor, CPU, SSD, HDD, LaserPrinter, \nKeyboard, Mouse) \n3(b)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall of what a user-defined type is for",
+   "split part (a) into declaration and value list",
+   "split part (b) into caret and target data type",
+   "explain back in own words before writing code",
+   "short practice item after the paper question"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write a full answer for the student",
+   "declines to give the complete pseudocode line before the student attempts it",
+   "declines non-syllabus topics and redirects to 13.1 user-defined data types"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished line and pushes the student to reason from the purpose of the type to the syntax, then test that reasoning against a prediction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Work is drafted by the student in the chat and checked against the mark scheme by the student, so the submitted answer is the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme split of two marking points per part and the 13.1 syllabus outcome, keeping the questioning inside the teacher's intended scope."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on whether the pseudocode is acceptable stays with the student and the class teacher, not with the tutor."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 3 says enumerated and pointer are non-composite data types. What does non-composite mean? I'm not sure what to write for part (a)."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Non-composite means the type is made from single values, not a group of different fields stuck together. Let me pull the question and mark scheme up before we go further, then I want your idea on why a programmer would invent a type like this."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+     "reason": "Need the exact wording and mark allocation for question 3 parts a and b before questioning the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 on 9618/31/O/N/21 has two parts, each worth 2 marks. Part (a) asks for pseudocode that creates an enumerated type called Parts containing the seven shop items in the order given. Part (b) asks for a pointer type called SelectParts that references the memory location holding the current part name. The mark scheme treats each part as two separate marking points: in (a) one for the declaration before the value list and one for the list of values; in (b) one for the caret symbol and one for the correct data type after it. No insert and no diagram are used."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Right, back to you. Why would a programmer create their own Parts type instead of storing the item name as a string?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Because a string could be anything. You could type Moniter by mistake and the program would just accept it. A new type only lets those seven through."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the reason user-defined types exist. Now the syntax. In 9618 pseudocode, which keyword starts a declaration of a new type, and what comes straight after it?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "TYPE, then the name of the type. Then an equals sign I think."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "The question already tells you the type name, so that part is settled. What goes after the equals sign for an enumerated type, and which bracket shape would you use?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A list of the allowed values. Round brackets? Like a set of options you pick from."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Predict this for me. When the mark scheme writes the values, do you think they appear in quote marks as strings, or as bare identifiers?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Bare, I think. But the item names are text, so maybe quotes. I'm not sure now."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Think about how you would use one of these values later in a program, say assigning it to a variable. Would you write it with quotes around it or not?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Without quotes, because it is a value of the type. So maybe TYPE Parts = (Monitor, CPU, SSD, HDD, LaserPrinter, Keyboard, Mouse)."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Draft that as your part (a) answer and check it against the two marking points we found. Do you have both pieces there? Then tell me what part (b) needs."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "I think I have both. For part (b) I would write TYPE SelectParts = ^Parts, but it looks too short for 2 marks."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "It is short, but the marks sit in two small pieces. Say back in your own words what a variable of type SelectParts actually holds."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "An address. The memory location where the current part name is stored. So the address of a Parts value."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "If it holds the address of a Parts value, then which data type belongs after the caret, and why not a string? Answer that, then tell me if you want a quick practice item before we finish."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Parts, because the thing being stored is a part name, and a part name is a Parts value. Yes, give me one practice item please."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Try this one in the same style. Declare an enumerated type called Days for Monday to Friday, and a pointer type called CurrentDay that points to a Days value. Write both lines and paste your draft."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "TYPE Days = (Monday, Tuesday, Wednesday, Thursday, Friday)\nTYPE CurrentDay = ^Days"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "In this session you worked out that a user-defined type exists so only a fixed set of values can be held, that an enumerated type is declared with the keyword, the type name and a bracketed list of bare identifiers, and that a pointer type puts a caret before the data type it points at. That is syllabus 13.1, user-defined data types, covering enumerated and pointer types. Both of your practice lines look consistent with that structure, so now open the mark scheme for question 3 and compare your own working for part (a) and part (b) against the marking points yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for an enumerated type Parts holding the seven shop items, and a pointer type SelectParts that references the memory location storing the current part name.",
+  "what_a_good_answer_includes": [
+   "declaration keyword TYPE followed by the type name Parts and an equals sign",
+   "a bracketed list of the seven values in the order given, written as bare identifiers with no quotes",
+   "a second declaration for SelectParts using the caret symbol",
+   "the caret followed by the data type Parts because the pointer references a Parts value"
+  ],
+  "mark_scheme_link": "Two marking points per part: declaration before the equals sign and the value list for (a); caret symbol and correct data type for (b).",
+  "common_mistakes": [
+   "putting the item names in quote marks as strings",
+   "leaving out the TYPE keyword or the type name",
+   "using square brackets instead of round brackets for the value list",
+   "writing the caret with no data type after it",
+   "pointing SelectParts at a string or at an integer instead of Parts",
+   "missing or misspelling one of the seven given identifiers"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

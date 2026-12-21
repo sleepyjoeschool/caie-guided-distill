@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2022-ON-q225-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Analyse nested selection structures and simplify them into single Boolean logic expressions",
+   "Use the operators AND, OR and NOT in pseudocode conditions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/22  5 Examine the following pseudocode. IF A = TRUE THEN   IF B = TRUE THEN      IF C = TRUE THEN         CALL Sub1()      ELSE         CALL Sub2()      ENDIF   ENDIF ELSE   IF B = TRUE THEN      IF C = TRUE THEN        CALL Sub4()      ELSE        CALL Sub3()      ENDIF   ELSE      IF C = FALSE THEN        CALL Sub3()      ELSE        CALL Sub4()      ENDIF   ENDIF ENDIF  A programmer wants to re-write the pseudocode as four separate IF...THEN...ENDIF statements, each containing a single CALL statement.",
+  "mark_scheme_excerpt": "5  1 Open file in APPEND mode (and subsequent Close) 2 Prompt and Input a student name and mark 3 If mark greater than or equal to 20 jump to step 5 4 Write only the name to the file 5 Repeat from Step 2 for 35 times / the number of students 2(a)(ii) Data in a file is saved after the computer is switched off / stored permanently // no need to re-enter the data when the program is re-run",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Trace the existing nested IF one row at a time before writing any condition",
+   "Small truth table of A, B and C held in the student's own notes",
+   "One subroutine at a time, so each condition is built separately",
+   "Prompt to test a written condition against a known row"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not print the four finished IF statements as a block answer",
+   "Will not confirm a condition without asking the student to test it against a row",
+   "Declines non-syllabus requests and redirects to 11.2 selection constructs"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces every row of the nested IF and tests each simplified condition against a case they chose themselves, rather than being handed four conditions."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never prints the finished pseudocode block; the student writes the four statements and checks them against the Question 5 mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme logic for 11.2 and stays inside the pseudocode conventions in the 9618 insert."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final answer and the checking step; the tutor only prompts the next move."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Q5, the nested IF one. I do not know where to start with it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the wording under the pseudocode. In your own words, what should the finished answer look like: how many IF statements, and how many CALLs inside each?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+     "reason": "Need the exact pseudocode for Question 5 and the rewrite instruction so the questioning matches the paper wording",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 shows one block of nested IFs using the Boolean variables A, B and C. It calls Sub1, Sub2, Sub3 or Sub4. The instruction says to rewrite it as four separate IF...THEN...ENDIF statements, each containing a single CALL, with one simplified logic expression as the condition. It is worth 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So it is four short blocks, one CALL each, four marks. Before you write any condition, tell me how many combinations of A, B and C there are, and which one you will trace first."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Eight combinations. Start with A true, B true, C true?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Fine. Trace that one and say which subroutine it reaches. Then trace A true, B true, C false."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "First one is Sub1. Second one goes to Sub2. So one condition is A AND B AND C is false?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "The subroutine is right, the way you wrote the condition is not. Which operator flips a Boolean value, and where would it go in front of C?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "NOT. So NOT C. Is A AND B AND NOT C ok?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That reads correctly. Keep it. Now the outer ELSE, where A is false. With A false and B true, which two subroutines can be reached, and what decides between them?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "C decides. C true is Sub4, C false is Sub3."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now the last pair: A false and B false. Follow the inner ELSE and say where C false and C true each land, then compare that with what you just told me."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Both the same as before. So Sub3 must be NOT A AND NOT C, and Sub4 is NOT A AND C? B does not matter?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You traced all eight rows yourself. You found that A true with B false reaches no subroutine at all, so that case gets no statement, and you noticed that the two A false rows do not depend on B. That is syllabus 11.2, selection constructs and simplifying nested IFs into single Boolean expressions using AND, OR and NOT. Now write your four IF...THEN...ENDIF blocks in full pseudocode, then check each condition against the Question 5 mark scheme and against one row of your own table."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the amended pseudocode as four separate IF...THEN...ENDIF statements, each with a single simplified logic expression as its condition and one CALL inside.",
+  "what_a_good_answer_includes": [
+   "IF A AND B AND C THEN CALL Sub1() ENDIF",
+   "IF A AND B AND NOT C THEN CALL Sub2() ENDIF",
+   "IF NOT A AND NOT C THEN CALL Sub3() ENDIF",
+   "IF NOT A AND C THEN CALL Sub4() ENDIF",
+   "No statement at all for A true with B false, because that path calls nothing",
+   "Each block is a single IF with one CALL and no nesting"
+  ],
+  "mark_scheme_link": "9618/22/O/N/22, Question 5, 4 marks, one mark per correct IF...THEN...ENDIF statement with the single simplified condition and the matching CALL",
+  "common_mistakes": [
+   "Keeping the nested IFs and only removing the outer ELSE",
+   "Writing 'C = FALSE' inside a condition instead of NOT C",
+   "Including a statement for A true with B false, even though no subroutine is called there",
+   "Making Sub3 or Sub4 depend on B when both B values lead to the same subroutine",
+   "Using OR where AND is needed, or leaving two CALL statements inside one block"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+   "Inserts/9618_w22_in_22.pdf"
+  ],
+  "validation_flags": [
+   "mark_scheme extract supplied covers Q2 and Q3 only, so the Q5 conditions in knowledge_check were derived by tracing the question logic",
+   "insert is referenced only for pseudocode conventions; the diagram on the mark scheme belongs to a different question"
+  ]
+ }
+}

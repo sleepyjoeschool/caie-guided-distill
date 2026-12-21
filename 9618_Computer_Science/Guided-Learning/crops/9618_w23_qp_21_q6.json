@@ -1,0 +1,335 @@
+{
+ "crop_id": "9618-2023-w23-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "11.2 Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "11.3 Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/23\n© UCLES 2023\n6\nThe pseudocode OUTPUT command starts each output on a new line.\n\n(a) A new procedure MyOutput() will take a string and a Boolean parameter.\n\nMyOutput() may be called repeatedly and will use concatenation to build a string using a global variable MyString, up to a maximum length of 255 characters.",
+  "mark_scheme_excerpt": "6(a) \n7 \n \n   IF LENGTH(MyString) + LENGTH(NewString) > 255 THEN \n      OUTPUT MyString  // Resulting string would be too long \n      MyString  NewString \n   ELSE \n      MyString  MyString & NewString // Concat with MyString \n \n      IF EOL = TRUE THEN \n         OUTPUT MyString \n         MyString  \"\" \n      ENDIF \n   ENDIF",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the task aloud and name the two parameters",
+   "use the worked example calls to work backwards from the output",
+   "isolate the length check as a separate step before concatenation",
+   "draft the pseudocode in two branches then review it",
+   "name the scope of a variable before explaining what happens on each call"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished procedure for the student",
+   "will not give the mark scheme wording of MP3 to MP8 directly",
+   "will not confirm a mark total for the student",
+   "non-programming requests are declined and redirected to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student builds the logic themselves from the example calls; the tutor only prompts for the next decision, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished procedure is never supplied, and the student is told to check their own working against the published mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the 9618 pseudocode conventions and the insert function list rather than inventing code."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final pseudocode and the part (b) explanation; the tutor keeps the judgement with the learner."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The question is chunked into small steps so a 7 mark procedure does not feel overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the pasted question record and the supplied insert and mark scheme are used; off topic input is redirected."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 6 part a. It says write pseudocode for MyOutput() but I cannot see how the two output cases fit together."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Do not build the logic yet. Start with the shape of the procedure. The question says MyOutput() takes a string and a Boolean parameter. What would the PROCEDURE line look like, with names and types for both parameters?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+     "reason": "Need the exact wording of question 6, the example calls and the 255 character condition before prompting the student",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6 is on paper 9618/21 October/November 2023. Part (a) is worth 7 marks and asks for pseudocode for MyOutput(), which takes a string and a Boolean parameter and uses global MyString, maximum length 255. Output happens if the Boolean parameter is TRUE, or if the concatenated result would be longer than 255 characters. Example calls are MyOutput(\"Hello \", FALSE), MyOutput(\"ginger \", FALSE), MyOutput(\"cat\", TRUE) giving output \"Hello ginger cat\", and MyOutput(\"How are you?\", TRUE) giving output \"How are you?\". MyString starts as an empty string. Part (b) is worth 2 marks and asks why the procedure fails when MyString is changed to a local variable. The insert on page 2 lists LENGTH(ThisString : STRING) RETURNS INTEGER."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now back to your PROCEDURE line. Write it out with the two parameters and their types, and finish with ENDPROCEDURE. What have you got?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "PROCEDURE MyOutput(NewString : STRING, EOL : BOOLEAN) ... ENDPROCEDURE. Is EOL a good name? I am not sure what to call the Boolean."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "MyOutput(NewString : STRING, EOL : BOOLEAN) is fine, and any sensible name is accepted. EOL suggests end of line, which matches its job. Tell me next what global means for MyString between one call and the next."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It keeps its value? Like it is not wiped, so the next call still has the old text in it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Correct. Now use the example instead of guessing. The first two calls pass FALSE and print nothing, then MyOutput(\"cat\", TRUE) prints \"Hello ginger cat\". What must have happened to MyString during the two FALSE calls?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "So on FALSE it does not print, it adds the new text onto MyString. Hello plus ginger plus cat joined together. Then TRUE prints the whole thing."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That covers one output case. The question gives two. Read case 2 again and tell me what has to be checked, and when that check happens relative to the concatenation."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Case 2 is when the result would be longer than 255. So I check the length before I add the new text? Using LENGTH? But LENGTH is in the insert, is it allowed?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The insert is part of the paper, so LENGTH is allowed and it returns an integer. So which two lengths do you add, and what is the test in the IF?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "LENGTH(MyString) plus LENGTH(NewString) and if that is more than 255 then output MyString. But then what happens to the new string? It still needs to go somewhere for the next call."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good instinct. Draft both branches and paste it, heading included: one branch for too long, one branch for the normal concatenation, plus the Boolean test. What does your draft look like?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "PROCEDURE MyOutput(NewString : STRING, EOL : BOOLEAN)\n  IF LENGTH(MyString) + LENGTH(NewString) > 255 THEN\n    OUTPUT MyString\n    MyString <- NewString\n  ELSE\n    MyString <- MyString & NewString\n    IF EOL = TRUE THEN\n      OUTPUT MyString\n    ENDIF\n  ENDIF\nENDPROCEDURE"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Read your EOL branch and look at the example. After \"How are you?\" is printed, the next call would start building from an empty string. So what line is missing straight after that OUTPUT?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Oh. MyString <- \"\" so it is empty again. I forgot that."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Add it and your part (a) is close to complete. Now part (b), worth 2 marks. MyString becomes a local variable inside MyOutput(). In your own words, what is different about a local variable each time the procedure runs?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "A local one only exists inside the procedure? So it is made again every call and starts empty, so nothing carries over from the call before."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You have worked out the parts yourself: the procedure heading with both parameters, the length test before concatenation so the 255 limit is actually enforced, printing the old string then storing the new text, the Boolean test for output, and the reset to an empty string. For part (b) you worked out that a local variable is created fresh on each call and the previous contents are lost. This sits in topic 11, Programming, mainly 11.1 writing pseudocode from a design and 11.3 defining and using a procedure. Check your own pseudocode and your part (b) sentence against the published mark scheme for 6(a) and 6(b) and see which marking points your wording covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for MyOutput(NewString : STRING, EOL : BOOLEAN) that uses global MyString with a 255 character limit, then explain why making MyString local makes the procedure fail.",
+  "what_a_good_answer_includes": [
+   "PROCEDURE heading with both parameters and ENDPROCEDURE",
+   "A length test of LENGTH(MyString) + LENGTH(NewString) > 255",
+   "If too long: output the old MyString, then assign NewString to MyString",
+   "Otherwise concatenate NewString onto MyString",
+   "Test the Boolean EOL and if TRUE output MyString",
+   "Reset MyString to an empty string after that output",
+   "Part (b): a new instance of the local variable is created each time the procedure is called, so the previous contents are lost"
+  ],
+  "mark_scheme_link": "9618/21/O/N/23 mark scheme, question 6: part (a) marking points MP1 to MP8 for 7 marks, part (b) two marking points for 2 marks",
+  "common_mistakes": [
+   "Concatenating first and checking the length afterwards, so the 255 limit is never applied",
+   "Leaving out the procedure heading or ENDPROCEDURE",
+   "Not resetting MyString to an empty string after it is output",
+   "Testing the Boolean only on one path and missing an output case",
+   "Part (b) answered as local variables cannot be changed, instead of saying a new instance is created on each call so previous contents are lost"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w23_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

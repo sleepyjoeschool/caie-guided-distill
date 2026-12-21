@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618_s22_qp_23_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write a pre-condition loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n6\n(a) The factorial of a number is the product of all the integers from 1 to that number.\n\n\nFor example:\n\n\n factorial of 5 is given by 1 × 2 × 3 × 4 × 5 = 120\n\n\nfactorial of 7 is given by 1 × 2 × 3 × 4 × 5 × 6 × 7 = 5040\n\n\nfactorial of 1 = 1\n\n\nNote: factorial of 0 = 1\n\n\nA function Factorial() will:\n•\nbe called with an integer number as a parameter\n•\ncalculate and return",
+  "mark_scheme_excerpt": "6(a) \n   DECLARE Value : INTEGER \n \n   IF ThisNum < 0 THEN \n      Value  -1 \n   ELSE   \n      Value  1 \n      WHILE ThisNum <> 0 \n         Value  Value * ThisNum \n         ThisNum  ThisNum - 1 \n      ENDWHILE \n    ENDIF \n \n    RETURN Value \n \nENDFUNCTION \n \nMarks as follows to Max 6: \n \n1 \nFunction heading and ending including parameter and return value \n2 \nDeclaration and initialisation (to 1) of local Integer Value for result \n3 \nCheck for illegal value (< 0) \n4",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "function contract checklist: parameter, return type, three cases",
+   "trace the draft with small inputs 0, 1, 5 and -3",
+   "flowchart label roles: decision, YES branch, NO branch, process, output, increment"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the complete pseudocode or full mark scheme are declined and redirected to the next small step.",
+   "Off-topic or non-educational queries are redirected to the syllabus topic."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace their own draft with boundary values and to identify the faulty case before any correction is offered."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the final pseudocode or completed flowchart table; the student must write and check their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme as a hidden checklist for prompts, not as a script to read out to the student."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to compare their own answer with the mark scheme, keeping the teacher in charge of final judgement."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried 6(a). My draft: FUNCTION Factorial(ThisNum : INTEGER) RETURNS INTEGER, DECLARE Value : INTEGER, Value <- 0, FOR i <- 1 TO ThisNum, Value <- Value * i, NEXT i, RETURN Value, ENDFUNCTION. It gives 120 for 5 but 0 and -3 are wrong. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I check the whole draft, tell me what the question says the function must do for a positive number, for 0 and for a negative number."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact Q6 wording and mark scheme points before giving feedback on the student's draft",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary: Q6(a) asks for pseudocode for Factorial() that takes an integer parameter, returns the factorial, and returns -1 for a negative number. The question notes factorial of 0 = 1. Q6(b) asks for labels A to F in a flowchart for FirstTen(), which outputs factorials of 0 to 9 using Factorial(Num)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your loop is fine for 5. Look at your starting value. If Value starts at 0, what will the loop return when ThisNum is 0? And what will it return for -3?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "For 0 the loop does nothing, so Value stays 0. For -3 it also stays 0."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. Try changing the starting value to 1. What does the function return for 0 now, and what still goes wrong for -3?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "For 0 it returns 1. For -3 it also returns 1, so I need to catch negatives before the loop."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Write only the function heading and the negative branch in pseudocode. Then tell me which part of question 6 you want to look at next."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "FUNCTION Factorial(ThisNum : INTEGER) RETURNS INTEGER / IF ThisNum < 0 THEN / RETURN -1 / ELSE / ... I haven't done the rest. Part b flowchart labels A to F are confusing."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Leave the rest of part (a) for now. For part (b), START sets Num to 0 and the loop must cover 0 to 9. What condition should label A test?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Is Num > 9?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes. Now which branch, B or C, goes to END when that condition is true? And what should D call so that E can output the factorial?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "B YES goes to END, C NO. D maybe set Result to Factorial(Num)."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have the negative branch and the first half of the flowchart: A is the check against 9, B is YES to END, C is NO, and D calls Factorial(Num). That is topic 11.2 Constructs and 11.1 Programming Basics: writing pseudocode from a flowchart and using a function. Check the labels you have against the mark scheme and finish E and F yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How would you test a Factorial() function for the boundary cases 0, 1, 5 and -3, and what should each case return?",
+  "what_a_good_answer_includes": [
+   "Function heading with an integer parameter and RETURNS INTEGER",
+   "A local result variable declared and initialised to 1",
+   "A negative check before the loop that returns -1",
+   "A loop that multiplies the result by the current number and reduces the number until it reaches zero",
+   "A return of the result at the end of the function",
+   "Flowchart condition Is Num > 9? with YES going to END and NO entering the loop body"
+  ],
+  "mark_scheme_link": "Q6(a) mark scheme points 1 to 7 and Q6(b) label rows A to F",
+  "common_mistakes": [
+   "Initialising the result to 0 so factorial of 0 returns 0",
+   "Using a FOR loop from 1 to ThisNum without a separate negative check",
+   "Forgetting to return -1 for negative input",
+   "Returning the result inside the loop instead of once at the end",
+   "Putting the NO branch from A to END instead of the YES branch",
+   "Forgetting to increment Num in the flowchart"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_23_q6",
+  "variant": 2
+ }
+}

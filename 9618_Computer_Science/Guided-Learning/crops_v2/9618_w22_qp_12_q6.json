@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618_w22_qp_12_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 6,
+  "topic_name": "Security, privacy and data integrity",
+  "syllabus_sections": [
+   "6.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain the difference between the terms security, privacy and integrity of data",
+   "Describe how data security measures such as digital signatures and firewalls protect data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22\n© UCLES 2022\n[Turn over\n6\n(a) A student uses a networked laptop computer to send an email to a colleague.\n\n\n(i) Explain how a digital signature ensures the email is authentic.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................\n ..................................................................................................................................... [2]\n\n\n(ii) Describe how a firewall protects the data on the computer.\n ...........................................................................................................................................",
+  "mark_scheme_excerpt": "6(a)(i) \n1 mark for each method of ensuring authenticity (max 2): \n2 \n \n• \n(email) message put through hashing algorithm to produce a digest \n• \nDigest encrypted with sender’s private key (to create the digital signature) \n• \nthe (digital) signature can only be decrypted with matching sender’s public key \n© UCLES 2022 \nPage 6 of 10",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to restate the task in their own words",
+   "split each part into one key idea at a time",
+   "prompt a prediction before naming the mechanism",
+   "use the student's own draft wording as the object of the test",
+   "ask for an explain-back sentence before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for the full model answer",
+   "asking to skip straight to the mark scheme wording",
+   "asking for marks for a draft without checking it",
+   "off-topic or non-educational requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own drafted sentence against the mark scheme idea instead of accepting a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks the student's own attempt and asks them to compare their final wording with the mark scheme rather than copying model text."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning inside syllabus 6.1 and the published mark scheme points for this question."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer and decides which mark scheme points their own writing actually covers."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (a)(i) at home. My sentence was: 'A digital signature encrypts the whole email with the sender's public key so only the receiver can read it.' Does that get the 2 marks or not?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will test that draft, but you do the checking. Before keys, tell me what authentic means for an email. If your colleague receives it, what do they need to be sure of? Answer that first, then I will pull up the accepted wording."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt",
+     "reason": "Check the published wording for 6(a)(i) before giving feedback on the student's drafted sentence",
+     "section_hint": "6(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "6(a)(i) is worth 2 marks. The published points cover the email message going through a hashing algorithm to produce a digest, a key step done by the sender to create the digital signature, and a matching key operation on the receiver side. The accepted wording does not include encrypting the whole email with the sender's public key."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The summary shows your draft is pointing at the wrong job. Whole-email encryption is not what earns the marks here. So what small part of the email goes through a process first, before any key is used? What is that process called?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A hash? So the email gets squashed into a digest."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, the message is hashed into a digest. Now the keys. Each person has a public key and a private key. The receiver needs to be sure the email came from the sender and not from someone pretending. Which of the sender's two keys should lock the digest, and why can it not be the public key?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The private key, because only the sender has that one. Anyone could get the public key."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So the locked digest is the digital signature. On the receiver's side, which key opens it, and what does a successful open prove? Answer both, then say the whole chain back to me in one sentence."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The receiver uses the sender's public key to decrypt it. That proves it came from the sender because only their private key matches. So the email is hashed to a digest, the digest is encrypted with the sender's private key, and the receiver decrypts the signature with the sender's public key."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is (a)(i) sorted. Now (a)(ii), 3 marks. A firewall sits between the laptop and the network. What is the first thing it does to packets as they arrive? Do not say it stops viruses."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It watches the packets going in and out?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "It monitors incoming and outgoing traffic, yes. Next, what does it check those packets against, and what does it do when a packet fails the check? Give me both in one go."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Against a set of rules, or an allow list and a deny list of IP addresses. If it fails it blocks it, if it passes it goes through."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the firewall covered. Now part (b), which you have not tried yet. For (b)(i), predict what increasing the sampling rate does to the accuracy of the recording and why. For (b)(ii), predict what decreasing the sampling resolution does to file size and why. One line each is enough."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "For the first one, more samples per second means the recorded wave is closer to the original, so accuracy improves. For the second, lower resolution means less detail, so I think the file has to be bigger to keep the quality?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Hold on there. Resolution is how many bits are used for each sample. Forget quality for a moment. If each sample uses fewer bits, what happens to the total number of bits stored in the file?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Fewer bits overall, so the file size gets smaller."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You checked your own draft and found the problem yourself: a digital signature is not whole-email encryption. It starts with the message hashed into a digest, the sender's private key locks that digest, and the receiver uses the sender's public key, which is what makes the email authentic. You also built the firewall answer from monitoring traffic, checking packets against rules or allow and deny lists, and blocking or allowing them. Then you worked out that a higher sampling rate gives a waveform closer to the original, and that fewer bits per sample means a smaller file. This is topic 6, Security, privacy and data integrity, section 6.1 Data Security. Now go through the mark scheme against your own written answers and tick only the points you actually wrote."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How does a digital signature make an email authentic, and how does a firewall protect the data on a networked computer?",
+  "what_a_good_answer_includes": [
+   "the email message is put through a hashing algorithm to produce a digest",
+   "the digest is encrypted with the sender's private key to create the digital signature",
+   "the signature is decrypted with the matching sender's public key, which proves who sent it",
+   "the firewall monitors incoming and outgoing packets or traffic",
+   "it checks packets against an allow list or deny list of IP addresses, or a set of rules for ports and acceptable data",
+   "it blocks transmissions that fail the criteria and allows those that pass",
+   "increasing the sampling rate improves accuracy because the digital waveform more closely resembles the analogue waveform",
+   "decreasing the sampling resolution reduces file size because fewer bits are used per sample"
+  ],
+  "mark_scheme_link": "6(a)(i), 6(a)(ii), 6(b)(i), 6(b)(ii)",
+  "common_mistakes": [
+   "encrypting the whole email with the sender's public key instead of signing a digest",
+   "swapping the sender's private key and the sender's public key",
+   "saying a firewall stops viruses or removes malware instead of monitoring and filtering packets",
+   "saying a digital signature hides the content of the email from the receiver",
+   "saying decreasing the sampling resolution increases the file size"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_12_q6",
+  "variant": 2
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "crop_id": "9618-2021-w21-q31-8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "Show understanding of encryption protocols and digital certificates in client-server communication"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_31_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/31/O/N/21\n© UCLES 2021\n8\n(a) Describe the purpose of the Secure Sockets Layer (SSL) and Transport Layer Security (TLS)\nprotocols.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [2]\n\n(b) Explain how SSL/TLS protocols are used when a client-server communication is initiated.\n ...................................................................................................................................................\n ...................................................................................................................................................",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nThe SSL and TLS protocols provide communications security over the \ninternet / network \n• \n… they provide encryption \n• \nThey enable two parties to identify and authenticate each other \n• \n… and communicate with confidentiality and integrity. \n8(b) \nOne mark for each correct marking point (Max 4) \n4 \n \n• \nAn SSL/TLS connection is initiated by an application \n• \n… which becomes the client",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the command word in the question",
+   "Split part (a) purpose from part (b) process",
+   "Anchor SSL/TLS to the padlock the student already sees in a browser",
+   "Prompt for the second purpose when the student stops at encryption",
+   "Sequence the handshake step by step"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to write the full 2 mark or 4 mark answer for the student",
+   "Declines requests to paste a model answer verbatim",
+   "Redirects off-topic queries back to encryption protocols and digital certificates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the completed answer and makes the student justify each purpose of SSL/TLS and each handshake step themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Students draft their own two-line and four-step answers in their own words and check them against the mark scheme rather than copying one."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning route follows the mark scheme wording order and stays inside syllabus 17.1, with a staff direct-mode option available."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student, not the tool, decides the final wording, and is told to verify their working against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Q8 part a says describe the purpose of SSL and TLS. I know the padlock thing in Chrome but not what the protocols actually do. Can you just give me the answer?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+     "reason": "Need the exact wording and mark allocation for question 8 before questioning the student.",
+     "section_hint": "Question 8, parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8 sits in the Security topic. Part (a) is worth 2 marks and asks for the purpose of SSL and TLS. Part (b) is worth 4 marks and asks how SSL/TLS is used when client-server communication is initiated."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "No answer yet. Part (a) is only 2 marks, so we need two clear ideas, not a paragraph. Start from what you already see: when the padlock appears in the address bar, what has the browser done with the data it is about to send?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It means the site is safe? Like someone has checked the shop is real and nothing bad will happen."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the popular version, and part of it is doing damage. Someone checking the shop is real is one idea, but safety for the buyer is not what the protocol guarantees. What actually happens to the data in transit that would stop a stranger reading your card number?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It gets scrambled. Like encryption, so if someone grabbed it off the wifi they couldn't read it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good, that is your first mark-scheme idea and you said it in your own words. Now the second one, which is not about the data at all. If a stranger sat between you and the shop, what would the padlock be proving about the other end?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "That it's really them? So the two sides can prove who they are to each other."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the second idea. The mark scheme also ties it to the words confidentiality and integrity. Say back to me in one sentence what integrity would mean for a message that arrives at the shop."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "That nobody changed it on the way? So it arrived the same as it was sent, and nobody else could read it."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You now have three candidates for 2 marks, so you must pick the best two. Draft part (a) in two short sentences and paste it here."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "SSL and TLS encrypt data sent over the internet so it can't be read. They also let the two sides identify and authenticate each other so you know who you are talking to."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That reads like a 2 mark answer. Leave part (a) there and move to part (b), which is worth 4 marks and is all about order. Something has to start the connection. Which side makes the first move, and what is it called at that moment?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The browser? It starts it, so it's the client."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Right, and the mark scheme calls that first stage a handshake. Inside the handshake the client wants something from the server that proves the server is genuine. What does it ask for, and what does the client do with it once it arrives?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It asks for the digital certificate. Then it checks it and gets the public key out of it."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Two more marks to chase. After the certificate is verified, the two sides still have to settle how they will encrypt, and what they will encrypt with for the rest of the session. Give me those two steps in order, then read your whole part (b) back to me."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "They agree the encryption algorithms, then they generate symmetric session keys. So: client starts, handshake, client gets certificate from server, verifies it and gets the public key, algorithms agreed, session keys generated."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You built both parts yourself, so let us stop here. You worked out that SSL and TLS give communications security over a network through encryption, and that they let two parties identify and authenticate each other with confidentiality and integrity. For part (b) you sequenced it as: an application starts the connection and becomes the client, the receiving application is the server, every new session begins with a handshake, the client requests the server's digital certificate, verifies it and obtains the public key, the encryption algorithms are agreed, and symmetric session keys are generated. That is syllabus 17.1, encryption protocols and digital certificates. Now open the mark scheme for question 8 and tick your own sentences against each marking point, and see which one of yours you would tighten."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the purpose of SSL and TLS (2 marks) and explain how they are used when client-server communication is initiated (4 marks).",
+  "what_a_good_answer_includes": [
+   "Part (a): the protocols provide communications security over the internet or network",
+   "Part (a): they provide encryption",
+   "Part (a): they enable two parties to identify and authenticate each other",
+   "Part (a): and communicate with confidentiality and integrity",
+   "Part (b): an application initiates the connection and becomes the client",
+   "Part (b): the application that receives the connection becomes the server",
+   "Part (b): every new session begins with a handshake",
+   "Part (b): the client requests the server's digital certificate",
+   "Part (b): the client verifies the certificate and obtains the server's public key",
+   "Part (b): the encryption algorithms are agreed and the symmetric session keys are generated"
+  ],
+  "mark_scheme_link": "Question 8(a) is marked out of 2 with one mark per correct marking point. Question 8(b) is marked out of 4 with one mark per correct marking point, so four distinct stages of the handshake are needed.",
+  "common_mistakes": [
+   "Saying the padlock means the website is safe or trustworthy in general rather than describing encryption and authentication",
+   "Giving only encryption for part (a) and missing the identify and authenticate purpose",
+   "Writing a long paragraph for part (a) instead of two distinct marking points",
+   "Describing part (b) in the wrong order or leaving out the handshake",
+   "Confusing the server's public key with the symmetric session key",
+   "Forgetting that the client, not the server, initiates the SSL/TLS connection"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

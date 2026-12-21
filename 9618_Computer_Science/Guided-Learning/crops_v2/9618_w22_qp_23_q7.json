@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618_w22_qp_23_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/22\n© UCLES 2022\n7\nA teacher is designing a program to perform simple syntax checks on programs written by\nstudents.\n\nTwo global 1D arrays are used to store the syntax error data. Both arrays contain 500 elements.\n•\nArray ErrCode contains integer values that represent an error number in the range 1 to 800.\n•\nArray ErrText contains string values that represent an error description.",
+  "mark_scheme_excerpt": "7(a) \nOne mark per point (Max 8): \n8 \n \n1 \nDeclaration and initialisation of local integer for Count \n2 \nAppropriate prompt and two inputs \n3 \n (Conditional) loop while error number input is in range // error code 999 \nreached \n4 \n…and not end of array \n5 \n   Check if this ErrCode needs to be output in a loop \n6 \n       if so check for blank error text in a loop \n7 \n    Output in both cases \n8 \n    ….and increment count in a loop \n9 \nOUTPUT of header and summary including count",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the sample output line by line",
+   "trace one index with the sample data",
+   "write the stop condition in words before pseudocode",
+   "separate setup, scan and final output"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the complete pseudocode",
+   "will not give the full mark scheme wording",
+   "will not confirm a full solution before the student attempts each part",
+   "will redirect non-syllabus requests to the array topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks a draft against the sample output and traces the loop before the tutor confirms any change."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor asks for the student's own pseudocode and does not supply a complete answer for submission."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme and syllabus outcome to choose the next small step, while leaving final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final pseudocode and for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've tried 7(a). My draft prints the list and a count but I think it misses something. Draft:\nCount = 0\nFOR Index = 1 TO 500\n IF ErrCode[Index] >= First AND ErrCode[Index] <= Last THEN\n  OUTPUT ErrCode[Index], \": \", ErrText[Index]\n  Count = Count + 1\n ENDIF\nNEXT\nOUTPUT Count, \" error numbers output\"\nCan you look?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the draft, I need the exact module description and sample output. I will pull Question 7 from the paper. While I do that, read the sample output in the question and tell me which two lines in it are not produced by your draft."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+     "reason": "Need the exact module description and sample output for Question 7(a) before giving feedback on the student draft.",
+     "section_hint": "Question 7, part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(a) asks for pseudocode for OutputRange(). The module inputs two error numbers, outputs a header for the range, lists matching error numbers with descriptions, replaces a missing description with \"Error Text Missing\", and ends with a count of error numbers output. ErrCode holds 500 elements and unused values are 999."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The sample output has a header line and a warning line for error 50. Your draft has neither. Which one do you want to fix first, and what condition in the array tells you the description is missing?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Warning first. I think if ErrText[Index] is blank then I output Error Text Missing. Is a blank string the same as empty quotes?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, a string with no characters is written as two quotes with nothing between them. In your draft you print ErrText[Index] directly. Show me the line you would replace and the IF test you would put around it."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Like this?\nIF ErrText[Index] = \"\" THEN\n OUTPUT ErrCode[Index], \": Error Text Missing\"\nELSE\n OUTPUT ErrCode[Index], \": \", ErrText[Index]\nENDIF\nCount = Count + 1"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That warning branch is the right shape. Now look at the header and the final count. Your draft puts the count line at the end but has no header. Where should the header go, and where should Count start?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Header before the loop, Count before the loop too. But my FOR loop goes to 500. Should it stop at 999 instead?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Trace it with Last equal to 60. When ErrCode[Index] is 999, what does your IF condition do with 999, and why might you want a Boolean flag as well as the FOR loop?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "999 is greater than Last so the IF is false and it skips it. But the loop still runs to 500. Is that bad?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "It is not automatically wrong, but the mark scheme wants the loop to stop when the range is passed or when 999 is reached. Which variable could remember that the range has ended, and when would you set it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "A Boolean called PastLast. Set it to true when ThisErr > Last. Then the loop can stop."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have the main pieces now: prompts and header before the loop, a counted scan, the empty string warning, a stop flag for the range, and a final count. That is 10.2 Arrays in pseudocode. Check your full module against the mark scheme and see which lines you still need to adjust."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How should OutputRange() handle an empty ErrText entry, and how can the loop stop once the requested range has passed?",
+  "what_a_good_answer_includes": [
+   "prompts for First and Last error numbers",
+   "outputs a suitable header with the range",
+   "uses a loop with a stop condition for past the last requested error number or 999",
+   "checks for an empty ErrText and outputs the missing text warning",
+   "outputs each matching error number with its description",
+   "increments a count for each error number output",
+   "outputs the final count"
+  ],
+  "mark_scheme_link": "Mark scheme 7(a), points 1 to 9",
+  "common_mistakes": [
+   "printing the blank ErrText instead of the warning message",
+   "forgetting the header line",
+   "not initialising Count before the loop",
+   "running the full 500 elements without a range stop flag",
+   "forgetting to increment Count"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w22_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_23_q7",
+  "variant": 2
+ }
+}

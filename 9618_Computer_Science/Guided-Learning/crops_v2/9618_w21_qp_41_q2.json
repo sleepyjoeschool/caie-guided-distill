@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_w21_qp_41_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write code to perform file-processing operations",
+   "Use exception handling when writing file-processing code"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_41_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/41/O/N/21 2 A program, written using object-oriented programming, stores pictures as objects. The program stores the dimensions of the picture (width and height), the colour of the frame (e.g. black), and a description of the picture (e.g. flowers). The class has the following attributes and methods. Picture Description : STRING Width : INTEGER Height : INTEGER FrameColour : STRING The text file Pictures.txt stores the data for the pictures in the order: description, width, height, colour.",
+  "mark_scheme_excerpt": "2(e) 1 mark per bullet point: Exception with opening the file inside... ..appropriate catch and output. 1 mark per bullet point to Max 7: Function/procedure declared with correct name (and close, passing array by reference or global array declared); opening Pictures.txt for Read; looping until EOF; reading each set of 4 lines from the file within loop; creating object of type Picture with Description, Width, Height, Frame colour from File as parameters; adding to next array element; closing the File; counts and returns number of pictures in array.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Rebuild the requirement checklist from the part (e) wording before touching code",
+   "Predict the failure case first, then decide where the try and catch sit",
+   "Say the read order and the loop stop condition in words before writing it",
+   "Convert file text to numeric types at the point the object is created",
+   "Keep the counter as a separate idea from the array contents"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete ReadData() function for the student",
+   "Will not state how many marks the student's own draft would score",
+   "Declines off-topic requests and returns to syllabus 20.2 file processing"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges which of the six stated jobs their draft already meets instead of accepting a finished function."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Code is never supplied whole; the student writes and pastes their own version into part 2(e) of the evidence document."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor hints at the mark-scheme shape of exception handling and the four-line read cycle without replacing teacher marking."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Testing of the finished program and the decision about whether the code matches the mark scheme stay with the student."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've finished parts (a) to (d) but (e) keeps going wrong. Here's my ReadData so far:\ndef ReadData(PictureArray):\n    File = open('Pictures.txt','r')\n    Line = File.readline()\n    while Line != '':\n        PictureArray.append(Picture(Line, 0, 0, ''))\n        Line = File.readline()\n    File.close()\n    return len(PictureArray)\nWhat would you change?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we touch the code, go back to the part (e) paragraph. It gives the function a list of jobs. Read that list and tell me how many separate jobs it names, then say which ones your draft actually does."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+     "reason": "student needs the exact wording of the ReadData() job list in part 2(e)",
+     "section_hint": "Question 2 part (e)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 2(e) is worth 8 marks. The question tells the student that ReadData() must open Pictures.txt, read the data, create a new Picture object for each picture, write each object to the array, raise an exception if the file cannot be found, and count and return the number of pictures. The mark scheme splits the marks into an exception-handling group, where the file open sits inside the exception block with an appropriate catch and output, and a larger group covering the function declaration with the array accessible, opening the file for read, looping to end of file, reading each set of four lines, building the object from those four values, adding it to the array, closing the file, and returning the count."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So there are six jobs and I'm doing about two of them. There's no exception handling anywhere in mine. Also my loop reads one line and straight away builds the object, so the width never gets read. But I don't really get the exception bit. What does 'raises an exception' actually mean? Is it like an if statement checking the file?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Not an if statement. Try this instead: imagine the line that opens the file runs and the file is not on the disk at all. Predict what the language does at that exact line, and what the user would see if your function does nothing about it."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It would probably crash with an error I didn't write myself. So the program just stops there. I want it to print something friendly and carry on. Is that what the try and except is for?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is exactly the job. So describe the shape in words, not code: which statement wraps the file open, and what happens to the rest of that wrapped block when the open fails? Answer that, then say where the close belongs and why."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The open goes inside a try, and if it fails the rest of the try is skipped and the except runs and prints the message. The close goes after the loop but still inside the try, because we only get there if the file really opened. There's no handle to close otherwise. Now the reading order is description, width, height, colour, so I need four reads before I build the object."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Two traps left in that plan. Width and height come off the file as text, and the function has to report how many pictures it stored. How do you deal with each one, and where in your loop does the counter change?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I convert width and height to integers as I pass them into the constructor. For the count I keep a counter that goes up by one each time round the loop, and return it after the file is closed. Can I have one quick practice check on try and except before I write the whole thing?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Short check then. Write the two line skeleton in your language, the try line with the open under it, and the except line with its output. Then tell me which of those lines would run if Pictures.txt were missing, and which would not."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "In Python it's try: then the open underneath, and except IOError: with a print saying the file was not found. If the file is missing, the open fails, so the print in the except runs and nothing after the open inside the try runs. If the file exists, the except is ignored and the try carries on."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out that the exception is not a file existence check but a block that watches the open, that the rest of the try is skipped when the open fails, and that the close only makes sense once a handle exists. You also fixed the read cycle so four values are taken per picture and the counter is separate from the array. That is syllabus 20.2, file processing and exception handling, sitting on top of the 20.1 class you built earlier. Now write the function in your language and check it against the mark scheme yourself, line by line, before you paste it into part 2(e) of the evidence document. Mark your own gaps rather than mine."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write program code for the function ReadData() that opens Pictures.txt, reads description, width, height and colour for each picture, creates a Picture object for each set, stores it in the array, handles a missing file with exception handling, and returns the number of pictures read.",
+  "what_a_good_answer_includes": [
+   "A function or procedure with the correct name and an appropriate close, with the array passed by reference or declared globally",
+   "The file open for reading placed inside the exception block, with an appropriate catch and an output message",
+   "A loop that runs until end of file",
+   "Four reads inside the loop in the order description, width, height, colour",
+   "A new Picture object created with those four values as constructor parameters, with width and height converted to integer",
+   "The object placed in the next array element or appended",
+   "The file closed after the loop and inside the exception block",
+   "A counter incremented per picture and the count returned"
+  ],
+  "mark_scheme_link": "9618/41/O/N/21 mark scheme part 2(e): exception with the file open inside it plus appropriate catch and output, then one mark per bullet to a maximum of 7 for the function, file open, loop to EOF, four line reads, object creation with the four parameters, array insertion, file close and returned count.",
+  "common_mistakes": [
+   "Using an if statement to test whether the file exists instead of exception handling",
+   "Reading only one line per loop pass so width, height and colour are never captured",
+   "Placing the close outside the exception block where it can run without a valid handle",
+   "Passing width and height as text without converting to integer",
+   "Forgetting to return the count, or returning the array in place of the count"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_41.txt"
+  ],
+  "parent_crop_id": "9618_w21_qp_41_q2",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

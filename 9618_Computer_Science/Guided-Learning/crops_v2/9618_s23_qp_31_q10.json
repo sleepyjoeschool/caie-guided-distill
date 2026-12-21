@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s23_qp_31_q10-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "10\n10 The pseudocode algorithm shown copies an active accounts text file ActiveFile.txt to an\narchive accounts text file ArchiveFile.txt, one line at a time. Any blank lines found in the\nactive accounts text file are replaced with the words \"Account not present\" in the archive\naccounts text file.\n\nComplete this file-handling pseudocode.",
+  "mark_scheme_excerpt": "10 \nOne mark for each correctly completed line (Max 5) \n \nDECLARE Account : STRING \nOPENFILE \"ActiveFile.txt\" FOR READ \nOPENFILE \"ArchiveFile.txt\" FOR WRITE \nWHILE NOT EOF(\"ActiveFile.txt\") \n   READFILE \"ActiveFile.txt\", Account \n   IF Account = \"\" THEN \n      WRITEFILE \"ArchiveFile.txt\", \"Account not present\" \n   ELSE \n      WRITEFILE \"ArchiveFile.txt\", Account \n   ENDIF \nENDWHILE \nCLOSEFILE \"ActiveFile.txt\"",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the question stem for file names and replacement text",
+   "separate input file from output file",
+   "trace one loop iteration with a real account and a blank account",
+   "check the closing statements against the opening statements"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not provide the five completed lines as a block",
+   "Will not mark the student's draft with a final score",
+   "Will not skip the student's own attempt or talk over it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace the loop and identify which file controls it, rather than accepting a copied condition."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student's draft is used as the starting point; the tutor withholds a full model answer and asks for the student's own corrected pseudocode."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays within syllabus 20.2 file processing and the published mark scheme, with no invented exam facts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking each corrected line against the mark scheme before finalising it."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The tutor breaks the draft into small checks so a partly wrong answer is treated as normal working material, not a failure."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor uses only the supplied question and mark scheme files and avoids asking for personal or unrelated information."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I typed my answer for Q10 and pasted it here. I have OPENFILE \"ActiveFile.txt\" FOR READ, then OPENFILE \"ArchiveFile.txt\" FOR WRITE. My WHILE line is WHILE NOT EOF(\"ArchiveFile.txt\"). In the blank branch I put WRITEFILE \"ArchiveFile.txt\", Account. In the ELSE I also put Account. I only closed ArchiveFile at the end. Can you mark it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+     "reason": "Need the exact Q10 skeleton and file names before responding to the pasted draft.",
+     "section_hint": "Question 10 file-copy pseudocode"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source check: Q10 is a file-copy pseudocode completion with five blank lines. The mark scheme gives one mark for each correctly completed line, maximum 5. The question names ActiveFile.txt, ArchiveFile.txt and the replacement words \"Account not present\". Syllabus section 20.2 covers writing code for file-processing operations."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I compare your draft line by line, tell me which file the READFILE inside the loop is pulling its data from. Then say what your WHILE condition is checking in the version you pasted."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "READFILE pulls from ActiveFile.txt. My WHILE checks ArchiveFile.txt for EOF, because the archive file is the one being written. I thought both files need to be checked all the time."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Writing to the archive is happening, but a loop that copies lines must stop when there are no more lines to read. If the condition checks ArchiveFile.txt, which file has its end ignored while the loop is running?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "ActiveFile? So the loop condition should mention the file that READFILE is reading, not the archive. But my archive OPENFILE line is still correct, isn't it?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "One thing at a time. Your archive OPENFILE for write is separate from the loop condition, so keep it in mind but do not change it yet. Now look at the IF branch that handles a blank account. The question says those lines are replaced with the words \"Account not present\". What should the WRITEFILE in that branch actually write?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Oh, I put Account in both branches. The blank one should write the words \"Account not present\" instead of the variable."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, the blank line gives a replacement string and the ELSE branch writes the real account. Keep that difference clear. Now check the ends of your draft. You opened two files. What have you not closed yet?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I only closed ArchiveFile. The blank line after ENDWHILE is empty in my draft. Is that where I close ActiveFile, before the archive close?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Look at the skeleton order: there is a blank after ENDWHILE, then CLOSEFILE \"ArchiveFile.txt\". Since ActiveFile.txt was opened for reading at the top, what statement belongs in that blank before the archive is closed?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "So it should be CLOSEFILE \"ActiveFile.txt\" there. I had the EOF on the wrong file and I wrote Account in the blank branch. The ELSE branch can stay as Account, and my first OPENFILE for ActiveFile is correct."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You corrected the loop condition so it watches the file being read, changed the blank-line branch to write the replacement words, and added the missing close for the input file before the archive close. You also kept the archive open for write and the read OPENFILE at the top. That is topic 20.2, File Processing. Check your revised lines against the mark scheme yourself before writing the final version, and use your own pseudocode wording rather than copying mine."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the Q10 file-copy algorithm, what should the WHILE condition test and why, and what should each WRITEFILE branch write?",
+  "what_a_good_answer_includes": [
+   "WHILE NOT EOF(\"ActiveFile.txt\") because ActiveFile.txt is the file being read inside the loop",
+   "the blank-line branch writes the quoted replacement words \"Account not present\"",
+   "the ELSE branch writes the Account variable",
+   "ActiveFile.txt is opened for read before the archive is opened for write",
+   "both ActiveFile.txt and ArchiveFile.txt are closed, with ActiveFile closed in the blank after ENDWHILE"
+  ],
+  "mark_scheme_link": "Q10 mark scheme: one mark for each correctly completed line, maximum 5.",
+  "common_mistakes": [
+   "using EOF(\"ArchiveFile.txt\") instead of EOF(\"ActiveFile.txt\")",
+   "writing the Account variable in the blank-line branch instead of the replacement text",
+   "forgetting CLOSEFILE \"ActiveFile.txt\" after ENDWHILE",
+   "omitting OPENFILE \"ActiveFile.txt\" FOR READ before the archive is opened",
+   "writing the replacement words without quotation marks in pseudocode"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_31_q10",
+  "variant": 2
+ }
+}

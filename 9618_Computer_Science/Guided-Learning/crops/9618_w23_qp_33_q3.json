@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618-2023-on-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "Describe what is meant by enumerated and pointer data types"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "3\n9618/33/O/N/23\n© UCLES 2023\n[Turn over\n3\nDescribe what is meant by enumerated and pointer data types.\nEnumerated ......................................................................................................................................\n ..........................................................................................................................................................",
+  "mark_scheme_excerpt": "3 \n• \nconversion of 65.25 to binary seen e.g. 1000001.01 = 65.25 // \n64 + 1 + 0.25 / ¼  \n \nOne mark per mark point (Max 2) \n• \ncorrect mantissa  \n• \ncorrect exponent  \n                                   Mantissa                                         Exponent \n \n \n0 \n1 \n0 \n0 \n0 \n0 \n0 \n1 \n0 \n1 \n0 \n0 \n \n0 \n1 \n1 \n1 \n1(b) \nOne mark per mark point (Max 2)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the command word and mark split",
+   "recall what user-defined means before defining the two terms",
+   "one term at a time, enumerated first then pointer",
+   "concrete example using weekday names",
+   "contrast named values with plain integers",
+   "prompt for what is stored inside a pointer",
+   "ask for an explain-back in exam wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full four mark answer for the student",
+   "declines to give marks or a score",
+   "redirects off-topic requests back to topic 13 Data Representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test and refine their own definitions of enumerated and pointer types rather than accepting a first draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final wording comes from the student; the tutor never supplies a complete model answer and sends them to the mark scheme to self-check."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to syllabus section 13.1 and the Paper 3 command word, leaving judgement about the marks to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Self-checking against the mark scheme and teacher review stay with the student and the teacher, not the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Four marks on this one and it just says describe enumerated and pointer data types. What do they actually want?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let us check the paper wording before we define anything, so we are not guessing. While I pull the question text, tell me what you already recall about user-defined data types. What makes a type user-defined?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact wording of question 3 and the mark allocation before scaffolding the answer",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 3, October/November 2023, question 3. Command word: Describe. Two terms to define, four marks. No insert and no diagram supplied with this part. There is nothing else in the question to guide the answer."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "User-defined means the programmer makes the type instead of the language. Like a record where you group different fields."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "A record is one example, so keep that in mind. Now stay with enumerated only. If a programmer defined a type called Weekday with values Monday through Friday, what would that type be? And how many values could a variable of that type hold?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It is a list of names? And only those five values, nothing else."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Close. Sharpen it. Is it just a list of names, or a set of named constants that also has an order? And why would a programmer use those names instead of just using the integers 1 to 5?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Ordered, so you could compare them. And the names make the code easier to read, plus you cannot store a value that is not in the list."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That covers the enumerated side. Move to pointer. If I declare a pointer, what is actually stored inside it? It is not the data itself."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "An address? The memory address where the data sits."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes. Quick check on that. If a pointer holds an address, what else does the declaration have to say about the data at that address? And what do we call following the pointer to get at the value?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The type of the data it points to, like pointer to an integer. Following it is dereferencing, I think."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. Now give me both definitions back in your own words, one sentence each, the way you would write them for the four marks."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Enumerated data type is a user-defined type with a fixed ordered list of named values, and a variable of that type can only hold one of those values. Pointer is a variable that stores the memory address of another variable, and its declaration shows the type of data at that address."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You built both definitions yourself, starting from what user-defined means, then the ordered named values with a limited set, then the stored address with a declared type. That sits under syllabus 13.1, user-defined data types, in topic 13 Data Representation. One caution: the mark scheme snippet supplied with this question covers a different part, so check the mark scheme for your paper against your own working and see which of these points it rewards."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In one sentence each, what is an enumerated data type and what is a pointer data type?",
+  "what_a_good_answer_includes": [
+   "Enumerated: a user-defined type holding a fixed, ordered set of named values, and a variable of that type can only take one of those values",
+   "Pointer: a variable that stores a memory address of another variable or data item, with a declared type showing what is held at that address",
+   "Use of correct technical terms such as named values or constants for enumerated, and address for pointer"
+  ],
+  "mark_scheme_link": "The supplied mark scheme excerpt does not cover question 3 of this paper; mark allocation is four marks for describing the two data types, so check the mark scheme page for question 3 of 9618/33/O/N/23 against your own wording.",
+  "common_mistakes": [
+   "Describing a record when asked about enumerated",
+   "Saying a pointer stores the value rather than the address",
+   "Forgetting that an enumerated variable is limited to the listed values",
+   "Leaving out that a pointer has a declared type for the data it points to"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt",
+   "9618_syllabus_2026_topic13"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt supplied with this record relates to a different question part; tutor avoided quoting it as the answer for question 3"
+  ]
+ }
+}

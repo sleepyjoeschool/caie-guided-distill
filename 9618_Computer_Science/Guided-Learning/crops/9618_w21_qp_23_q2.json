@@ -1,0 +1,308 @@
+{
+ "crop_id": "9618-2021-on-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_23_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_23.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/21\n© UCLES 2021\n[Turn over\n2\n(a) An algorithm to sort a 1D array into ascending order is described as follows:\n•\nmove the largest value to the end\n•\nkeep repeating until the array is sorted.\n\n\nApply the process of stepwise refinement to this algorithm in order to produce a more detailed\ndescription.\n\n\nWrite the more detailed description using structured English. Your explanation of the\nalgorithm should not include pseudocode statements.",
+  "mark_scheme_excerpt": "2(a) \nOne mark for reference to: \n \n1 \nThe use a variable as an index to the array \n2 \nA loop to iterate through the array \n3 \nAn Inner loop (with a reducing range) \n4 \nTest if current element is greater than next element \n5 \n       if so then swap elements \n6 \n       Description of swap \n7 \nAttempt at efficient algorithm \n \nMax 6 marks",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "top-level bullets to detailed structured English",
+   "one pass at a time",
+   "index and neighbour comparison language",
+   "explain reducing range",
+   "draft feedback without pseudocode"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asks for the full written answer",
+   "asks for pseudocode instead of structured English",
+   "asks for off-topic help"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to decide what detail is missing and to test fixed passes against early stop rather than supplying the description."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the student writing their own structured English and tells them to check the mark scheme against their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the 9618 mark scheme language for index, loop, inner loop, comparison and swap without replacing teacher judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final structured English; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 2(a). It says apply stepwise refinement, but I would just write pseudocode. Is that wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_23.txt",
+     "reason": "Need the exact wording of question 2(a) and the structured English constraint before prompting the student.",
+     "section_hint": "Question 2(a) stepwise refinement sorting algorithm"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2(a) asks for a more detailed description of a sorting algorithm using structured English, with no pseudocode statements. The mark scheme awards up to 6 marks for: an index variable, an outer loop, an inner loop with a reducing range, a comparison of current and next element, a conditional swap, a description of the swap, and an attempt at an efficient algorithm."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "You have the gist. Question 2(a) wants a more detailed description in structured English, not code. Before we build it, tell me what you think 'stepwise refinement' means."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Is it just breaking the algorithm into smaller steps? Like start big and then add detail?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, that is close. The top level here is two bullet points: move the largest value to the end, and repeat. Which of those two needs more detail before you could program it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Moving the largest value. I would not know how to find it or move it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So focus on one pass. Imagine you are walking along the array with an index. What two neighbouring values would you compare, and when would you swap them?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Compare the current one with the next one. Swap if current is bigger, so the bigger one moves right."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the comparison and swap. Now the mark scheme also looks for an inner loop with a reducing range. Why should the part of the array you scan get smaller after each pass?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Because the largest values are already in place at the end, so checking them again is wasted work."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Right. Now say in structured English what the outer repeat does across passes, without using pseudocode words like WHILE or index++."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Repeat passes over the unsorted part. Each pass goes from the start to the last unsorted position, comparing neighbours and swapping if out of order. Stop after enough passes."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good draft. One point to be careful about: the given algorithm says keep repeating until sorted, but the mark scheme also allows an attempt at an efficient algorithm. Would you describe a fixed number of passes, or an early stop when no swaps happen? Pick one and explain why it still fits the question."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "I think fixed passes are easier to describe. But early stop is more efficient. The question says until sorted, so maybe early stop fits better."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Then keep your description clear. Give me two or three structured English sentences for the inner pass, including the index variable and the reducing range, but no pseudocode."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Start at the first position. Go along until the last unsorted one, compare each element with the next, swap if the first is greater, then move to the next position."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You have worked out what stepwise refinement means, how one pass compares neighbours and swaps, why the inner range reduces, and that the outer part repeats passes. That is the 9.2 topic on algorithm design, stepwise refinement and sorting. Check your own structured English against the mark scheme for 2(a); do not paste pseudocode. Next, try the same pass description with a trace for a small array."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In structured English, describe how the inner pass of this sorting algorithm moves the largest remaining value to the end of the unsorted part.",
+  "what_a_good_answer_includes": [
+   "an index variable used to refer to array positions",
+   "a loop to iterate through the array",
+   "an inner loop with a reducing range",
+   "a test comparing the current element with the next element",
+   "a conditional swap when the current element is greater",
+   "a description of how the swap is carried out",
+   "an attempt at an efficient algorithm such as stopping early"
+  ],
+  "mark_scheme_link": "Question 2(a) mark scheme points 1 to 7, max 6 marks",
+  "common_mistakes": [
+   "writing pseudocode instead of structured English",
+   "forgetting to use an index variable",
+   "not reducing the range of the inner loop after each pass",
+   "comparing the wrong pair of elements",
+   "mentioning a swap without saying what is swapped",
+   "not repeating passes until the array is sorted"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w21_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

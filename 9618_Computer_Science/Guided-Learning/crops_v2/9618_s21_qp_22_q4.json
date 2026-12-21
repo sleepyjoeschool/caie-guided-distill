@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618_s21_qp_22_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/21\n© UCLES 2021\n4\nA teacher uses a paper-based system to store marks for a class test. The teacher requires a\nprogram to assign grades based on these results.\n\nThe program will output the grades together with the average mark.\n\nWrite a detailed description of the algorithm that will be needed.",
+  "mark_scheme_excerpt": "4 \nVariable \nExample data value \nData type \nSTRING \nName \n\"Catherine\" \nINTEGER \nIndex \n100 \nBOOLEAN \nModified \nFALSE \nDATE \nHoliday \n25/12/2020 \n \nOne mark per data type \n \n1(a)(ii) \n4 \nExpression \nEvaluates to \nFALSE \nModified OR Index > 100",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "run the draft on a single mark before judging it",
+   "separate the two outputs the question names",
+   "trace a small set of marks by hand",
+   "decide the loop end before writing the loop",
+   "read the draft back as ordered steps"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the full algorithm for you",
+   "I will not give mark totals for this question",
+   "I will not guess grade boundaries that the question does not give",
+   "I will not answer questions outside syllabus topic 9"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft on one mark and finds the double grading fault themselves before any correction is offered."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a finished algorithm, so the work handed in stays the student's own and can be checked against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the Paper 2 expectation of stepwise description with selection and iteration, leaving the class teacher to judge the final wording."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor states plainly that grade thresholds are the teacher's decision and that no mark totals will be awarded by the assistant."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did a draft for question 4, can you look at it before I write it out neatly. start, total = 0, count = 0, repeat, input mark, total = total + mark, count = count + 1, average = total / count, if mark > 80 then grade = A, if mark > 70 then grade = B, if mark > 60 then grade = C, output grade and average, until all marks done"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+     "reason": "I need to see what the stored mark scheme actually lists for question 4 before I comment on the draft",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "File read. The stored mark scheme content for this paper shows question 1(a)(i): a Variable, Example data value and Data type table with STRING Name \"Catherine\", INTEGER Index 100, BOOLEAN Modified FALSE, DATE Holiday 25/12/2020, one mark per data type; and 1(a)(ii): an Expression and Evaluates to item with FALSE and Modified OR Index > 100. No wording for question 4 is present in this extract, so nothing can be quoted for it. The question text itself asks for a detailed description of an algorithm that assigns grades and outputs the grades with the average mark, worth 6 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Hold off on rewriting. Take your draft and run it on a single mark of 85. Go line by line through the three if statements and tell me exactly what gets output."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "85 is bigger than 80 so grade A. then 85 is bigger than 70 so grade B. then bigger than 60 so grade C. so it outputs A then B then C? that can't be right"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the fault to fix. What do you actually want to happen the moment a mark sits in the top band?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "give it one grade and stop checking the other conditions. not keep testing"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So the three checks cannot all stand alone. Which selection structure makes each later check depend on the earlier ones being false? Name it, don't write the code yet."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "else if? so if mark > 80 then A, else if mark > 70 then B, else if mark > 60 then C. but I am making up those numbers, does the question give me the boundaries"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s21_qp_22_q4",
+     "part": "whole question"
+    }
+   }
+  },
+  {
+   "turn": 11,
+   "role": "tool",
+   "text": "Summary for 9618_s21_qp_22_q4 returns only the extract already read: items on variable data types and one expression evaluation. No grade boundaries, grade letters or threshold values appear anywhere in the stored mark scheme for this paper. Any thresholds used in the algorithm must be set by the teacher or stated by the student, not copied from the mark scheme."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So you have a decision to make about those numbers. Say what you will do about the thresholds in your description, and say what your last branch does for a mark of 45."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I will state the thresholds myself and say they are the teacher's bands. for 45 nothing fires unless I add a final plain else with grade F, so that catches whatever is left"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Keep that. Now the other output the question names. Trace your draft with two marks, 60 then 70, and tell me what average value is printed after the second mark."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "first mark average is 60. second, total is 130, count is 2, average 65. but that is only the average of two marks, not the class. and I print it every loop"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Two things to settle in the same pass: where the average line has to sit, what must be true of total and count before the loop begins, and how the loop knows when the marks have run out."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "average = total / count moves out of the loop and goes after it ends, total and count both start at 0 before the loop, and I loop once for every student on the class list. how many marks is that stop condition worth though"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that separate if checks fire more than once for the same mark, so you moved to a chain where later conditions only run when earlier ones fail, and you added a plain else so the bottom band is caught. You worked out that the thresholds are yours to state, that the average must be calculated after the loop from a total and a count that both start at zero, and that the loop needs a stated end condition. That is syllabus 9.2, describing an algorithm as defined steps with selection and iteration. Take your draft to the mark scheme and compare it line by line with your own working before you write the final version."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In three or four ordered steps, give the parts that a detailed description of this algorithm must contain.",
+  "what_a_good_answer_includes": [
+   "total and count set to zero before the loop",
+   "a loop that reads each mark and adds it to total and adds one to count",
+   "exactly one grade chosen per mark from a chain of conditions where later tests run only if earlier ones fail",
+   "a final catch-all branch for the lowest band",
+   "average = total / count calculated once after the loop",
+   "the grades and the average output, and a stated way for the loop to stop"
+  ],
+  "mark_scheme_link": "The stored mark scheme extract for this paper covers question 1(a) only and gives no wording for question 4, so this check is aligned to syllabus 9.2 (logic statements and stepwise refinement) and to the question wording that asks for grades and the average mark.",
+  "common_mistakes": [
+   "separate if statements so one mark produces several grades",
+   "average calculated and output inside the loop",
+   "total or count not initialised before the loop",
+   "no catch-all branch, so the lowest marks get no grade",
+   "no stated loop end condition",
+   "forgetting to output the average mark at all"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s21_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_22_q4",
+  "variant": 2
+ }
+}

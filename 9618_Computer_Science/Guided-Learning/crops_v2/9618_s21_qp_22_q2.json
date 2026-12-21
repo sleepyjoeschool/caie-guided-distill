@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618_s21_qp_22_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Use abstraction to represent a system as a set of states and transitions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "2 (a) Examine the following state-transition diagram. S1 Low level detected | Activate pump Normal level detected | Deactivate pump Normal level detected X Low level detected S2 S3 (i) Complete the table with reference to the diagram. The number of transitions that result in a different state ... The number of transitions with associated outputs ... The label that should replace 'X' ... The final or halting state [4]",
+  "mark_scheme_excerpt": "2(a)(i) The number of transitions that result in a different state 3 The number of transitions with associated outputs 2 The label that should replace 'X' Start The final or halting state S3 One mark per row 2(a)(ii) Number of outputs: 1 Current state: S2 2(b)(i) Answers include: User ID / Username, Book ID, Date of loan / return date",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the diagram and count arrows aloud",
+   "separate 'state' from 'label on an arrow'",
+   "point at the vertical bar to locate outputs",
+   "test each draft row instead of replacing it",
+   "ask the student to justify a row before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to mark the draft for the student and instead asks them to check one row at a time",
+   "declines to hand over all four table rows at once",
+   "declines to answer part (a)(ii) before the student has settled the diagram reading"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student audits their own draft answer row by row against the diagram and has to justify each count."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never replaces the student's working; it asks them to check their rows against the mark scheme after they have reasoned."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme rows and the state-transition abstraction in 9.1 rather than general diagram advice."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final written answer and of what they submit."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've drafted 2(a)(i) and want you to check it before I go on. I put 5 for transitions that result in a different state, 3 for transitions with outputs, 'Normal level detected' for X, and S2 as the halting state. The table is worth 4 marks so I must be close."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I check any row, let's make sure we are both reading the same diagram. Skim the diagram in part (a) and tell me how many arrows you can actually see, then where each one starts and finishes."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+     "reason": "Need the exact state-transition diagram and table wording for 2(a)(i) so the student's draft is checked against the real arrows.",
+     "section_hint": "Question 2 part (a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Diagram for 2(a)(i): states S1, S2 and S3. Arrow from S1 to S2 labelled 'Low level detected | Activate pump'. Arrow from S2 to S1 labelled 'Normal level detected | Deactivate pump'. Arrow from S1 back to S1 labelled 'Normal level detected'. Arrow from X to S3 labelled 'Low level detected'. Nothing points into X. No arrow leaves S3. The table has four rows: transitions that result in a different state, transitions with associated outputs, label to replace X, final or halting state."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now put the arrows into your own words, starting with S1. Which of them finish in a state that is different from where they started?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "S1 to S2 and S2 to S1 both move. The S1 to S1 one circles back. And there is one from X to S3. So maybe 2 change state, the two that move between S1 and S2? I'm not sure about the X one."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Two things to settle there. First, X is not a state, it is the thing the table calls a label, so ask yourself whether going from X into S3 lands somewhere different from where it began. Second, check the S1 circle arrow: does it end in a different state or the same one? Answer both and then give me your count."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "X isn't a state, so going into S3 must count as arriving in a new state. The S1 circle ends where it started, so that one doesn't count. That gives 3, not 5."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Row 1 has moved. Row 2 now: an associated output is an action written after the vertical bar on an arrow. Read each arrow again and say which ones have an action after the bar, then tell me whether your 3 still stands."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "S1 to S2 has Activate pump. S2 to S1 has Deactivate pump. The X arrow only has Low level detected, there's no action after it. So it's 2 outputs, not 3. My draft is wrong on two rows."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Don't rewrite the whole table yet. Look at X on its own. A system has to be somewhere before anything can happen, so what role does X play, and what does the diagram show about arrows going into X?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Nothing points into X, so nothing can arrive there. That means it is the starting point. X should be Start, not 'Normal level detected'."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Last row of your draft. You wrote S2 as the halting state, so test it. Look at S2 and then at S3, and tell me which one has an arrow leaving it and what that means for a state that halts."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "S2 has an arrow back to S1, so the system can keep going. S3 has nothing leaving it, so S3 is the one that halts. So my S2 was wrong as well."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have now corrected three rows yourself: the count of transitions that change state, the count of transitions with outputs, and the label for X, and you reasoned out why S2 cannot be a halting state. That reasoning is the 9.1 idea of abstraction: a system shown only as states, inputs and outputs, with detail stripped away. Before you write anything down, put your own table next to the mark scheme for 2(a)(i) and check each row against your own arrow counting, then try part (a)(ii) with the four 'Low level detected' inputs and ask me about the first step only if you get stuck."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Using the state-transition diagram in 2(a)(i), explain how many transitions result in a different state, how many have associated outputs, what label replaces X, and which state halts.",
+  "what_a_good_answer_includes": [
+   "A count of transitions that end in a state other than the one they started in, with the S1 to S1 arrow excluded",
+   "A count of arrows that carry an action after the vertical bar, not arrows that only carry an input",
+   "Recognition that X has no incoming arrows, so it is the start label rather than a state",
+   "Identification of the state with no outgoing arrow as the halting state"
+  ],
+  "mark_scheme_link": "2(a)(i) is marked one mark per row: number of state-changing transitions, number of transitions with outputs, label replacing X, final or halting state.",
+  "common_mistakes": [
+   "Counting every arrow in the diagram as a change of state, including the arrow that returns to the same state",
+   "Treating every input label as an output",
+   "Putting an input label such as 'Normal level detected' where the start label belongs",
+   "Choosing a state that still has an outgoing arrow as the halting state"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "Inserts/9618_s21_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_22_q2",
+  "variant": 2
+ }
+}

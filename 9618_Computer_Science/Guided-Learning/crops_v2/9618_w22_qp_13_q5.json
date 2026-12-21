@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_w22_qp_13_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Apply logic operators to build and read logic expressions",
+   "Complete a truth table for a given logic expression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n5\n(a) Draw a logic circuit for the logic expression:\nX = NOT ((NOT (A AND B)) OR (NOT (B AND C)))\nA\nB\nX\nC\n\n[3]\n\n(b) Complete the truth table for the logic expression:\nY = (NOT P AND Q) OR (Q AND NOT R)\nP\nQ\nR\nWorking space\nY\n0\n0\n0",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each bullet point: \n3 \n• \nNOT (A AND B) \n• \nNOT (B AND C) \n• \nNOT(NOT(A AND B) OR NOT(B AND C)) \n \n5(b) \n1 mark for each set of highlighted rows. \n2 \n \nP \nQ \nR \nY \n0 \n0 \n0 \n0",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the two sub-expressions joined by OR",
+   "settle operator precedence inside a bracket",
+   "evaluate one row aloud, gate by gate",
+   "use the working space column before writing Y",
+   "check a finished row against a second row",
+   "turn the table into a one-sentence rule"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a finished truth table column",
+   "will not state which rows earn the marks outright",
+   "will not do both parts of the question in one reply",
+   "declines off-topic requests and returns to section 3.2 logic gates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own pasted column row by row instead of accepting it, and explains the rule behind the table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks the working and points to the mark scheme for comparison, but never supplies the finished column of Y values."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The line of questioning follows the mark-scheme grouping of rows and the syllabus gate order, so the teacher can pick it up in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final table submitted; the tutor only prompts the checks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "i've done part (a) but part (b) is doing my head in. here's my truth table for Y: rows 000 to 111 give 0 0 1 1 0 0 1 1. is the last row right? and does NOT R mean flip R or flip the whole Q AND R bit? sorry if that's a dumb question"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not a dumb question, that one is worth settling properly. Before I say anything about your column, look at Y = (NOT P AND Q) OR (Q AND NOT R). What are the two chunks either side of the OR? Write each one out as it appears."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Check the printed wording and table layout of question 5 part b so the student works from the paper, not from my memory",
+     "section_hint": "Question 5, part (b) truth table for Y"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5(b) asks for a truth table for Y = (NOT P AND Q) OR (Q AND NOT R) and carries 2 marks. The printed table has eight rows for P, Q and R running from 000 to 111, with an empty Working space column placed before the Y column. Part (a) is a separate circuit drawing task worth 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper shows the same thing you described, including a Working space column before Y, so use that space rather than doing it in your head. Back to my question: the two chunks joined by the OR, how do you write each one?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "first one is NOT P AND Q, second one is Q AND NOT R. so it's two brackets joined by OR."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now the part that tripped you. Inside Q AND NOT R, which is applied first, the NOT to R or the AND with Q? And is Q AND NOT R the same thing as NOT (Q AND R)?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "NOT R first i think, because it's written right next to the R. and no, it's not the same, NOT (Q AND R) would flip the result of the AND. so mine is just R flipped."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So it is R alone that flips. Run your last row properly. For P = 1, Q = 1, R = 1, give me NOT P, then the value of the first bracket, then NOT R, then the value of the second bracket, then the OR. One value at a time is fine."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "NOT P is 0. first bracket 0 AND 1 = 0. NOT R is 0. second bracket 1 AND 0 = 0. OR gives 0. oh. so my last row should be 0, not 1."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is a slip worth a mark, better caught now than in the exam. The mark scheme credits groups of rows rather than single rows, so one wrong row can cost more than you expect. Check P = 1, Q = 1, R = 0 and then P = 1, Q = 0, R = 0 the same way. What do you get?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "row 110: NOT P still 0 so first bracket 0. NOT R is 1 so second is 1 AND 1 = 1. OR gives 1. row 100: first bracket 0, Q is 0 so second is 0, OR gives 0. so 1 and 0."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Note those down. Now compress the whole table into one sentence, no columns: from those eight rows, when exactly does Y come out as 1?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "when Q is 1 and either P is 0 or R is 0. that covers 010, 011 and 110 doesn't it"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You settled that NOT binds only to R, ran the last row gate by gate and corrected it, then checked two more rows and turned the table into a single rule. You also had your part (a) circuit drawn already. That is logic gates, logic circuits and truth tables from section 3.2 of the syllabus. Put your finished table and your circuit beside the mark scheme for question 5 and see how your groups of rows line up with theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Y = (NOT P AND Q) OR (Q AND NOT R), explain in your own words how you would fill a row of the truth table and when the output is 1.",
+  "what_a_good_answer_includes": [
+   "NOT is applied to a single variable before any AND inside the bracket",
+   "the expression is treated as two bracketed terms joined by OR",
+   "a row is evaluated by taking NOT P, NOT R, each bracket, then the OR",
+   "Y is 1 when Q is 1 and at least one of the other conditions on P or R holds",
+   "working shown in the Working space column rather than only the final Y value"
+  ],
+  "mark_scheme_link": "5(b): 1 mark for each set of highlighted rows, 2 marks total",
+  "common_mistakes": [
+   "reading Q AND NOT R as NOT (Q AND R)",
+   "treating NOT as applying to the whole expression instead of one variable",
+   "computing the OR before finishing each bracket",
+   "filling the Y column without using the Working space column",
+   "missing grouped rows in the mark scheme because only single rows were checked"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_13_q5",
+  "variant": 2
+ }
+}

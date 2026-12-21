@@ -1,0 +1,320 @@
+{
+ "crop_id": "9618-2024-mj-q31-q8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Understand the characteristics of the declarative (logic) programming paradigm",
+   "Apply declarative facts and rules to represent and query a problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_31_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "8\n9618/31/M/J/24\n© UCLES 2024\n8\nA declarative programming language is used to represent the features that are available and the\nfeatures that are unavailable on different body styles of a car.\n\n01 feature(sunroof).\n\n02 feature(automatic_tailgate).\n\n03 feature(heated_seats).\n\n04 feature(extra_seats).\n\n05 feature(reversing_camera).\n\n06 feature(dashboard_camera).\n\n07 feature(air_conditioning).\n\n08 feature(heated_windscreen).",
+  "mark_scheme_excerpt": "8(a) \n8(b) \n9618/31 \n8(c) \n9 \n \n \n===== PAGE 12 =====\nMay/June 2024 \n5 \n1 \nMarks \nwww.dynamicpapers.com\nThe elements are sorted according to the compare function / in ascending / descending order. \nIF ToFind = Names[CurrentItem]// Names[CurrentItem] = ToFind THEN \nCambridge International AS & A Level - Mark Scheme \nPUBLISHED \nAnswer \nPage 12 of 14",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the clause list aloud and restate each clause in plain English",
+   "match new answers to the exact style of the printed clauses",
+   "separate the three parts (a), (b), (c) and treat each as its own small task",
+   "prompt for variable binding and backtracking before writing the part (b) line",
+   "count the conditions in the English sentence before drafting the rule"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Does not write the completed clauses, the part (b) result or the full rule for the student",
+   "Declines requests to just give the mark scheme answers",
+   "Declines non-syllabus or non-educational requests and redirects to declarative programming"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks argument order and clause type against the printed program rather than accepting the tutor's word."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft stays the student's own work; the tutor hints and questions but never supplies the finished clause lines or rule."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can see where the student stalled (clause order, variable binding, negation) and reteach that point directly."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the final wording of each line and verifies it against the mark scheme themselves."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Small steps and short prompts keep a three-part question from becoming overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the paper text and syllabus extract are used; no unrelated personal data is requested or stored."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 8. There are all these numbered lines and I do not even know what declarative means here."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's start with what is printed, not the label. Read line 01, line 15 and line 20 back to me and say what each one is claiming in plain English."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+     "reason": "Need the exact clause list and the wording of parts (a), (b) and (c) for question 8",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Loaded 9618_s24_qp_31.txt, Question 8. Clauses 01 to 09 declare features, 10 to 14 declare body styles, 15 to 19 declare available pairs with feature first and body style second, 20 to 22 declare unavailable pairs in the same order. Part (a) asks for three extra clauses numbered 23 to 25 about sliding doors, minivan and hatchback, worth 3 marks. Part (b) asks for the result of available(Options, hatchback), 1 mark. Part (c) asks for a rule headed may_choose_option(F, B) with an IF line, 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So there are three kinds of clause on the page: feature, bodystyle, and the two that pair a feature with a body style. Part (a) gives you a new feature. The question leaves lines 23, 24 and 25 blank. What three facts do you think those three lines are each recording?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Maybe one line says sliding doors is a feature, then one says it is available on a minivan, then one says it is not available on a hatchback."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That matches the three blank lines. Now write them in the same style as the printed clauses. What name will you give the feature, and which argument goes first in the available and unavailable clauses?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "sliding_doors. So feature(sliding_doors). Then available(sliding_doors, minivan). Then unavailable(sliding_doors, minivan)."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Read your third line back against the question wording. It says unavailable on a what, not a minivan? And check line 16 again to see which argument comes first."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Oh right, it should be unavailable(sliding_doors, hatchback). And line 16 is available(sunroof, hatchback), so the feature is first and the body style is second."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Part (b) now. In the goal available(Options, saloon), what is Options actually doing, and then look down the available clauses and tell me which ones mention hatchback."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Options is a variable, it gets replaced by whatever matches. For hatchback I can see sunroof and reversing_camera. That is two answers, but saloon only gave one, so is mine wrong?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Count the available clauses that mention saloon. Then think about what the program does after it reports the first match if it keeps searching for more solutions."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Only one mentions saloon. So for hatchback it finds sunroof first, then goes back and finds reversing_camera. So I should write both, like Options = sunroof and then Options = reversing_camera."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Write it in the same form the paper uses for saloon. Now part (c), which carries four marks. Read the English sentence again and count how many things must all be true for may_choose_option(F, B)."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Three things. F is a feature, B is a body style, and F is not unavailable for B. But I am not sure how to write the not part in this language."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Keep the wording you just used. The conditions go after the IF, joined with AND, and the negation sits in front of the unavailable goal. Draft the whole rule on one line, starting with may_choose_option(F, B) IF, and use the same F and B letters throughout."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "may_choose_option(F, B) IF feature(F) AND bodystyle(B) AND NOT unavailable(F, B)."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is your own working for all three parts. You worked out that a new feature needs its own declaration line, that the feature argument comes first, that a query can keep backtracking and return more than one binding, and that a rule is a conjunction with a negation in it. This sits under 9618 topic 20.1, programming paradigms, specifically the declarative logic style. Go back to the mark scheme for question 8 and check each of your three lines and your rule against it yourself, one part at a time."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain, in your own words, why the goal available(Options, hatchback) can return more than one value for Options, and what the rule may_choose_option(F, B) has to check before it succeeds.",
+  "what_a_good_answer_includes": [
+   "A feature must first be declared as a feature and a body style as a body style",
+   "Available and unavailable clauses take the feature as the first argument and the body style as the second",
+   "Options is a variable that is bound by matching against the available clauses",
+   "Backtracking means the goal can be satisfied more than once, so more than one binding can be returned",
+   "The rule combines three conditions: feature(F), bodystyle(B), and the negation of unavailable(F, B)"
+  ],
+  "mark_scheme_link": "9618/31 May/June 2024 mark scheme, Question 8 parts (a), (b) and (c): 3 marks, 1 mark and 4 marks",
+  "common_mistakes": [
+   "Swapping the argument order so the body style is written before the feature",
+   "Writing unavailable for the wrong body style in part (a)",
+   "Forgetting the separate feature(sliding_doors) declaration line",
+   "Giving only the first match in part (b) and missing the second binding",
+   "Writing the rule without the negation, or negating the whole conjunction instead of the unavailable goal"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

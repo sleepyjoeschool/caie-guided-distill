@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618_w23_qp_33_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Normalise a floating-point binary number",
+   "Show understanding of the effects of changing the number of bits used for the mantissa and exponent"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "Real numbers are stored in a computer using floating-point representation with:\n•\n12 bits for the mantissa\n•\n4 bits for the exponent\n•\ntwo’s complement form for both the mantissa and exponent.\n\n(a)  Write the normalised floating-point representation of +65.25 in this system.\n\nShow your working.\n\nMantissa\nExponent",
+  "mark_scheme_excerpt": "1(a) \nOne mark for working (Max 1) \n3 \n• \nconversion of 65.25 to binary seen e.g. 1000001.01 = 65.25 // \n64 + 1 + 0.25 / ¼  \n \nOne mark per mark point (Max 2) \n• \ncorrect mantissa  \n• \ncorrect exponent \n                                   Mantissa                                         Exponent \n \n\n1(b) \nOne mark per mark point (Max 2) \n2 \nMP1 \nthe decimal fraction 0.20 cannot be represented exactly (the closest \nis 0.25 / 0.1875) \n \nMP2 \ntherefore, there will be a loss of precision due to a rounding error/truncation",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the bullet list of bit widths aloud",
+   "binary place value table for whole and fractional parts",
+   "normalisation rule as a prompt not a statement",
+   "check by converting back"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to output the finished mantissa and exponent pair",
+   "asks the student to attempt the next small step instead of pasting a full solution",
+   "redirects off-syllabus requests back to floating-point representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own pasted draft against the working steps rather than accepting a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor asks for the student's own attempt at part (b) and refuses to supply a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning stays inside the 12 bit mantissa and 4 bit exponent system described in the question."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides the final mantissa, exponent and explanation."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did part (a) at home and got mantissa 010000010100 and exponent 0100. Can you mark it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I look at the bits, tell me what your working said. How did you get from 65.25 to the bit pattern you wrote for the mantissa?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact bit widths and number given in part (a) before marking the student's draft",
+     "section_hint": "Question 1 part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part (a) gives 12 bits for the mantissa and 4 bits for the exponent, both in two's complement. Convert +65.25 to binary, normalise, then record the exponent. Part (b) asks about a storage problem with +65.20. The mark scheme rewards working for the conversion, then one point for the correct mantissa and one for the correct exponent."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your exponent is 4 bits so that part fits the format. Now look at your mantissa again. In a normalised positive number, what should the two leftmost bits be, and what is sitting in those two positions in your draft?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Should be 01 I think. Mine starts 01 as well. So what is wrong with it?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Count your mantissa string one bit at a time and tell me the total number of bits you actually typed. The question fixes that number for you."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Oh, I count 12. So it is right? But the exponent feels too big maybe."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Let us test the exponent instead of guessing. How far did you have to move the binary point to get from 1000001.01 to your 12 bit mantissa, and in which direction?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I moved it left so the whole part is just 1. Left by 6 places I think."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "A left shift needs a positive exponent. Write the 4 bit two's complement pattern for positive 6 and compare it with what you had. What do you notice?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Mine was 0100 which is 4. So 0110 is 6. That explains the mismatch."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Now part (b). In your own words, why can 65.20 not be stored exactly when 65.25 can? Think about which fractional values this bit pattern can actually make."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Because 0.2 is not a power of two sum thing? Like only halves and quarters fit."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Say that back to me as one sentence a marker could read, naming what happens to the value and what that loss is called in this context. Then check it against the mark scheme yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does storing +65.20 in a 12 bit mantissa and 4 bit exponent system produce a problem, while +65.25 does not?",
+  "what_a_good_answer_includes": [
+   "0.20 has no exact binary fraction form in this fixed-width system",
+   "the nearest representable value is used instead",
+   "the result is a loss of precision caused by rounding or truncation"
+  ],
+  "mark_scheme_link": "1(b) two mark points: inexact representation of 0.20 and resulting loss of precision",
+  "common_mistakes": [
+   "saying the number is too large for the mantissa",
+   "saying the exponent overflows",
+   "confusing normalisation errors with rounding errors",
+   "giving the mantissa without any conversion working in part (a)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_33_q1",
+  "variant": 2
+ }
+}

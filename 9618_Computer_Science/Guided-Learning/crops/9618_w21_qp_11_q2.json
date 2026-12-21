@@ -1,0 +1,358 @@
+{
+ "crop_id": "9618-2021-on-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 6,
+  "topic_name": "Security, privacy and data integrity",
+  "syllabus_sections": [
+   "6.1",
+   "6.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain the difference between the terms security, privacy and integrity of data",
+   "Describe how data validation and data verification help protect the integrity of data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_11_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/21\n© UCLES 2021\n[Turn over\n2\nXanthe wants to maintain the integrity and security of data stored on her computer.\n\n(a) Explain the difference between data security and data integrity.\n ................................................................................................................................................... \n ................................................................................................................................................... \n ............................................................................................................................................. [2]\n\n(b) Xanthe uses both data validation and data verification when entering data on her computer.",
+  "mark_scheme_excerpt": "2(a) \n1 mark per bullet point \n2 \n \n• \nsecurity is protecting data from loss / corruption  \n• \nintegrity is ensuring the consistency / accuracy of the data  \n2 \n2(b)(i) \n1 mark per bullet point \n \n• \nvalidation checks that data is reasonable / sensible \n• \nexample e.g. checking data is the right number / type of characters \n2(b)(ii) \n1 mark per bullet point \n2 \n \n• \nverification checks that data is the same as the original \n• \nby example e.g. double entry",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "everyday meaning of a word before the technical definition",
+   "one sub-part at a time",
+   "concrete example before definition",
+   "side by side comparison of two similar terms",
+   "finish-the-sentence prompt"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write the full two-mark answer for the student",
+   "does not state mark allocations in the dialogue",
+   "declines non-syllabus requests and redirects to topic 6",
+   "does not confirm the answer before the student attempts it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor keeps asking the student to separate two similar terms and to justify the split, so the student builds the comparison rather than copying it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the full marked answer and tells the student to check their own working against the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the syllabus sections 6.1 and 6.2 and the order of the sub-parts, leaving the teacher in control of the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of every definition and example, including the practice drill, and the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 2 of paper 11, October November 2021. Part (a) wants the difference between data security and data integrity. I've read it three times and they still feel like the same thing."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "They are close, so we split them before you write anything. Forget computers for a moment. If someone says a person has integrity, what do they mean?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+     "reason": "Need the exact wording of question 2 parts a, b and c before questioning the student",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 1, 9618/11/O/N/21, question 2. Stem: Xanthe wants to maintain the integrity and security of data stored on her computer. Part (a) asks for the difference between data security and data integrity [2]. Part (b)(i) asks how data validation helps protect integrity, with an example [2]. Part (b)(ii) repeats this for data verification [2]. Part (c) asks for two similarities and one difference between spyware and a virus [3]."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the paper wants both safe data and correct data. Using your everyday meaning of integrity, tell me which word is about the data being accurate and consistent, and which is about protecting it from loss or corruption. One line each, in your own words."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Integrity is the data being accurate and consistent. Security is protecting it from being lost or damaged. I think."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is close to what the examiner wants. Protecting it from what two things? Once you have those two words, tell me one validation check you have seen on a website."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "From loss and from corruption. And on a website it said the password must be at least 8 characters and have a number in it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now the password box rejects a password like 'abc'. Is that check testing that the data matches something typed earlier, or that the data is sensible and allowed by the rules?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "That it's sensible, allowed by the rules. But I still don't get how verification is different, they sound identical to me."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "6.2",
+     "subtopic": "Data Integrity"
+    }
+   }
+  },
+  {
+   "turn": 12,
+   "role": "tool",
+   "text": "Topic 6.2 Data Integrity: describe how data validation and data verification help protect the integrity of data. Related topic 6.1 Data Security covers explaining the difference between security, privacy and integrity of data."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The syllabus keeps both checks separate, so do the same. Xanthe types a value in and the system asks her to type it again. What is that second entry being compared against?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Against the first one she typed. So it's checking it's the same as the original."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That method has a name, double entry. Now finish both halves and give one example each. Validation checks that the data is blank, verification checks that the data is blank. Say them in your own words."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Validation checks the data is reasonable, example a password length check. Verification checks the data is the same as the original, example double entry."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w21_qp_11_q2",
+     "part": "c"
+    }
+   }
+  },
+  {
+   "turn": 18,
+   "role": "tool",
+   "text": "Part (c) awards one mark per similarity to a maximum of two, then one mark for a difference. Similarity bullets cover malicious software, installing or running without the user's knowledge, embedding in legitimate software, avoiding the firewall, and running in the background. Difference bullets cover damage to data versus recording or accessing data, spyware sending data out, and virus replication."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Can we do the malware one next? Both are malicious software, so what do both do on the computer without the user knowing?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have the first similarity already. Say what both do in the background, then give me the difference you would expect between them."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Both run in the background and you don't know they're there. The difference is a virus damages your files but spyware just watches what you do."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Careful with 'just watches'. Spyware records data and then does something with it that a virus does not. What does spyware do with the data it collects? And how do both get onto a computer in the first place?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "It sends it out to a third party. And they both get installed without you knowing, or they come bundled inside other software you download. Can we do a quick practice one before you finish?"
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Practice drill then, short version. In one line each, say what validation protects and what verification protects. No examples this time."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Validation protects integrity by stopping unreasonable data getting in. Verification protects it by stopping data being entered differently from the original. That's the best I can do."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You built every part of this yourself. In part (a) you separated security, which protects data from loss or corruption, from integrity, which is about consistency and accuracy. In part (b) you worked out that validation checks data is reasonable and sensible while verification checks it matches the original, with double entry as your example. In part (c) you found similarities about both being malicious, hidden and running in the background, and differences about damage versus sending data out and replicating. This is syllabus topic 6, subtopic 6.1 Data Security and 6.2 Data Integrity. Now open the mark scheme for question 2 and check your own wording against each bullet, line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain the difference between data security and data integrity, then describe how validation and how verification each help protect the integrity of data, giving one example of each.",
+  "what_a_good_answer_includes": [
+   "security is protecting data from loss or corruption",
+   "integrity is ensuring the consistency and accuracy of the data",
+   "validation checks that data is reasonable or sensible, with a valid example such as a character count or type check",
+   "verification checks that the data is the same as the original, with a valid example such as double entry",
+   "for part (c), two valid similarities such as both are malicious software, both install without the user's knowledge, both run in the background, and one valid difference such as a virus damages data while spyware records and sends data out"
+  ],
+  "mark_scheme_link": "9618_w21_qp_11_q2: 2(a) 2 marks, 2(b)(i) 2 marks, 2(b)(ii) 2 marks, 2(c) 3 marks",
+  "common_mistakes": [
+   "writing that security is only about passwords or hackers and leaving out loss or corruption",
+   "treating validation and verification as the same check",
+   "giving an example that does not match the check described",
+   "giving three similarities in part (c) when one difference is needed",
+   "describing spyware as only reading data and missing that it sends the data out"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

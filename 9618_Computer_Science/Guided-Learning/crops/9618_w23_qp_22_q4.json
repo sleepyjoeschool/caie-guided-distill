@@ -1,0 +1,354 @@
+{
+ "crop_id": "9618-2023-on-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Use pseudocode to write a 'pre-condition' loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "A procedure Count() will:\n\n1.\ninput a value (all values will be positive integers)\n\n2.\ncount the number of odd values and count the number of even values\n\n3.\nrepeat from step 1 until the value input is 99\n\n4.\noutput the two count values, with a suitable message.\n\nThe value 99 must not be counted.\n\n(a) Write pseudocode for the procedure Count().",
+  "mark_scheme_excerpt": "4(a) \nExample Solution \n6 \n \nPROCEDURE Count() \n   DECLARE COdd, CEven, ThisNum : INTEGER \n \n   COdd <- 0 \n   CEven <- 0 \n \n   INPUT ThisNum \n \n   WHILE ThisNum <> 99 \n      IF ThisNum MOD 2 = 1 THEN \n         COdd <- COdd + 1 \n      ELSE \n         CEven <- CEven + 1 \n      ENDIF \n      INPUT ThisNum \n   ENDWHILE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restating the four steps in the student's own words",
+   "prompt for the loop condition before any code is written",
+   "prompt for the three variables and their types",
+   "prompt for the MOD 2 odd test",
+   "prompt for where the second INPUT belongs",
+   "prompt for stated purpose of each test data sequence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full procedure for the student",
+   "declines to give mark values before the student has attempted the part",
+   "declines off-topic requests and redirects to topic 11 programming constructs"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify the loop type and the placement of each input instead of handing over code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the pseudocode and test data; the tutor only prompts and asks the student to check their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The scaffolds follow the 9618 mark scheme order for 4(a) and the stated-purpose requirement in 4(b), leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The wrap-up tells the student to verify their answer against the published mark scheme rather than trusting the tutor."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have to write pseudocode for Count() and I don't really know where to start. It says repeat from step 1 until 99 but I don't know which loop to use."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+     "reason": "need the exact wording of the four steps in question 4 and the mark allocation",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4(a), 6 marks. The procedure Count() must input positive integers repeatedly, count how many are odd and how many are even, stop when the value input is 99, then output both counts with a suitable message. The value 99 must not be counted. Question 4(b), 3 marks, asks for three test data sequences with a stated purpose each, and invalid data must not be included."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read step 3 again. Which exact value ends the procedure, and what should happen to that value?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "99 ends it. So it repeats until 99 comes in."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now a check. If the very first value the user types is 99, should the procedure do any counting at all?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "No, it should stop straight away. So the test has to happen before the counting part runs."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That tells you which loop type you need. Which loop in 9618 pseudocode tests the condition before the body runs?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "WHILE then. So WHILE ThisNum <> 99. And the counters go to 0 before that."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Before the loop you also need to declare what you are using. How many variables does the procedure actually need, and what type are they?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Two counters and the input value. So COdd, CEven and ThisNum, all INTEGER."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now the inside of the loop. In pseudocode, how would you test whether ThisNum is odd?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "MOD 2. If ThisNum MOD 2 = 1 then it's odd. Otherwise it's even, so ELSE."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Fine. One thing to watch. After you have counted this value, the loop needs a new value to test next time. Where does the next INPUT go?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "PROCEDURE Count()\nDECLARE COdd, CEven, ThisNum : INTEGER\nCOdd <- 0\nCEven <- 0\nINPUT ThisNum\nWHILE ThisNum <> 99\n  IF ThisNum MOD 2 = 1 THEN\n    COdd <- COdd + 1\n  ELSE\n    CEven <- CEven + 1\n  ENDIF\nENDWHILE\nOUTPUT COdd, CEven\nENDPROCEDURE"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Look at your loop body. Which line reads the next value so the WHILE condition has something new to test? And read step 4 again, is your OUTPUT line doing everything step 4 asks?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Oh. I forgot the INPUT inside the loop. It should go after ENDIF, still inside the loop. And the output needs a message, like OUTPUT \"Odd and even counts: \", COdd, CEven."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Now test your own version. With the input inside the loop, does 99 ever reach the IF statement and get counted?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "No, because when 99 is read the WHILE condition fails, so it leaves the loop before counting it."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Part (b) is test data. The question already gives a typical mixed sequence. What kind of sequence would test a different aspect of the counting?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Only odd numbers, then 99 at the end?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That's one. You must also state the purpose for each sequence, so what would that one be testing? Then think of an edge case, something with no values at all."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Only odd tests that the odd count works on its own. Edge case would be just 99, so no values get counted at all."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Two so far. What about the even side, or a sequence where one count should stay at 1?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Only even numbers then 99, purpose is to check the even count works and the odd count stays 0."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You worked out quite a lot here. You chose a pre-condition WHILE loop because 99 must not be counted and the test has to run before the body, you declared the two counters and the input variable as integers and set both counters to 0 before the loop, you used MOD 2 = 1 with an ELSE for the even case, you placed the second INPUT at the end of the loop body so the condition gets a new value, and you added a message to the output. For part (b) you built sequences with a stated purpose: odd only, even only, and just 99. This is syllabus 11.2 constructs and 11.3 structured programming, a procedure with a pre-condition loop. Compare your pseudocode and your three test data sets against the published mark scheme for 4(a) and 4(b) and mark your own working line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain in your own words why the procedure needs an INPUT before the loop and another INPUT at the end of the loop body.",
+  "what_a_good_answer_includes": [
+   "a WHILE loop that tests ThisNum <> 99 before the body runs",
+   "three local variables, COdd and CEven and ThisNum, declared as INTEGER",
+   "both counters initialised to 0 before the loop",
+   "odd test using ThisNum MOD 2 = 1 with an ELSE branch for even",
+   "the second INPUT inside the loop body so the next value is read",
+   "99 is never counted because the loop condition fails first",
+   "output of both counts with a suitable message",
+   "test data sequences each with a stated purpose, such as odd only, even only, or just 99"
+  ],
+  "mark_scheme_link": "4(a) marking points cover procedure heading and ending, local integer declarations, loop condition, input inside the loop, odd or even check, incrementing both counts, and the output message. 4(b) awards one mark per test data set that has a stated purpose, maximum 3.",
+  "common_mistakes": [
+   "using REPEAT UNTIL so 99 is counted before the condition is checked",
+   "counting 99 as an odd value",
+   "putting the second INPUT outside the loop so the loop never ends",
+   "never initialising the counters before the loop",
+   "using MOD 2 = 0 to test for odd",
+   "giving test data without a stated purpose"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_w23_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

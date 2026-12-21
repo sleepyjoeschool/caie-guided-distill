@@ -1,0 +1,353 @@
+{
+ "crop_id": "9618-2024-on-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write program code using an object-oriented approach with classes, constructors, attributes and methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w24_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2024,
+  "series": "October/November",
+  "question_text_excerpt": "A computer game is designed for users to select characters. Each character can take part in a group of events. Each group has five events. There are four types of event: jump, swim, run, drive.\n\nThe program is written using object-oriented programming.\n\n(a) The class EventItem stores data about the events.\nEventItem\nEventName : STRING\nstores the name of the event\nType : STRING\nstores the type of event, either: jump, swim, run or drive",
+  "mark_scheme_excerpt": "1(a)(i) \n1 mark each \n4 \n• \nClass EventItem header (and end where appropriate) \n• \n3 private attributes with suitable data types \n• \nConstructor header (and end where appropriate) with 3 (min) parameters within class declaration … \n• \n… assigning parameters to attributes within constructor \n \ne.g. \n \nPython \nclass EventItem(): \n    def __init__(self, pName, pType, pDifficulty): \n        self.__EventName = pName #String",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the class table in the question before writing code",
+   "name the attributes and data types out loud first",
+   "write one instance before writing the whole array",
+   "describe the difference table in words before writing the selection",
+   "check each draft against the wording of the question, not against a full solution"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete class or a complete program",
+   "will not confirm a final answer for a part before the student has attempted it",
+   "declines requests outside 9618 Paper 4 content and redirects to the question part"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to map their own draft onto the four marking areas of 1(a)(i) instead of supplying the finished class."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes and pastes their own code; the tutor only questions and hints, so the submitted evidence stays the student's work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme wording for Paper 4 and the 20.1 programming paradigms outcome, keeping the questioning inside the syllabus."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the language, the attribute names and the finished code, and checks the mark scheme against their own working."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've opened the game question, the one with EventItem and Character. Where do I even start with part 1(a)(i)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_qp_42.txt",
+     "reason": "Need the exact class table and wording for part 1(a)(i) so the hints match the question.",
+     "section_hint": "1(a)(i) EventItem class and constructor"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Part 1(a)(i) of 9618/42/O/N/24 asks for the EventItem class and its constructor only. The table gives three attributes: EventName as STRING, Type as STRING and Difficulty as INTEGER. The mark scheme has four marking points: the class header, three private attributes with suitable data types, a constructor header with at least three parameters inside the class, and the parameters assigned to the attributes. Python answers may declare attributes using comments. The question says not to declare the other methods."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Good. Start with the data before any code. From the class table, tell me the three attributes of EventItem and the data type of each one."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "EventName is a string, Type is a string, and Difficulty is an integer. Three attributes."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That's the data sorted. Now two constraints from the question: all attributes must be private, and the constructor initialises them from parameters. In the language you are using, how do you mark an attribute private, and how many parameters will the constructor take?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I'm using Python, so private is a double underscore in front of the name. The constructor needs self plus three parameters."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Right. Write the class header, the constructor and the three assignments. When you paste the draft, I want to see how you handle the part that says to use comments for the attribute declarations in Python. Where will those comments go?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "class EventItem():\n    def __init__(self, pName, pType, pDifficulty):\n        self.__EventName = pName #String\n        self.__EventType = pType #String\n        self.__Difficulty = pDifficulty #Integer\nThat's my draft."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Look at your draft and at the question carefully. The marking splits into four separate points for this part. Which one are you least confident about: the class header, the three private attributes, the constructor header, or assigning the parameters inside the constructor?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The class header, I think. Is 'class EventItem():' enough, and do my comment lines really count as declaring the attributes?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The question tells you to include attribute declarations using comments in Python, so those comment lines are what the examiner reads as your declarations. For the header, think about what belongs inside the class body. Where does the constructor sit, and what has to stay outside the class?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The constructor goes inside the class body. Nothing else is inside except the attributes. The code that uses the class comes later in the main program."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now move to 1(a)(ii), the three get methods. Before you type anything, tell me what a get method should take as parameters and what it should hand back."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "No parameters I think. But do I need to copy the value into a local variable first, like Name = self.__EventName, and then return Name?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Here is a test of that idea. Suppose you did copy it into a local variable and then changed that local variable before returning it. What would happen to the value stored in the object, and is that what a get method is for? Explain back to me what a get method should and should not do."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It shouldn't change the attribute, a get method just reads it. So I can return self.__EventName directly."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Yes. Now the harder part, 1(d) CalculateScore. It takes the type of event and the difficulty as parameters. Where does the character's skill level for that event type come from, and how do you choose which attribute to use?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "It comes from the type that was passed in. If it is jump I use Jump, if swim I use Swim, if run I use Run, otherwise Drive."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "So the first step is a selection on Type to pick the skill value. Next you compare that skill value with the difficulty. What is the chance when the skill is greater than or equal to the difficulty, and what happens when it is lower?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "It should return 100 when the skill is greater than or equal to the difficulty. Otherwise the difference is difficulty minus skill, and the table gives 80, 60, 40 and 20 for differences 1 to 4."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Describe the table lookup in words before you write it. Which construct handles four separate difference values, and what should the method return if the difference ends up bigger than 4?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "It needs nested if or elif inside the else branch. If the difference is 5 or more, nothing in the table matches, so I would return 0."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Can you give me one quick check on that table before I write the code?"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "One short one. A character has run skill 2 and the event is a run with difficulty 5. Work through the steps out loud and tell me the integer CalculateScore returns."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "Skill is lower than difficulty, so difference is 5 minus 2, which is 3. Difference 3 gives 40, so it returns 40."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out the class header and private attributes for EventItem, the constructor with parameters assigned, why a get method returns the private attribute without copying or changing it, and how CalculateScore picks the skill value from the type then uses the difference table. That is the object-oriented programming part of topic 20, Further Programming, section 20.1. Now compare your own code against the mark scheme for 1(a)(i), 1(a)(ii) and 1(d) and see which marking points your working already covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A character has run skill 2 and the event is a run with difficulty 5. Explain step by step what CalculateScore returns, and state which marking points of 1(d) your explanation covers.",
+  "what_a_good_answer_includes": [
+   "a method header for CalculateScore taking two parameters, the event type and the difficulty",
+   "a selection on the type parameter to choose between the Jump, Swim, Run and Drive attributes",
+   "a comparison of the chosen skill value with the difficulty",
+   "returning 100 when the skill value is greater than or equal to the difficulty",
+   "a difference calculated as difficulty minus skill when the skill is lower",
+   "returning 80, 60, 40 and 20 for differences of 1, 2, 3 and 4 as an integer",
+   "correct use of the attributes and parameters throughout"
+  ],
+  "mark_scheme_link": "1(d) awards 1 mark each, to a maximum of 4, for the method header with at least two parameters, the selection on the event type, returning 100 when skill is greater than or equal to difficulty, the correct percentage values from the difference table, and correct use of attributes and parameters.",
+  "common_mistakes": [
+   "declaring the attributes as public or forgetting the private marker for the chosen language",
+   "writing a constructor that takes no parameters or does not assign the parameters to the attributes",
+   "putting get methods outside the class, or giving them a parameter",
+   "copying the attribute into a local variable and changing it inside a get method",
+   "comparing the difficulty with the type string instead of the chosen skill attribute",
+   "using difference as skill minus difficulty rather than difficulty minus skill",
+   "returning a string or a decimal instead of an integer percentage"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

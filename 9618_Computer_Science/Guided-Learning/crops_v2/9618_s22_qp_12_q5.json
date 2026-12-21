@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618_s22_qp_12_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a DBMS that address the issues of a file based approach",
+   "Write an SQL script to query or modify data (DML) stored in at most two database tables, including SELECT FROM, WHERE, INNER JOIN, COUNT",
+   "Show understanding that the DBMS carries out creation and modification of the database structure using its Data Definition Language (DDL)"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/22\n© UCLES 2022\n5\nA database, FILMS, stores information about films and actors.\n\nPart of the database is shown:\n\nACTOR(ActorID, FirstName, LastName, DateOfBirth)\n\nFILM_FACT(FilmID, FilmTitle, ReleaseDate, Category)\n\nFILM_ACTOR(ActorID, FilmID)\n\n(a) Complete the entity-relationship (E-R) diagram.\nACTOR\nFILM_FACT\nFILM_ACTOR\n\n[2]\n\n(b)  A composite primary key consists of two or more attributes",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each correct relationship \n2 \n \nACTOR \nFILM_FACT \nFILM_ACTOR \n \n5(b) \n1 mark per point \n2 \n \n \nNeither key uniquely identifies each tuple by itself \n \nOne actor cannot appear in the same film twice so together they are \nunique \n4 \n5(c) \n1 mark per correct entry \n \nSELECT FILM_ACTOR.ActorID / ActorID      \nFROM FILM_ACTOR \nINNER JOIN FILM_FACT  \nON FILM_FACT.FilmID = FILM_ACTOR.FilmID",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "schema read back from the question paper",
+   "one gap of the SQL script at a time",
+   "student reads their own draft aloud before any hint",
+   "prompt to name the linking attribute before writing the join"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not type the finished SQL script for the student",
+   "will not confirm an answer before the student has tested it against the schema",
+   "will not list mark allocations during the dialogue",
+   "declines non Computer Science requests and returns to the FILMS database question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own join line against the printed schema instead of accepting a corrected script from the tutor."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the complete script; the student writes the ON and WHERE lines and is sent to the mark scheme to check their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can pause the dialogue and reteach INNER JOIN syntax with their own worked example on the board."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Marking and final feedback stay with the teacher; the tutor only prompts and never awards marks."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and no penalty for a wrong draft, so the student can say they are stuck without losing face."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The student is reminded not to paste personal data or whole past papers into the chat."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done parts a and b of the FILMS question. For part c I typed this into the gaps, can you look at it before I move on? SELECT ActorID FROM FILM_ACTOR INNER JOIN FILM_FACT ON FILM_ACTOR.ActorID = FILM_FACT.ActorID WHERE FilmTitle = 'Cinderella';"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "Need the exact wording and table schemas for question 5 parts c and d before discussing the student's SQL draft",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5 part (c) is a four mark gap fill with this skeleton: SELECT ..., FROM FILM_ACTOR, INNER JOIN ..., ON FILM_FACT.FilmID = ..., WHERE FILM_FACT.FilmTitle = ... ; The schema printed above part (a) is ACTOR(ActorID, FirstName, LastName, DateOfBirth), FILM_FACT(FilmID, FilmTitle, ReleaseDate, Category) and FILM_ACTOR(ActorID, FilmID). Part (d) asks for an SQL script that counts the number of films released in January 2022."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your FROM line matches the skeleton, so leave that alone for now. Tell me in one sentence what the finished query has to hand back to whoever runs it."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Just the actor IDs. Not the names. The IDs of all the actors in Cinderella."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Then the SELECT line is fine. Now look at the ON line you wrote. Check the FILM_FACT schema in the question and tell me which attributes that table actually has."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "FilmID, FilmTitle, ReleaseDate, Category."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So there is no ActorID inside FILM_FACT. Which attribute do FILM_ACTOR and FILM_FACT both hold, and is that the one your join should compare?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "FilmID. Both tables have it. So my ON line was pointing at a column that isn't there at all."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Right. Now write it properly. Give me the ON line and the WHERE line exactly as they would appear in the script."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "ON FILM_FACT.FilmID = FILM_ACTOR.FilmID and WHERE FILM_FACT.FilmTitle = 'Cinderella';"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "8.3",
+     "subtopic": "DML SQL"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Syllabus 8.3 requires students to write an SQL script to query or modify data stored in at most two database tables. The assessed DML includes SELECT ... FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, SUM, COUNT and AVG."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Part d is a count of films released in January 2022. Two decisions before you type anything: what goes inside the COUNT brackets, and how a date range covering the whole month would be written in the WHERE clause. Take the COUNT one first."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Maybe COUNT(FilmID)? Or is it COUNT(*)? And for January I'd just want dates starting 01/2022 but I don't know how to write that in SQL."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You traced the join to FilmID, you replaced an ON line that pointed at an attribute FILM_FACT does not have, and you fixed the WHERE line so it filters on the film title. You also spotted that COUNT needs a real attribute. Part d is still open on the date condition, so leave it there and check your own script against the mark scheme for 5(c) and 5(d). This sits in syllabus 8.3 on DDL and DML, with 8.2 DBMS features for part e."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the FILMS database, write the INNER JOIN and WHERE lines needed for part (c), and name the attribute that links FILM_ACTOR to FILM_FACT.",
+  "what_a_good_answer_includes": [
+   "SELECT of ActorID or FILM_ACTOR.ActorID",
+   "FROM FILM_ACTOR",
+   "INNER JOIN FILM_FACT",
+   "ON FILM_FACT.FilmID = FILM_ACTOR.FilmID",
+   "WHERE FILM_FACT.FilmTitle = \"Cinderella\""
+  ],
+  "mark_scheme_link": "5(c) awards one mark per correctly completed gap, four marks in total.",
+  "common_mistakes": [
+   "Joining on ActorID, which FILM_FACT does not contain",
+   "Selecting actor names instead of actor IDs",
+   "Leaving the table name off FilmTitle in the WHERE clause",
+   "Forgetting the semicolon or the quotes around the film title"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_12_q5",
+  "variant": 2
+ }
+}

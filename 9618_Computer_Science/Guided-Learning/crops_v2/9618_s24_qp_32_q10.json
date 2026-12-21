@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s24_qp_32_q10-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Apply declarative programming: facts and rules to represent and query knowledge"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n[Turn over\n10 A declarative programming language is used to allow clients to choose daily activities at the\nbeach.\n01 activity(paddleboarding).\n02 activity(sailing).\n03 activity(rowing).\n04 activity(kayaking).\n05 activity(jetskiing).\n06 client(stevie).\n07 client(antonio).\n08 client(henry).\n09 client(eliza).\n10 client(rebeka).\n11 client(danny).\n12 client(erik).\n",
+  "mark_scheme_excerpt": "10(a) \n10(b) \n10(c) \n9618/32 \n \n===== PAGE 14 =====\nMay/June 2024 \n3 \nMarks \nwww.dynamicpapers.com\n… for each good action, the agent gets positive feedback / reward and each bad action receives negative feedback \n… in which an agent learns to behave in an environment by performing the actions and seeing the results of the \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the rule wording in everyday language before touching the syntax",
+   "match each condition in the wording to one fact type in the fact base",
+   "isolate a single subgoal and test it on its own",
+   "compare the student's own draft against the wording line by line",
+   "split the rule into head, subgoals and separators"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the complete rule for the student",
+   "will not award or total marks for the draft",
+   "will not confirm whether an extra subgoal earns credit; sends the student to the mark scheme",
+   "will not answer questions outside 9618 topic 20.1 and redirects to the declarative facts and rules task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to test their own draft subgoal by subgoal against the wording of part (c) instead of accepting a supplied rule."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished rule and tells the student to check their own written answer against the published mark scheme for 10(c)."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the fact structure of the question (activity, client, choice, done) to steer questioning and leaves the credit judgement to the teacher and scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides whether to keep or remove client(C) in their rule; the tutor flags it as a judgement they must check themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "i've done parts a and b ok i think. for part c i wrote this: may_choose_activity(C, A) IF activity(A), client(C), done(C, A). is it close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Close is a word I would use carefully here. Before I point at anything in your draft, read the sentence in part (c) again and tell me in your own words when a client is allowed to choose an activity."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Need the exact wording of part (c) and the fact names used in the program so I can question the draft against the source",
+     "section_hint": "Question 10, parts (b) and (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source found: 9618/32/M/J/24, Question 10. The program is a list of facts using activity/1, client/1, choice/2 and done/2. Part (b) asks for the result of choice(List, sailing) from three choice facts. Part (c) supplies the head may_choose_activity(C, A) and asks for the IF conditions, worth 4 marks, where C is a client who would like to choose A if A is an activity and C has not already done A. The supplied mark scheme extract for 10(c) is not legible, so marking points must be inferred from the question wording."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "I have the paper open now. Part (c) hands you the head and asks only for the IF part. So again, in your own words, when is a client allowed to choose an activity?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "when the activity is one of the listed ones and the client hasn't done it yet"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now put your draft beside that sentence. Your body has three subgoals. Which one of them is meant to cover \"has not already done A\"?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "none really. done(C, A) says they HAVE done it, so mine says the opposite of what we want"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the gap. In this style of language a goal is negated by putting the word not in front of it. Write just that one subgoal for me and leave the rest of the body alone."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "not done(C, A)"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That reads correctly. Next, the middle subgoal of your draft, client(C). The wording says \"C is a client who would like to choose A\". Do you think client(C) is a condition being tested, or a description of who C is?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "sounds like a description of C. but i'd leave it in just in case, is that wrong?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is a judgement call and the mark scheme is what settles it, not me. Keep both versions on paper and check at the end. For now, how many subgoals are in your body after the change, and what goes between them?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "two, activity(A) and not done(C, A), with a comma between them"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have done the thinking yourself here. You read part (c) in plain words, matched each condition to the fact types in the program, noticed that repeating done(C, A) said the reverse of what was needed, wrote the negated goal, and settled that the body joins the activity test and the negated done goal with a comma. You also kept the client(C) question open instead of guessing. This is 9618 topic 20.1, Programming Paradigms, where facts and rules are written as clauses rather than steps. Now put your written rule next to the published mark scheme for 10(c) and check each subgoal against their marking points yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the rule for part (c): C may choose A if A is an activity and C has not already done A.",
+  "what_a_good_answer_includes": [
+   "the head may_choose_activity(C, A) kept exactly as given, followed by IF",
+   "a subgoal testing activity(A) so that A is one of the listed activities",
+   "a negated goal covering done(C, A), for example not done(C, A), so the client has not already done it",
+   "the subgoals separated by commas inside the body of the rule",
+   "variables written in capitals so they match any client and any activity rather than one named person"
+  ],
+  "mark_scheme_link": "9618/32 May/June 2024, mark scheme 10(c), 4 marks. The supplied extract for 10(c) is not legible, so the marking points above follow the wording of the question.",
+  "common_mistakes": [
+   "writing done(C, A) with no negation, so the rule means the client has already done the activity",
+   "using an operator such as = or != instead of a negated goal",
+   "writing variables in lowercase, so the rule only matches one named client or activity",
+   "adding choice(C, A) as a condition, which is not what part (c) asks for",
+   "dropping activity(A) and testing only the done relation",
+   "treating client(C) as a required marking point without checking the scheme"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt",
+   "9618_syllabus_2026_topic20.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_32_q10",
+  "variant": 2
+ }
+}

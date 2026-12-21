@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618_s21_qp_22_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as structured English",
+   "Use pseudocode to write a post-condition loop",
+   "Use pseudocode to write an IF statement including the ELSE clause",
+   "Define and use a procedure or function with parameters and a return value"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/21\n© UCLES 2021\n8\nA program is needed to take a string containing a full name and to produce a new string of initials.\n\nSome words in the full name will be ignored. For example, “the”, “and”, “of”, “for” and “to” may all be ignored.\n\nEach letter of the new string must be upper case.\n\nFor example:\nFull name\nInitials\nIntegrated Development Environment\nIDE",
+  "mark_scheme_excerpt": "8(a) \nFUNCTION IgnoreWord (ThisWord : STRING) RETURNS BOOLEAN \n \n  DECLARE Found : BOOLEAN \n  DECLARE Index : INTEGER \n \n  Found ← False \n  Index ← 1 \n  ThisWord ← TO_LOWER(ThisWord) \n \n  REPEAT \n     IF TO_LOWER(IgnoreList[Index]) = ThisWord THEN \n        Found ← TRUE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module contract in the student's own words",
+   "point back to the string function list in the insert",
+   "ask for one line at a time from the pasted draft",
+   "separate the loop, the comparison and the return into three checks",
+   "use the -1 return value of GetStart as a stop signal for part (b)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a complete working module for 8(a) or 8(b)",
+   "will not list the five or nine marking points as a finished answer",
+   "will not confirm a mark total for the student's draft",
+   "will not answer off-syllabus questions, redirects to 9618 topic 11"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test their own draft against the question wording and the insert instead of supplying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student keeps authorship of both modules; the tutor questions the draft and never completes it."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence follows the mark scheme order: case, comparison in a loop, flag, return on every path."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which changes to keep in their code and checks the mark scheme themselves."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Part (b) is split into small steps so the 9 mark module does not become one overwhelming task."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Pasted drafts are used only for this question; the tutor keeps the exchange on the syllabus task."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for 8(a) and I want feedback please. FUNCTION IgnoreWord(Word : STRING) RETURNS BOOLEAN, then DECLARE i : INTEGER, then FOR i = 1 TO 10, IF IgnoreList[i] = Word THEN RETURN TRUE, ENDIF, NEXT i, ENDFUNCTION. Is that close to 5 marks?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+     "reason": "check what question 8(a) rewards so I can question the student's draft against it",
+     "section_hint": "8(a)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8(a) is worth 5 marks, one per marking point. The scheme expects FUNCTION IgnoreWord with a STRING parameter and a BOOLEAN return. Its points cover looping through the array elements, putting both strings into the same case, comparing the array element with the parameter inside the loop, recording a match with a flag, and returning a value in all cases. It notes a maximum of 4 if the function declaration is incorrect. Part (b) Procedure GetInitials is worth 9 marks and uses GetStart, GetWord and IgnoreWord."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before marks, one line of your draft. The question says letters in the full name can be upper or lower case. What does your IF do about letter case?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Nothing really. I assumed the comparison ignores case, so 'the' and 'The' would still match each other."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That assumption is the first thing worth testing. Look at the string function list in the insert. Which function would make two words comparable whatever case they are written in, and where in your draft would it go?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "TO_LOWER. I could do Word ← TO_LOWER(Word) before the loop, then compare TO_LOWER(IgnoreList[i]) with Word inside?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Keep that idea. Now the ending of your draft. If none of the ten entries matches, what value does IgnoreWord hand back?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Nothing. I only return TRUE inside the IF, so it just falls out at the end with no RETURN."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the no-match path returns nothing at all. Which single variable could carry the answer out of the loop, what would it hold before the loop starts, and does the loop have to check all ten entries every time?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A flag set to FALSE first, changed to TRUE when the word is found, then RETURN the flag at the end. And it could stop early once the flag is TRUE, so REPEAT UNTIL Found = TRUE or Index > 10."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the shape of 8(a). Now leave it and look at 8(b). GetInitials calls GetStart with a word number. What does GetStart give back when that word number does not exist, and what could the loop in GetInitials do with it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It gives -1. So the loop keeps calling GetStart and stops when it gets -1?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "In this session you worked out three things yourself: that both sides of the comparison need the same case, that a function must return a BOOLEAN on every path and a flag is one way to do that, and that a repeat loop can exit on the flag or on the index passing ten. You also spotted that the -1 from GetStart is the stop signal for 8(b). This sits in 9618 Paper 2, topic 11 Programming, mainly 11.1 and 11.3, writing pseudocode functions and procedures that use arrays and strings. Go back to your draft, apply the three points, then draft GetInitials yourself. Compare each part with the published mark scheme once you have your own version written."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What must IgnoreWord do so that a match is found whether the full name stores 'The', 'the' or 'THE', and what must it return when no entry in IgnoreList matches?",
+  "what_a_good_answer_includes": [
+   "FUNCTION header with a STRING parameter and RETURNS BOOLEAN",
+   "local declarations for a boolean flag and an integer index",
+   "the parameter and the array element converted to the same case before comparison",
+   "a loop over the ten elements of IgnoreList that compares each element with the parameter",
+   "a flag set to TRUE when a match is found",
+   "RETURN of the flag after the loop so every path gives TRUE or FALSE",
+   "in part (b): NewString initialised to empty, a word counter initialised, GetStart tested against -1, GetWord and IgnoreWord called, UCASE(LEFT(word,1)) added, counter incremented, output after the loop"
+  ],
+  "mark_scheme_link": "9618/22/M/J/21 mark scheme, question 8(a) and 8(b), pages 9 and 10",
+  "common_mistakes": [
+   "no case conversion, so 'The' is never matched against 'the'",
+   "RETURN TRUE only inside the IF, leaving the no-match path with no return value",
+   "using a FOR loop with the wrong bound or with LENGTH(IgnoreList) instead of the ten elements",
+   "declaring the function with the wrong parameter type or the wrong return type",
+   "in part (b), forgetting to initialise the word counter or NewString",
+   "in part (b), outputting inside the loop instead of once at the end"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s21_in_22.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_22_q8",
+  "variant": 2
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_w23_qp_11_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n3\nA shop manager has designed a relational database to store customer orders.\n\nThe database will have the following tables:\n\nCUSTOMER(CustomerID, FirstName, LastName, Town)\n\nSHOP_ORDER(OrderNo, CustomerID, OrderDate)\n\nSUPPLIER(SupplierID, EmailAddress, TelephoneNumber)\n\nITEM(ItemNumber, SupplierID, Description, Price)\n\nORDER_ITEM(ItemNumber, OrderNo, Quantity)",
+  "mark_scheme_excerpt": "3(a) \n1 mark for each correct relationship or relationships \n3 \n \n• \n1:M between CUSTOMER and SHOP_ORDER \n• \n1:M between SUPPLIER and ITEM \n• \n1:M between SHOP_ORDER and ORDER_ITEM and M:1 between \nORDER_ITEM and ITEM \nSHOP_ORDER \nCUSTOMER \nORDER_ITEM \nSUPPLIER \nITEM",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify the required output before judging the SQL",
+   "locate CustomerID in the schema",
+   "link ORDER_ITEM and SHOP_ORDER through OrderNo",
+   "separate SUM from COUNT",
+   "classify DDL and DML"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the complete SQL script for 3(c)(ii)",
+   "will not mark the student's work for them",
+   "will not answer non-Computer Science questions; redirects to Databases 8.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test whether COUNT matches the required total and to locate CustomerID before suggesting a join."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete SQL and asks the student to describe the changes, so the student's own working is checked against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the 9618 mark scheme for 3(c)(ii): SUM, join on OrderNo, filter on CustomerID."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps control of the final SQL and the wrap-up directs them to the mark scheme rather than replacing teacher assessment."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at 3(c)(ii). I wrote SELECT COUNT(Quantity) FROM ORDER_ITEM WHERE CustomerID = 'HJ231'; Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment, tell me what the result of that query is supposed to represent: the number of orders or the total quantity of items?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "The total quantity of items, I think."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+     "reason": "Confirm the table columns and the exact wording of 3(c)(ii) before giving feedback on the student's SQL",
+     "section_hint": "Question 3(c)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 3(c)(ii) asks for the total quantity of items ordered by customer HJ231. The tables include CUSTOMER(CustomerID...), SHOP_ORDER(OrderNo, CustomerID, OrderDate) and ORDER_ITEM(ItemNumber, OrderNo, Quantity). The mark scheme accepts SELECT SUM(Quantity) with ORDER_ITEM and SHOP_ORDER joined on OrderNo and filtered by SHOP_ORDER.CustomerID = 'HJ231'; it awards 1 mark per line, max 4."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Look at your WHERE clause. Which table holds the CustomerID column that matches HJ231?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "SHOP_ORDER has CustomerID."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "And does ORDER_ITEM contain anything that can be matched to HJ231 directly?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "No. ORDER_ITEM only has ItemNumber, OrderNo and Quantity."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So which column links ORDER_ITEM to SHOP_ORDER, and which aggregate function gives a total rather than a count of rows?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "OrderNo links them. And it should be SUM not COUNT."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Describe the changes to your query in words. Which tables need to appear in the FROM part, and what condition goes in WHERE?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "ORDER_ITEM and SHOP_ORDER in FROM, then a WHERE that matches their OrderNo, and filter SHOP_ORDER.CustomerID equals HJ231. Is that the right order?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the shape of it. Now a language check: CREATE DATABASE belongs to DDL or DML, and why?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "DDL, because it creates the database, not the data."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that COUNT was wrong for a total, that ORDER_ITEM has no CustomerID and must be linked to SHOP_ORDER through OrderNo, and that CREATE DATABASE is DDL. This is Databases, section 8.3 on DDL and DML. Check your own SQL and wording against the mark scheme for question 3."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How would you change a query that uses COUNT(Quantity) on ORDER_ITEM alone so that it returns the total quantity ordered by customer HJ231?",
+  "what_a_good_answer_includes": [
+   "Use SUM(Quantity) instead of COUNT(Quantity)",
+   "Include ORDER_ITEM and SHOP_ORDER in the FROM clause",
+   "Join the two tables on OrderNo",
+   "Filter on SHOP_ORDER.CustomerID = 'HJ231'"
+  ],
+  "mark_scheme_link": "3(c)(ii) awards 1 mark for each line, max 4; accepted answers use SUM with a join on OrderNo and a CustomerID filter.",
+  "common_mistakes": [
+   "Using COUNT instead of SUM for a total quantity",
+   "Filtering CustomerID in ORDER_ITEM, which has no such column",
+   "Omitting the join between ORDER_ITEM and SHOP_ORDER",
+   "Using CUSTOMER instead of SHOP_ORDER for the filter"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_11_q3",
+  "variant": 2
+ }
+}

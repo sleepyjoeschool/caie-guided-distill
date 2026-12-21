@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618-2023-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Show understanding of normalised floating-point representation and the effect of mantissa and exponent bit widths"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/23\n© UCLES 2023\n1\nNumbers are stored in two different computer systems by using floating-point representation.\n\nSystem 1 uses:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\ntwo's complement form for both the mantissa and the exponent.\n\nSystem 2 uses:\n•\n8 bits for the mantissa\n•\n8 bits for the exponent\n•\ntwo's complement form for both the mantissa and the exponent.",
+  "mark_scheme_excerpt": "1(a) \nOne mark per mark point (Max 4) \n4 \n conversion of 113.75 to binary seen 1110001.11 \n exponent for normalisation 7 converted to binary 111 // evidence of binary point moved 7 places // evidence of finding exponent = 7 \n system 1 answer \n system 2 answer showing correct version from system 1 \n \nSystem 1 \nMantissa \nExponent \n0 \n1 \n1 \n1 \n0 \n0 \n0 \n1 \n1 \n1 \n \n0 \n0 \n0 \n1 \n1 \n1 \n \nSystem 2 \nMantissa \nExponent",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "work one system at a time",
+   "count the binary point shift explicitly",
+   "build the bit pattern only after the exponent is agreed",
+   "predict the system 2 effect before writing it"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to output a complete finished answer or full worked solution",
+   "declines requests to skip straight to the mark-scheme bit patterns",
+   "redirects off-syllabus or non-educational requests back to floating-point representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to count the point shift, predict the system 2 effect and justify precision loss rather than supplying the bit patterns."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The crop never completes the answer; the student is told to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark-scheme order, conversion first, then exponent, then each system, and leaves the final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the working and the final answer, and staff remain accountable for any marking decision."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1 of paper 31, the floating point one. Before anything else, what does normalised actually mean? I never got that bit."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+     "reason": "Confirm the exact bit widths for both systems and the wording of parts (a) and (b) before I ask the student anything",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 source text: two systems store numbers in floating-point. System 1 uses 10 bits for the mantissa and 6 bits for the exponent. System 2 uses 8 bits for the mantissa and 8 bits for the exponent. Both use two's complement for mantissa and exponent. Part (a) asks for the normalised floating-point representation of 113.75 in each system, with working, and carries 4 marks. Part (b) asks for an explanation of the problem in part (a) when the number is represented in system 2, and carries 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "So the paper gives system 1 a 10-bit mantissa and 6-bit exponent, and system 2 an 8-bit mantissa and 8-bit exponent, both two's complement. Part (a) starts from 113.75. What is 113 in binary, and how do you write 0.75 in binary?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "113 is 1110001. And 0.75 is 0.5 plus 0.25, so .11. So the whole thing is 1110001.11."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the number in binary. Now to normalising: the point has to move so the mantissa leads with the first 1. Where does the point end up, and how many places has it moved from 1110001.11?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It goes straight after the first 1 I think. So it moves 6 places, because there are 6 bits to the left of the point?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Keep the two positions side by side: 1110001.11 and 0.111000111. Count the shift one digit at a time. How many places does the point move, and in which direction? That count is the exponent."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Oh, 7 places to the left. So the exponent is 7, and 7 in binary is 111."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Exponent 7 it is. Now build the system 1 pattern: 10 bits for the mantissa including a sign bit, 6 bits for the exponent, two's complement for both. Write your mantissa and exponent and tell me which bit carries the sign."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Draft: mantissa 0111000111 and exponent 000111. The first 0 is the sign bit because the number is positive."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Your pattern keeps the digits you worked out and the leading 0 reads as positive. Before you move to system 2, predict it: only 8 mantissa bits and 8 exponent bits. What will happen to the mantissa, and what is part (b) asking you to explain about it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Exponent stays 7 so 00000111. For the mantissa I have 8 bits and I need 10, so two bits must be dropped, maybe 01110001. Is part (b) just that it doesn't fit? Also, could you give me a similar number to practise on after this?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You converted 113.75 to 1110001.11, found the point moves 7 places so the exponent is 7, built the system 1 pattern with its sign bit, and then predicted what an 8-bit mantissa does to that pattern before part (b). That is syllabus 13.3, floating-point numbers, representation and manipulation. Take your written bits for system 1 and system 2 and part (b) wording, then check them line by line against the mark scheme for question 1. For extra practice, work the same two systems with a value like 45.5 and see where the mantissa runs out of room."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Calculate the normalised floating-point representation of 113.75 in a system with a 10-bit mantissa and 6-bit exponent, and in a system with an 8-bit mantissa and 8-bit exponent, both two's complement. Explain the problem that arises in the second system.",
+  "what_a_good_answer_includes": [
+   "113.75 converted to binary as 1110001.11",
+   "evidence that the binary point has moved 7 places, giving an exponent of 7",
+   "exponent 7 written in binary as 111 and stored in the exponent field with leading zeros",
+   "system 1 mantissa 0111000111 with exponent 000111",
+   "system 2 mantissa 01110001 with exponent 00000111, shown as a shortened version of the system 1 value",
+   "part (b) states the mantissa in system 2 has too few bits, 10 needed but only 8 available, so precision is lost and the number is truncated"
+  ],
+  "mark_scheme_link": "9618/31/M/J/23 question 1 parts (a) and (b) mark scheme, one mark per mark point, maximum 4 and maximum 2",
+  "common_mistakes": [
+   "counting the point shift as 6 places instead of 7",
+   "giving the exponent as 7 without writing 111 in the correct number of exponent bits",
+   "mixing up sign bit position or treating the value as negative",
+   "copying system 1 bits into system 2 without adjusting to 8 mantissa bits",
+   "answering part (b) with overflow only, instead of lost precision or truncation"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

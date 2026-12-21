@@ -1,0 +1,332 @@
+{
+ "crop_id": "9618-2021-mj-q17-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "11.2 Use pseudocode to write an IF statement including the ELSE clause and nested IF statements, a CASE structure, a count-controlled loop, a post-condition loop and a pre-condition loop",
+   "11.3 Define and use a procedure, including passing parameters and returning a value from a function"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "7\nA program is needed to take a string containing a full name and produce a new string of initials.\n\nSome words in the full name will be ignored. For example, \"the\", \"and\", \"of\", \"for\" and \"to\" may all\nbe ignored.\n\nEach letter of the abbreviated string must be upper case.\n\nFor example:\nFull name\nInitials\nIntegrated Development Environment\nIDE",
+  "mark_scheme_excerpt": "7(a) \nFUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER \n  DECLARE Index, ThisPos, NumFound : INTEGER \n  DECLARE ThisChar : Char \n \n  CONSTANT SPACECHAR = ' ' \n \n  Index ← -1 \n  Numfound ← 0 \n  ThisPos ← 1 \n \n  IF WordNum = 1 THEN  // if looking for word 1... \n     Index ← 1        // Word 1 always starts at index  \n                      // position 1 \n  ELSE \n     WHILE ThisPos <= LENGTH(FNString) AND Index = -1",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module contract from the question table before any code is attempted",
+   "concrete worked example using FNString = \"hot and cold\" before generalising",
+   "counter-example on word 2 to break the off-by-one habit",
+   "separate the loop guard from the found condition",
+   "ask for a spoken explanation back before writing pseudocode"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output full pseudocode for GetStart, AddWord or GetWord",
+   "will not list mark scheme points as a numbered answer",
+   "declines non-syllabus requests and returns to topic 11 strings and subroutines"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished pseudocode and makes the student derive the space-counting rule and test it on a counter-example."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes and submits their own module; the tutor only asks checking questions against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence follows the syllabus outcomes for 11.1 and 11.3 and the wording of the 7(a) mark scheme rather than generic advice."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer and chooses how to act on each hint."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The problem is split into short steps so a stuck student gets one small win at a time."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Off-topic or unsafe prompts are declined and redirected to string handling in topic 11."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 7. Part (a), GetStart. I don't know where to even begin."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Begin with the table. GetStart is called with an INTEGER that is a word number, and it returns something. In one sentence, what does it hand back, and what does it return when that word is not there?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_21.txt",
+     "reason": "The question depends on the string functions given in the insert for 9618/21/M/J/21, so I need to confirm which functions and character handling are available before guiding part (a).",
+     "section_hint": "STRING Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618_s21_in_21.txt, page 2, STRING Functions: LEFT(ThisString, x) returns the leftmost x characters; RIGHT(ThisString, x) returns the rightmost x characters; MID(ThisString, x, y) returns a string of length y starting at position x, so MID(\"ABCDEFGH\", 2, 3) returns \"BCD\"; LENGTH(ThisString) returns an integer, so LENGTH(\"Happy Days\") returns 10; LCASE and UCASE each take a single CHAR; TO_UPPER and TO_LOWER take a whole STRING; ASC and CHR are also listed. Positions are counted from 1."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So you have MID and LENGTH and positions start at 1. Take FNString as \"hot and cold\". What would MID(FNString, 9, 1) give you, and how would a person work out that the 9 is correct without being told?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "MID at 9 gives 'c' doesn't it. I counted the spaces. After two spaces the next letter is at 9."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the right position. Now push it. You counted two spaces to reach word 3. If the word you want is word number WordNum, how many spaces have to come before it?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "So count spaces until the count equals WordNum, then the start is the position after that space."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Test that rule rather than trust it. Stay with \"hot and cold\" and look for word 2. With your rule you stop counting when the count reaches 2. Which word does that leave you on?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Oh. That lands on cold, not and. So it must be WordNum minus 1 spaces."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right. Two things are easy to lose marks on here. What should GetStart return when the word number is bigger than the number of words in FNString, and what keeps your loop from reading past the end of the string?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It returns -1 I think, and the loop has to stop at LENGTH(FNString). Also, do I have to declare everything at the top, and is this a FUNCTION or a PROCEDURE?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "11",
+     "subtopic": "11.1 and 11.3 pseudocode from a design and structured programming"
+    }
+   }
+  },
+  {
+   "turn": 14,
+   "role": "tool",
+   "text": "Syllabus 9618 topic 11 Programming. 11.1 Programming Basics: implement and write pseudocode from a given design presented as a flowchart or structured English. 11.3 Structured Programming: define and use a procedure, including passing parameters. The mark scheme for 7(a) opens with a FUNCTION heading that declares the parameter type and the return type, and ends with an ENDFUNCTION, so this module is written as a function that returns INTEGER, not a procedure."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Given that, what would your first line look like, and what happens when WordNum is 1 that means no space counting is needed at all?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "FUNCTION GetStart(WordNum : INTEGER) RETURNS INTEGER. And for word 1 the start is just position 1."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Good. One last step before you write it out. In your own words, what does the loop do on each pass, and what has to be true for it to keep going?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It looks at one character with MID, checks if it is a space, adds one to the space count, and when the count reaches the right number it sets the start to that position plus 1. It keeps going while there are characters left and nothing has been found yet."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You have built the shape of GetStart yourself: a function with an integer parameter and an integer return type, starting at position 1, reading one character at a time with MID inside a loop that runs while there are characters left and no answer has been found, counting spaces and comparing that count with WordNum minus 1, setting the start to the space position plus 1, and returning -1 when the word is not there. That is 9618 topic 11 Programming, sections 11.1 pseudocode from a given design and 11.3 structured programming, with the string handling from the insert. Write your pseudocode out in full and check it line by line against the mark scheme for 7(a) to see which points your version earns, then try part (b) AddWord, which asks for a description of the algorithm rather than pseudocode."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for GetStart() and, in two sentences, explain why a WORDNUM of 3 in \"hot and cold\" restarts counting only after the second space.",
+  "what_a_good_answer_includes": [
+   "a function heading with an INTEGER parameter and an INTEGER return type, plus a matching end of function",
+   "variables for the character position, the character read and the number of words counted, and a constant for the space character",
+   "the start position initialised to -1 and the loop that reads one character at a time with MID and LENGTH",
+   "comparison of the character with the space character and increment of the space count inside the loop",
+   "comparison of the space count with WordNum minus 1 and setting the start position to the space position plus 1 when they match",
+   "a loop that stops when the word is found or the end of FNString is reached, and the return of the start position",
+   "the special case for word 1, which starts at position 1 without any counting"
+  ],
+  "mark_scheme_link": "Mark scheme 7(a) rewards the function heading and end, the loop over characters, the character extraction with MID, the space comparison and count, the comparison with WordNum minus 1, setting the position to the space position plus 1, returning the value in all cases, and the word 1 special case.",
+  "common_mistakes": [
+   "counting spaces until the count equals WordNum, which lands one word too far",
+   "returning the position of the space rather than the position after it",
+   "writing a procedure instead of a function, so no return type and no returned value",
+   "no end condition, so the loop runs past LENGTH(FNString)",
+   "forgetting to set a not-found value such as -1, or forgetting that word 1 starts at position 1",
+   "using string positions starting at 0 instead of the 1-based positions in the insert"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

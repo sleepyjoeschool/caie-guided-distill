@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s24_qp_23_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks",
+   "Express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/24\n© UCLES 2024\n7\nSeven program modules form part of a program. A description of the relationship between the\nmodules is summarised below. Any return values are stated in the description.\nModule name\nDescription\nMod-A\ncalls Mod-B followed by Mod-C\nMod-B\n•\ncalled with parameters Par1 and Par2\n•\ncalls either Mod-D or Mod-E, determined when the program runs\n•\nreturns a Boolean value",
+  "mark_scheme_excerpt": "7(a)(i) \nMod-B() and Mod-E() \n1 \n2 \n7(a)(ii) \nPoints required: \n1 \nany change made to the parameter value / Par3 within Mod-G()is \nreflected in the (subsequent) value in the calling module / Mod-C() (after \nMod-G() terminates) \n2 \nany change made to the parameter value / Par3 within Mod-F()is \nNOT reflected in the (subsequent) value in the calling module",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Re-read the module description table line by line",
+   "Name the marker before deciding which module gets it",
+   "Separate the downward call arrow from the upward return value",
+   "Place each parameter on one specific link and justify it from the table",
+   "Compare own sketch to the mark scheme bullets only after reasoning aloud"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not draw the completed structure chart for the student",
+   "Will not list the six mark scheme bullets as a finished answer",
+   "Will not confirm a sketch is correct before the student justifies each marker"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each marker from the module description table instead of copying a chart."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor supplies hints and a prompt to check the mark scheme against the student's own working, never a finished answer to submit."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 structure chart conventions in section 12.2 and keeps the student inside that convention."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the sketch and decides which bullets of the mark scheme their own chart already meets."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Hi. I've had a go at part (b) and I want you to look at it before I spend more time on it. I drew Mod-A in a box at the top, then Mod-B and Mod-C underneath. I wrote Par1 and Par2 above the Mod-B box and Par1 and Par3 above the Mod-C box. I put a diamond on Mod-B because it can go two ways, and I put a diamond on Mod-C as well because it keeps repeating. Is that roughly right or have I got the shapes wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "No marks from me yet and I'm not redrawing it for you. Start at the top of the chart. Which module sits at the top, and what is it about that module in the table that puts it at the top instead of underneath?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s24_qp_23_q7",
+     "part": "7(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme for 7(b) is 6 marks, one mark per bullet. The bullets cover: all seven modules correctly labelled and interconnected; the parameters between Mod-A and Mod-B plus the return value from Mod-B; the parameters between Mod-A and Mod-C; one selection marker placed on a single module; one iteration marker placed on a single module; and all parameters and return values shown at the lower level of the links."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Read that back to yourself. It says one selection marker and one iteration marker, not two of the same thing. Now look at the line for Mod-B in the table. What exactly happens there when the program runs, and does Mod-C do that same kind of thing?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Mod-B calls either Mod-D or Mod-E and that depends on what happens when the program runs, so that is a choice. Mod-C calls Mod-F and then Mod-G over and over, so isn't that also deciding something? I think I've mixed the two up."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "A diamond is a decision. A decision picks one path out of two and then carries on. Mod-C does not pick a path, it goes round again. So what marker belongs on Mod-C, and what is that marker called?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "An iteration arrow, the loop one. So Mod-C gets the loop arrow. Should I rub the diamond off Mod-C then?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "If Mod-C only repeats, the diamond does not belong there. Now the parameters. On a structure chart, are the parameter names written inside the upper box, or next to the arrow that runs down to the module being called? Look again at the summary line about where all parameters sit."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Next to the arrows, at the lower level, not inside the top box. So on the arrow from Mod-A down to Mod-B I write Par1 and Par2. What about the Boolean that Mod-B sends back, does that go on the same arrow?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Think about direction. The call travels down and the value travels back up. Which two modules in the table send a value back, and where on the chart would you show each one?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Mod-B returns a Boolean, so that goes on the Mod-A to Mod-B link. Mod-E returns an integer, so that one goes on the Mod-B to Mod-E link. Am I missing any?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have those two. Now the other link leaving Mod-A. Which parameters travel on the arrow from Mod-A down to Mod-C, and how do you know from the table?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The table says Mod-C is called with Par1 and Par3, so both of those go on that arrow. Par3 is the one passed by reference as well."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Stop drawing and check what you worked out yourself. Mod-A sits at the top because it calls the others; the diamond belongs on Mod-B because it chooses between two paths; Mod-C takes an iteration arrow because it repeats; every parameter and return value sits on the lower link, with Mod-B sending a Boolean up to Mod-A and Mod-E sending an integer up to Mod-B. That is syllabus topic 12.2, Program Design, using a structure chart to decompose a problem and show the parameters passed between modules. Now put your sketch beside the mark scheme for 7(b) and see which bullets your own chart already meets."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In question 7(b), why does the structure chart carry a diamond on Mod-B but an iteration arrow on Mod-C, and where are Par1, Par2 and Par3 written?",
+  "what_a_good_answer_includes": [
+   "All seven modules labelled and connected correctly, starting from Mod-A at the top",
+   "Par1 and Par2 on the link from Mod-A to Mod-B, with the Boolean return value from Mod-B shown on that link",
+   "Par1 and Par3 on the link from Mod-A to Mod-C",
+   "A diamond on Mod-B only, because it calls either Mod-D or Mod-E depending on what happens when the program runs",
+   "An iteration arrow on Mod-C only, because it repeatedly calls Mod-F followed by Mod-G",
+   "Par2 on the link from Mod-B to Mod-D, Par3 on the links to Mod-E, Mod-F and Mod-G, and the integer return value from Mod-E shown",
+   "All parameters and return values placed at the lower level of the links, not inside the calling boxes"
+  ],
+  "mark_scheme_link": "9618/23/M/J/24 mark scheme, question 7(b), six bullets with one mark each",
+  "common_mistakes": [
+   "Putting a diamond on Mod-C because it repeats",
+   "Showing both a diamond and an iteration arrow on the same module",
+   "Writing parameter names inside the upper module box instead of on the connecting arrow",
+   "Forgetting the return value from Mod-B on the Mod-A to Mod-B link",
+   "Missing the integer return value from Mod-E on the Mod-B to Mod-E link",
+   "Drawing the Mod-A to Mod-C link with no parameters on it"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "Inserts/9618_s24_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_23_q7",
+  "variant": 2
+ }
+}

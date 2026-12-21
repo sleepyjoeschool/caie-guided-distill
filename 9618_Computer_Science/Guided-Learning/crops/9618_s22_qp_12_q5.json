@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2022-mj-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables, including SELECT ... FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, SUM, COUNT, AVG",
+   "Show understanding that the DBMS carries out all creation and modification of the database structure using its Data Definition Language (DDL)"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/22\n© UCLES 2022\n5\nA database, FILMS, stores information about films and actors.\n\nPart of the database is shown:\n\nACTOR(ActorID, FirstName, LastName, DateOfBirth)\n\nFILM_FACT(FilmID, FilmTitle, ReleaseDate, Category)\n\nFILM_ACTOR(ActorID, FilmID)\n\n(a) Complete the entity-relationship (E-R) diagram.",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each correct relationship \n2 \n \nACTOR \nFILM_FACT \nFILM_ACTOR \n \n5(b) \n1 mark per point \n2 \n \n Neither key uniquely identifies each tuple by itself \n One actor cannot appear in the same film twice so together they are \nunique",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the table column lists before answering",
+   "separate part b into a point about each key alone and a point about the pair",
+   "name the table that holds each attribute used in the SQL lines",
+   "build the SELECT, FROM and JOIN lines one at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished script for the student",
+   "will not state the two mark-scheme points for part b directly",
+   "will not confirm a mark total",
+   "redirects off-topic requests back to the FILMS database question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests why ActorID alone fails as a key and reasons out the join column rather than being given either."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes their own part b sentences and SQL lines and is told to check them against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning on the 9618 outcomes for database concepts and DML, and leaves final judgement to the teacher and mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the answer they submit; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 5, the FILMS database one. Part b asks why FILM_ACTOR has a composite primary key and I don't know what to write."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what you already know rather than the answer wording. In any table, what job does a primary key do for each row?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "Need the exact column lists and the part b wording before prompting",
+     "section_hint": "question 5 parts a to d"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5, paper 12 May/June 2022. Tables given: ACTOR(ActorID, FirstName, LastName, DateOfBirth), FILM_FACT(FilmID, FilmTitle, ReleaseDate, Category), FILM_ACTOR(ActorID, FilmID). Part a is the E-R diagram for 2 marks. Part b explains why FILM_ACTOR has a composite primary key for 2 marks. Part c completes an SQL script to return the IDs of actors in the film with the title Cinderella for 4 marks. Part d writes an SQL script to count films released in January 2022 for 3 marks. Part e fills six DBMS terms for 6 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "FILM_ACTOR has only two attributes, ActorID and FilmID. If one row there means one actor linked to one film, what would the rows look like if the same actor appeared in two different films?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The ActorID would be the same in both rows and only the FilmID changes. So ActorID on its own can't be the key."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is half of it. Now put the two values together. Could the same actor and the same film ever appear as two separate rows? Say why."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "No, because one actor can't be in the same film twice. So the two of them together are unique."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Part b is two marks, so phrase it as two short sentences. One sentence about each attribute on its own, one about the pair. Type what you would put in the answer space."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "ActorID by itself doesn't identify each row because an actor can be in lots of films, and FilmID by itself doesn't either. But ActorID and FilmID together are unique because an actor can only be in a film once."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That reads like the idea the mark scheme wants, so check the exact wording yourself later. Move to part c. The script must return the actor IDs for the film titled Cinderella. Which table holds the title, and which table holds the ActorID values?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The title is in FILM_FACT and the ActorID is in FILM_ACTOR. I don't really get what the INNER JOIN line is doing though. Can you explain it?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "An INNER JOIN pairs up rows from two tables using a column they both contain. Look at the column lists again. Which attribute name appears in both FILM_FACT and FILM_ACTOR, and so is the one the ON line has to compare?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "FilmID is in both of them. So ON FILM_FACT.FilmID = FILM_ACTOR.FilmID. And the WHERE line uses FilmTitle = \"Cinderella\"."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You reasoned out why the two keys only become unique together, and you found the shared FilmID column the join needs. That is syllabus 8.1 database concepts with 8.3 DDL and DML, and part e sits in 8.2 DBMS features. Take your part b sentences and your part c SELECT, FROM, INNER JOIN, ON and WHERE lines and check each line against the mark scheme for question 5, then decide which points your own wording earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does FILM_ACTOR need a composite primary key, and what does the ON line of the INNER JOIN compare?",
+  "what_a_good_answer_includes": [
+   "Neither ActorID nor FilmID alone uniquely identifies each row in FILM_ACTOR",
+   "One actor cannot appear in the same film twice, so ActorID and FilmID together are unique",
+   "The ON line compares FILM_FACT.FilmID with FILM_ACTOR.FilmID",
+   "The SELECT line returns FILM_ACTOR.ActorID and the WHERE compares FILM_FACT.FilmTitle with the title Cinderella"
+  ],
+  "mark_scheme_link": "5(b) 1 mark per point; 5(c) 1 mark per correct entry",
+  "common_mistakes": [
+   "Saying ActorID is the primary key and FilmID is only a foreign key, without addressing uniqueness",
+   "Putting FilmTitle in the ON line instead of comparing FilmID",
+   "Using the wrong table after FROM or leaving out the semicolon in part c",
+   "Forgetting that part d needs COUNT with a field name inside the brackets"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt"
+  ],
+  "validation_flags": [
+   "no_full_answer_in_dialogue",
+   "tool_call_before_explanation",
+   "mark_scheme_check_left_to_student"
+  ]
+ }
+}

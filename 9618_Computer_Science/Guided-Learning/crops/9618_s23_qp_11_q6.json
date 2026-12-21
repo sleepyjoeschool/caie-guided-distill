@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618-2023-s23-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of how interrupts form part of CPU architecture and processor operation"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/23\n© UCLES 2023\n6\nAn interrupt is generated when a key is pressed on a computer keyboard.\n\nExplain how the computer handles this interrupt.\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n",
+  "mark_scheme_excerpt": "6 \n1 mark each to max 5 \n5 \n \n \nAn interrupt flag is raised in the (interrupt) register \n \nAt the end of the current FE cycle // at the start of the next FE cycle \n \nThe system checks the interrupt register for higher priority interrupts than current process \n \nIf true, it stores the current contents of the registers on the stack",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask for prior knowledge of interrupts before naming stages",
+   "use the keyboard example to make the interrupt concrete",
+   "prompt for timing around the fetch execute cycle",
+   "prompt for register saving and restoring as separate steps",
+   "ask student to rewrite a draft in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for the full model answer in one go",
+   "redirects off-topic questions back to interrupt handling",
+   "asks student to attempt a step before giving another hint"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test whether the CPU stops mid instruction and to justify the sequence rather than copy it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a complete five mark answer and asks the student to write the chain in their own words before comparing with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme order of flag, timing, priority, stack, ISR and return, while leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer and for checking it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 6. How do I explain what happens when a key is pressed?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+     "reason": "Need the exact question wording and mark allocation before questioning the student.",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6 is a five mark explanation of how the computer handles a keyboard interrupt. The mark scheme credits one mark per valid point, up to five, for a logical sequence of stages rather than a single definition."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we build the sequence, tell me in one sentence what an interrupt is."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It's a signal that makes the CPU stop what it's doing and do something else."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Partly right. Where do you think the signal gets recorded so the CPU does not lose it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Maybe in a register? A flag?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Yes, an interrupt flag in the interrupt register. Now timing: does the CPU stop halfway through an instruction, or wait for a point in the cycle?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I think it stops straight away when the key is pressed."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Test that. If it stopped mid instruction, what would happen to the work already half done?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It might get messed up. So it waits until the instruction is finished?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "It checks at the end of the current fetch execute cycle. Next, if two interrupts arrive, what should the CPU compare before responding?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Priority. It checks if the new interrupt has higher priority than the current process."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now write the saving and returning part. What happens to the registers when the CPU jumps to handle the key press, and what happens at the very end?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It stores the registers on the stack, calls the ISR, processes the input, restores the registers and goes back to the old process. Is that enough for 5 marks?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Your draft has the main chain. Tighten two parts: say when the interrupt register is checked, and name what the ISR does for a key press. Also, what does ISR stand for?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Interrupt service routine. For a key press it handles the input data from the keyboard. The check is at the end of the current fetch execute cycle."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Now say the full chain back to me in five short steps, using your own words, no copied phrases."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Flag raised, check at end of cycle, compare priority, save registers and run ISR, restore registers and return control."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You worked out that the signal is recorded as a flag, checked at a safe point in the cycle, compared by priority, and that the CPU protects its current state before running the service routine and returning. That is the shape of a five mark answer. The syllabus topic is 4.1 CPU architecture, interrupt handling. Check your own five steps against the mark scheme and see which points you actually earned."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Outline the stages the computer follows when a keyboard interrupt is received.",
+  "what_a_good_answer_includes": [
+   "an interrupt flag is set in the interrupt register",
+   "the check happens at the end of the current fetch execute cycle",
+   "the interrupt register is checked for a higher priority interrupt than the current process",
+   "the current register contents are stored on the stack",
+   "the appropriate interrupt service routine for the key press is called",
+   "the keyboard input data is processed",
+   "the register contents are restored from the stack and control returns to the previous process"
+  ],
+  "mark_scheme_link": "One mark per valid point, maximum five marks, for a logical sequence of interrupt handling stages.",
+  "common_mistakes": [
+   "saying the CPU stops immediately in the middle of an instruction",
+   "confusing the interrupt register with the stack",
+   "forgetting to restore the registers before returning control",
+   "describing the ISR as the whole interrupt process rather than the routine for the key press"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_11.txt"
+  ],
+  "validation_flags": [
+   "dialogue_contains_no_full_tutor_answer",
+   "tool_call_precedes_substantive_explanation"
+  ]
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "crop_id": "9618-2024-s24-q21-8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "10.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure or function, including passing a parameter and returning a value",
+   "Use pseudocode to write a pre-condition loop (WHILE ... ENDWHILE) and an IF statement",
+   "Use pseudocode string handling functions LEFT, MID and LENGTH",
+   "Use file handling statements to open, read, write and close a text file, including checking for end of file"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_21_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_21.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A teacher is designing a program to process pseudocode projects written by her students. Each student project is stored in a text file. The teacher has defined the first program module as follows: DeleteComment() called with a parameter of type string representing a line of pseudocode from a student's project file, returns the line after removing any comments. Note on comments: A comment starts with two forward slash characters and includes all the remaining characters on the line.",
+  "mark_scheme_excerpt": "8(a) DECLARE NewLine, TwoChars : STRING DECLARE Count, TrimTo : INTEGER CONSTANT Comment = \"//\" ... WHILE Count < LENGTH(Line) AND TrimTo = 0 ... IF TwoChars = Comment THEN TrimTo <- Count ... Mark as follows: 1 Loop to length of Line 2 Terminate loop on first double slash 3 Attempt to extract one/two characters in a loop 4 Check for \"//\" 5 Record start position of comment 6 Attempt to trim Line from start of comment",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "worked example line from the question used to anchor the comment rule",
+   "insert list of permitted string functions recalled before any pseudocode is written",
+   "two case split: comment found, comment never found",
+   "student draft reviewed one line at a time rather than rewritten",
+   "file stage broken into names, modes, loop, blank check, counter"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full pseudocode for part (a) or part (b) for the student",
+   "will not confirm a mark total or give the mark scheme wording verbatim",
+   "declines non-syllabus requests and redirects to the current question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the finished module. It asks the student to justify the loop, the stored position and the trim point, so the reasoning comes from the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor reviews the student's own draft and points to one issue at a time instead of producing text the student could submit as their answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher still owns the marking. The tutor tells the student to check their working against the mark scheme rather than issuing marks."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final pseudocode and for reading the insert and question paper accurately."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 8 part (a). We have to write DeleteComment and I am stuck at the start. What does it return if the line has no comment in it at all?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the note on comments in the question again. A comment starts with two forward slash characters and runs to the end of the line. Look at the example line: IF X2 > 13 THEN   //check if limit exceeded. Which characters should come back out of the function for that line? Say it in your own words."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_21.txt",
+     "reason": "The student needs the permitted string functions before writing any pseudocode",
+     "section_hint": "Page 2, String and character functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert page 2 lists LEFT, RIGHT, MID, LENGTH, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM and IS_NUM. MID(ThisString, x, y) returns a string of length y starting at position x, and the example MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". LENGTH returns the number of characters in the string."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "From that list, which function lets you look at two characters at a time, and what would you pass into it to look at the pair starting at position Count?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "MID. So MID(Line, Count, 2). Do I need a loop to move Count along the line, or can I just check one place?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You need to walk along the line because you do not know where the slashes are. Two things to settle before writing anything: when should the loop stop once you find the double slash, and what do you need to remember when it stops?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The loop should stop at the first one it finds. And I keep the position where it found it, so I can trim there later."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now split it into two cases: you found the slashes, or you searched the whole line and never found them. If you store the position in a variable that starts at 0, what should the function return when it is still 0 at the end? Give me that as a single pseudocode line."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Here is my draft:\nFUNCTION DeleteComment(Line : STRING) RETURNS STRING\n  DECLARE Count : INTEGER\n  Count <- 1\n  WHILE Count < LENGTH(Line)\n    IF MID(Line, Count, 2) = \"//\" THEN\n      RETURN LEFT(Line, Count)\n    ENDIF\n    Count <- Count + 1\n  ENDWHILE\n  RETURN Line\nENDFUNCTION"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "The loop and the MID check look sound. Look closely at the trim line. If MID(Line, Count, 2) matched, where exactly does the first forward slash sit?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "At position Count. So LEFT(Line, Count) keeps everything up to and including it."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "If you keep up to and including position Count, what would be left in the returned line? Compare that to the after line in the question, IF X2 > 13 THEN, and tell me the number of the last character you actually want to keep."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Count minus 1. So it is LEFT(Line, Count - 1). And when there is no comment I return Line unchanged, which is what my last line does."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Say back in one sentence what your function returns for a line that has a comment, and one sentence for a line that has none. Then tell me whether your WHILE condition still stops you going past the end of the string."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "With a comment it returns the part of the line before the slashes, trimming the slashes and the text after them. Without one it returns the whole line. Count stays below LENGTH so MID always has two characters to grab. What about part (b), do I open two files?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Yes, two. Stage_1 is given the student name. Using the file names table in the question, what are the two file names it builds, and which mode does each file need?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "MichaelAday_src.txt opened for read, and MichaelAday_S1.txt opened for write. I build them from the name with \"_src.txt\" and \"_S1.txt\" added on."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now the loop body. How do you know you have read every line of the source file, and what has to happen to each line before you decide whether to write it?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "WHILE NOT EOF(OldFile). Inside, read a line from the old file, pass it to DeleteComment, then check LENGTH of the result is not 0 before writing it to the new file and adding one to the count. Then close both files and return the count."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You have worked out the shape of both parts yourself: finding the double slash with MID inside a loop, storing the position so you can trim with LEFT and Count - 1, returning the untouched line when no comment exists, then building the two file names, opening one for read and one for write, looping to EOF, removing comments before the blank line check, counting only the lines written and returning that count. The syllabus topic here is 11.3 Structured Programming, sitting alongside file handling and the string functions from the insert. Check your own working against the mark scheme for 8(a) and 8(b) and see which of your lines matches each mark point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how your DeleteComment function decides where to stop searching and how it produces the trimmed line, and then state the steps Stage_1 must take from opening the files to returning the count.",
+  "what_a_good_answer_includes": [
+   "a pre-condition loop that runs from position 1 up to the length of the line, extracting two characters with MID",
+   "the loop stops at the first occurrence of \"//\" and the position found is recorded",
+   "the trim uses LEFT with the recorded position minus one, and the line is returned unchanged when no comment is found",
+   "Stage_1 builds the source and stage 1 file names from the student name and opens one for read and one for write",
+   "a loop to EOF reads each line, calls DeleteComment, skips blank lines, writes the line, increments a counter",
+   "both files are closed and the number of lines written is returned"
+  ],
+  "mark_scheme_link": "8(a) rewards the loop to the length of the line, terminating on the first double slash, extraction and comparison in the loop, recording the start position and a fully correct trim plus a return. 8(b) rewards filename generation, correct open modes and closing, the EOF loop, the DeleteComment call inside the loop, blank line skipping, writing and counting, and returning the count.",
+  "common_mistakes": [
+   "using LEFT(Line, Count) and leaving the two slashes in the returned line",
+   "searching with MID without a loop, so only one position on the line is checked",
+   "letting the loop run to the end of the line instead of stopping at the first double slash",
+   "forgetting the case where no comment is present and returning nothing",
+   "writing blank lines to the stage 1 file because the blank check is done before DeleteComment",
+   "opening the stage 1 file for read, or not closing files before returning"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

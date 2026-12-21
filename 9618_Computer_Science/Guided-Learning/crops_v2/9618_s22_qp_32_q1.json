@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618_s22_qp_32_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined data types are necessary",
+   "Declare and use user-defined data types, including records, enumerated types and classes"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/22\n© UCLES 2022\n1\nData types can be defined using pseudocode.\n\nThe data type, BuildingRecord, is defined in pseudocode as:\n\nTYPE BuildingRecord\n\n   DECLARE BuildingID : INTEGER\n\n   DECLARE BuildingGroup : STRING\n\n   DECLARE OwnerName : STRING\n\n   DECLARE BuildingAddress : STRING\n\n   DECLARE DateLastSold : DATE\n",
+  "mark_scheme_excerpt": "1(b)(iii) \n1(b)(ii) \n1(c)(ii) \n1(b)(i) \n1(c)(i) \n9618/32 \n1(a)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the wording of the part before writing anything",
+   "match the shape of the existing pseudocode block in the question",
+   "one hint per turn then hand back",
+   "model the difference between a string literal and an enumerated value name",
+   "check each written line against the mark allocation"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full answer for any part",
+   "declines to give the number of marks for each line",
+   "redirects off-topic requests back to user-defined data types",
+   "asks the student to attempt the line before commenting on it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test their own draft against the question wording instead of accepting a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student keeps authorship of the pseudocode lines; the tutor only hints and the student checks the mark scheme afterwards."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The hint sequence follows the mark scheme points for 1(a) to 1(c)(ii) and stays inside syllabus 13.1."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides what to submit; the tutor never presents generated lines as finished work."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at (b)(i) and (b)(ii) but my type declaration looks wrong. This is what I wrote:\n\nTYPE BuildingType\n  DECLARE house : STRING\n  DECLARE bungalow : STRING\n  DECLARE apartment : STRING\n  DECLARE farm : STRING\nENDTYPE\n\nand then DECLARE BuildingGroup : BuildingType. Am I close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can see what you were reaching for with the four names. Before I read the paper again, tell me what the question says BuildingType is a list of."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+     "reason": "Need the exact wording of Question 1 part (b) to check the student's draft against the paper",
+     "section_hint": "Question 1(b)(i) to 1(b)(iii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 defines a record type BuildingRecord with six fields and declares BuildingRegister of that type. Part (a) asks for two assignment statements worth 2 marks. Part (b) changes BuildingGroup to an enumerated type BuildingType with values house, bungalow, apartment and farm. Part (b)(i) asks for the type declaration, 2 marks. Part (b)(ii) asks for the new declaration of BuildingGroup, 1 mark. Part (b)(iii) asks for the new assignment of house to BuildingGroup, 1 mark. Part (c) turns the record into a class BuildingClass with all properties PRIVATE. Part (c)(i) is 1 mark and part (c)(ii) is 2 marks. The paper shows PRIVATE PriceLastSold : REAL as the pattern for a property declaration."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Read part (b)(i) again. It says BuildingGroup is changed to an enumerated type. What does the word enumerate mean in ordinary English?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Like listing things one at a time? So the values are just a list of names, not separate variables with types."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the direction. So if the values are only names, does each one need a type such as STRING written after it? And which line closes a type definition in this paper's pseudocode?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "No, they probably do not need a type each. ENDTYPE closes it. So it is TYPE BuildingType, then the four names, then ENDTYPE. Do the names go on one line?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Write your best version of the whole block now, then move straight on to (b)(ii) and (b)(iii) and show me all three lines together."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "TYPE BuildingType\n  DECLARE house, bungalow, apartment, farm\nENDTYPE\n\n(b)(ii) DECLARE BuildingGroup : BuildingType\n\n(b)(iii) BuildingRegister.BuildingGroup <- \"house\"\n\nIs the last one right with the quotes?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "In part (a) you were assigning to a STRING field, so quotes were expected there. Why would part (b)(iii) be different now that the type of BuildingGroup has changed?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Because house is now one of the values of the type, not a piece of text? So the quotes should come off."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That holds together. Now look at part (c)(i). The paper gives you one property already written out as a model. What is that line, and what would OwnerName look like using the same shape?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The model is PRIVATE PriceLastSold : REAL. So mine would be PRIVATE OwnerName : STRING. Part (c)(ii) is the explain why part, I have not done that yet."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have worked out a lot here yourself: why an enumerated type is a list of value names and not a set of typed variables, that a type definition ends with ENDTYPE, that a variable of that type is declared with the type name after the colon, that a value of an enumerated type is not written as a string literal, and that a private property follows the pattern name then colon then data type. The syllabus topic is 13.1, user-defined data types: records, enumerated types and classes. Keep your draft, write your own answer to part (c)(ii) about why properties are set to PRIVATE, then check the mark scheme for 9618/32/M/J/22 Question 1 against each line you wrote."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why is an enumerated type written as a list of value names, and why are the properties of BuildingClass set to PRIVATE?",
+  "what_a_good_answer_includes": [
+   "Part (a) uses dot notation on BuildingRegister with the integer 1067 and the string value house in quotes, for 2 marks",
+   "Part (b)(i) is a TYPE BuildingType block listing the four values with no per value data types, closed with ENDTYPE, for 2 marks",
+   "Part (b)(ii) declares BuildingGroup with the type name BuildingType, for 1 mark",
+   "Part (b)(iii) assigns one of the enumerated values without quotation marks, for 1 mark",
+   "Part (c)(i) declares the property as PRIVATE OwnerName : STRING, for 1 mark",
+   "Part (c)(ii) refers to encapsulation or restricting access so that data can only be read or changed through methods, protecting it from accidental or unauthorised change, for 2 marks"
+  ],
+  "mark_scheme_link": "9618/32/M/J/22 mark scheme, Question 1 parts (a) to (c)(ii)",
+  "common_mistakes": [
+   "giving each value of the enumerated type its own DECLARE line with a data type",
+   "leaving quotation marks around house when assigning to the enumerated type",
+   "omitting ENDTYPE from the type declaration",
+   "leaving BuildingGroup declared as STRING in part (b)(ii)",
+   "writing only the word private or secure in (c)(ii) without saying what is protected or how access is controlled"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_32_q1",
+  "variant": 2
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "crop_id": "9618_w22_qp_21_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a CASE structure",
+   "Use pseudocode to write a post-condition loop"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_21_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/22\n© UCLES 2022\n6\nThe following pseudocode algorithm attempts to check whether a string is a valid email address.\n\nFUNCTION IsValid(InString : STRING) RETURNS BOOLEAN\n\n   DECLARE Index, Dots, Ats, Others : INTEGER\n   DECLARE NextChar : CHAR\n   DECLARE Valid : BOOLEAN\n   Index ← 1\n   Dots ← 0\n   Ats ← 0\n   Others ← 0\n   Valid ← TRUE",
+  "mark_scheme_excerpt": "6(a) \nOne mark for any part correct (accept equivalent wording) (Max 1): \n1 \nCondition evaluates to TRUE if bracket contents evaluate to FALSE: \nBracket contents evaluate to FALSE if: \nDots: zero / less than one \nor \nAts: not equal to one \nor \nOthers: less than nine \n6(b)(i) 5 marks, one mark for each area of the trace table as outlined: rows from Index 1 'L' through Index 12 '@' with Dots, Ats, Others, Valid values, ending Valid FALSE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "rebuild the table from the initial values",
+   "one column at a time",
+   "test the CASE branch for each character type",
+   "separate setting Valid from stopping the loop",
+   "check the IF after the loop separately"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste the completed trace table",
+   "will not state the returned value for part (b)(ii) directly",
+   "will not confirm a wrong row without the student testing the CASE branch first"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student dry runs the pseudocode themselves and the tutor only probes each branch and condition."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply the trace table or the return value and directs the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning order follows the mark scheme areas for 6(b)(i) and the post-condition loop in 11.2."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who completes and submits the trace table; the tutor only scaffolds."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The task is broken into single rows so the student is not overwhelmed by the full five mark table."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the supplied question, insert and mark scheme are used; off topic requests are redirected to 11.2."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at the trace table for 6(b)(i) but I think my Others column is wrong. At the first '@' I put Others as 7 and Ats as 1. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_w22_in_21.txt",
+     "reason": "Need the exact MID and LENGTH behaviour from the insert before checking the trace table rows",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Insert page 2, String and Character Functions: MID(ThisString, x, y) returns a string of length y starting at position x. Example MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". LENGTH(ThisString) returns the number of characters in the string."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I look at that row, build the table from the top. What are the starting values for Dots, Ats, Others and Valid, and what character does MID give you at Index 1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Dots 0, Ats 0, Others 0, Valid TRUE. At Index 1 it gives 'L'."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Take that first pass only. 'L' goes into the CASE. Which branch runs, and which counter changes?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "OTHERWISE, so Others goes from 0 to 1."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now compare that with what you did at the '@'. Look at the CASE list again. Which branch does '@' match, and what does OTHERWISE actually mean here?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Oh. '@' matches the '@' branch, so only Ats goes up. OTHERWISE is only for characters that match none of the cases."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So correct that row. At Index 8, after the CASE has run, give me Dots, Ats, Others and Valid, and say whether Index moves on to 9."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Ats is 1. Dots is 1 from the '.' at position 4. Others is 6. Valid is still TRUE. Ats > 1 is false and Dots > 1 is false, so ELSE runs and Index goes to 9."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now the second '@' at Index 12. Which counter changes, which IF inside the CASE fires, and then what does the UNTIL test do with Valid?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Ats becomes 2, so Ats > 1 is true and Valid goes FALSE. Dots > 1 is false so Index goes to 13. UNTIL is checked at the end of the pass, sees Valid = FALSE and stops, even though 13 is not past the length."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "So the loop ends early, with Dots 1, Ats 2 and Others 9. There is still one IF after the loop, before RETURN. Does that final IF change Valid?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "1 >= 1 is true, Ats = 1 is false, Others > 8 is true. The bracket is false, NOT makes it true, so Valid becomes FALSE. It was already FALSE anyway."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You rebuilt the table from the initial values, fixed the '@' rows, saw that Valid = FALSE stops the REPEAT, and checked the IF that runs after the loop. That is topic 11.2 Constructs: a post-condition loop, a CASE, and nested IFs in pseudocode. Look over the mark scheme for 6(b) against your own table and confirm the value you would return for (b)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "When IsValid(\"Liz.123@big@net\") is dry run, why does the REPEAT loop stop at the second '@', and what does the function return?",
+  "what_a_good_answer_includes": [
+   "Rows for Index 1 to 7 with Others reaching 6 and Dots 1 at the '.'",
+   "Row at Index 8 with Ats 1, Others still 6 and Valid TRUE",
+   "Rows 9 to 11 increasing Others to 9",
+   "Row at Index 12 with Ats 2, Valid FALSE and the loop ending",
+   "Final IF after the loop still evaluating Valid as FALSE",
+   "Return value FALSE for part (b)(ii)"
+  ],
+  "mark_scheme_link": "6(b)(i) 5 marks, one per area of the trace table; 6(b)(ii) 1 mark for FALSE",
+  "common_mistakes": [
+   "Adding 1 to Others when the character is '@' or '.'",
+   "Continuing the trace past Index 12 after Valid becomes FALSE",
+   "Treating NOT as applying to each comparison separately",
+   "Forgetting that the IF after the loop runs even when the loop stopped early",
+   "Mixing up Index increments with the length test in UNTIL"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_in_21.txt"
+  ],
+  "parent_crop_id": "9618_w22_qp_21_q6",
+  "variant": 2,
+  "validation_flags": [
+   "variant_mode",
+   "no_answer_leaked"
+  ]
+ }
+}

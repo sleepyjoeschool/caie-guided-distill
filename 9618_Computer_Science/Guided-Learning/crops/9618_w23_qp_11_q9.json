@@ -1,0 +1,322 @@
+{
+ "crop_id": "9618-2023-on-q19-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output,",
+   "primary memory and secondary (including",
+   "removable) storage"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 9,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\nPermission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible opportunity.",
+  "mark_scheme_excerpt": "9(a) \nOne mark for each bullet point (max 2) \n2 \n \n• \nFeedback ensures that a system operates within set criteria / constraints \n• \n...by enabling system output to affect (subsequent) system input \n• \n...thus allowing conditions to be automatically adjusted \n9(b) \nOne mark for each reason to max 3 to match the example given \n3 \n \n• \nDedicated to one task applied to example \n• \nDoes not require much processing power applied to example",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "familiar example first (room heater keeping a set temperature)",
+   "split the feedback loop into sensor reading, comparison with set value, adjustment",
+   "match each embedded system reason to the student's own chosen example",
+   "build one exam-style sentence from the ideas the student produces",
+   "ask student to say the answer aloud before writing it"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full model answer for the student",
+   "declines to hand out mark allocations before the student has attempted the part",
+   "declines questions outside the syllabus topic and redirects to topic 3.1 Hardware",
+   "declines to confirm a draft as finished until the student checks it against the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the model answer and makes the student build the feedback loop and the matched embedded-system reasons themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts in their own words, and the closing turn sends them to the mark scheme rather than giving marks."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme structure as a teaching sequence, one bullet idea at a time, while the teacher keeps control of the class use."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for producing and checking the final written answer and for asking the teacher when unsure."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "q9 part a is about feedback in a control system. i get that sensors take readings but i dont see why feedback is a big deal"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with something you can picture. A heater is set to keep a room at 20 degrees. It has been on for ten minutes. What does it now need to find out about the room before it does anything else?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt",
+     "reason": "To check how the mark scheme splits the 2 marks for 9(a) and the 3 marks for 9(b) before prompting the student.",
+     "section_hint": "9(a) and 9(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "9(a) is worth 2 marks, one per bullet, max 2. The core idea links the system output back to the system input and what that allows the system to do about its operating conditions. 9(b) is worth 3 marks, one per reason that matches the example the candidate names, max 3. Reasons are drawn from a fixed list of embedded system features."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now back to the heater. The sensor measures the room temperature. What does the system compare that measurement against?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "the temperature i set? like 20 degrees"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, the set value. So that measurement travels back into the system. Say which side it comes back to, the input side or the output side."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "input i think. so the output ends up affecting the input"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Hold onto that phrase. Once the system knows the room is too cold, what can it do to the heater?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "switch it on. or switch it off if its too hot"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So the system adjusts itself. Put the whole idea into one sentence, the way you would write it in the exam."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "feedback is when the output affects the input so the system adjusts itself and stays within the limits that were set"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That sentence has the loop and the adjusting in it. Now part b. Give me one example of an embedded system."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "a microwave"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "What makes that embedded rather than a normal computer? Does the microwave run its own operating system and let you install apps?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "mine has buttons and a clock so i thought that was an operating system"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Buttons and a clock are input and output, not an operating system. Focus on the work it does. How many different tasks does the controller in a microwave handle?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "just heating. one job"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is your first reason, matched to your example. Two more to find. How much processing power does that controller need, and where does the processor sit?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "not much power, heating food doesnt need a fast one. and the chip is inside the microwave, built into a bigger machine"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Before we stop, look at what you built yourself. On part (a) you described a loop where the measured temperature comes back to the input side, and you said the system then adjusts the heater so it stays inside the limits that were set. On part (b) you chose the microwave, gave one job as the first reason, said it needs little processing power, and said the processor sits inside the larger machine. That is topic 3.1, computers and their components, looking at control systems and embedded systems. Now check your written answer line by line against the mark scheme for 9(a) and 9(b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain the importance of feedback in a control system, then give one example of an embedded system and explain why it is an example of an embedded system.",
+  "what_a_good_answer_includes": [
+   "feedback keeps the system operating within the set criteria or constraints",
+   "the system output affects the subsequent system input",
+   "this allows the operating conditions to be adjusted automatically",
+   "a named embedded system in part (b)",
+   "reasons that each match the named example, such as dedicated to one task, little processing power needed, built into a larger system, firmware not easily updated, no operating system of its own, contains a processor, memory and input/output capability"
+  ],
+  "mark_scheme_link": "9(a) 2 marks, one per bullet point, max 2. 9(b) 3 marks, one per reason to max 3, and each reason must match the example given.",
+  "common_mistakes": [
+   "treating feedback as an error message or a fault report",
+   "saying feedback is just the sensor taking a reading, with no link back to the input",
+   "naming a general purpose computer or laptop as the embedded example",
+   "giving reasons that do not fit the example that was named",
+   "giving only one reason in part (b) when three marks are available",
+   "describing the buttons and display of a device as its operating system"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

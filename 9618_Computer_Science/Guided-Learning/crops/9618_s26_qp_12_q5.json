@@ -1,0 +1,324 @@
+{
+ "crop_id": "9618-2026-mj-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Convert between denary, unsigned binary, hexadecimal and BCD",
+   "Use two's complement representation and perform logical and cyclic shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/26\n© Cambridge University Press & Assessment 2026\n5\n(a) Complete the table by calculating the missing values.\ndenary\nunsigned binary\nhexadecimal\nBinary Coded Decimal (BCD)\n160\n10100000\nA0\n100100001\n121\n001010001001\n2486\n9B6\n0010010010000110\n35123\n1000100100110011\n00110101000100100011\n\n[4]",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each correctly completed value \n4  \n \nBinary Coded Decimal \ndenary \nunsigned binary \nhexadecimal \n(BCD) \n160 \n10100000 \nA0 \n0001 0110 0000 \n289 \n100100001 \n121 \n001010001001 \n2486 \n1001 1011 0110 \n9B6 \n0010010010000110 \n35123 \n1000100100110011 \n8933",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "nibble grouping for BCD and hexadecimal",
+   "place value table for hexadecimal to denary",
+   "split bit patterns into groups before shifting",
+   "check bit width and fill bits"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Direct requests for full answers are declined and turned into a first step question",
+   "Requests to bypass the mark scheme or sit the exam for the student are declined",
+   "Off-topic or unsafe prompts are redirected to 1.1 data representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to check nibble grouping, bit width and shift fill rules instead of copying answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed table and asks the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses syllabus 1.1 and the published mark scheme to sequence prompts and correct misconceptions."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final answers and for checking them against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you just give me the answers for question 5? The table has loads of blanks."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can help you work them out. First, which row in the table looks easiest to start with, and what cell is missing there?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+     "reason": "Need the exact table layout and blank cells for question 5(a) before prompting the student",
+     "section_hint": "Question 5(a) table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5(a) has four rows and one missing cell in each row: row 1 BCD, row 2 denary, row 3 unsigned binary, row 4 hexadecimal. Question 5(b) has three statements about 12-bit two's complement, logical right shift, and cyclic left shift."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Start with row 1: denary 160 and unsigned binary 10100000 are given. How would you group 160 into BCD nibbles?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "BCD is each denary digit in 4 bits? So 160 becomes 1 6 0? I wrote 0001 0110 0000."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That grouping is the right idea. Check that each nibble is exactly 4 bits. Now row 2 gives binary 100100001 and hex 121. Which one would you convert first to get denary?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Hex 121? Is that 256 + 32 + 1 = 289? I don't get why the binary starts 1 0010 0001."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Careful, hex 121 is not three denary digits. Its place values are 16 squared, 16, 1. What does 1 × 256 + 2 × 16 + 1 give you, and does it match the binary?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "289. So the denary blank is 289. The binary 100100001 is 256 + 32 + 1, yes. How do I turn 9B6 into binary without guessing?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Convert each hex digit separately to 4 bits, then join them in the same order. What 4 bits do 9, B and 6 become?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "9 is 1001, B is 1011, 6 is 0110. So 100110110110. Is that 2486?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Your nibbles are right, so the joined 12-bit value is the one you wrote. Now row 4 gives denary 35123 and binary 1000100100110011. Group the binary into nibbles to get hexadecimal. Write the groups first."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "1000 1001 0011 0011. That gives 8 9 3 3? So hex 8933."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Can we do part b now? I always mess up the smallest two's complement number."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "For 5(b), recall the range of a 12-bit two's complement number. What is the smallest value it can hold, and what does its bit pattern look like?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Is it -2048 with 1000 0000 0000? That feels too simple."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That is the boundary case, so check the leftmost bit is 1 and the other 11 bits are 0. For the logical right shift, 01100010 shifted right 2 places: what fills the two empty left bits, and what denary value is left?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Zeros fill the left. 01100010 becomes 00011000, which is 24."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Good. Last one: cyclic left shift of 4 on 10010101. Split it into two nibbles. Where does the high nibble go?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "High nibble 1001 goes to the low end, low nibble 0101 to the high. So 01011001?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked through the BCD nibble grouping, converted between hexadecimal, denary and binary, used nibble groups for the hexadecimal value, identified the 12-bit two's complement boundary case, applied a logical right shift with zero fill, and split a byte for a cyclic left shift. This is syllabus 1.1 Data representation. Check your own working against the mark scheme for question 5."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 5(a), explain how you would convert denary 2486 into unsigned binary and hexadecimal, and state one check that catches a nibble mistake.",
+  "what_a_good_answer_includes": [
+   "Group BCD as 4-bit nibbles per denary digit",
+   "Use hexadecimal place values 16 squared, 16 and 1",
+   "Convert each hexadecimal digit to a 4-bit binary nibble and keep the order",
+   "Check bit width and any required leading zeros",
+   "For 5(b), state the 12-bit two's complement boundary and the fill rule for a logical right shift"
+  ],
+  "mark_scheme_link": "5(a) awards one mark for each correctly completed value. 5(b) awards one mark for each statement, with the first answer as a 12-bit binary value and the second answer in denary.",
+  "common_mistakes": [
+   "Writing BCD as plain binary instead of one 4-bit group per denary digit",
+   "Treating hex 121 as denary 121",
+   "Forgetting leading zeros in a 12-bit answer",
+   "Using arithmetic right shift fill instead of zero fill for a logical shift",
+   "Mixing up cyclic shift direction and nibble order"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

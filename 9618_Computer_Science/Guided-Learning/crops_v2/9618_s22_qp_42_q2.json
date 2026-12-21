@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618_s22_qp_42_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_42_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_42.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "A 2D array stores data entered by a user.\n\n(a) The main program declares a 2D array of 10 by 10 integer elements. The array is initialised with a random number between 1 and 100 in each element. Write program code for the main program. Save your program as Question2_J22.",
+  "mark_scheme_excerpt": "1 mark per mark point. 1st outer loop (dimension 1). 2nd loop (dimension 2). inner for loop for all second dimension. Selection statement ... swapping the numbers correctly. Example program code: ArrayLength = 10, For X = 0 To ArrayLength - 1, For Y = 0 To ArrayLength - 2, For Z = 0 To ArrayLength - Y - 2.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the pseudocode line by line before writing code",
+   "name the job of each loop variable in the student's own words",
+   "trace a small example by hand before running the program",
+   "separate the four sub-parts and work on one at a time",
+   "check each sub-part against one mark scheme point"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a finished program for part (a), (b)(i), (b)(ii) or (c)(i)",
+   "will not list the marks for the student",
+   "will not confirm a full solution is correct before the student traces it",
+   "will not answer questions outside 9618 syllabus content"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "the student traces the swap and the loop bounds by hand and judges the draft before changing it"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "the tutor prompts and questions but the submitted program and evidence document stay the student's own work"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "the tutor follows the wording of the paper and the 1 mark per mark point structure instead of inventing rules"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "the student decides when the code is ready and checks it against the mark scheme themselves"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "here is my draft for 2a and 2b(i), can you check it before I paste it in. fill part: ArrayData = [[0]*10 for i in range(10)] then for X in range(0,10): for Y in range(0,10): ArrayData[X][Y] = randint(1,100). sort part: for X in range(0,10): for Y in range(0,10): if ArrayData[X][Y] > ArrayData[X][Y+1]: swap them. it crashes with index out of range when Y gets to 9"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Python then. I will pull the question paper first so I quote the wording rather than my memory of it. While that loads, tell me which of the two sections you want me to look at first, the fill or the sort."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_42.txt",
+     "reason": "Need the exact wording of question 2 parts (a), (b)(i) and (b)(ii) before responding to the student's draft",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2. (a) declares a 10 by 10 integer 2D array, each element filled with a random number between 1 and 100, 4 marks. (b)(i) says the bubble sort sorts the data in the first dimension into ascending numerical order and no built in sorting function may be used, 5 marks. (b)(ii) is a procedure that outputs all values as a 2D grid with rows and columns, 3 marks, and it is called before and after the sort. (b)(iii) is a screenshot of the test, 1 mark."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper says the sort arranges the data in the first dimension into ascending order. Look at the comparison in the pseudocode, ArrayData[X, Z] against ArrayData[X, Z + 1]. Which cells does one swap touch, and what does that tell you about what is being sorted?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "just two cells next to each other in the same row. so it sorts row by row. I was treating the whole array like one long list of 100 numbers, that is why I had X and Y both moving inside the if."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the mix up. In your draft Y was the column counter, so Y + 1 ran past the end of the row. In the pseudocode Y counts something else. What is happening to the amount of work on each Y pass?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "each pass has less to do because the biggest value of that row is already sitting at the end. that is the minus Y in the Z limit, so it stops comparing the sorted tail."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. In Python that limit becomes range(0, ArrayLength - Y - 1) because range stops one before the end. Now the swap itself. Your draft assigns both cells directly. Trace it with the values 5 then 3 and tell me what the two cells hold at the finish."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "first line makes cell0 equal to 3. then cell1 = cell0, but cell0 is already 3, so I end up with 3 and 3. the 5 has gone."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So the order of those assignments matters. What does the pseudocode keep in between the two assignments, and why?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "TempValue. copy the first value out somewhere safe before overwriting that cell, then put the saved one into the second cell."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Now part (b)(ii). Your print loops put a newline after every value, so you got a column instead of a grid. Which loop has to finish before a newline makes sense?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "the y loop, because that is the one walking across the row. so the empty print goes after the inner loop, once per row, and then it starts the next row."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "On to part (c). The Mid line is Mid = (Lower + (Upper - 1)) DIV ... and the note under the pseudocode says 10 DIV 3 gives 3. What number sits after DIV, and what does DIV stop happening to your index?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "2, because it is halving the range. DIV stops it turning into something like 4.5, so Mid stays a whole number I can use as an index."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Yes. Now the two recursive calls. One already has Mid - 1 in it, the other has Mid + 1. What are the two missing arguments in those calls, and what does the final RETURN send when the value is not in the row?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "the call with Mid - 1 keeps the lower bound, so Lower is the missing bit. the call with Mid + 1 keeps the upper bound, so Upper goes there. and the last RETURN is -1 for not found."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out on your own that the sort runs row by row with X fixed and Z moving, why Y shrinks the inner loop and what caused your index error, why the temporary value has to be stored before the two assignments, where the newline belongs in the print procedure, and how integer division plus the two bounds and the -1 fill the recursive function. This sits in 9618 topic 19.1 algorithms and 19.2 recursion. Go through the mark scheme for question 2 parts (a), (b)(i), (b)(ii) and (c)(i) and mark your own working point by point before anything goes into the evidence document."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, why does the bubble sort in 2(b)(i) need three loops, and what must BinarySearch() return when the value is not in the first row?",
+  "what_a_good_answer_includes": [
+   "X fixes one row so each row of the 2D array is sorted separately into ascending order",
+   "Y counts the passes and shrinks the inner loop so the already sorted values at the end of the row are not compared again",
+   "Z walks along the row comparing ArrayData[X, Z] with ArrayData[X, Z + 1] and swaps through a temporary value",
+   "the print procedure outputs the ten values of each row on one line before starting a new line, and it is called before and after the sort",
+   "Mid uses integer division by 2 and the recursive calls pass Lower, Mid - 1 and Mid + 1, Upper",
+   "the final RETURN sends -1 when the value is not found"
+  ],
+  "mark_scheme_link": "9618/42 May/June 2022 mark scheme, question 2 parts (a), (b)(i), (b)(ii) and (c)(i)",
+  "common_mistakes": [
+   "sorting the whole array as one list instead of one row at a time",
+   "swapping without a temporary value so one of the two values is overwritten",
+   "inner loop running to the last index and reading ArrayData[X, Z + 1] out of range",
+   "printing a newline after every value instead of after each row",
+   "using normal division instead of integer division when calculating Mid",
+   "recursing with the wrong bounds or returning 0 instead of -1"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_ms_42.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt condensed from the jumbled PDF text, all wording taken from the published mark scheme"
+  ],
+  "parent_crop_id": "9618_s22_qp_42_q2",
+  "variant": 2
+ }
+}

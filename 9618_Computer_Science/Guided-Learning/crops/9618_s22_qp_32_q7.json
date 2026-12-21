@@ -1,0 +1,277 @@
+{
+ "crop_id": "9618-2022-mj-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how encryption works"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_32_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/22\n© UCLES 2022\n7\nA digital signature is used to validate the authenticity of an electronic message.\n\nIn order to produce a digital signature, a digital certificate is required.\n\n(a) State how a digital certificate is obtained.",
+  "mark_scheme_excerpt": "7(b)(ii)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the difference between a certificate and a signature",
+   "break part (a) into issuer and checks",
+   "prompt for hash versus whole message",
+   "compare send and receive steps",
+   "ask student to explain back"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the full answer for you",
+   "I will not skip the mark scheme check",
+   "Ask me for a hint one step at a time"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student predicts and tests the order of signing and checking instead of being told the sequence."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full answer and directs the student to check their own attempt against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The prompts map to 9618 topic 17.1 and the exact parts of question 7."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing and checking the final response."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I keep mixing up digital certificates and digital signatures. Are they the same thing?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not the same. Read the first two lines of the question. What job does the question say a digital signature does, and what does it say is needed to produce one?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+     "reason": "Need the exact wording and part structure for question 7 before guiding the student.",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 has three parts. Part (a) asks how a digital certificate is obtained [3]. Part (b)(i) asks how a digital signature is produced before the message is sent [3]. Part (b)(ii) asks how the signature is checked on receipt to show the message was not altered [4]."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The file confirms part (a) is about obtaining a certificate. Which kind of organisation issues digital certificates, and what would they check before issuing one?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A certificate authority? Maybe they check who you are and your public key."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right, a certificate authority is the issuer. Keep that short for (a). Now part (b)(i): the sender has a private key. Do you sign the whole message, or a fixed-length value made from it?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The whole message? That seems easier."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "If you sign the whole message, what happens with a very long message, and why might a hash be better?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A hash is shorter and fixed length. So sign the hash?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Use that. If the sender signs the hash with their private key, which key does the receiver need to check the signature, and what do they compare it with?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The sender's public key to decrypt the signature. Then compare the hash inside with a new hash of the received message. If they match, it was not altered."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out the difference between a certificate and a signature, the role of the certificate authority, and the send and receive steps using a hash and the sender's keys. The topic is 17.1 Security, encryption protocols and digital certificates. Now write your own version and check it against the mark scheme for 7(b)(ii), especially the order of the steps."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (b)(ii), how does the receiver use the digital signature to check that the message has not been altered?",
+  "what_a_good_answer_includes": [
+   "use the sender's public key to decrypt the digital signature",
+   "recover the hash that was signed",
+   "calculate a new hash of the received message with the same hash algorithm",
+   "compare the two hashes",
+   "a match means the message was not altered, a mismatch means it was altered"
+  ],
+  "mark_scheme_link": "7(b)(ii)",
+  "common_mistakes": [
+   "using the receiver's private key instead of the sender's public key",
+   "encrypting with the public key instead of decrypting the signature with the public key",
+   "forgetting to hash the received message before comparing",
+   "confusing a digital certificate with a digital signature"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618_w23_qp_12_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Convert between denary and binary representations including two’s complement and BCD",
+   "Show understanding of how data are represented in binary for a given application"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/23\n© UCLES 2023\n3\n(a) State one difference between a kibibyte and a megabyte.\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) (i)  Convert the denary value into a 12-bit two’s complement binary integer.\n−196\nAnswer  ........................................................................................................................ [1]",
+  "mark_scheme_excerpt": "3(a) \n1 mark for: \n1 \n \nEither \n• \nkibibyte = 1,024 bytes // 210 bytes and  \nmegabyte = 1000 kilobytes //1 000 000 bytes // 103 kilobytes // 106 bytes \nOr \n• \nkibi is binary prefix and mega is denary prefix \n3(b)(i) \n1111 0011 1100 \n1 \n3(b)(ii) \n865 \n1 \n3(b)(iii) \n470 \n1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask for the three-stage two’s complement method before checking bits",
+   "prompt the four-bit BCD digit size before grouping",
+   "separate application from justification in part (c)",
+   "ask the student to rewrite their own bits rather than supplying the string"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not give the final 12-bit string for part (b)(i)",
+   "I will not complete every conversion for you",
+   "I will not replace your (c) sentence with a model answer"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test their own two’s complement stages and BCD grouping rather than accepting a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Final strings and the complete part (c) sentence are withheld; the student rewrites and checks their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme distinction between a speed claim and a decimal display or conversion justification in part (c)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answers and for checking them against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (b)(i) and got 1111 0011 1011 for −196 as a 12-bit two’s complement number. I flipped the bits but I think I missed something. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+     "reason": "Read the exact wording and mark allocation for question 3 before responding to the student's worked answer.",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3 has part (a) on kibibyte and megabyte, part (b)(i) on a 12-bit two’s complement value for −196, part (b)(ii) on BCD 100001100101, part (b)(iii) on unsigned binary 000111010110, and part (c) on one BCD application plus a matching justification. The mark scheme gives one mark for each conversion in (b)(i), (b)(ii) and (b)(iii), and two marks for (c)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we look at your string, tell me the three stages for writing a negative denary value in two’s complement. Which stage did you use?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Write the positive value in binary, flip the bits, then add one. I flipped but I did not add one."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That fits your result. Your last four bits are 1011. What do you get when you add one to 1011, and where does that carry go?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "1011 plus 1 is 1100. So my last four bits were wrong. The rest might still be okay, but I need to rewrite the whole 12 bits."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Rewrite the 12 bits yourself, then look at (b)(ii). BCD is not plain binary. How many bits does each denary digit use in BCD, and how would you group 100001100101?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I rewrote it. For (b)(ii), I nearly read 100001100101 as normal binary and got 2149. Should I split it into groups instead?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes. Use the BCD digit size you just named. Split the 12-bit string from the left and tell me the three 4-bit groups."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "1000 0110 0101. The middle group 0110 is 6, the first is 8 and the last is 5."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now part (c). Your draft said BCD is used in a calculator because it is faster. Does the mark scheme reward speed, or a reason linked to decimal digits? Give one application and one reason tied to how the digits are shown or converted."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Application: a calculator or digital clock display. Justification: each digit is shown separately and conversion between denary and BCD is easier. That sounds closer than saying it is faster."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You corrected the missing add-one stage in (b)(i), grouped (b)(ii) as four-bit BCD digits and read the digits separately, and replaced a speed claim in (c) with a display and conversion reason. This is syllabus 1.1 Data Representation, number bases and BCD. Check your own rewritten answers for (b)(i), (b)(ii), (b)(iii) and (c) against the published mark scheme; your remaining job is to finish (b)(iii) and write (c) in one clear application plus justification sentence."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How would you check a 12-bit two’s complement conversion and a BCD grouping, and what makes a part (c) justification match the mark scheme?",
+  "what_a_good_answer_includes": [
+   "For (a), kibi is a binary prefix based on 1,024 bytes, while mega is a denary prefix based on 1,000,000 bytes or 10^6 bytes",
+   "For (b)(i), write the positive value in 12 bits, invert the bits, add one, and check the sign bit is 1",
+   "For (b)(ii), split the BCD string into 4-bit groups and read each group as a denary digit, not as one binary number",
+   "For (b)(iii), treat the 12-bit string as unsigned and use place values from 2^0 to 2^11",
+   "For (c), give a named application and a matching justification about decimal digits, display or easy conversion"
+  ],
+  "mark_scheme_link": "Question 3 mark scheme: one mark for each conversion in (b)(i), (b)(ii) and (b)(iii); one mark for a correct BCD application and one mark for a corresponding justification in (c).",
+  "common_mistakes": [
+   "Skipping the add-one stage after inverting bits in two’s complement",
+   "Reading a BCD string as ordinary binary and using powers of two",
+   "Giving speed as the only justification for BCD in part (c)",
+   "Mixing application and justification so no mark pair is complete"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_12_q3",
+  "variant": 2
+ }
+}

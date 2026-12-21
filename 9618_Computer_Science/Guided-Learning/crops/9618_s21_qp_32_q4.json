@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618-2021-mj-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms and their use in expression evaluation",
+   "Apply stack operations when evaluating Reverse Polish Notation expressions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_32_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/21\n© UCLES 2021\n4\n(a)  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of\nexpressions.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................\n ..................................................................................................................................... [2]\n\n\n(ii) Identify, with reasons, a data structure that could be used to evaluate an expression\nin RPN.",
+  "mark_scheme_excerpt": "4(a)(i) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nReverse Polish Notation provides an unambiguous method of \nrepresenting an expression \n• \n… reading from left to right \n• \n…without the need to use brackets  \n• \n…with no need for rules of precedence / BODMAS  \n© UCLES 2021 \nPage 5 of 10",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall prior knowledge about infix and postfix",
+   "clarify each subpart of question 4",
+   "test the misconception that RPN is just reversed infix",
+   "use stack push and pop order as a prompt",
+   "give draft feedback without confirming the final answer",
+   "ask student to check own working against mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to provide the full set of answers",
+   "redirects off-topic requests back to RPN and stacks",
+   "does not confirm a full answer before student explains reasoning"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each reason and test a misconception about RPN before accepting an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the full answer and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark scheme ideas to sequence prompts about RPN, stacks and evaluation."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing the final responses and checking them against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 4, the RPN one. What should I do first?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with part (a)(i). Before I explain anything, tell me in your own words what you think RPN is and where you have seen it."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+     "reason": "Need the exact wording of question 4 parts before guiding the student.",
+     "section_hint": "Question 4 RPN expression evaluation"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source file 9618_s21_qp_32.txt contains question 4: (a)(i) explain why RPN is used, (a)(ii) identify a data structure with reasons, (b) write (a minus b) * (a plus c) / 7 in RPN, (c) write a b / 4 * a b + - as infix, and (d) evaluate a b + c d / / with a=17, b=3, c=48, d=12. Part (d) asks for working."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The file shows four parts. In a b +, what does the + act on? Tell me which values it uses."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "a and b? Or is it reversed so b plus a? I'm not sure."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Same result here, but for subtraction order matters. In a b -, which value is subtracted from which, and how do you decide?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "a minus b? So the operator uses the two values before it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now part (a)(i) wants a reason RPN helps evaluation. Think about brackets and order of operations. What does infix need that RPN avoids?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Because no brackets? And you don't need BODMAS? Is that enough?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the right area. Now part (a)(ii): which data structure holds operands until an operator needs them, and why that one?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A stack? Because last in first out. Is that a good reason?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Make the reason specific: say what gets popped in what order compared with how it was pushed. Then try part (b) and show your first step, not just the final line."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "I wrote a b - a c + * 7 /. Can you check my draft? I guessed the last bit."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Draft feedback: check the final / in your line. What two operands is it combining? Then start part (c): a b / 4 * a b + -. What is a b / in infix?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "a / b? Then * 4? Then (a + b)? So a / b * 4 - (a + b)?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "For part (d), substitute the numbers into a b + c d / /. Write the bracketed infix before you calculate. What is a b +?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "17 + 3 = 20. c d / is 48 / 12 = 4. Then 20 / 4? Is that 5?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked through why RPN avoids brackets and precedence, chose a stack and gave a reason about pop order, converted between infix and RPN in parts (b) and (c), and evaluated part (d) by substituting before dividing. This is syllabus topic 19, algorithms and expression evaluation using a stack. Check your own working against the mark scheme for question 4, especially the wording of your reasons and the bracket placement."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 4(a)(i), why is RPN used for evaluating expressions? For 4(a)(ii), which data structure is used and why?",
+  "what_a_good_answer_includes": [
+   "unambiguous representation of an expression",
+   "reading from left to right",
+   "no need to use brackets",
+   "no need for rules of precedence or BODMAS",
+   "stack with operands popped in reverse order to how they were pushed"
+  ],
+  "mark_scheme_link": "4(a)(i) max 2 for any two of unambiguous, left to right, no brackets, no precedence. 4(a)(ii) 1 mark for stack and 1 mark for a reason about pop order.",
+  "common_mistakes": [
+   "thinking RPN is simply the whole infix expression written backwards",
+   "naming a queue or array without a sensible reason",
+   "ignoring operand order for subtraction or division",
+   "missing brackets when writing the infix expression in part (c)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

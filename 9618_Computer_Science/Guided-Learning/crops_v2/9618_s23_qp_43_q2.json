@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618_s23_qp_43_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write program code that uses the object-oriented paradigm, including classes, inheritance and overriding of methods",
+   "Use private attributes and public accessor and mutator methods correctly within a class hierarchy"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_43_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_43.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "A computer game is being designed that will include different vehicles. A prototype for the game is being developed using object-oriented programming. The class Vehicle stores data about the vehicles. Each vehicle has an identification name, a maximum speed, a current speed and a horizontal position. The value IncreaseAmount is added to the current speed each time the vehicle increases its speed.",
+  "mark_scheme_excerpt": "2(a)(i) \n9618/43 \n \n===== PAGE 13 =====\nMay/June 2023 \n \n \nMarks \npublic Vehicle(String IDP, Integer MaxSpeedP, Integer IncreaseAmountP){ \n    def __init__(self, IDP, MaxSpeedP, IncreaseAmountP): \nAnswer \nPage 13 of 38 \n        self.__IncreaseAmount = IncreaseAmountP \nIncreaseAmount = IncreaseAmountP;",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Sort the attributes of the child class and the parent class into two lists",
+   "Run the code and read the actual error message instead of guessing",
+   "Replace private attribute names with the parent's public accessor and mutator methods one line at a time",
+   "Check the order of the cap against the wording 'updated current speed'",
+   "Name the override keyword for a second language to link code to the mark scheme wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Does not write the finished IncreaseSpeed() method for the student",
+   "Does not state how many marks each line earns",
+   "Declines requests for the full program or for the evidence document to be completed",
+   "Redirects off-topic or non-educational requests back to topic 20.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests the child class code and reads the runtime error before any correction is offered, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never pastes a complete method into the evidence document and tells the student to compare their own code with the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question wording, mark scheme wording and syllabus section 20.1 are supplied to the tutor through tool calls so hints stay on the examined content."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides what to keep in their final program; the tutor only asks questions and flags where to check."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The student's draft is treated as work in progress, with one issue examined at a time so the task does not feel overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only schoolwork about Question 2 is accepted; personal details or unrelated requests are declined."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done 2(a) and 2(b)(i). Here's my attempt at 2(b)(ii), can you look at it before I paste it into the evidence document?\n\ndef IncreaseSpeed(self):\n    self.__VerticalPosition = self.__VerticalPosition + self.__VerticalChange\n    if self.__VerticalPosition > self.__MaxHeight:\n        self.__VerticalPosition = self.__MaxHeight\n    self.__CurrentSpeed = self.__CurrentSpeed + self.__IncreaseAmount\n    if self.__CurrentSpeed > self.__MaxSpeed:\n        self.__CurrentSpeed = self.__MaxSpeed\n    self.__HorizontalPosition = self.__HorizontalPosition + self.__CurrentSpeed"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the code, sort the attributes you have used into two lists. Which ones belong to Vehicle and which ones belong to Helicopter? Attribute names only for now.",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_43.txt",
+     "reason": "Need the exact wording of Question 2(b)(ii) so feedback matches the paper, not memory",
+     "section_hint": "Question 2(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2(b)(ii) asks for the Helicopter method IncreaseSpeed(), which overrides the parent method. It adds VerticalChange to the vertical position, adds IncreaseAmount to the current speed, and adds the updated current speed to the horizontal position. The vertical position cannot exceed MaxHeight and the current speed cannot exceed MaxSpeed. Mark scheme points cover the overriding method header with no parameter, the vertical change with its cap, reuse of the parent's code for the horizontal increase in every case, and the speed cap."
+  },
+  {
+   "turn": 4,
+   "role": "student",
+   "text": "Helicopter has VerticalPosition, VerticalChange and MaxHeight. Vehicle has ID, MaxSpeed, CurrentSpeed, IncreaseAmount and HorizontalPosition."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. Now look at the line where you change __CurrentSpeed. That name is written inside the Helicopter class but it was declared in Vehicle. In Python, what do the two leading underscores do to an attribute name once you are in a different class?",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_43_q2",
+     "part": "2(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 6,
+   "role": "tool",
+   "text": "Mark scheme for 2(b)(ii), 4 marks: header of an overriding method with no parameter; vertical change added and limited to the maximum height; the parent code reused or called for the horizontal increase in every case, whether or not the maximum speed was exceeded; current speed limited to the maximum speed. Model answers for Java, VB.NET and Python all reach the parent speed through the parent's public methods rather than the private attributes."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I assumed the underscores just mean private, but it still works because it's the same object. Does Python actually stop me?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Test it instead of guessing. Make one Helicopter, call IncreaseSpeed() and paste the exact error message here if one appears."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It crashed. AttributeError: 'Helicopter' object has no attribute '_Helicopter__CurrentSpeed'. The name looks like it got rewritten with the class name in it."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That error tells you the name was renamed, so the child class cannot use it. Which public methods from the Vehicle class diagram let you read and change the current speed and the increase amount? List them."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "GetCurrentSpeed, GetIncreaseAmount, SetCurrentSpeed and GetMaxSpeed. There's also SetHorizontalPosition for the position."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Use those instead of the private names for the speed and horizontal position part, and leave your vertical part as it is. Before you rewrite, settle the order. Does the cap on the current speed come before or after you add the speed to the horizontal position? The wording says the updated current speed."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "So like this?\n\nVehicle.SetCurrentSpeed(self, Vehicle.GetCurrentSpeed(self) + Vehicle.GetIncreaseAmount(self))\nif Vehicle.GetCurrentSpeed(self) > Vehicle.GetMaxSpeed():\n    Vehicle.SetCurrentSpeed(self, Vehicle.GetMaxSpeed())\nVehicle.SetHorizontalPosition(self, Vehicle.GetHorizontalPosition(self) + Vehicle.GetCurrentSpeed(self))"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the shape the mark scheme describes. One more mark scheme point is that the method must be an override. In Python the same method name is enough, but Java and VB.NET need a keyword on the header. Which keyword does each one use?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Java uses @Override. VB.NET uses the Overrides keyword on the Sub."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the split between the Vehicle attributes and the Helicopter attributes, you found by testing that Python renames the parent's private attributes so the child cannot use them, and you rewrote the speed and position lines using the parent's get and set methods. You also placed the maximum speed cap before the horizontal update, kept the maximum height cap on the vertical position, and named the override keyword for Java and VB.NET. This is syllabus 20.1, Programming Paradigms, looking at object-oriented programming with inheritance and overriding. Compare your final Question2_J2023 code line by line with the published mark scheme, especially the horizontal position update in every case, and decide yourself whether each point is covered before you paste it into the evidence document."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why a Helicopter method cannot use self.__CurrentSpeed directly, and describe how it should update the current speed and horizontal position so that the maximum speed is never passed.",
+  "what_a_good_answer_includes": [
+   "The attributes CurrentSpeed, MaxSpeed, IncreaseAmount and HorizontalPosition are declared in Vehicle",
+   "Two leading underscores cause name mangling in Python, so the child class cannot reach the attribute by that name",
+   "The parent's public methods GetCurrentSpeed, GetIncreaseAmount, SetCurrentSpeed, GetMaxSpeed, GetHorizontalPosition and SetHorizontalPosition must be used",
+   "The current speed is increased by IncreaseAmount, then capped at MaxSpeed, then the capped value is added to the horizontal position",
+   "The method has no parameter and overrides the parent method"
+  ],
+  "mark_scheme_link": "Question 2(b)(ii) awards marks for the overriding header, the vertical change with the maximum height limit, reuse of the parent code for the horizontal increase in every case, and the maximum speed limit.",
+  "common_mistakes": [
+   "Writing self.__CurrentSpeed inside the Helicopter class and expecting it to work",
+   "Adding the speed to the horizontal position before capping it at the maximum speed",
+   "Forgetting to limit the vertical position to MaxHeight",
+   "Adding a parameter to IncreaseSpeed() so it no longer overrides the parent method"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_43_q2",
+  "variant": 2
+ }
+}

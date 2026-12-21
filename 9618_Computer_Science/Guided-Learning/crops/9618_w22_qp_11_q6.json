@@ -1,0 +1,384 @@
+{
+ "crop_id": "9618-2022-on-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/22\n© UCLES 2022\n6\nThe following table shows part of the instruction set for a processor. The processor has one\ngeneral purpose register, the Accumulator (ACC), and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC\nLDX\n<address>\nIndexed addressing.",
+  "mark_scheme_excerpt": "6(a)(i) \n1 mark for each set of highlighted rows. \n4 \nMemory address \nInstructio\nACC \nIX \nOutput \nn address \n100 101 110 111 112 \n0 \n0 \n66 \n65 \n35 \n77 \n0 \n78 \n66 \n79 \n80",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "instruction set table at the top of the question",
+   "trace table filled one instruction address at a time",
+   "bitwise operations done column by column",
+   "task table for the two-pass assembler",
+   "student attempt before any worked step"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to produce the full completed trace table in one go",
+   "declines to give final answers before the student attempts a line",
+   "redirects off-syllabus or non-computer-science requests back to topic 4",
+   "declines requests to copy an answer for submission"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student is asked to test their own reading of LDX and to self-correct a wrong trace line before moving on."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies a finished trace table or final bitwise results; the student builds the working and is told to check the mark scheme against it."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions follow the 9618 instruction set and the mark scheme row structure, keeping the sequence of steps under teacher control."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the decision maker on each trace value and each bit result; the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 6 and the trace table is losing me. What is the index register actually doing in this program?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+     "reason": "Need the exact instruction set table and the starting memory values before guiding the trace for question 6",
+     "section_hint": "Question 6(a)(i) instruction set and memory contents"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6 instruction set includes LDM #n (load number n to ACC), LDD <address> (load contents of address to ACC), LDX <address> (form address from <address> plus IX, copy contents to ACC), LDR #n (load number n to IX), STO <address>, ADD <address>, ADD #n, INC <register>, CMP #n, JPE, JPN, OUT and END. Starting memory: 100 = 0, 101 = 0, 110 = 66, 111 = 65, 112 = 35. ASCII values given are 49 to 52 for characters 1 to 4 and 65 to 68 for characters A to D. Part (c) lists four assembler tasks: remove comments, read the program one line at a time, generate object code, check the opcode is in the instruction set."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the first two rows of that table again. LDM uses #n and LDD uses <address>. In your own words, what is the difference between the two?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "LDM puts the number itself into ACC. LDD has to go to memory and fetch something. I think that is it."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the right split. Now line 78 is LDX 110. Which opcode in the table loads a value into IX, and what does LDX 110 put into ACC when IX starts at 0?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "LDR loads IX, so LDX 110 must be the indexed one. It takes 110 plus IX, and IX is 0, so it reads address 110 and ACC becomes 66."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good, you corrected that yourself. Now lines 79 and 80. What is CMP #35 comparing, and when does JPE 92 actually jump?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It compares ACC with 35. JPE jumps if the compare was true, so if ACC equals 35. ACC is 66 so it does not jump, it carries on at 81."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Right. Take lines 81 to 85 one at a time. What goes into 101 at line 82, and what is in memory 100 when line 84 runs?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "81 gives ACC 66 plus 0 so 66, then 82 stores 66 at 101. Then LDM #1 gives ACC 1, and 84 adds 100 which is 66 so ACC is 67? That does not feel right."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Check that. Nothing has written to memory 100 yet at that point, so what value is sitting in it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Oh, 100 is still 0. So 84 gives 1 and 85 stores 1 in 100. INC IX makes IX 1, then LDX 110 reads address 111 so ACC is 65."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now look at 87 to 89. What does the growing IX do to address 110 on each pass, and what value does the loop finally stop on?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "First pass reads 110 which is 66, second pass 111 which is 65, third pass 112 which is 35. 35 is the hash character, so it stops when it reaches it."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "So what is cell 100 counting while that happens, and what does the OUT at line 92 print at the end?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "100 counts the passes, so it ends up 2. LDD 100 gives 2, ADD #48 gives 50, and 50 is the character 2 in the ASCII table."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That fits the trace you built. Now part (a)(ii), the separate snippet that uses address 165. What do those five LDD and STO lines do to the values in 100 and 101?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "It copies 100 into 165, then 101 into 100, then 165 into 101. So the two values end up swapped."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Say that as one short exam line, then we will move to part (b). Which bitwise operator gives you the most trouble, XOR, AND or OR?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "It swaps the contents of memory addresses 100 and 101. And can I have a quick practice on the bitwise ones first? I mix up XOR and OR every time."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": 4,
+     "subtopic": "4.3 Bit manipulation"
+    }
+   }
+  },
+  {
+   "turn": 23,
+   "role": "tool",
+   "text": "Syllabus 4.3 Bit manipulation requires students to show understanding of and perform binary shifts. Binary shifts sit with the AND, OR, XOR and LSR instructions in the question, and the paper expects the result to be shown as an 8-bit binary value."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "We will do XOR on its own first. For a single bit of ACC, what is the result when the operand bit is 0, and what is the result when the operand bit is 1?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "With 0 the bit stays as it is, with 1 it flips. So 1001 0011 XOR 0001 1111 leftmost bit 1 XOR 0 stays 1."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "Now AND B11110000 on the same ACC. What does AND do to the low four bits when the operand has zeros there?"
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "Anything AND 0 becomes 0, so the bottom four clear and it becomes 1001 0000."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "Last bitwise one. LSR #2 on the original 1001 0011. Where do the zeros come in on the left, and what happens at the right-hand end?"
+  },
+  {
+   "turn": 29,
+   "role": "student",
+   "text": "Two zeros are put on the left and the two rightmost bits drop off, so it becomes 0010 0100."
+  },
+  {
+   "turn": 30,
+   "role": "tutor",
+   "text": "Now part (c). Before pass two can generate object code, what must pass one do, and which of the four tasks in the table belong to pass one?"
+  },
+  {
+   "turn": 31,
+   "role": "student",
+   "text": "Pass one builds the symbol table and checks the opcodes are in the instruction set. Pass two generates the object code."
+  },
+  {
+   "turn": 32,
+   "role": "tutor",
+   "text": "You have worked through the trace, the swap snippet, the bitwise results and the assembler passes yourself. This is topic 4 Processor Fundamentals, with 4.2 assembly language and 4.3 bit manipulation underneath it. Go through the mark scheme for question 6 and compare it with your own trace table and your written answers line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In question 6, explain what LDX 110 does when IX holds 1, and state what the LDD and STO snippet in part (a)(ii) achieves.",
+  "what_a_good_answer_includes": [
+   "LDX uses indexed addressing, so the address is 110 plus the contents of IX, giving 111",
+   "the contents of that calculated address, not the address itself, are copied to ACC",
+   "the snippet uses address 165 as temporary storage to swap the contents of 100 and 101",
+   "answers given as an 8-bit binary value with all eight bits shown"
+  ],
+  "mark_scheme_link": "Question 6 parts (a)(i), (a)(ii), (b)(i) to (b)(iv) and (c)",
+  "common_mistakes": [
+   "loading the number in the address instead of the contents of the address",
+   "forgetting that IX is already holding a value before LDX runs",
+   "writing the bitwise result without keeping all eight bits",
+   "mixing up which pass of the two-pass assembler removes comments",
+   "treating LDM and LDD as the same instruction"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_11.txt",
+   "9618 syllabus topic 4 Processor Fundamentals"
+  ],
+  "validation_flags": []
+ }
+}

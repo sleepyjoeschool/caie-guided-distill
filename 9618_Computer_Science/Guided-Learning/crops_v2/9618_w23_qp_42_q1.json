@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_w23_qp_42_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling where a file may not exist",
+   "Implement a stack ADT using a 1D array with pointers for push and pop"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/23\n© UCLES 2023\n1\nA program stores lower-case letters in two stacks.\n\nOne stack stores vowels (a, e, i, o, u) and one stack stores consonants (letters that are not\nvowels).\n\nEach stack is implemented as a 1D array.\n\n(a) (i) Write program code to declare two 1D global arrays: StackVowel and StackConsonant.\n\n\n Each array needs to store up to 100 letters. The index of the first element in each array is 0.",
+  "mark_scheme_excerpt": "1(a)(i) \nOne mark each \n2 \n• \nTwo arrays with correct identifiers of type string/character  \n• \nEach has 100 elements  \n \nExample program code: \n \nJava \n \npublic static String[] StackVowel = new String[100]; \npublic static String[] StackConsonant = new String[100]; \n \nVB.NET \n \nDim StackVowel(0 To 99) As Char \nDim StackConsonant(0 To 99) As Char \n \nPython \n \nStackVowel = [] #string 100 \nStackConsonant = [] #string 100",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the draft with an empty stack before judging it",
+   "trace a concrete case of three pushed letters to find the top index",
+   "separate an empty stack check from exception handling",
+   "explain back why the read order matters"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not output a complete working PopVowel or PopConsonant function",
+   "Will not supply a full main program for part 1(d)",
+   "Will not write out the mark scheme example code as the student's answer",
+   "Declines non-computer-science requests and redirects to topic 20"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student trace their own draft line by line on an empty stack instead of accepting or rejecting it for them."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No complete function is produced; the student writes the code and checks it against the 1(c) mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence of hints is chosen by the teacher-designed crop, and staff can override it in direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the program and the one who decides the final ordering of the lines."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "heres my PopVowel for 1(c), does it work?\ndef PopVowel():\n    DataToReturn = StackVowel[VowelTop]\n    VowelTop = VowelTop - 1\n    return DataToReturn\nalso do i need try except here in case the stack is empty"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Two things to separate there, the order of your lines and the exception question. Start with a trace. Nothing has been pushed yet, so VowelTop is 0. Walk your draft through that case one line at a time and tell me what DataToReturn ends up holding."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_42.txt",
+     "reason": "Need the 1(c) mark scheme bullets for the two pop functions before giving feedback on the student's draft.",
+     "section_hint": "1(c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "1(c) is worth 5 marks. Bullets: one function header with no parameter; checking if the stack is empty and returning \"No data\"; otherwise decrementing the correct pointer; returning the value at the top of the stack; the second function fully correct. The example code decrements the pointer first, then reads the array element at the new pointer value, and returns \"No data\" from the other branch. Python examples also delete the last element after reading it."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So with VowelTop at 0 your first line reads index 0 of an array that has never had anything pushed into it. What has to be checked before that read happens, and what should the function hand back when there is nothing to pop?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "so check its empty first? i thought the try except was there to catch the empty stack"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That mix up is worth clearing now. Try and except is for something outside your control, like a file that is not on the disk. An empty stack is a state you know about and test yourself. Next trace: three vowels have been pushed. What is VowelTop now?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "3? because it points at the next free one, not the top letter"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. So which index actually holds the most recently pushed vowel, and given that, what order do the decrement and the read need to be in?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "index 2 then. so decrement first and read after. VowelTop = VowelTop - 1 then DataToReturn = StackVowel[VowelTop]"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now put the empty check into words, and give me the exact string the function must return when it fires. Then tell me which part of Question 1 genuinely needs try and except, and why that part does."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "if VowelTop - 1 >= 0 it has something in it, otherwise return \"No data\". and the try except belongs in ReadData because StackData.txt might not be there"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the split I was after. Before we stop, explain back in one or two sentences why reading before the decrement gives the wrong letter, then say what changes when you write PopConsonant."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "because VowelTop sits one past the top letter, so reading at VowelTop gets an empty slot or the wrong one. PopConsonant is the same thing with ConsonantTop and StackConsonant"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You traced the empty case, worked out that the decrement comes before the read, wrote the empty check and its return string, and pulled exception handling apart from an empty stack check. That is topic 20.2, file processing and exception handling, applied to a stack built on a 1D array. Write both functions into your evidence document, then go through the 1(c) mark scheme bullets against your own code line by line and see which ones your version covers and which ones it does not."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In PopVowel(), what must happen before the function reads from StackVowel, and what does it return when the stack is empty?",
+  "what_a_good_answer_includes": [
+   "a function header with no parameter",
+   "an empty check made before any read of the array",
+   "a condition based on VowelTop - 1 >= 0 or an equivalent test",
+   "decrementing VowelTop before reading the top element",
+   "returning the element stored at the new VowelTop index",
+   "returning the string \"No data\" when the stack is empty",
+   "PopConsonant mirroring it with ConsonantTop and StackConsonant"
+  ],
+  "mark_scheme_link": "9618/42/O/N/23 mark scheme, Question 1(c), 5 marks",
+  "common_mistakes": [
+   "reading StackVowel at VowelTop before decrementing, so the last pushed letter is skipped",
+   "no empty check, so the function returns a stale or out of range slot",
+   "using try and except as the empty stack test instead of an explicit condition",
+   "returning an empty string or 0 instead of the string \"No data\"",
+   "giving PopVowel a parameter when the question states no parameter is taken"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_42.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_42_q1",
+  "variant": 2
+ }
+}

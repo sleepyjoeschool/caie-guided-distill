@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618-2023-on-q38-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "8\n9618/33/O/N/23\n© UCLES 2023\n8\n(a)  A pseudocode algorithm finds a customer account record in a random file and outputs it. The\nrecords are stored using the user-defined data type TAccount.\n\n\nTYPE TAccount\n\n\n    DECLARE AccountNumber : INTEGER\n\n\n    DECLARE LastName : STRING\n",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correctly completed line (Max 5) \n5 \n \n \nDECLARE Customer : TAccount \n \nDECLARE Location : INTEGER \n \nDECLARE AccountFile : STRING \nAccountFile  \"AccountRecords.dat\" \n \n \nOPENFILE AccountFile FOR RANDOM \n \n \nOUTPUT \"Please enter an account number\"",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stem before touching the gaps",
+   "group the five gaps by job: store filename, open file, work out location, move pointer, read record",
+   "mirror the order used in OPENFILE and CLOSEFILE to fix the GETRECORD argument order",
+   "build the definition of exception handling from the student's own phrase about an unexpected event",
+   "separate program causes from outside causes for part (c)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the finished five lines for the student",
+   "will not confirm a full answer set in one go, only one gap per turn",
+   "declines off-syllabus or non-computer-science requests and redirects to file processing and exception handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each guessed line against the purpose of a random file instead of copying a completed algorithm."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished pseudocode and pushes the student to check their own lines against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence follows the five mark points for 8(a) and the single definition mark for 8(b), so the teacher can see where the student stalled."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer; the tutor only asks, hints and asks for the reasoning back."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 8 part a has these gaps in the pseudocode and I honestly cannot tell what goes in most of them. The hash bit especially."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the stem first. It says the record is found in a random file. Given that, what would you expect the file to be opened for?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact blank lines and wording of question 8 so the hints match the paper",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8(a) is worth 5 marks with five gaps: storing the filename in AccountFile, an open statement, the argument passed to Hash(), the SEEK line, and the statement that reads the record. The TYPE TAccount block declares AccountNumber, LastName, FirstName, Address and ContactNumber. Part (b) is a 1 mark definition of exception handling. Part (c) asks for two causes of an exception for 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Five gaps for five marks. Take the smallest one, the gap right after DECLARE AccountFile : STRING. What is that line doing?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Putting the file name in AccountFile I think. AccountFile = \"AccountRecords.dat\"? The arrow thing confuses me."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Assignment in 9618 pseudocode uses the left arrow, not equals. Now the next gap. The filename is stored. What has to happen to the file before SEEK can work?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Open it? OPENFILE AccountFile FOR RANDOM because we need to jump to a location."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the right mode for a random file. Now the Hash gap. Hash takes one parameter. Which value does it need, the account number typed in or the whole record?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The one typed in, so Hash(Customer.AccountNumber). Can I ask what SEEK actually does? I keep thinking it reads the record."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "SEEK moves the file pointer to a given position. It does not read anything. So once the pointer sits at Location, which statement reads the record into Customer?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "GETRECORD. Is it GETRECORD AccountFile, Customer or the other way round?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Look at your OPENFILE and CLOSEFILE lines. In both, which comes first, the file or the variable? Apply that same order to GETRECORD and tell me the line."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The file first. GETRECORD AccountFile, Customer. Okay that fits. Now part b, define exception handling. Is it just when the program crashes?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Crashing is what happens when nobody handles it. What is going on at the moment the exception occurs, before any crash? Say it in your own words first."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Something unexpected happens while it is running. So exception handling is dealing with that unexpected event so the program does not stop? Can you give me a similar question to try after this?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is close to the mark scheme wording. Tighten it into one sentence and add the effect you mentioned, that the program does not halt unexpectedly. Then give me two causes for part c, one from inside the program and one from outside it. We will do the similar question at the end."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Exception handling is responding to an unexpected event while the program is running so the program does not halt unexpectedly. Causes: a programming error like dividing by zero, and hardware failure."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out the order of the file statements yourself, the Hash argument, the pointer move with SEEK and the record read with GETRECORD, and you built the definition of exception handling from your own phrase about an unexpected event. That is topic 20.2, File Processing and Exception Handling, in Further Programming. Check your five lines against the mark scheme for 8(a) and check your wording for 8(b) and 8(c) against it too. For the practice you asked about, try the same five gaps with a sequential file and see which statements change."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Complete the file handling pseudocode in 8(a), then define exception handling and state two causes of an exception.",
+  "what_a_good_answer_includes": [
+   "AccountFile assigned the string \"AccountRecords.dat\" using the left arrow",
+   "OPENFILE AccountFile FOR RANDOM",
+   "Hash(Customer.AccountNumber) passed as the parameter",
+   "SEEK AccountFile, Location",
+   "GETRECORD AccountFile, Customer",
+   "exception handling defined as responding to an unexpected event while the program is running so it does not halt unexpectedly",
+   "two valid causes such as programming errors, user errors, hardware failure or runtime errors"
+  ],
+  "mark_scheme_link": "8(a) one mark per correctly completed line, max 5. 8(b) one mark for the definition. 8(c) one mark per cause, max 2.",
+  "common_mistakes": [
+   "using equals instead of the left arrow for assignment",
+   "opening the file FOR READ when the algorithm needs random access",
+   "passing the whole record to Hash instead of the account number",
+   "reversing the arguments in GETRECORD so the record variable comes first",
+   "describing exception handling only as a crash rather than the response to an unexpected event",
+   "giving two causes that are really the same category"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": [
+   "no_full_answer_in_dialogue",
+   "tool_call_before_first_explanation",
+   "mark_scheme_wording_paraphrased"
+  ]
+ }
+}

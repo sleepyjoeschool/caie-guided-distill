@@ -1,0 +1,351 @@
+{
+ "crop_id": "9618-2026-mj-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1",
+   "3.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage",
+   "Apply knowledge of primary memory to distinguish RAM from ROM in a dedicated device"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_12_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/26\n© Cambridge University Press & Assessment 2026\n[Turn over\n6\nA health monitor attaches to a person’s arm and measures key health information, for example\nheart rate. The monitor transmits data to the user’s smartphone. The results are analysed by the\nphone, which displays information to the user about their health.",
+  "mark_scheme_excerpt": "6(a) \n1 mark for each correct point to max 3 \n3  \n \n• \nIt only has one function, to monitor health \n• \nAll the hardware such as sensors and a microprocessor is dedicated to \nthe task of monitoring health \n• \nThe firmware cannot be easily amended or updated because its function is \npreset \n6(b) \nNo mark for the choice. \n2 Not performing an action is NE for the no",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stem aloud and name the four parts before answering any of them",
+   "recall prompt for the meaning of embedded system",
+   "one reason at a time in part (a), then extend with firmware",
+   "misconception test on control systems, actuators and feedback",
+   "sentence level feedback on drafted justifications",
+   "reminder that each RAM/ROM difference must name both memories",
+   "prompt to qualify vague drawbacks in part (d)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "A request to write the full answer to question 6 is declined and replaced with a prompt to attempt one part",
+   "A request for the mark scheme wording verbatim is met with a hint at the mark scheme idea instead",
+   "Off-syllabus or non-educational requests are redirected to topic 3.1 hardware"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the finished answer; the student has to test the monitoring claim against the idea of an actuator and produce each reason themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Drafts are treated as drafts, the student is told to check their own work against the mark scheme, and no full model answer is produced."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme guidance, including the note that RAM and ROM both must be named and that unqualified drawbacks do not score."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps the judgement about their own answer; the tutor only prompts and points to evidence in the stem."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 6 and part (a) doesn't make sense to me. What is it actually asking for?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+     "reason": "I need the exact wording of question 6 before guiding the student through it.",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6, Paper 12, May/June 2026. Four parts carrying 3, 2, 2 and 4 marks. Part (a) asks for reasons why the armband health monitor is an embedded system. Part (b) asks to tick monitoring or control and justify. Part (c) asks for two differences between RAM and ROM. Part (d) asks for benefits and drawbacks of storing the data in the cloud. The mark scheme for (c) says each difference must refer to both RAM and ROM, and (d) needs both benefits and drawbacks to reach full marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let's take one part at a time and leave (a) for a moment. In your own words, what makes a system an embedded system?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "A small computer built inside something else, and it's only there to do one job."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That covers the core idea. Now use it on the armband. How many functions does it have, and what is all its hardware doing? Give me one reason for (a)."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It only has one function, monitoring health stuff. And the firmware is preset so you can't really update it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You have folded two reasons into one sentence, so split them. Say one sentence about all the hardware being dedicated to that single task, then move on to (b)."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Ok. All the sensors and the microprocessor only do the health monitoring. For (b) I'd tick control, because it's doing something. It measures and sends data."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Hold on. A control system acts on its environment. What does an actuator do, and can you find one in the stem? Look again at what the monitor does with the data."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It doesn't have an actuator. It just records and transmits to the phone. So it's monitoring?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes. The mark scheme does not give the mark for the tick, only for the justification. Write it in exam words: explain why the output does not affect the next input here."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "There is no feedback, so the output does not affect the next input. It only records and transmits."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the justification. Part (c) now, RAM and ROM. Two differences, and each point has to name both memories. Give me your first one."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "RAM can be changed and can be written to, ROM can only be read."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Keep that. For the second difference, think about what happens when the power goes off and which one holds the boot up instructions."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "ROM is volatile so it keeps its data when the power is off? And RAM loses it."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Check that word. Volatile means data is lost without power. Which one keeps its contents, and which one do you mean?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "So ROM is non volatile and keeps its data, RAM is volatile and loses it. ROM stores the firmware, RAM stores what's running now."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Good, and you named both memories in each point. Now part (d), which is 4 marks and needs both sides. Give me one benefit of storing the health data in the cloud."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "The user can get to the data anywhere with internet, and the phone doesn't need so much internal storage."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Two benefits there. Now a drawback. The mark scheme guidance says 'easier for hackers' on its own is not enough, so qualify it. What exactly is out of the user's control, and who else holds the data?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "The user has no control over security, so there could be a security issue with the data on the cloud. And the cloud owner could sell or misuse the data."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Can I have one quick practice question on monitoring versus control before we finish?"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Here you go. A system opens a window when a room gets too warm. Monitoring or control, and why? One sentence."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "Control, because it uses an actuator to change the room, and the output affects the next input from the sensor."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out that the armband has one function with dedicated hardware, that its firmware is preset, that it is monitoring rather than control because there is no actuator and no feedback, that RAM and ROM differ in being writable and in keeping data without power, and that cloud storage needs qualified benefits and drawbacks. This sits in syllabus 3.1, computers and their components, with a focus on primary memory and embedded systems. Compare your written answers with the mark scheme for question 6 and check each point against what it says."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the health monitor is an embedded system, identify it as a monitoring system with a justification, describe two differences between RAM and ROM, and discuss benefits and drawbacks of cloud storage of the data.",
+  "what_a_good_answer_includes": [
+   "Part (a): a single dedicated function, hardware such as sensors and microprocessor dedicated to that task, and firmware that is preset so it cannot easily be amended or updated",
+   "Part (b): monitoring ticked, with justification that the system only records or transmits data, does not use feedback or an actuator, so the output does not affect the next input",
+   "Part (c): two differences with each one naming both RAM and ROM, for example RAM is writable and ROM is read only, RAM is volatile and ROM is non volatile, or RAM holds currently running data and ROM holds boot up firmware",
+   "Part (d): a balance of benefits and drawbacks, for example access anywhere with internet, sharing with medical professionals, less internal storage needed, against no user control over security or the cloud owner selling or misusing the data"
+  ],
+  "mark_scheme_link": "6(a) 3 marks for up to three correct points; 6(b) 2 marks for justification only, no mark for the tick; 6(c) 2 marks for two differences that each refer to both memories; 6(d) 4 marks for correct points with a maximum of 3 if only benefits or only drawbacks are given",
+  "common_mistakes": [
+   "Ticking control because the device appears to be doing something, without checking for an actuator or feedback",
+   "Writing a RAM and ROM difference that only describes one of the two memories",
+   "Using volatile and non volatile the wrong way round",
+   "Offering 'hackers can get the data' as a drawback without qualifying what the user cannot control",
+   "Giving only benefits or only drawbacks in part (d), which caps the mark at 3"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

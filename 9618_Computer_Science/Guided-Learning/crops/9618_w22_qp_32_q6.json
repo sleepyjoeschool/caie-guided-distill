@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618-2022-w22-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "Describe the difference between symmetric and asymmetric encryption",
+   "Describe how an organisation obtains a digital certificate from a certificate authority"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_32_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "6\n6\n(a) State two differences between symmetric and asymmetric encryption.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [2]\n\n(b) Explain the process by which an organisation may acquire its digital certificate.",
+  "mark_scheme_excerpt": "6(a) \nOne mark for each point \n2 \n \n• \nSymmetric encryption uses a single key and asymmetric encryption uses a pair of keys. \n• \nThe symmetric single key is used by all, whereas only one of the keys for asymmetric encryption is available to \neveryone / one of the asymmetric encryption keys needs to be kept secret.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in student words",
+   "split question 6 into part (a) and part (b)",
+   "one comparison at a time before writing a sentence",
+   "prompt for the trusted third party name without naming it",
+   "ask the student to explain each step back before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full 2 mark or 4 mark answer for the student",
+   "declines questions that are not about syllabus topic 17.1 and redirects to encryption or digital certificates",
+   "declines to confirm a mark total; directs student to the published mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the comparison and the certificate process, asking the student to build each point from what a key does and who issues certificates."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies wording the student can copy into the exam booklet and tells them to check the mark scheme against their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme order for 6(a) and 6(b) so the teacher can pick up the dialogue and continue it in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer; the tutor only prompts, tests a misconception and hands the step back."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Part (a) says state two differences. I only remember that one type has one key and the other has two. Is that enough for two marks?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+     "reason": "Need the exact wording of question 6 and the space allowed for each part before prompting",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6(a) asks for two differences between symmetric and asymmetric encryption, worth 2 marks. Question 6(b) asks for an explanation of the process by which an organisation may acquire its digital certificate, worth 4 marks. Mark scheme (a): symmetric uses a single key, asymmetric uses a pair of keys; only one of the asymmetric keys is available to everyone, the other is kept secret."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "We will do part (a) first. Forget the types for a moment. When we encrypt a message, what is the key actually doing to the message?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It changes the message so nobody can read it unless they have the key."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. Now in symmetric encryption, how many keys exist for that message, and who has to hold it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "One key. The sender and the receiver both need it, so they share the same one."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Say what goes wrong with that shared key, then turn to asymmetric. In asymmetric, which of the two keys goes out to everyone and which one stays with the owner?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "My draft for (a) is: symmetric uses one key that everyone has, asymmetric uses two keys and only one is public. Is that two differences or one?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Compare the sentences you just wrote. The first names the number of keys, the second names who can see which key. Are those two separate ideas or the same idea said twice? Reword it so each half stands on its own, then we move to part (b)."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Two separate ideas, I think. For (b), does the organisation just make its own certificate, like a self signed one?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Self signing exists, but this question is about the normal route where a trusted third party is involved. What kind of body do you think an organisation approaches, and what does it send that body?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "A certificate authority. And it would send them its public key, plus details about itself."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have the request and the public key. Before that authority issues anything, what must it do with the information and the identity the organisation supplied?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It checks that the organisation is really who it says it is. Then it issues the certificate, and the certificate has the organisation's public key in it."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that symmetric means one shared key while asymmetric means a pair with only one part public, and you built the certificate route yourself: request to the certificate authority, send the public key and identity details, the authority verifies the identity, then it issues the certificate containing the public key. That is syllabus topic 17.1, encryption and digital certificates. Take your written answers and check them line by line against the published mark scheme for question 6, part (a) and part (b), and see which of your points match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State two differences between symmetric and asymmetric encryption, then outline how an organisation acquires a digital certificate.",
+  "what_a_good_answer_includes": [
+   "symmetric uses a single key, asymmetric uses a pair of keys",
+   "with asymmetric, only one key is available to everyone and the other stays secret",
+   "the organisation requests a certificate from a certificate authority",
+   "the organisation sends its public key to the certificate authority",
+   "the organisation supplies the information the authority requires to prove identity",
+   "the certificate authority verifies the organisation identity",
+   "the certificate authority generates and issues the certificate containing the public key"
+  ],
+  "mark_scheme_link": "9618/32 October/November 2022 mark scheme, question 6(a) 2 marks and 6(b) 4 marks",
+  "common_mistakes": [
+   "writing the same point twice in part (a), for example saying one key versus two keys in two different ways",
+   "claiming asymmetric encryption uses one key for everyone",
+   "saying the organisation issues its own certificate instead of a certificate authority",
+   "describing verification but omitting the certificate containing the public key",
+   "writing more than two differences for part (a) and losing focus on the two marked points"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

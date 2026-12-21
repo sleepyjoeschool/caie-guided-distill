@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618-2021-s21-q18-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_11_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/21\n© UCLES 2021\nPermission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible.",
+  "mark_scheme_excerpt": "8 \n1 mark per correct row \n3 \n \nStatement \nAND \nNAND \nNOR \nXOR \nOR \nThe output is 1 only when \n \n \n \n \n \nboth inputs are 1 \nThe output is 1 only when \n \n \n \n \n \nboth inputs are different \nThe output is 1 only when \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the phrase 'only when' as a strict condition",
+   "Build a quick truth table for two inputs",
+   "Compare each gate option against the condition",
+   "Use plain meanings: NOR is OR then NOT, XOR is different inputs"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot tick the boxes for you",
+   "I can ask questions to help you decide one row at a time",
+   "I will not confirm a full table before you check it yourself"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each statement against truth table behaviour instead of copying ticks."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed tick table and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside syllabus 3.2 and the mark scheme idea of one mark per correct row."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final ticks and for checking any wrong row."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 8. It's a table with AND, NAND, NOR, XOR, OR. Can you just tell me which boxes to tick?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+     "reason": "I need the exact question wording and table layout before prompting the student.",
+     "section_hint": "Question 8 logic gate matching"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded the question file. Question 8 says: Tick one box in each row to identify the logic gate that each statement describes. Rows: output is 1 only when both inputs are 1; output is 1 only when both inputs are different; output is 1 only when both inputs are 0. Options: AND, NAND, NOR, XOR, OR. Mark scheme awards one mark per correct row."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I cannot give you the completed table. First, what is one row asking you to do? Use the words from the question."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It asks which gate has output 1 only when the sentence is true."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Start with row 1: output is 1 only when both inputs are 1. Which gate do you already associate with that, and what would it output for inputs 0 and 1?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "AND maybe. For 0 and 1, AND is 0 because not both are 1."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So row 1 is your first candidate. Now row 3 says output is 1 only when both inputs are 0. A student often ticks NAND there. Test NAND for 0 and 0 and for 0 and 1. What do you get?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "For 0 and 0, AND is 0, NOT makes it 1. For 0 and 1, AND is 0, NOT makes it 1 too. So NAND gives 1 in both cases. That can't be 'only'."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Exactly. You spotted that NAND is not 'only when both are 0'. Before you pick row 3, tell me what you think NOR and XOR do in plain words. If you need the concept, say so."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I need the concept. I know XOR is something to do with different inputs, but I mix it with NOR."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "NOR is OR followed by NOT. XOR gives 1 when the two inputs are different and 0 when they are the same. Use those meanings. Which row uses the word 'different', and which row is 'both inputs 0' after inverting OR?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Row 2 says different, so XOR. Row 3 is NOR. So my table is AND, XOR, NOR. Is that right?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is your draft. Check row 3 with NOR using 0 and 0, then 0 and 1. Does NOR stay 1 only for 0 and 0?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "OR 0 0 is 0, NOT gives 1. OR 0 1 is 1, NOT gives 0. Yes, NOR is 1 only for 0 0. XOR for 0 1 and 1 0 is 1, and same inputs is 0."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out how to treat 'only when' as a strict condition, tested NAND with two input pairs, and used the plain meanings of NOR and XOR to check your draft. This is topic 3.2 Logic Gates and Logic Circuits. Check your three ticks against the mark scheme row by row, and if a row is wrong, trace it back to the truth table you used."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Which gate is described by 'The output is 1 only when both inputs are 0'? Explain using inputs 0,0 and 0,1.",
+  "what_a_good_answer_includes": [
+   "Row 1: AND",
+   "Row 2: XOR",
+   "Row 3: NOR",
+   "Justification uses 'only when' and truth table behaviour"
+  ],
+  "mark_scheme_link": "Question 8 mark scheme: 1 mark per correct row",
+  "common_mistakes": [
+   "Choosing NAND for 'both inputs are 0' because it inverts AND",
+   "Ignoring the word 'only' and choosing a gate that also outputs 1 in other cases",
+   "Confusing XOR with OR",
+   "Matching gate names rather than truth table behaviour"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

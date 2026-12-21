@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618-2022-ON-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Use pseudocode to write program code from a given design",
+   "Understand the use of parameters including BYREF and BYVAL"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/22 © UCLES 2022 [Turn over 5 (a) A text string contains three data items concatenated as shown: <StockID><Description><Cost> Item lengths are: Item Length StockID 5 Description 32 Cost the remainder of the string A procedure Unpack() takes four parameters of type string. One parameter is the original text string. The other three parameters are used to represent the three data items shown",
+  "mark_scheme_excerpt": "5(a)(i) One mark per point: 6 1 Procedure heading and ending including four parameters... 2 ...and use of BYREF for the three extracted values 3 Extract and assign SID 4 Extract and assign SDesc 5 Calculation of length of SCost (remainder of string) 6 Extract and assign SCost following an attempt at MP5",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Re-read the stem for the direction of data flow",
+   "Match each data item to one string function from the insert",
+   "Ask for the arithmetic behind the remainder length before the function choice",
+   "Ask for a partial draft and respond to it line by line",
+   "Ask the student to explain back why an input parameter does not need BYREF"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not output the finished procedure or the full six-mark response",
+   "Will not confirm an answer without the student first attempting a line",
+   "Declines non-syllabus requests and redirects to topic 11.3 procedures and parameters"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the pseudocode and makes the student derive the parameter modes, the function choice and the remainder arithmetic."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished procedure is never supplied, so any answer the student submits is their own attempt."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme point order for 5(a)(i) without announcing the marks."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the code and is told to compare it with the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 5(a)(i). It says Unpack takes four string parameters, but only one thing gets passed in. How do the other three get back to the calling program?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+     "reason": "Need the exact wording of 5(a)(i) and the item lengths before asking anything about parameters",
+     "section_hint": "Question 5(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5(a)(i) asks for pseudocode for a procedure Unpack() with four parameters of type string. Lengths given in the stem: StockID 5 characters, Description 32 characters, Cost is the remainder of the string. The insert Functions table lists LEFT(ThisString, x) returning the leftmost x characters, RIGHT(ThisString, x) returning the rightmost x characters, MID(ThisString, x, y) returning y characters starting at position x, and LENGTH(ThisString) returning an integer."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the stem line that says the values are assigned inside the procedure and used by the calling program after it ends. Which of those four parameters is carrying data in, and which are carrying data out? Then tell me how you would declare the ones that have to send a value back."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "One goes in, the text string. The other three come out. And the three that come out need BYREF, I think, because the procedure changes them."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That fits. Now take the first item only. StockID is the first 5 characters of the string. Which function from the insert would you use, and what exactly would you write in the brackets?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "LEFT(TLine, 5)"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Description starts at position 6 and runs for 32 characters. Which function takes a start position and a length, and what would the call look like?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "MID(TLine, 6, 32)"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now Cost. It has no fixed length, the stem just says it is the remainder. How would you work out its length as a number?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "LENGTH of the whole string minus something. 5 plus 32 is 37, so LENGTH(TLine) - 37?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Say in words what that 37 is counting, then say which function takes the characters off the right-hand end of the string."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The first 37 characters are already used by StockID and Description, so whatever is left over is the length of Cost. RIGHT(TLine, LENGTH(TLine) - 37)"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Try writing the whole procedure out now, header, assignment lines and ending, and tell me which line you are least confident about."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "PROCEDURE Unpack(TLine : STRING, SID, SDesc, SCost : STRING)\n    SID = LEFT(TLine, 5)\n    SDesc = MID(TLine, 6, 32)\nENDPROCEDURE\nI ran out of ideas on Cost so I left it."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Two extractions look right. Look at your header. If the procedure assigns a value to SID as you have written it, will the calling program see that new value? And which item from the stem is still missing from your body?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "No, the caller won't see it, there's no BYREF on the three. And the Cost line is missing."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Fix the header and write your Cost line yourself. Then tell me in one sentence why the first parameter does not need BYREF."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Because TLine is only read inside the procedure. Nothing that changes in it has to go back out to the caller."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have worked this out yourself: you sorted the input parameter from the three output parameters, chose BYREF for the three that send data back, picked LEFT and MID for the fixed lengths, and used LENGTH(TLine) - 37 inside RIGHT for the remainder. This sits in 9618 topic 11.3, Structured Programming, looking at procedures and BYREF parameters. Part (a)(ii) reuses these same four parameters, so when you write the interface explanation, check what it tells the calling program about each parameter. Compare your finished Unpack() and your interface answer with the published mark scheme for question 5 and see which points your own working already covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 5(a)(i), state the parameter modes for Unpack() and explain how the Cost item is extracted when its length is not fixed.",
+  "what_a_good_answer_includes": [
+   "A procedure heading with four parameters of type string and a matching ENDPROCEDURE",
+   "BYREF on the three extracted items and no BYREF needed on the original text string",
+   "LEFT(TLine, 5) assigned to the StockID parameter",
+   "MID(TLine, 6, 32) assigned to the Description parameter",
+   "The length of Cost written as LENGTH(TLine) - 37 or equivalent remainder arithmetic",
+   "RIGHT using that calculated length to assign the Cost parameter"
+  ],
+  "mark_scheme_link": "5(a)(i) mark scheme points 1 to 6: heading with four parameters, BYREF on the three extracted values, SID extraction, SDesc extraction, calculation of the Cost length, Cost extraction after that calculation",
+  "common_mistakes": [
+   "Putting BYREF on the incoming text string instead of on the extracted items, or leaving BYREF off all four parameters",
+   "Using LEFT for Description or MID with the wrong start position, for example MID(TLine, 5, 32)",
+   "Using a fixed number for the Cost length instead of the remainder calculation",
+   "Writing RIGHT(TLine, 37) instead of subtracting 37 from the total length",
+   "Omitting ENDPROCEDURE or forgetting one of the three extraction lines"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+   "Inserts/9618_w22_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

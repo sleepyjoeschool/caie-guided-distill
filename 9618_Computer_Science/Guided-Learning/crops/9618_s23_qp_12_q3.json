@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618-2023-mj-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of the role of an assembler and the stages it goes through",
+   "Show understanding of different modes of addressing in assembly language statements"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "A program is written in assembly language.\n\n(a) The program is converted into machine code by a two-pass assembler.\n\nDraw one or more lines to identify the pass or passes in which each action takes place.\n\nfirst\nsecond\nPass\nreads the source code one line at a time\ngenerates object code\nremoves white space\nadds labels to the symbol table\nAction\n\n[3]",
+  "mark_scheme_excerpt": "3(a) \n1 mark for generates object code to second pass  \n3 \n1 mark for reads source code one line at a time to both boxes \n1 mark for removes white space and adds labels to first pass  \nAction \n \nPass \n \n \n \ngenerates object code \n \n \n \n \nfirst \nreads the source code",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the wording of the instruction before touching the table",
+   "recall what an assembler does to a source file",
+   "work one table row at a time",
+   "predict what the first pass must record before code is produced",
+   "test the student's chosen term against another description in the same question",
+   "ask for an explain back in the student's own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "request for the completed table to copy",
+   "request for the three addressing terms given outright",
+   "off topic or non educational request, declined and redirected to topic 4.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished table and makes the student justify each pass placement from what the assembler needs at that stage."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student builds their own answers and is told to compare their working with the mark scheme rather than receiving a completed response."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the syllabus outcome on assembly language and the mark scheme structure, so the teacher can step in and adjust the pace."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the one who decides and writes the final answers, and the tutor checks understanding instead of producing work for them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 3a. What does a two-pass assembler even mean? And do I tick boxes or draw lines?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the instruction line above the table and tell me two things: what are you asked to draw, and how many marks is the whole table worth?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+     "reason": "Need the exact wording and layout of the table in question 3(a) so I question the student against the real paper",
+     "section_hint": "Question 3(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(a) is a table with four actions listed down the side (reads the source code one line at a time, generates object code, removes white space, adds labels to the symbol table) and two pass columns (first, second). The instruction asks the student to draw one or more lines linking each action to the pass or passes where it happens. The table is worth 3 marks. Part (b) is three gap-fill descriptions of addressing modes, also worth 3 marks, one per correct term."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So it is a line-drawing table, not tick boxes. Four actions, two passes. Before we place anything, tell me from memory what an assembler does to an assembly language program."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It changes assembly language into machine code. That's about all I remember."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right, and it does that in two sweeps over the same source file. Think about labels for a moment. A label is a name for a line, and the assembler has to keep a record of it so a later jump can be filled in with the correct address. Which pass meets the labels first, the one that reads the source or the one that writes the object code?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The one that reads it. So adds labels goes to first pass, and generates object code goes to second pass because it needs the addresses by then."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That leaves two rows. The second pass still has to look at the source to output each instruction, so where would you put reads the source code one line at a time? And for removing white space, does it need any addresses settled before the file gets tidied?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Reads source in both then, since the second pass reads it again. White space in the first pass, it's just tidying before anything is worked out."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Write part (a) out in your own words now, all four actions with their pass or passes. Then tell me what you think the word operand means in an instruction."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "First pass: reads source, removes white space, adds labels. Second pass: reads source, generates object code. Operand... the thing the instruction works on? I'm not sure if it's a value or an address."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Your table has the shape the paper allows. Stay with the operand, because it can be either of those. The first description in part (b) says the operand holds the memory address of the data, so the address is sitting right there in the instruction. What would you call that mode?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Direct addressing? Because it points directly at the data."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now test that label against the third description, where the operand is the data itself. If the number is already written inside the instruction, is anything being pointed at?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "No, the value is in the instruction, so that one must be immediate. And the middle one, an address that stores another address, is indirect. Can you give me another one like this to practise?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out each pass placement yourself, including the row that needed both passes, and you named the three addressing modes by looking at what the operand holds: an address, an address of an address, or the data itself. That sits in topic 4.2, assembly language, under Processor Fundamentals. Check your table and your three terms against the mark scheme for question 3 and see where your wording matches theirs. For practice, cover the three descriptions in part (b) and say the terms from memory, then find a past paper question on addressing modes and sort it the same way."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does a two-pass assembler need to work out labels before it can generate object code, and how do direct, indirect and immediate addressing differ in what the operand holds?",
+  "what_a_good_answer_includes": [
+   "A statement that the first pass reads the source, removes white space and builds the symbol table, while object code is produced in the second pass",
+   "Recognition that the source file is read in both passes",
+   "A statement that the symbol table lets the assembler resolve label addresses so the second pass can fill in jumps and output machine code",
+   "Correct naming of direct addressing as the operand holding the address of the data",
+   "Correct naming of indirect addressing as the operand holding an address that stores another address",
+   "Correct naming of immediate addressing as the operand being the data itself"
+  ],
+  "mark_scheme_link": "3(a) gives one mark for object code to the second pass, one mark for reading the source to both boxes, and one mark for white space plus labels to the first pass. 3(b) gives one mark for each of direct, indirect and immediate.",
+  "common_mistakes": [
+   "Putting generates object code in the first pass",
+   "Putting the source reading in only one pass",
+   "Putting the symbol table work in the second pass",
+   "Swapping direct and indirect addressing",
+   "Calling immediate addressing direct because the value is close by",
+   "Treating removing white space as part of code generation"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

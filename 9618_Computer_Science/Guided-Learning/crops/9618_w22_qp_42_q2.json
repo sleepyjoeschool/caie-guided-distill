@@ -1,0 +1,363 @@
+{
+ "crop_id": "9618-2022-on-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write code to perform file-processing operations",
+   "Declare a class with private attributes, a constructor and methods, and use objects of that class"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_42_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "A computer game is being developed. The game has 10 different characters that are all active in the game.\n\nPart of the game is being written using object-oriented programming.\n\nThe class Character stores data about the characters. Each character has a name and the x coordinate and y coordinate of their current position.",
+  "mark_scheme_excerpt": "2(a) \n1 mark per point: \n4 \n \n• \nClass declaration (and end where appropriate) for Character \n• \nDeclaring the 3 private attributes with appropriate data types; Name as string, xCoordinate as integer, yCoordinate as integer \n• \nConstructor method (and end where appropriate) taking 3 parameters",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reading the class table for attribute names and data types",
+   "recalling language-specific syntax for private attributes and constructors",
+   "reviewing a short student draft against the mark scheme points",
+   "turning the three-lines-per-character file format into a read loop",
+   "describing a loop condition in words before writing code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full program code for all parts of question 2",
+   "declines to give the mark scheme answer verbatim",
+   "declines non-syllabus or non-educational requests and redirects to topic 20"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare their own attribute names against the class table rather than supplying corrected code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts the class and constructor themselves; the tutor reviews the draft and never hands over a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor's prompts follow the published mark scheme points and syllabus sections 20.1 and 20.2 so the teacher can direct the lesson around them."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps the decision about what goes into their evidence document and must check their own work against the mark scheme at the end."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 2 of paper 42, October/November 2022. It's the Character class one. I've read it twice and I still don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+     "reason": "Get the exact wording and the class table for question 2 so the prompts match the paper.",
+     "section_hint": "Question 2 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2, paper 42: class Character stores Name (STRING), XCoordinate (INTEGER), YCoordinate (INTEGER). Methods listed: Constructor(), GetName(), GetX(), GetY(), ChangePosition(). Part (a) is 4 marks and asks only for the class declaration and constructor, with all attributes private and Python attribute declarations written as comments. Part (b) is 3 marks for the three get methods. Part (c) is 2 marks for ChangePosition(). Part (d) is 7 marks for a 1D array of 10 Character objects read from Characters.txt."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with part (a). It asks for two things and nothing else. Look at the class table and tell me what those two things are."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The class declaration and the constructor? The get methods are part (b)."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes. Now the three attributes. Give me each name with the data type the table shows."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Name is a string. XCoordinate and YCoordinate are integers. What does private actually mean here?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You tell me. If the main program has an object of type Character, can it read Name directly, or does it have to go through something else?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Has to go through GetName. So private means the attribute is hidden from outside the class."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Which language are you using, and how does that language show an attribute is private? If it's Python, what does the question tell you to do instead?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Python. The question says use comments, so #private Name as string before the constructor. And the attributes start with __ inside it."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Paste your draft of part (a) now, class line and constructor only. Keep it short."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "class Character:\n    #private Name as string\n    #private XCoordinate as integer\n    #private YCoordinate as integer\n    def __init__(self, Namep, Xcoord, Ycoord):\n        self.__Name = Namep\n        self.__XCoordiante = Xcoord\n        self.__YCoordinate = Ycoord"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Two things to check. Look at each attribute name against the table, and look at the indentation of the def line. Which slip would break part (b) later, and why?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The __XCoordiante one. GetX has to return __XCoordinate so it won't match."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Right. Now part (b). A get method takes no parameters and returns one value. Write GetX from memory and read that line back to me."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "def GetX(self):\n        return self.__XCoordinate"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That's the pattern for the other two. Part (c) is ChangePosition with XChange and YChange. Say in words what has to happen to the x coordinate, using the value it already holds."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Add XChange to whatever XCoordinate is now. Then the same for y with YChange."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_42_q2",
+     "part": "2(d)"
+    }
+   }
+  },
+  {
+   "turn": 21,
+   "role": "tool",
+   "text": "Part (d) is worth 7 marks, marked from these points: 1D array of 10 Character objects; opening Characters.txt for reading; looping until EOF or 10 times; reading each 3-set of values from the file; instantiating a Character with the values read; storing in the next array element or appending; closing the file; exception handling with an appropriate catch and output."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Part (d). What type does the array hold and how many elements? Then think about the file: three lines per character. Why can't you read all the lines and put them straight into the array?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Ten Characters. And you need three reads before you can build one object, name then x then y."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Right. When those three values come out of a text file, what type are the x and y, and what do you do to them before passing them to the constructor?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Strings, so int() them. And I'd wrap the open in try except and close the file at the end."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "Good. Parts (e) and (f) sit on top of that. In (e) the search repeats until the name exists. Say in words what ends the loop. Then for (f), if the user types A, which two values go to ChangePosition?"
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "Loop while the position is still -1. For A it's -1 and 0, because x goes down and y doesn't change."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "That covers the shape of the whole question. You worked out the class and the private attributes with their types, the constructor and the get methods, that ChangePosition adds to the existing coordinates rather than replacing them, the array of ten objects, the three-line read from the file with conversion and exception handling, and the loop condition for the search. The topic is 20.1 Programming Paradigms for object-oriented programming, with file reading from 20.2. Now go back to the mark scheme for question 2 on this paper and check each of your own answers against it, part by part, starting with (a)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, what makes the attributes of class Character private, what does the constructor do that a get method does not, and what must ChangePosition do to the existing coordinates?",
+  "what_a_good_answer_includes": [
+   "a class declaration for Character with all three attributes marked private, each with the type from the table",
+   "a constructor that takes three parameters and assigns all three to the attributes",
+   "get methods that take no parameters and return the matching attribute, with no direct outside access",
+   "ChangePosition adding XChange and YChange to the current x and y values",
+   "an array of ten Character objects, three reads per character from Characters.txt, conversion of the coordinate strings before the constructor call, file close and exception handling"
+  ],
+  "mark_scheme_link": "Question 2 mark scheme: 2(a) 4 marks, 2(b) 3 marks, 2(c) 2 marks, 2(d) 7 marks, 2(e) 5 marks, 2(f) 7 marks, 2(g)(i) 2 marks, 2(g)(ii) 1 mark.",
+  "common_mistakes": [
+   "misspelling an attribute name so the later get method returns the wrong attribute",
+   "writing the def line outside the class body or forgetting the class header",
+   "giving a get method parameters, or printing instead of returning the value",
+   "making ChangePosition replace the coordinate instead of adding the change to it",
+   "treating the coordinates read from the text file as integers without converting them",
+   "omitting the file close or the exception handling around the file open"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

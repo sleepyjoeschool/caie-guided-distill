@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618-2021-w21-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how sound is represented and encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/21\n© UCLES 2021\n7\nBobby is recording a sound file for his school project.\n\n(a) He repeats the recording of the sound several times, with a different sample rate each time.\n\n\n(i) Describe the reasons why the sound is closer to the original when a higher sample rate\nis used.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................\n ..................................................................................................................................... [2]\n\n\n(ii) Describe the reasons why the sound file size increases when a higher sample rate\nis used.",
+  "mark_scheme_excerpt": "7(a)(i) \n1 mark per bullet point \n \n• \nSmaller time gaps between the samples \n• \nMakes the digital sound wave more accurate \n• \nSmaller quantisation errors \n2 \n7(a)(ii) \n1 mark per bullet point \n \n• \nMore samples/data are taken/recorded \n… so more bits are stored altogether \n• \n7(b)(i) \n1 mark per bullet point \n2 \n \n• \nReduces the file size       \n• \nFaster to transmit/download  \n• \nOriginal file is too large for email storage/attachment \n7(b)(ii)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the task in the student's own words before answering",
+   "Split the question into part (a) sampling and part (b) compression",
+   "Anchor sampling in the picture of a smooth curve with dots plotted along it",
+   "Separate quality reasons from size reasons so the two parts do not blur",
+   "Link each answer clause to a countable quantity (samples per second, bits per sample)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full model answer for the student",
+   "Will not give marks or a mark total during the dialogue",
+   "Will not answer questions outside 9618 syllabus content, redirects to the topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to reason from the sampling model and to justify each point rather than copy a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student builds their own wording and is told to check their working against the mark scheme, not to submit tutor text."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside syllabus 1.2 and 1.3 and lets the teacher own the final marking and feedback."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer; the tutor only prompts and the teacher confirms the standard."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have question 7 here, the one about Bobby recording a sound. Part (a)(i) says describe why the sound is closer to the original when a higher sample rate is used. I do not really know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the term itself. A sample rate is a count of something per second. What exactly is being counted each second when the sound is recorded?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+     "reason": "Need the exact wording and mark allocation for question 7 parts (a) and (b) before prompting the student.",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 has four parts, each worth 2 marks. (a)(i) asks why the sound is closer to the original at a higher sample rate. (a)(ii) asks why the file size increases at a higher sample rate. (b)(i) asks why Bobby compresses the file before emailing it. (b)(ii) asks how lossless compression can compress the sound file. The mark scheme rewards bullet points, one mark each."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "(a)(i) carries 2 marks, so you need two distinct reasons. Picture the original sound as a smooth curve and the samples as dots plotted along it. What happens to the spacing between the dots when more samples are taken each second?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The gaps between the dots get smaller? So the dots follow the curve more closely."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one reason forming. Now think about what happens after each sample is taken. Each value gets rounded to a stored value. If samples are taken more often, what happens to the error caused by that rounding?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The error gets smaller too. But I am not sure what that rounding is called, is it the quantisation thing?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, that rounding to a stored value is quantisation. Say it back in your own words: why does a higher sample rate give smaller quantisation errors?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Because you pick up the changes in the sound more often, so each rounded value is closer to what the real sound was at that moment."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Now part (a)(ii) asks about file size, and this part is about counting, not quality. If you record more samples every second, what happens to the total number of bits stored?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "There are more samples, so more bits get stored altogether, so the file is bigger. Is that all it wants?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the core of it. Try writing it as two linked clauses, one for the extra samples and one for the extra bits. Then move to (b): give me one practical reason Bobby compresses the file that is not about sound quality."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Email has a size limit for attachments? And a smaller file sends faster."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Both of those are usable points. Now a check on (b)(ii). Bobby uses lossless compression. Does any of the sound data get thrown away in lossless compression?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "No, nothing is lost, that is the point. But then I do not see how it gets smaller at all. Does it just not compress?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Lossless still compresses, it just keeps every piece of data recoverable afterwards. So the saving has to come from how the data is stored. Think about the amplitude range actually used in the file. If the recording only uses a small range of amplitudes, what could you do to the number of bits per sample?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "You could use fewer bits per sample because you do not need the full range. So each sample takes less space and the file gets smaller. I could also say something about repeated values being stored once with a count."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out the shape of all four parts yourself: tighter spacing between samples, smaller quantisation errors, more samples meaning more bits stored, compression for a smaller file and faster transfer, and lossless saving space by storing fewer bits per sample or by recording repeats once with a count. This is syllabus 1.2 on sound representation and encoding, plus 1.3 on compression. Write your four answers in full sentences and then check them against the mark scheme for question 7 yourself, part by part, before you count anything as finished."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does a higher sample rate make a recorded sound closer to the original, and why does lossless compression still reduce the file size?",
+  "what_a_good_answer_includes": [
+   "Smaller time gaps between samples so the digital wave follows the original more accurately",
+   "Smaller quantisation errors because each rounded value is nearer the true value",
+   "More samples recorded per second, so more bits are stored altogether and the file grows",
+   "Compression reduces file size, which means faster transmission and avoids email attachment limits",
+   "Lossless keeps all data recoverable and still saves space, for example by storing only the amplitude range used so there are fewer bits per sample, or by run-length encoding repeated values as a value plus a count"
+  ],
+  "mark_scheme_link": "Question 7: (a)(i) and (a)(ii) 2 marks each for sampling reasons and size reasons; (b)(i) 2 marks for reasons to compress; (b)(ii) 2 marks for how lossless compression works.",
+  "common_mistakes": [
+   "Mixing up sample rate with bit depth or resolution",
+   "Saying a higher sample rate makes the file smaller",
+   "Giving quality reasons in part (a)(ii) where the question asks about file size",
+   "Saying lossless compression removes data, which describes lossy compression",
+   "Describing a method for lossless compression without saying how it reduces the number of bits stored"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "crop_id": "9618-2024-mj-q34-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a post-condition loop (REPEAT UNTIL)",
+   "Define and use a procedure, including local variable declaration"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A procedure TwoParts() will input a sequence of real values, one at a time. The procedure will: process the sequence in two parts; form a first total by adding the values until the first zero; form a second total by adding the values after the first zero until the second zero; output the average of the two totals, together with a suitable message. Values input in the first part are totalled using global variable TotalA and those input in the second part are totalled using global variable TotalB. (a) Write pseudocode for the procedure TwoParts(). [6]",
+  "mark_scheme_excerpt": "4(a) Example solution: 6 PROCEDURE TwoParts() DECLARE NextNum, Average : REAL TotalA = 0.0 TotalB = 0.0 REPEAT INPUT NextNum TotalA = TotalA + NextNum UNTIL NextNum = 0 REPEAT INPUT NextNum TotalB = TotalB + NextNum UNTIL NextNum = 0 Average = (TotalA + TotalB) / 2 OUTPUT \"The average is \", Average ENDPROCEDURE. Mark as follows: 1. Procedure heading and ending 2. Declare all local variables",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the bullet requirement in the student's own words",
+   "name the loop type from the 9618 pseudocode guide",
+   "check initialisation and declaration before any summing",
+   "trace a short input sequence such as 2, 3, 0, 6, 0",
+   "map draft lines to the mark scheme headings without listing the marks"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished procedure for the student",
+   "will not confirm a complete answer before the student has drafted it",
+   "declines non-syllabus or non-educational requests and redirects to topic 11"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student builds the logic of the two loops and tests their own draft rather than copying a finished procedure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the model solution so the pseudocode written in the answer booklet is the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts stay inside 9618 pseudocode conventions and the mark scheme headings, leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the loop type, declarations and average line; the tutor only questions."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 4, the TwoParts() one. I get that it inputs real numbers one at a time, but the two parts bit is confusing me. Do I need two loops, or one loop with a counter?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+     "reason": "Check the exact wording of the question 4 bullets and the mark split before questioning the student",
+     "section_hint": "Question 4 part (a) and part (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4(a) is worth 6 marks and asks for pseudocode for procedure TwoParts(). The bullets say: first total adds values until the first zero, second total adds values after the first zero until the second zero, then the average of the two totals is output with a suitable message. TotalA and TotalB are global variables. Part (b)(i) is worth 2 marks and asks for a data structure to store up to 20 totals. Part (b)(ii) is worth 3 marks for benefits of that structure."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the last bullet again. What does the procedure actually print at the end, and which two values feed that line?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It prints the average. Of the two totals, TotalA and TotalB."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now the first total. Values arrive one at a time. When does adding to TotalA stop?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "When a zero comes in. So it keeps going until the input is 0."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Which loop from the 9618 guide runs its body at least once and then tests the condition at the end? And what must TotalA hold before that loop starts?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "REPEAT UNTIL. It tests at the end. And TotalA needs a starting value, so TotalA = 0.0 before the loop."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. The totals are declared as REAL. Why REAL and not INTEGER here? The question wording gives you the reason."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Because the sequence is real values, so the totals can have decimals."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now write the procedure out roughly. Heading, declarations, the loops, the average and the output. Don't polish it, I want to see where it breaks."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "PROCEDURE TwoParts()\nDECLARE NextNum : REAL\nTotalA = 0.0\nREPEAT\n  INPUT NextNum\n  TotalA = TotalA + NextNum\nUNTIL NextNum = 0\nENDPROCEDURE\nThat's the first part. I stopped because I wasn't sure about the second loop."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Heading and first loop are sound. Two things are missing at the top, one variable for the answer and one set-up line for the second total. And the last two lines aren't written. What are they?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Average needs declaring as REAL, and TotalB = 0.0 before the second loop. Then a second REPEAT loop the same but adding to TotalB. Then Average = (TotalA + TotalB) / 2 and OUTPUT \"The average is \", Average."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s24_qp_23_q4",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 17,
+   "role": "tool",
+   "text": "Part (b)(i) asks for a data structure for up to 20 parts, worth 2 marks, one for the structure and one for the size and type of its elements. Part (b)(ii) asks for three benefits, worth 3 marks with one mark per distinct benefit."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "On to part (b). There can be up to 20 parts, so up to 20 totals to keep. What structure holds many values under a single name, and how would you declare it with size and type?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "An array? DECLARE Totals : ARRAY[1:20] OF REAL"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Yes. Now the benefits, one sentence each, three of them. What gets easier for the programmer when 20 totals sit in one array instead of 20 separate variables? Start me off with two."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "You can loop through them with an index instead of writing loads of separate variables. And there are fewer names to declare."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out that a post-condition loop is needed because the test sits at the end, that both totals need setting to 0.0 before their loops, that Average and NextNum are REAL locals, and that the average is the sum of the two totals divided by 2, output with a message. You also chose a one-dimensional array of 20 reals and started on its benefits. That is the Programming topic, sections 11.1 to 11.3, procedures, loops and arrays. Now check your own working against the mark scheme for 4(a), 4(b)(i) and 4(b)(ii) and see which of the six marking points your draft would hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the procedure TwoParts(), then name the data structure for up to 20 totals and give three benefits of using it.",
+  "what_a_good_answer_includes": [
+   "PROCEDURE heading with ENDPROCEDURE",
+   "local declarations for NextNum and Average as REAL",
+   "TotalA and TotalB set to 0.0 before their loops",
+   "two REPEAT loops, each ending UNTIL NextNum = 0",
+   "TotalA summed in the first loop and TotalB in the second",
+   "average calculated as the sum of both totals divided by 2, output with a message",
+   "one-dimensional array of 20 reals for part (b)(i)",
+   "three distinct benefits such as fewer identifiers, loop or index access, and easier writing, reading, maintenance or debugging"
+  ],
+  "mark_scheme_link": "4(a) 6 marks across heading and ending, declarations, initialisation, two conditional loops, and average with output; 4(b)(i) 2 marks; 4(b)(ii) 3 marks, one per benefit.",
+  "common_mistakes": [
+   "TotalA or TotalB never initialised to 0.0",
+   "using a pre-condition loop so the body may never read a value",
+   "declaring NextNum or Average as INTEGER when the inputs are real",
+   "adding both parts into the same total",
+   "dividing the grand total by the number of values instead of by 2",
+   "forgetting ENDPROCEDURE",
+   "using 20 separate variables instead of one array"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

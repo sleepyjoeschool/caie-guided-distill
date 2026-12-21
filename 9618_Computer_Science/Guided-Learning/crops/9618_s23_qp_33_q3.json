@@ -1,0 +1,332 @@
+{
+ "crop_id": "9618-2023-s23-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the methods of file organisation",
+   "Select an appropriate method of file organisation and file access for a given problem",
+   "Show understanding of hashing as a method of calculating a storage location in a random access file"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/23\n3\n(a) A hashing algorithm is used to calculate storage locations for records in a random access file.\nIt calculates hash values by using the function modulus 3.\n\nThe function modulus gives the remainder after integer division.\n\nFor example, 1030 modulus 3 = 1. Therefore, the record key 1030 gives a hash value of 1.\n\nComplete the table to show the remaining hash values.",
+  "mark_scheme_excerpt": "3(a)\nOne mark for each correct hash value (Max 2)\nRecord key / Hash value: 1030 / 1, 1050 / 0, 1025 / 2\n\n3(b)\nOne mark per mark point (Max 4)\nMP1 A collision occurs when the record key doesn't match the stored record key\nMP2 this means the determined storage location has already been used for another record.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the modulus definition from the question stem",
+   "work one table row together before releasing the student",
+   "separate the storing case from the retrieval case",
+   "prompt recall of open and closed hashing before the student writes"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not type the hash values into the table for the student",
+   "will not write the full four mark description",
+   "will not comment on live exam questions outside this crop",
+   "declines non Computer Science requests and redirects to topic 13.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the table values and the four mark description, making the student calculate remainders and reason about collisions themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Final wrap-up tells the student to check their own working against the published mark scheme rather than accept tutor output as the answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolds and hints follow the syllabus 13.2 outcomes and the mark scheme wording on collisions, linear search and overflow areas."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the written answer; the tutor only questions and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For question 3(a) I divided 1050 by 3 and got 350, so I put 350 in the hash value column. It looks wrong next to the 1030 example."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Go back to the sentence in the stem about what modulus means. It says remainder after integer division, not the result of the division. Using that definition, what is the remainder when you divide 1030 by 3?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Need the exact wording and table layout of question 3 before guiding the student through the remainders and the collision description",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source file 9618_s23_qp_33.txt, Question 3. Part (a) is a table with record keys 1030, 1050, 1025 and a hash value column, with 1030 already shown as 1. The hash function is modulus 3. Part (a) is worth 2 marks. Part (b) asks the student to describe what happens, for storage or retrieval of a record, when a calculated hash value duplicates a previous hash value for a different record key, and is worth 4 marks. No insert and no diagram in this question."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the example checks out: 3 times 343 is 1029, which leaves the remainder 1. Same method for 1050. What is left over after you take out as many 3s as will fit?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "3 times 350 is exactly 1050, so nothing is left over. Remainder 0, so hash value 0."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the row done. Now 1025. Which multiple of 3 sits just below it, and how far short is 1025?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "1023 is 3 times 341, and 1025 is 2 more than that. So hash value 2."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Both match what I worked out. Try one more to test yourself, no table this time: key 1031. What is its hash value, and say why."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "1029 is the multiple below it, so 2 left over. Hash value 2, same as 1025 got."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Notice that two different keys just landed on the same number. Before we use that, what does the hash value actually tell the file? Where does the record physically go?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It is the storage location. So record 1050 goes into location 0 of the random access file."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Right. Now part (b). The stem says a new key produces the same hash value as a previous key. What is that situation called in file organisation? Check your notes before you answer."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "A collision? I think that is the word but I am not sure it is the one they want."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the term. Now make it precise. Location 0 already holds a record under a different key. When you compare the key you want with the key stored there, what do you see, and what does that tell you about the location?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The stored key is not the key I am after, so the location is already taken. Also can you explain open hashing and closed hashing? I keep mixing them up."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have just described the first two mark points yourself. For the two methods, think about where the extra record physically lives. In closed hashing nothing moves outside the main file. So where would the record go in closed hashing, and where would it go in open hashing?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Closed keeps it in the same file, so it must go into the next free slot after the taken one. Open puts it somewhere separate, an overflow area."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You have the storing half. Now the retrieval half. The record you want was pushed out of its home location. Where do you start looking, how do you move through the records, and when do you stop?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "I keep checking the records in order from where the hash points, following the same run, until the stored key matches. For open hashing I would check the overflow area the same way."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "One more piece before you write it up. Suppose you follow that run and the key never matches. What does that let you conclude about the record?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Then it is not in the file at all. So my answer is: collision, the slot is taken, when storing I search on for the next free space or go to the overflow area, and when finding I search in order until the key matches, otherwise it is not there. I still have not said the overflow area bit neatly."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out the remainders for 1050 and 1025 by yourself, spotted that two keys can land on the same value, named it a collision, then split the answer into storing and finding and added the not found case. The gap you flagged is the open and closed wording, so tighten that in your own sentences. This sits in topic 13.2, file organisation and access, hashing. Write your four mark answer, then check it line by line against the published mark scheme and see which points your wording actually earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A random access file uses a hash function with modulus 3. Keys 1050 and 1025 both need storing. Describe what the file does when a calculated hash value duplicates a value already used by another record key, for both storage and retrieval.",
+  "what_a_good_answer_includes": [
+   "A collision is when the record key does not match the key already stored at the location",
+   "The calculated storage location is already occupied by another record",
+   "For storing with closed hashing: search the file linearly for the next available space",
+   "For storing with open hashing: search the overflow area linearly for the next available space",
+   "For retrieval with open hashing: search the overflow area linearly until the matching record key is found",
+   "For retrieval with closed hashing: search linearly from the current position until the matching record key is found",
+   "If no matching key is found then the record is not in the file"
+  ],
+  "mark_scheme_link": "9618_s23_ms_33, question 3(b): one mark per mark point, maximum 4, covering collision definition, location already used, and the linear search behaviour for storing or retrieval.",
+  "common_mistakes": [
+   "Writing the quotient of the division instead of the remainder when calculating the hash value",
+   "Treating a duplicate hash value as an error rather than a collision to be resolved",
+   "Describing only storing or only retrieval when the question allows either route for marks",
+   "Saying the record is deleted or overwritten when the home location is taken",
+   "Forgetting the not found conclusion after an unsuccessful linear search"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

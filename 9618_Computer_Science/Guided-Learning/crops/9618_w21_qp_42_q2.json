@@ -1,0 +1,366 @@
+{
+ "crop_id": "9618-2021-w21-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_42_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/21\n© UCLES 2021\n2\nA program, written using object-oriented programming, stores pictures as objects.\n\nThe program stores the dimensions of the picture (width and height), the colour of the frame (e.g.\nblack), and a description of the picture (e.g. flowers).\n\nThe class has the following attributes and methods.\nPicture\nDescription : STRING",
+  "mark_scheme_excerpt": "2(a) \n1 mark per bullet point \n• \nclass declared (with appropriate close) with identifier Picture \n• \ncorrect attribute declarations with Data types (Description, Frame colour = \nstring,  Width, Height = integer.) \n• \n…as private \n• \ncorrect constructor (with appropriate close) with four parameters… \n• \n…parameters assigned to attributes",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in one sentence",
+   "use the class diagram to name attributes and methods",
+   "write one method at a time",
+   "trace one file read cycle before coding",
+   "compare get and set method shapes",
+   "use the mark scheme bullets as a checklist only after a draft"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full program or complete answer.",
+   "Will not produce screenshots or evidence document entries.",
+   "Will not answer non-computer-science or non-syllabus requests; redirects to question 2."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student predicts and checks class and method structure, and traces the exception path, instead of being given finished code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds a complete program and asks the student to draft and self-check against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can review the dialogue and adjust scaffolds; the tutor follows 9618 mark scheme wording."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for final code and screenshots; the tutor keeps the solution incomplete."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 2. I don't know which part to start with."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+     "reason": "Need the exact wording of question 2 before guiding the student.",
+     "section_hint": "Question 2 parts a to g"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2 is about a Picture class. Part a asks for the class declaration and constructor only. The class has Description and FrameColour as strings, Width and Height as integers. The constructor takes four parameters and sets private attributes."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "The paper is open. Read part a. It asks for two things only. What are they?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The class Picture and the constructor? I think it also wants the attributes."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, the attributes sit inside the class. Which two attributes are text and which two are numbers?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Description and FrameColour are text. Width and Height are numbers. Is private the same as using two underscores in Python?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Private is about access control. In your language, how do you show that the attributes should not be changed from outside the class?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "In Python I put double underscore before the attribute name. My draft has self.__Description = DescriptionP inside __init__. Is that enough?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That part is on the right track for Python. But a draft needs the class line, the attribute declarations or comments, and the constructor close. Check your draft against the five bullets. Which bullet is weakest in yours?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The attribute declarations. I only wrote comments for two of them."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Then fix that before moving on. Part b asks for four get methods. What is the difference between a get method and the set method in part c?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Get returns a value and takes no parameter. Set takes a parameter and returns nothing. Is that right?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes. For GetWidth, if there is no parameter, what does the method body need to return?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It returns self.__Width. But the class diagram says GetColour, not GetFrameColour. Which name should I use?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Use the name in the question, GetColour. Now look at part e. It says the function raises an exception if the file cannot be found. Which exception type does your language use for that?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "In Python I would use try and except IOError. But the loop is the hard part. I keep reading only one line. Can we do a quick practice question on the four lines?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Practice: the file order is description, width, height, colour. The loop has just read the description. What are the next three reads, in order?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Width, height, colour. Then I create Picture(description, width, height, colour). Is that the object step?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Yes, that is the object step. After the object is made, what two things must happen before the next picture is read?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Add it to the array and increase the counter. Then close the file at the end and return the counter."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Good. Part f calls ReadData. What two things does the main program need to do with that call?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Call ReadData and store the number returned. In Python: NumberPicturesInArray, PictureArray = ReadData(PictureArray). Does that match?"
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "That stores both the count and the array. Part g asks for a case-insensitive colour search. What will you do to the user input before comparing it?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Lowercase it. Then compare with GetColour(). But I might use the attribute directly. Is that wrong?"
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "The mark scheme expects the Get methods. Which Get method gives the frame colour, and which Get methods give the values to output?"
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "GetColour() for the frame, GetDescription(), GetWidth() and GetHeight() for output. Then check width <= max and height <= max."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "That is the search shape. Test it with BLACK, 100, 100 and silver, 25, 25. What will you check in each screenshot?"
+  },
+  {
+   "turn": 29,
+   "role": "student",
+   "text": "That it finds the matching pictures and shows description, width and height. I think I can finish it now."
+  },
+  {
+   "turn": 30,
+   "role": "tutor",
+   "text": "You worked out the class with private attributes and a four-parameter constructor, the get and set difference, the file loop with four reads per picture, the exception and close, the main call storing the returned count, and the case-insensitive search using Get methods. This is Further Programming: programming paradigms and file processing with exception handling. Check your own code and screenshots against the mark scheme for question 2, part by part."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part a, what must be present in the class declaration and constructor to meet the five mark-scheme bullets?",
+  "what_a_good_answer_includes": [
+   "class declared with identifier Picture and correct close",
+   "four private attributes declared with string or integer types",
+   "constructor with four parameters",
+   "parameters assigned to matching attributes",
+   "only the class and constructor, with no extra methods"
+  ],
+  "mark_scheme_link": "2(a) mark scheme bullets: class declared with identifier Picture; attributes with correct data types; private; four-parameter constructor; parameters assigned to attributes",
+  "common_mistakes": [
+   "Making attributes public or omitting private access.",
+   "Writing a constructor with no parameters or missing one of the four.",
+   "Using wrong data types for width and height.",
+   "Forgetting the class closing line.",
+   "Writing all methods when part a asks only for the class and constructor."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

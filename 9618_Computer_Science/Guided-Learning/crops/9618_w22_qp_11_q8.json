@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618-2022-w22-q18-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Describe how Carrier Sense Multiple Access / Collision Detection (CSMA/CD) is used in a bus network"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_11_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "8\nA Local Area Network (LAN) uses a bus topology.\n\nDescribe how Carrier Sense Multiple Access / Collision Detection (CSMA / CD) is used in a bus\nnetwork.\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................",
+  "mark_scheme_excerpt": "8 \n1 mark for bullet point (max 4): \n4 \n \n• \nCSMA/CD is a protocol used to detect and prevent collisions in a bus \ntopology \n• \nbefore transmitting, a device checks if the channel is busy \n• \nIf the channel is busy the device waits // if the channel is free the data is \nsent  \n• \nbecause there is more than one computer connected to the same \ntransmission medium \n• \n... two workstations can start to transmit at the same time, causing a \ncollision",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the command word and mark allocation before writing anything",
+   "unpack the acronym CSMA/CD one letter group at a time",
+   "link every point back to the shared transmission medium in a bus topology",
+   "turn the student's spoken explanation into a written draft and check it against the wording of the question"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full four mark answer for the student",
+   "declines to give the mark scheme bullets verbatim during the dialogue",
+   "declines off-topic requests and redirects to bus topology and CSMA/CD"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the completed description. It asks the student to unpack CSMA and CD separately and to justify why a bus topology creates collisions at all."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces their own four points and is told to compare against the published mark scheme rather than copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue follows the teacher's chosen sequence, shared medium first, then carrier sense, then collision detection, so the class teaching order is preserved."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final wrap-up hands judgement of the answer back to the student and the mark scheme, not to the AI."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 8, the CSMA/CD one. I've read it about five times and I still don't know what it wants me to write."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+     "reason": "Need the exact wording and mark allocation of question 8 before guiding the student",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8 of 9618/11 October/November 2022. Stem: a Local Area Network (LAN) uses a bus topology. Task: Describe how Carrier Sense Multiple Access / Collision Detection (CSMA / CD) is used in a bus network. Worth 4 marks, answer lines only, no diagram or insert. Command word is describe, so the answer needs a sequence of points about what the devices do."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the wording now. Four marks, and the command word is describe, so you are explaining what the devices actually do on the cable. Start one step back from CSMA/CD. What is a bus topology?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "All the computers share one cable? And they all get the same signal?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, one shared transmission medium. Hold on to that, because everything else in this answer comes from it. Given they all share one cable, what do you think a collision is?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Two machines sending at the same time and the signals mess each other up?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is close. Now test this for me. Someone in my class said CSMA/CD means collisions never happen on a bus network. Would you agree with them?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "No, that can't be right. Collisions still happen. It's more about what the devices do when it happens."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good, the protocol reacts to collisions rather than magicking them away. Take the front of the name, CSMA. What does a device do with the cable before it transmits anything?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It listens to check if anyone else is already sending?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Right, that is carrier sense. So it has one of two results from that check. What does the device do when the channel is busy, and what when the channel is free?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "If it's busy it waits. If it's free it goes ahead and sends the data."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now the CD half. Two devices check in the same instant, both find it free, both start sending. What does each device do once it notices the collision?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It stops sending and sends a jam signal so the other one definitely knows. Then... it waits a bit and tries again? But if both wait the same time they'd just crash again."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have spotted the reason for the randomness yourself. Put that into a draft now, four or five lines, as if you were writing on the answer lines."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Ok. CSMA/CD checks the cable before sending. If the cable is busy it waits, if it is free it sends. Two computers can send at the same time because they are on the same cable, so there is a collision. The device detects it, stops sending, sends a jamming signal, waits a random time and tries again."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That draft covers the check, the wait, the collision, the abort, the jam signal and the random retry. One thing you have not said yet is what CSMA/CD is in the first place, before you describe the steps. How would you open the answer in one short sentence so the examiner knows you can name the protocol and say what job it does on a bus network?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Like 'CSMA/CD is a protocol that detects and prevents collisions in a bus topology.' Is that enough? And could you give me a quick practice one on backoff timing after this?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have worked out the shared cable as the cause of collisions, the carrier sense check before sending, the wait or send decision, the abort and jamming signal when a collision is detected, and the different random wait before retrying. That is the shape of the answer the examiner wants for this part of Topic 2, Communication, section 2.1 on networks. Take your draft and your opening sentence, open the published mark scheme for question 8, and tick each point you made against it yourself. Then bring the gaps back and we can look at the backoff question you asked about."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe how Carrier Sense Multiple Access / Collision Detection (CSMA / CD) is used in a bus network. (4 marks)",
+  "what_a_good_answer_includes": [
+   "states that CSMA/CD is a protocol used to detect and prevent collisions in a bus topology",
+   "states that a device checks whether the channel is busy before it transmits",
+   "states that the device waits if the channel is busy, and sends the data if the channel is free",
+   "gives the reason that more than one computer is connected to the same transmission medium, so two can start transmitting at the same time and cause a collision",
+   "states that on detecting a collision the device aborts transmission or sends a jamming signal",
+   "states that both devices wait a different random time and then try again"
+  ],
+  "mark_scheme_link": "Mark scheme 9618/11 October/November 2022, question 8, page 10: 1 mark per valid bullet point, maximum 4.",
+  "common_mistakes": [
+   "claiming CSMA/CD removes collisions completely rather than detecting and handling them",
+   "describing the steps without saying what CSMA/CD is or why a bus topology causes collisions",
+   "saying a device retries immediately after a collision instead of after a random wait",
+   "giving network hardware or IP address material that does not answer the describe task"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

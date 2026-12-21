@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618_w22_qp_31_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how an OS can maximise the use of resources",
+   "Show understanding of memory management, including virtual memory, paging and segmentation"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_31_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "8\n8\nVirtual memory, paging and segmentation are used in memory management.\n\n(a) Explain what is meant by virtual memory.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) State one difference between paging and segmentation in the way memory is divided.\n",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correct point (Max 3) \n3 \n \n• \nDisk / secondary storage is used to extend the RAM / memory available \n• \n… so the CPU appears to be able to access more memory space than the available RAM  \n• \nOnly the data in use needs to be in main memory so data can be swapped between RAM and virtual memory as \nnecessary \n• \nVirtual memory is created temporarily. \n8(b) \nOne mark for a correct statement about the difference between paging and segmentation e.g. \n1 \n \n• \nPaging allows the memory to be divided into fixed size blocks and \nSegmentation divides the memory into variable sized blocks.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to read their own draft back and spot the contradiction",
+   "compare the two halves of a pair before naming either",
+   "prompt with one mark-scheme bullet at a time",
+   "ask for a single rewritten sentence after each correction",
+   "ask the student to say how many distinct points they now have"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 3 mark answer for the student",
+   "will not state the fixed versus variable sizes before the student has compared the two options",
+   "will not confirm a draft as complete without the student checking each bullet",
+   "will not answer off-syllabus questions, redirects to topic 16.1 memory management"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads their own pasted draft, spots the reversed sizes and rebuilds the sentence instead of copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor asks for the student's own wording and points them back to the mark scheme rather than handing them text to submit."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the accepted mark scheme bullets for parts (a) and (b), and the teacher can override the order of the hints."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer; the tutor only asks, hints and asks for a check against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you check my part (b)? I put: Paging splits memory into blocks of variable size and segmentation uses fixed size blocks. I did part (a) already, sort of."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt",
+     "reason": "Check the accepted difference between paging and segmentation before I respond to the student's draft",
+     "section_hint": "Question 8(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8(b) is worth 1 mark. Accepted statements include: paging divides memory into fixed size blocks while segmentation divides memory into variable sized blocks; the operating system divides memory into pages while the compiler calculates the segment size; access time for paging is faster than for segmentation. Question 8(a) is worth 3 marks: secondary storage extends the RAM available; the CPU appears to access more memory than the available RAM; only data in use needs main memory, with swapping between RAM and virtual memory; virtual memory is created temporarily."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I call your draft right or wrong, compare the two ideas yourself. Which is simpler for the operating system to hand out, a block of fixed size or a block you have to size on the spot? Say why."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Fixed is easier because you do not have to hunt for a gap that fits. So paging should be the fixed one? Then I have written it the wrong way round."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the flaw in your sentence, and you found it without me. Rewrite it now as one line that names both and says which one is fixed."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Paging divides memory into fixed size blocks and segmentation divides memory into variable size blocks."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That matches the first accepted bullet. The mark scheme also allows a difference that is not about size at all. Who decides the block size in each case?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I am not sure. Is the OS doing it for both of them?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Think about when each one happens. Paging is organised while the program is running. Segment sizes are worked out before the program ever runs. Now say that as one sentence with the right job attached to each."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The operating system divides memory into pages, but the compiler works out the segment size."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good, part (b) is settled and you have two ways to state it. Go back to part (a), which you said you had half done. What did you actually write down?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Only this: virtual memory is extra memory on the hard disk that the computer uses when RAM is full."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Your opening point is there, secondary storage being used to extend RAM. For a second mark, what does the CPU think it has, compared with the RAM actually fitted in the machine?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The CPU thinks there is more memory space than the real RAM? Because it keeps getting addresses it can use."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Two points so far. The scheme also accepts something about what happens to data that is not in use, and how long virtual memory lasts. Is it permanent, and where do the unused parts sit?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Not permanent, it is created temporarily. And only the data in use needs to be in main memory, the rest is swapped out to the disk and brought back when needed."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You corrected your own reversed draft, you gave two acceptable ways to separate paging from segmentation, and you built three separate points for virtual memory in your own words. The topic is 9618 topic 16.1, purposes of an operating system, memory management. Take your written answers and check each line against the published mark scheme for 8(a) and 8(b), then decide which of your points earns the mark."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain what is meant by virtual memory, and state one difference between paging and segmentation in the way memory is divided.",
+  "what_a_good_answer_includes": [
+   "virtual memory uses disk or secondary storage to extend the RAM available",
+   "the CPU appears able to access more memory space than the RAM actually installed",
+   "only data in use needs to be in main memory, so data is swapped between RAM and virtual memory as needed",
+   "virtual memory is created temporarily",
+   "a difference in division such as paging using fixed size blocks and segmentation using variable sized blocks, or the OS dividing into pages while the compiler calculates segment size, or paging having faster access time"
+  ],
+  "mark_scheme_link": "8(a) max 3 marks for correct points; 8(b) 1 mark for one correct statement about the difference between paging and segmentation",
+  "common_mistakes": [
+   "reversing the sizes so that paging is called variable and segmentation fixed",
+   "treating virtual memory as a permanent store or as extra physical RAM chips",
+   "giving only the disk extension point for 8(a) and stopping there",
+   "writing a second difference for 8(b) when only one is asked for"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_31_q8",
+  "variant": 2
+ }
+}

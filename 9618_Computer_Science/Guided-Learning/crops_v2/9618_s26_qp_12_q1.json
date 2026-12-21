@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_s26_qp_12_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_12_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/26\n© Cambridge University Press & Assessment 2026\n1\n(a) Tick (3) one box to identify the correct definition of a pixel in a bitmap image.\n\n\n\na colour in an image\n\n\n\na row of consecutive identical colours in an image\n\n\n\nthe binary code for one colour in an image\n\n\n\nthe smallest element of an image that can be one colour\n\n[1]\n\n(b) Describe the difference",
+  "mark_scheme_excerpt": "1(a) \n1 mark for a correct tick \n1 Correct answer only \n \n• \nThe smallest element of an image that can be one colour \n1(b) \n1 mark for each correct answer \n2 Accept horizontal and/or vertical for wide \nand/or high \n• \n \nImage resolution is the number of pixels wide by pixels high that form the \nimage and screen resolution",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the exact published question wording before any explanation",
+   "count the distinct colours in the grid before choosing a bit depth",
+   "test the pasted draft against the plain meaning of lossless",
+   "produce a row shorthand from the grid with the method named"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the full answer or the mark allocation",
+   "declines to rewrite the student's 3 mark response for them",
+   "redirects off-syllabus or non-educational requests back to 1.2 and 1.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own 3 bits answer against a count of bit patterns and finds the flaw in their own draft instead of being handed a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not mark or complete the 3 mark response; the student writes the final wording and checks it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints stay inside the 9618 guidance for 1(d)(i) and 1(d)(ii) and the full answer is deliberately held back."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The teacher stays the assessor; the tutor only prompts and the student owns the final written answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I drafted 1(d)(ii) and I want it checked before I hand it in: \"Lossless compression removes the pixels that are repeated so the file gets smaller.\" For 1(d)(i) I put 3 bits because I can see 3 colours."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not mark that draft yet. I want the exact wording of question 1(d) in front of us first, so I am opening the question paper file. While it loads, tell me which part of 1(d) your 3 bits answer belongs to."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+     "reason": "Need the published wording of question 1 parts (a) to (d) so the student works from the actual stem and the grid diagram.",
+     "section_hint": "Question 1, especially 1(d)(i) and 1(d)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 part (d) shows a grid of single letters, each standing for a colour: R is red, W is white, B is blue. Part (d)(i) asks for the smallest bit depth that can be used for the image shown, 1 mark. Part (d)(ii) asks for an explanation of how the image shown can be compressed using lossless compression, 3 marks. The earlier parts cover the definition of a pixel, image resolution versus screen resolution, and one item in a bitmap file header."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at the grid in part (d). How many different letters appear in it, and what did you base your 3 bits on?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "R, W and B. So three colours. I gave one bit to each colour, that is why I wrote 3."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test that idea. One bit gives you two patterns, 0 and 1. How many patterns does two bits give you?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Four. 00, 01, 10, 11. So two bits already covers three colours. Is 3 still ok though, like spare room?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "The paper asks for the smallest bit depth. In one sentence, say whether 3 bits is the smallest here and why."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "3 bits makes 8 patterns and I only need 3 colours, so 2 bits is the smallest."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now your draft for (d)(ii). What does lossless mean to you, in your own words?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Lossless means you can get the exact picture back afterwards. But my draft says the repeated pixels are removed, so that is not the same thing."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Look at your sentence again. If the repeated pixels are removed, can the image still be decoded back to the exact same grid?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "No, you would have gaps where they were taken out. So keep one copy of the colour and say how many times it repeats."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "So keep the colour and the count. Write the first row of the grid in that shorthand, then tell me the name of the method."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The first row is two R, then four W, then two B, so R2 W4 B2. And the method is run length encoding."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You reasoned out that 3 bits is not the smallest because 2 bits already gives four patterns for three colours. You then found the flaw in your own draft and rebuilt it as one copy of a colour plus a count, and you named the method and applied it to a row of the grid. This is topic 1.2 Multimedia Graphics and 1.3 Compression. Write your final (d)(i) and (d)(ii) answers now and compare them with the mark scheme yourself, checking that your compression answer names the method and points to the image."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In question 1(d), why is 2 the smallest bit depth for the grid, and how would you explain lossless compression of that image in enough points for 3 marks?",
+  "what_a_good_answer_includes": [
+   "states that the grid uses three distinct colours, R, W and B",
+   "explains that 2 bits give four patterns, so 2 is the smallest depth that covers three colours",
+   "names run length encoding as the lossless method used",
+   "explains that a run of consecutive same colour pixels is stored once with a count of how many times it occurs",
+   "refers to the given grid, for example R2 or W4 or 2R4W",
+   "makes clear that nothing is thrown away so the original image can be rebuilt exactly"
+  ],
+  "mark_scheme_link": "1(d)(i) 1 mark for Two; 1(d)(ii) 3 marks: RLE named, run of pixels stored as one copy plus a count, and at least one marking point must refer to the given image",
+  "common_mistakes": [
+   "giving one bit per colour so three colours become 3 bits",
+   "saying lossless compression deletes or removes repeated pixels",
+   "writing bits, characters or elements when the answer must be about pixels",
+   "describing compression in general with no reference to the grid shown"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s26_qp_12_q1",
+  "variant": 2
+ }
+}

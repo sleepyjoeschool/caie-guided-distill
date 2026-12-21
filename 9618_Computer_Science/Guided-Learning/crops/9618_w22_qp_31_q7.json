@@ -1,0 +1,346 @@
+{
+ "crop_id": "9618-2022-w22-q17-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Produce truth tables for logic circuits including half adders and full adders",
+   "Simplify Boolean expressions using Boolean algebra and Karnaugh maps",
+   "Draw logic circuits from Boolean expressions and expressions from circuits"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_31_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "7 (a) Complete the Karnaugh map (K-map) for the Boolean expression. Z = A bar. B. C bar. D bar + A bar. B. C bar. D + A. B. C bar. D bar + A. B. C bar. D + A. B bar. C bar. D bar + A. B bar. C bar. D  [2] (b) Draw loop(s) around appropriate group(s) in the K-map to produce an optimal sum-of-products. [2] (c) Write the Boolean expression from your answer to part (b) as a simplified sum-of-products. Use Boolean algebra to give your answer in its simplest form. [3]",
+  "mark_scheme_excerpt": "7(a) Two marks if no errors present. One mark if one error present. 7(b) One mark for correct loop (Max 2). 7(c) One mark for each point: any correct Boolean term; Boolean terms and operator correct and no other terms present; one mark for simplest form.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall what a truth-table row means before naming cells",
+   "read the Gray code order of the K-map headings",
+   "map each product term to one cell",
+   "count the size of a legal loop before drawing it",
+   "test the factorised form by substituting values"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw the finished K-map or write the final simplest expression for the student",
+   "will not mark the loops for the student",
+   "declines non-syllabus requests and redirects to Boolean algebra and logic circuits"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "the student decides cell positions, loop sizes and factorisation, and the tutor only questions each decision"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "the tutor never supplies the completed grid, the loops or the final expression, so submitted work stays the student's own"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "turns stay inside the 9618 mark scheme logic and let the class teacher review the reasoning afterwards"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "the tutor keeps the student as the decision maker and the teacher remains accountable for the final marking"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 7 and I don't really know what a K-map is for. Can you explain before I start filling it in?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+     "reason": "Need the exact K-map headings and the Boolean expression for question 7 so my prompts match the paper",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7 (9618/31/O/N/22): part (a) is a 4x4 K-map with AB as column headings and CD as row headings, each written in the order 00, 01, 11, 10. Part (a) marks: 2 for an error-free grid, 1 if one error. Part (b) marks: 1 per correct loop, maximum 2. Part (c) marks: 1 for any correct Boolean term, 1 for correct terms and operator with no extra terms, 1 for simplest form."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "A K-map is just a truth table folded into a grid so that neighbouring cells differ by one variable. Look at the grid in part (a). Which variable pair labels the columns, and which labels the rows?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "AB is across the top and CD is down the side."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. So in your own words, what does one single cell of that grid stand for?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "One combination of A, B, C and D. Like one row of a truth table."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Exactly that. Now take the first product term in Z. Which of the four variables are barred and which are not?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It's A bar, B, C bar, D bar. So A is 0, B is 1, C is 0, D is 0."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So which cell does that land in? Careful with the headings, they are in Gray code order, not 00, 01, 10, 11."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Column AB = 01, row CD = 00. So top row, second column."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now place the other five terms the same way, then tell me what pattern you see in the finished grid."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "There are three 1s in each of the top two rows, and the bottom two rows are all 0s."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That's part (a) done. Onto part (b). Loops can only enclose 2, 4 or 8 ones, they should be as large as possible, and they are allowed to overlap. What size of group are you going to look for first?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Could I loop the three 1s in the top row together? That would look tidy."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Three is not a power of two, so that loop is not allowed. Which four-cell group contains those three ones and uses the overlap rule?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Columns 01 and 11 across rows 00 and 01. In all four cells B stays 1 and C stays 0, and A changes. So that loop gives B C bar."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "One loop down. Now find the second loop. Which four cells does it use, and which variables stay constant across them?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Columns 11 and 10, same two rows. A stays 1 and C stays 0. So A C bar."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Now part (c). Write the sum-of-products from your two loops, then look at what the two terms have in common."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Z = B C bar + A C bar. Both terms end in C bar, so is it Z = C bar (A + B)? Or can I just cancel the C bars and write A + B?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Test it rather than guess. Put A = 1, B = 0, C = 1 and work out what the original expression gives, then what A + B gives. Do the two agree?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Original gives 0 because C bar is 0. A + B gives 1. So they don't agree, the C bar has to stay."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "So what is your simplest form now, and can you say back why the bracket is written the way it is?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Z = C bar (A + B). The bracket is A + B because A and B are the variables that change inside the loops, and C bar is the part shared by both terms."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You worked through this yourself: you read the Gray code headings, mapped each product term to a cell, filled all six ones, rejected a loop of three, found two overlapping loops of four, named the term each loop gives, and factorised instead of cancelling. The topic is Boolean algebra and logic circuits, section 15.2, and the skills were K-map construction, looping for an optimal sum-of-products, and simplification. Now go back to the mark scheme for question 7 parts (a), (b) and (c) and compare it line by line with your own working, and ask your teacher about anything that does not match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Z = B C bar + A C bar drawn on a K-map with AB columns and CD rows, what makes a legal loop and why is C bar (A + B) the simplest form?",
+  "what_a_good_answer_includes": [
+   "the grid uses Gray code heading order 00, 01, 11, 10",
+   "six cells contain 1, in rows CD 00 and CD 01 at columns AB 01, 11 and 10",
+   "loops enclose 2, 4 or 8 adjacent ones, may overlap and may wrap around the edges",
+   "one loop covers columns 01 and 11 giving B C bar, the other covers columns 11 and 10 giving A C bar",
+   "the sum-of-products is B C bar + A C bar",
+   "C bar is common to both terms so the simplest form is C bar (A + B)"
+  ],
+  "mark_scheme_link": "7(a) 2 marks error-free grid, 1 mark if one error; 7(b) 1 mark per correct loop, max 2; 7(c) 1 mark for any correct term, 1 mark for correct terms and operator with no other terms, 1 mark for simplest form",
+  "common_mistakes": [
+   "looping three cells in one row",
+   "using 00, 01, 10, 11 heading order instead of Gray code",
+   "missing the overlap so the two loops are not found",
+   "writing the terms but leaving a redundant term in the expression",
+   "cancelling the shared variable instead of factorising it out"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

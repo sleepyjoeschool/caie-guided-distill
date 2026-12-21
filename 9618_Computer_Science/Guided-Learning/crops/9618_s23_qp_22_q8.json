@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2023-mj-q28-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements; a CASE structure; count-controlled, post-condition and pre-condition loops",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n8\nA computer shop assembles computers using items bought from several suppliers. A text file\nStock.txt contains information about each item.\n\nInformation for each item is stored as a single line in the Stock.txt file in the format:\n\n\n<ItemNum><SupplierCode><Description>\n\nValid item information is as follows:\nFormat\nComment\nItemNum\n4 numeric characters\nunique number for each item in the range\n″0001″ to ″5999″ inclusive\nSupplierCode\n3 alphabetic characters\nto identify the supplier of the item\nDescription\na string\na minimum of 12 characters",
+  "mark_scheme_excerpt": "8(a) \n  DECLARE ThisNum : STRING \n  DECLARE Index : INTEGER \n \n  IF LENGTH(NewLine) < 19 THEN \n     RETURN FALSE \n  ENDIF \n \n  FOR Index 1 TO 4 \n    IF NOT IS_NUM(MID(NewLine, Index, 1)) THEN \n       RETURN FALSE \n    ENDIF \n  NEXT Index \n \n  ThisNum  LEFT(Newline, 4) \n \n  IF ThisNum < \"0001\" OR ThisNum > \"5999\" THEN \n     RETURN FALSE \n  ENDIF \n \n  IF NOT OnlyAlpha(MID(Newline, 5, 3)) THEN \n     RETURN FALSE \n  ENDIF \n \n  RETURN TRUE \n \nENDFUNCTION",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the line format and valid item rules",
+   "trace one valid and one invalid line",
+   "separate length, numeric, range and supplier checks",
+   "use the insert string functions without inventing new ones",
+   "check local declarations and Boolean return"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not hand over the full 7-mark CheckInfo pseudocode",
+   "will not write the complete AddItem solution",
+   "declines non-syllabus requests and redirects to the programming topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test constraints and compare an incomplete draft with the question rather than copying a finished module."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the final pseudocode and tells the student to check their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme checkpoints as hints and keeps the student inside syllabus 11 programming outcomes."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing and checking the pseudocode; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on 8(a). How do I even start CheckInfo? I do not get how to check a whole line."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the job of the module, not the code. CheckInfo takes one line from Stock.txt and returns TRUE or FALSE. Before we touch pseudocode, tell me which pieces of that line must be valid."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_22.txt",
+     "reason": "Need the exact string function names and pseudocode conventions used in the insert before guiding CheckInfo",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert gives LEFT, RIGHT, MID, LENGTH, IS_NUM and related string functions. OnlyAlpha is already defined in the question as a module that returns TRUE only for alphabetic characters. Pseudocode uses the paper's function names and ENDFUNCTION style."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. Now the description has a minimum of 12 characters, but the line also carries the item number and supplier code. Work out the smallest total line length once you add 4 item characters, 3 supplier characters and 12 description characters. What do you get?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Description minimum is 12, so line length at least 12? I think that is the length check."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the misunderstanding I expected. The line is not only the description. Redo the arithmetic: 4 plus 3 plus 12. What total do you get, and what should happen if the line is shorter than that?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "4 plus 3 plus 12 is 19. So if LENGTH(NewLine) is less than 19, return FALSE. I missed the other parts."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. Now the item number. What range must the first four characters fall in, and how could you test each of those four characters with IS_NUM?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "ItemNum is the first four characters, from 0001 to 5999. I could loop 1 to 4 and use MID(NewLine, Index, 1), then IF NOT IS_NUM then return FALSE. For supplier, characters 5 to 7, use OnlyAlpha on MID(NewLine, 5, 3)."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the shape. Write a short draft for CheckInfo using those checks, with local declarations and a Boolean return. Do not try to finish every line yet; paste what you have."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Draft so far:\nFUNCTION CheckInfo(NewLine : STRING) RETURNS BOOLEAN\n  IF LENGTH(NewLine) < 19 THEN RETURN FALSE ENDIF\n  FOR Index <- 1 TO 4\n    IF NOT IS_NUM(MID(NewLine,Index,1)) THEN RETURN FALSE ENDIF\n  NEXT Index\n  RETURN TRUE\nENDFUNCTION\nIs this enough?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Not yet. Read your draft against your own list. Which two checks from the question are missing, and where would they go before RETURN TRUE?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "I am missing the range check and the OnlyAlpha supplier check. I need ThisNum <- LEFT(NewLine, 4), then compare with 0001 and 5999, and IF NOT OnlyAlpha(MID(NewLine,5,3)) THEN RETURN FALSE. I also forgot DECLARE ThisNum : STRING and Index : INTEGER."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out the 19-character minimum, kept ItemNum as a string for the range 0001 to 5999, used IS_NUM on each of the first four characters, extracted SupplierCode with MID and tested it with OnlyAlpha, and saw that local declarations and a Boolean return matter. This is syllabus 11.1 and 11.3, pseudocode modules and structured programming. Check your own CheckInfo pseudocode against the 8(a) mark scheme and tick each check you included."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For module CheckInfo(), what must be tested before it returns TRUE for a line of Stock.txt?",
+  "what_a_good_answer_includes": [
+   "minimum total line length of 19",
+   "ItemNum is the first four characters and each of the four is numeric",
+   "ItemNum string is in range 0001 to 5999",
+   "SupplierCode is MID(NewLine,5,3) and tested with OnlyAlpha",
+   "local declarations for ThisNum and Index",
+   "returns BOOLEAN TRUE only if all checks pass and FALSE otherwise"
+  ],
+  "mark_scheme_link": "8(a) mark scheme: length test, extract first 4 characters, numeric test, range test, extract characters 5 to 7, OnlyAlpha use, Boolean return.",
+  "common_mistakes": [
+   "testing description length 12 instead of total line length 19",
+   "converting ItemNum to an integer and losing leading zeros",
+   "missing the OnlyAlpha call for SupplierCode",
+   "not declaring local variables or using the wrong return type",
+   "using IS_NUM on the whole item number instead of checking each character"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_22.txt"
+  ],
+  "validation_flags": [
+   "tool_call_before_explanation",
+   "no_full_solution_revealed",
+   "student_turns_varied"
+  ]
+ }
+}

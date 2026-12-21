@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618-2026-mj-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling when opening and reading files"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_41_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 1,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/41/M/J/26\n© Cambridge University Press & Assessment 2026\n[Turn over\n2\nA program stores data about toys that are made from bricks. The toys are stored in a record\nstructure with four fields:\n•\nToyName: the string name of the toy\n•\nNumberBricks: the integer number of bricks in the toy\n•\nDifficulty: the string difficulty level of the toy (easy, medium or expert)\n•\nCategory: the string category of the toy (for example town, display, play).",
+  "mark_scheme_excerpt": "2(a) \n1 mark each \n2 \nClass needs a \n• \nconstructor for \nRecord structure / class with identifier ToyRecord \nMP1 \n• \nFour fields declared/initialised \n(allow/ignore \nparameters). \nFields can be \nattributes \ndeclared by \ncomment",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Re-read the wording of each part before writing code",
+   "List the four record fields and their data types first",
+   "Write the function header before the body",
+   "Name the file steps in order: open, loop, read, split, close",
+   "Trace one sample line from Toys.txt through the code by hand"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not paste a complete working program for 2(b)(i) or any other part",
+   "Will not produce the evidence document entries for the student",
+   "Declines off-syllabus requests such as essay writing and redirects to 9618 topic 20 file processing"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to predict what happens when __init__ has no parameters and to trace a sample line before any code is written, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Full program code for the marked parts is never supplied; the student writes and tests Question2_J26 themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts follow the 2(a) and 2(b)(i) mark scheme points in order, so the teacher can see which step the student has reached."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final turn hands checking of the working against the published mark scheme back to the student and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "This question has like six parts. Do I have to do all of them or can I skip to (c)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "All of them. It is one program saved as Question2_J26, and each part gets pasted into its own box in the evidence document. Before we start, which language are you writing it in?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+     "reason": "Need the exact wording and mark allocation for question 2 so the prompts match the paper",
+     "section_hint": "Question 2 (a) and 2(b)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2 is about toys stored in a record with four fields: ToyName (string), NumberBricks (integer), Difficulty (string) and Category (string). Part (a) says declare a record structure with the identifier ToyRecord, 2 marks. Part (b)(i) says ReadData() takes an array of type ToyRecord, opens Toys.txt, reads the data, creates a new ToyRecord for each toy, stores each record in the parameter array and returns the populated array. It uses exception handling when opening and reading from the file, 8 marks. The file holds 16 toys, one per line, values separated by a comma, for example: Fire Station,3981,Expert,Town"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "python. for (a) is a record just a class with four variables in it?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "In Python a record is usually written as a class. What four things does each toy have, and what data type is each one?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "ToyName string, NumberBricks integer, Difficulty string, Category string."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the four fields. Now think about (b)(i): it has to create a record for every line in the file. When you write ToyRecord(name, bricks, difficulty, category), which method runs inside the class, and how do the four values get attached to the object?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "class ToyRecord:\n    def __init__(self):\n        self.ToyName = \"\"\n        self.NumberBricks = 0\n\nI haven't put the parameters in yet."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "The fields on self are fine. But if __init__ takes only self, what happens when ReadData tries to build a record from a line of the file? Add the parameters and tell me what changes."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "ok, added pName, pNumBricks, pDifficulty, pCategory and assigned them to self. Also can I ask what exception handling actually looks like? I never know what goes in the except bit."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Think of try as the block where the risky file work happens, and except as the code that runs if that work fails. So for Toys.txt, does opening the file, reading it and closing it all go inside try, or only opening? And what would you want printed if the file is not there?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "all of it in try I think, open, the loop that reads, then close. except prints something like cannot open file. then for the splitting I was going to split on space"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Splitting on space would break Fire Station into two pieces. Look at the sample line Fire Station,3981,Expert,Town. What separates the values, and what extra character sits at the end of each line that you do not want inside Category?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "comma. and a newline, so strip before split: line.strip().split(','). then TheToys.append(ToyRecord(parts[0], int(parts[1]), parts[2], parts[3])) and return TheToys at the end."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have now worked out the four fields and their types, a constructor that takes parameters so a record can be built from a line, the try and except wrapping open, loop and close with an error message, strip then split on the comma, converting the brick count to an integer, and appending to the parameter array before returning it. That is syllabus 20.2, file processing and exception handling, inside the Further Programming topic. Write it into Question2_J26, run it, and check your own code line by line against the 2(a) and 2(b)(i) mark scheme entries to see which points you can tick yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why ReadData needs to put the strip before the split, and why the whole file operation sits inside a try block.",
+  "what_a_good_answer_includes": [
+   "The strip removes the newline at the end of each line so it does not end up attached to the Category value",
+   "The split on a comma yields the four values in the order name, bricks, difficulty, category",
+   "The brick count is converted to an integer because the field is an integer",
+   "Open, read and close are all inside try so any file error is caught",
+   "The except block outputs a suitable message such as cannot open file",
+   "Each new record is appended to the parameter array and the array is returned"
+  ],
+  "mark_scheme_link": "2(b)(i) mark points: function header taking a parameter and returning the array, exception handling with suitable output, opening the file, closing it in an appropriate place, looping until EOF with each line read, splitting by comma and removing the new line, creating a new ToyRecord with the data, appending each record to the array",
+  "common_mistakes": [
+   "Splitting on a space instead of a comma, which breaks multi word toy names",
+   "Forgetting to strip the newline before splitting",
+   "Leaving the brick count as a string instead of converting it to an integer",
+   "Putting only the open call inside try and leaving the read or close outside",
+   "Writing a procedure that does not return the populated array",
+   "Writing __init__ with no parameters so a record cannot be built from a file line"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

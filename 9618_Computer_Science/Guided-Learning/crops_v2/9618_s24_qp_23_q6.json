@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618_s24_qp_23_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement and selection constructs",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A program displays a progress bar to inform the user of the progress of tasks that take a significant time to complete, such as those involving file transfer operations. Task progress is divided into 11 steps. Each step represents the amount of progress as a percentage. An image is associated with each step and each image is stored in a different file. Different progress bar images may be selected.",
+  "mark_scheme_excerpt": "6(a) Example Solutions: PROCEDURE Progress(Percent : INTEGER, Root : STRING) DECLARE StepValue : INTEGER DECLARE Filename : STRING StepValue (Percent DIV 10) + 1 FileName Root & \"-\" & NUM_TO_STR(StepValue) & \".bmp\" CALL Display(Filename) ENDPROCEDURE. Mark as follows: procedure heading, parameters and ending; calculate StepValue as integer; add 1 to obtain file number; use of NUM_TO_STR; concatenate root, hyphen, file number and .bmp; call Display()",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question wording for the two parameters and the required output",
+   "compare the draft line against the table of percentage bands",
+   "use the insert to check what NUM_TO_STR returns",
+   "separate part (a) from part (b) before editing anything",
+   "prompt for the difference between a procedure and a function"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not produce a complete pseudocode solution for either part",
+   "will not state the number of marks a specific line earns",
+   "will not write the corrected header for the student",
+   "declines non-syllabus requests and redirects to pseudocode and procedures"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the table in the question rather than accepting a supplied correction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the finished pseudocode, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor hints at the mark scheme ideas and leaves the final judgement of the answer to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final code and is told to check it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at 6(a). Can you check it before I waste more time? PROCEDURE Progress(Percent : INTEGER, Root : STRING), DECLARE StepValue : INTEGER, DECLARE Filename : STRING, StepValue ← Percent / 10, Filename ← Root & \"-\" & StepValue & \".bmp\", CALL Display(Filename), ENDPROCEDURE. I didn't get to part b at all."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+     "reason": "Need the published mark scheme wording for Q6 before giving feedback on the student draft",
+     "section_hint": "Question 6 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source summary for 9618/23/M/J/24 Q6. The table maps percentage ranges to files: under 10 gives file 1, >=10 and <20 gives file 2, up to >=90 and <100 giving file 10, and 100 gives file 11. The mark scheme for 6(a) awards marks for the procedure heading with two typed parameters and ENDPROCEDURE, the step value calculated as an integer, adding 1 to obtain the file number, converting that number with NUM_TO_STR, concatenating root plus hyphen plus number plus .bmp, and one call to Display with the filename. 6(b)(i) awards marks for a FUNCTION header with three correctly typed parameters and RETURNS with type string. 6(b)(ii) is a benefit of increasing the number of steps. The insert defines NUM_TO_STR(x : REAL or INTEGER) RETURNS string."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft has the right overall shape, so let us test the mapping before anything else. Work out what filename your version produces for 0 percent and for 100 percent. Put both next to the table in the question."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "0 divided by 10 is 0, so mine makes BargraphA-0.bmp. The table says the first file is BargraphA-1.bmp."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have found the gap. The table starts at file 1 for the lowest band and ends at file 11 for exactly 100. What is the smallest change to your calculation that moves every band up by one, and still keeps the result whole?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "So StepValue ← (Percent DIV 10) + 1. That gives 11 when Percent is 100. But why do I need NUM_TO_STR? Can't I just stick the number in the middle of the string?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "DIV keeps it whole, good. For your question, look at the insert entry for NUM_TO_STR: it returns a string representation of a numeric value. Filename is declared as STRING. So what has to happen to StepValue before you can join it with the & operator?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Filename ← Root & \"-\" & NUM_TO_STR(StepValue) & \".bmp\". That looks better."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now part (b)(i). The module becomes Progress2, it takes a third integer parameter for total steps, and it hands the filename back instead of calling Display. Which pseudocode keyword has to change, and why does it have to change?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The keyword is FUNCTION, because it sends a value back. FUNCTION Progress2(Percent : INTEGER, Root : STRING, Steps) RETURNS Filename"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The keyword is right. After RETURNS you write the data type of the value coming back, not the name of a variable. Try the header again, and tell me what type Steps should be."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "FUNCTION Progress2(Percent : INTEGER, Steps : INTEGER, Root : STRING) RETURNS STRING. Steps is a whole number of steps, so INTEGER."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That matches the requirements. Last mark is (b)(ii) and it is not about code. If the bar is split into more steps, the percentage bands get smaller. What does that change for a user watching a large file transfer?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It updates in smaller chunks I think, so it shows how far the transfer has actually got instead of jumping. So it's more accurate."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You checked your own draft against the table, found that the bands start at file 1 so the division needed adding one to, and used the insert to justify NUM_TO_STR before joining the parts of the filename. You then worked out that returning a value makes Progress2 a FUNCTION, typed all three parameters, and reason about why more steps make the display more accurate. This sits in topic 11, Programming, under structured programming and procedures with parameters. Compare your written pseudocode line by line with the published mark scheme for 6(a), 6(b)(i) and 6(b)(ii), and note which of your lines earns which point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does the step number calculation need DIV and a +1, and what makes Progress2 a function rather than a procedure?",
+  "what_a_good_answer_includes": [
+   "procedure or function heading naming Progress or Progress2 with parameters typed INTEGER and STRING",
+   "step number held as a whole number using DIV or INT, then one added so 0 to 9 maps to file 1 and 100 maps to file 11",
+   "NUM_TO_STR used on the step number before concatenation",
+   "filename built from root, hyphen, step number and .bmp suffix",
+   "single call to Display with the filename as the parameter",
+   "Progress2 header with a third INTEGER parameter for total steps and RETURNS STRING"
+  ],
+  "mark_scheme_link": "9618/23/M/J/24 mark scheme, question 6(a) page 9 to 10 and 6(b) page 10",
+  "common_mistakes": [
+   "using / instead of DIV so the step number is a real number",
+   "forgetting the +1 and producing file 0",
+   "placing the number in the string without NUM_TO_STR",
+   "writing PROCEDURE Progress2 when a value must be returned",
+   "putting a variable name instead of a type after RETURNS",
+   "leaving the third parameter untyped",
+   "calling Display inside Progress2 when the filename is returned"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "Inserts/9618_s24_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_23_q6",
+  "variant": 2
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618_s24_qp_23_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Define and use a procedure",
+   "Understand the benefits of using modules, procedures and functions to reuse code",
+   "Pass data into and out of a subroutine using parameters and return values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A program uses many complex algorithms. One algorithm is repeated in several places. The code for the algorithm is the same wherever it is used, but the calculations within the algorithm may operate on different data. The result of each calculation is used by the code that follows it. It is decided to modify the program and implement the algorithm as a separate module. (a) (i) State two benefits of this modification to the existing program.",
+  "mark_scheme_excerpt": "1(a)(i) Two marks for the benefits: 1. The code can be called when needed 2. Any subsequent change to the algorithm / calculation needs to be made once only // Easier to manage / maintain (the program) 3. Less code / no code duplication 4. The algorithm / code / calculation can be designed / coded / tested once. Note: Max 2 marks. 1(a)(ii) One mark per point: 1. Create a module / function / procedure / subroutine using the (old) code / algorithm",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question stem back aloud before answering",
+   "separate the two parts of the question: benefits, then implementation",
+   "check each claimed benefit against what the stem actually says changed",
+   "split implementation into build, replace, data in, result out",
+   "refer to the insert for built-in function names rather than guessing"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the two benefit statements or the three implementation points for the student",
+   "will not confirm a full answer is correct before the student has checked it against the mark scheme",
+   "declines non-syllabus requests and redirects to topic 11 programming content"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the benefit statements or the implementation steps, so the student must test their own draft benefit against the wording of the stem and reject it themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor probes the student's own draft wording and sends them back to the mark scheme to compare, rather than producing text they could copy into the answer booklet."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tool call pulls the real question stem and mark scheme points first, so the prompting follows the actual mark allocation rather than a generic explanation of modules."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the final written answer; the tutor only asks questions and flags where their reasoning does not hold."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've typed my two benefits for 1(a)(i): 1 the program will run faster 2 less code is repeated. Can you check them before I move on to the next part?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+     "reason": "check exactly what question 1(a) says about the repeated algorithm and the different data, before giving feedback on the student's two draft benefits",
+     "section_hint": "Question 1(a)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1(a)(i) asks for two benefits of implementing the repeated algorithm as a separate module, worth 2 marks. The stem says one algorithm is repeated in several places, the code is the same wherever it is used, but the calculations within it may operate on different data, and the result of each calculation is used by the code that follows it. Part (a)(ii) then asks how the modification would be implemented, worth 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the first line of the stem again. What has actually been repeated: the whole program, or one algorithm?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Just one algorithm. The code for it is identical in every place it's used."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Then think about what happens when the program runs. If those same instructions now sit in one module instead of four copies, do they execute any quicker than before?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "No, it's the same instructions either way. So my first benefit doesn't hold, does it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Drop it and keep the other one, but sharpen it. When someone later has to change that algorithm, what does having it copied in several places cost them?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "They'd have to find every copy and change each one. With a module it's a single edit in one place."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That covers maintenance. Your second benefit is about something that happens before the program ever runs. What do you do once with a module that you would otherwise do over and over for each copy?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Write it once and test it once, instead of doing that for every copy."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That's two benefits you can defend now. Move to (a)(ii) and tell me what you have written so far, including whether you've brought parameters into it."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I wrote: create a module with the algorithm inside it, then call it wherever the old code used to be. I didn't add parameters because the variables have the same names everywhere, so the module can just use them."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The stem says the calculations may operate on different data each time. If four places call that one module and nothing is passed in, where does the module get the data it is supposed to work on?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Nowhere, unless it reads global variables. So either pass the data in as parameters or use globals."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Either is accepted here. Now the other end of the module. The stem says the result of each calculation is used by the code that follows it, so what has to come back out of the module?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The result of the calculation. The module returns it and the code after the call carries on using it."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out for yourself that the faster-running reason does not hold, that copied code costs you every time the algorithm changes, and that a module can be written and tested just once. You then built the implementation yourself: a module made from the existing code, calls replacing each copy, data passed in, and the result returned to the code that follows. That is syllabus 11.3, defining and using a procedure. Compare your own sentences with the mark scheme for 1(a)(i) and 1(a)(ii) and check whether each one matches a marking point before we look at the table in part (b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 1, explain why making the repeated algorithm a separate module helps when the algorithm has to change later, and describe how the module is connected to the rest of the program.",
+  "what_a_good_answer_includes": [
+   "a benefit about maintenance or managing the program: a change to the algorithm is made once only",
+   "a benefit about reducing duplicated code or writing and testing the algorithm once",
+   "creating a module, function, procedure or subroutine that contains the existing code",
+   "replacing the old code wherever it appears with a call to the module",
+   "passing the data in as parameter(s), or using global variable(s)",
+   "returning the result of the calculation, or assigning it to a global or BYREF parameter",
+   "creating local variables inside the module as needed for the calculation"
+  ],
+  "mark_scheme_link": "Mark scheme 1(a)(i) awards any two valid benefits; 1(a)(ii) awards one mark per valid implementation point up to three.",
+  "common_mistakes": [
+   "claiming the program runs faster or uses less memory because the code is in a module",
+   "saying the code is simply moved or copied into a new file without replacing the old code with a call",
+   "omitting parameters and assuming the module can see the same variables at every call",
+   "forgetting that the result of the calculation has to come back out, given the code after the call uses it",
+   "describing a benefit in vague terms such as 'easier' without saying what becomes easier"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s24_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_23_q1",
+  "variant": 2
+ }
+}

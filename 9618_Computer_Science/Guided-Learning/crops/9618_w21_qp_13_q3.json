@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2021-w21-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Construct and use logic expressions and truth tables for logic circuits"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_13_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/21\n© UCLES 2021\n3\nA logic circuit is shown:\nA\nB\nC\nX\n\n(a) Write the logic expression for the logic circuit.\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) Complete the truth table for the given logic circuit.\nA\nB\nC\nWorking space\nX\n0\n0\n0\n0\n0\n1",
+  "mark_scheme_excerpt": "3(a) \n1 mark per bullet point \n \n• \nA AND B … \n• \n… XOR C … \n• \n… OR NOT B \n \n((A AND B) XOR C) OR NOT B \n© UCLES 2021 \nPage 4 of 9 \n \n3(b) \n1 mark for each set of 4 rows (shaded) \n2 \n \nA \nB \nC \nWorking space \nX \n0 \n0 \n0 \n \n1 \n0 \n0 \n1 \n \n1",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the circuit backwards from the output",
+   "name each gate and its inputs before writing any symbols",
+   "test one truth table row at a time through every gate",
+   "bracket check by reading the expression as a machine"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full logic expression for the student",
+   "declines to fill all eight truth table rows on the student's behalf",
+   "declines non-syllabus requests and redirects to 9618 topic 3.2 logic gates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the circuit and defends the bracket order instead of accepting a finished expression."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the mark scheme answer, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the 9618 mark scheme bullets for logic expressions and truth tables, and the teacher can audit the transcript."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking the final expression, eight rows and gate choice against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Part (a) asks for the logic expression for this circuit. I can see the diagram but I don't know what order to write things in."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what you can see rather than the answer. How many gates sit between the inputs and X, and does any input pass through a NOT? Count them in the diagram and tell me what you find."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+     "reason": "Need the exact circuit description and the marks for each part of question 3 so the questioning matches the printed paper",
+     "section_hint": "Question 3 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 1, 9618/13/O/N/21, question 3. Inputs are A, B and C with output X. Part (a) is worth 3 marks and asks for one logic expression for the circuit shown. Part (b) is a truth table with 8 rows worth 2 marks, marked in two sets of four rows. Part (c) is 3 marks: name one logic gate not used in the circuit, draw its symbol and complete its two-input truth table."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Three gates and 3 marks in part (a), so the examiner is looking for three ideas in your expression. Work backwards from X. What is the last gate before X, and which input reaches it through a NOT?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The last gate is an OR. Input B goes through a NOT first, so the OR gets NOT B. The other side of the OR comes from an XOR."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right, so the XOR feeds the OR. Now tell me the two inputs to that XOR, and where the AND gate fits in."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The XOR takes C and the output of an AND gate. The AND takes A and B. But does NOT B mean the NOT applies to the whole line before it?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Look at the diagram again. Does the NOT gate sit on B's own line into the final OR, or after the final gate? Then test row A=1, B=1, C=1 both ways and tell me which output you can defend."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The NOT is on B's own line straight into the OR. For A=1, B=1, C=1 the AND is 1, 1 XOR 1 is 0, and NOT B is 0, so the OR gives 0. If the NOT covered everything it would be 1 instead. I think it's the first one."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now write the whole circuit as a single line and put brackets where the order matters. Show me your draft."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "(A AND B) XOR C OR NOT B"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Your three parts are there. Read it as a machine: with no brackets, which operation happens before the XOR? Fix that, then start part (b) with row A=0, B=0, C=0 and tell me the value at each gate."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "So ((A AND B) XOR C) OR NOT B. For row 000 the AND is 0, 0 XOR 0 is 0, NOT B is 1, so 0 OR 1 gives 1. Can you remind me what XOR actually does? I keep mixing it up with OR."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Say what XOR does in your own words first, then use it on row A=0, B=1, C=1 and give me the value at each gate, including the NOT."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "XOR gives 1 when the two inputs are different. Row 011: AND of 0 and 1 is 0, 0 XOR 1 is 1, NOT B is 0, so the OR gives 1. For part (c) can I pick NOR? The circuit already uses AND, OR, NOT and XOR."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the expression by tracing the circuit backwards, and you settled the NOT placement by testing a row instead of guessing. You started the truth table gate by gate and you spotted that NOR is available because AND, OR, NOT and XOR already appear. That is syllabus topic 3.2, Logic Gates and Logic Circuits. Now finish all eight rows, draw the symbol for your chosen gate with its full truth table, and check your own working against the mark scheme line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the gate you chose in part (c), state when its output is 1 and give the four output values for inputs 00, 01, 10 and 11.",
+  "what_a_good_answer_includes": [
+   "a gate name that does not already appear in the circuit, such as NOR or NAND",
+   "the correct symbol with a curved or negated output bubble",
+   "a truth table whose outputs match the named gate, for example NOR gives 1 0 0 0"
+  ],
+  "mark_scheme_link": "Part (c): 1 mark for the gate, 1 mark for a matching symbol, 1 mark for a matching truth table",
+  "common_mistakes": [
+   "naming XOR or AND, which are already used in the circuit",
+   "drawing the symbol for one gate but writing the truth table of another",
+   "forgetting that part (b) is marked in sets of four rows, so one slip costs more than one row",
+   "applying the NOT to the whole expression instead of only to input B"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

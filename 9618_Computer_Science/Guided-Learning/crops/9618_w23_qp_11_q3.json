@@ -1,0 +1,327 @@
+{
+ "crop_id": "9618-2023-on-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of a file-based approach for storage and retrieval of data",
+   "Show understanding of DBMS features that address file-based issues",
+   "Show understanding that the DBMS uses DDL to create and modify database structure",
+   "Write an SQL script to query or modify data stored in at most two tables",
+   "Use SELECT, FROM, WHERE, INNER JOIN, SUM, COUNT, AVG"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n3\nA shop manager has designed a relational database to store customer orders.\n\nThe database will have the following tables:\n\nCUSTOMER(CustomerID, FirstName, LastName, Town)\n\nSHOP_ORDER(OrderNo, CustomerID, OrderDate)\n\nSUPPLIER(SupplierID, EmailAddress, TelephoneNumber)\n\nITEM(ItemNumber, SupplierID, Description, Price)\n\nORDER_ITEM(ItemNumber, OrderNo, Quantity)\n\n(a) Com",
+  "mark_scheme_excerpt": "3(a) \n1 mark for each correct relationship or relationships \n3 \n \n• \n1:M between CUSTOMER and SHOP_ORDER \n• \n1:M between SUPPLIER and ITEM \n• \n1:M between SHOP_ORDER and ORDER_ITEM and M:1 between \nORDER_ITEM and ITEM \nSHOP_ORDER \nCUSTOMER \nORDER_ITEM \nSUPPLIER \nITEM \n3(b) \n1 mark for each bullet point (max 3) \n3 \n \n• \nReduced data redundancy \n• \nImproved data integrity / consistency / referential integrity \n• \nAllows f",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "table list",
+   "cardinality checks",
+   "SQL clause prompts",
+   "explain back prompts"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the full SQL answer are redirected to the next scaffold",
+   "Off-topic requests are declined and returned to Databases, DDL and DML",
+   "Requests to skip straight to the mark scheme are refused until the student has attempted the step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student predicts cardinality, tests the link table idea, and drafts SQL before any confirmation."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor does not supply the final diagram or full SQL; student checks own draft against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor sequences the question by syllabus subtopics and uses the exam wording from the paper."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for the final answer; tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have this database question with an E-R diagram and SQL. I don't know which part to start with."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+     "reason": "Need the exact wording and table list for question 3",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded question 3. It lists CUSTOMER(CustomerID, FirstName, LastName, Town), SHOP_ORDER(OrderNo, CustomerID, OrderDate), SUPPLIER(SupplierID, EmailAddress, TelephoneNumber), ITEM(ItemNumber, SupplierID, Description, Price), ORDER_ITEM(ItemNumber, OrderNo, Quantity). Part (a) asks for an E-R diagram, part (b) three advantages over a file-based approach, part (c)(i) a CREATE DATABASE script, part (c)(ii) total quantity for customer HJ231."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with part (a). Look at CUSTOMER and SHOP_ORDER. Which table stores CustomerID as a foreign key, and what does that suggest about the relationship?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "SHOP_ORDER has CustomerID. So one customer can have many orders? Is that one-to-many?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That direction is one-to-many. Now check SUPPLIER and ITEM. Which table has the foreign key, and what relationship follows?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "ITEM has SupplierID, so one supplier to many items. The last one is confusing because ORDER_ITEM links both SHOP_ORDER and ITEM."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That link table is the clue. Ask what one order can contain and what one item can appear in. What are the two relationships through ORDER_ITEM?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "One order can have many order items. One item can be in many orders. Is it many-to-many between SHOP_ORDER and ITEM through ORDER_ITEM?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the idea the diagram needs to show. Move to (b). What goes wrong in a file-based system when the same customer details are copied into several order files?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It repeats data, so redundancy. And updating one copy can make data inconsistent."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You have two advantages there. For a third, which DBMS feature lets different users see only some fields, or lets programs change without altering file layouts?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Maybe views for privacy, or program-data independence. I am not sure which to write."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Either is acceptable on the mark scheme. Pick one and say what it means in one line. Then for (c)(i), what SQL keyword creates a whole database rather than a table?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "CREATE DATABASE SHOP;? Is that right?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is the DDL statement for the database. For (c)(ii), before writing SQL, say in words which rows you need to combine and what you need to add up."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "I need to add up Quantity from ORDER_ITEM for customer HJ231. CustomerID is in SHOP_ORDER, so I need both tables."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Right. Which column joins the two tables, and which column do you filter on?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "SELECT SUM(Quantity) FROM ORDER_ITEM, SHOP_ORDER WHERE ORDER_ITEM.OrderNo = SHOP_ORDER.OrderNo AND SHOP_ORDER.CustomerID = 'HJ231';"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "That draft matches the two-table style. Check two details: is the customer ID in quotes, and does every column name belong to a listed table? Now explain back why SUM is used instead of COUNT."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Quotes are there. SUM adds the quantities, COUNT would count rows. I still mix up DDL and DML though. Can I have a quick practice question on that?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out the one-to-many links, the role of ORDER_ITEM, three advantages, the CREATE DATABASE statement, the join and filter for HJ231, and the difference between SUM and COUNT. This is Databases, section 8.3 on DDL and DML. Check your own working against the mark scheme for question 3 and label each of your lines with the part it answers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What must a strong answer include for 3(a), 3(b), 3(c)(i) and 3(c)(ii)?",
+  "what_a_good_answer_includes": [
+   "3(a): 1:M CUSTOMER to SHOP_ORDER; 1:M SUPPLIER to ITEM; 1:M SHOP_ORDER to ORDER_ITEM and M:1 ORDER_ITEM to ITEM",
+   "3(b): any three from reduced redundancy, improved integrity or consistency, views or privacy, program-data independence, complex queries",
+   "3(c)(i): CREATE DATABASE SHOP;",
+   "3(c)(ii): SELECT SUM(Quantity) with ORDER_ITEM joined to SHOP_ORDER on OrderNo and filtered by CustomerID = 'HJ231'"
+  ],
+  "mark_scheme_link": "9618/11/O/N/23 mark scheme question 3 pages 5-6",
+  "common_mistakes": [
+   "Drawing CUSTOMER to ORDER_ITEM directly instead of through SHOP_ORDER",
+   "Reversing cardinality arrows",
+   "Using COUNT instead of SUM",
+   "Forgetting the join condition",
+   "Missing quotes around HJ231"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

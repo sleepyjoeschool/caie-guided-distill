@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618_s24_qp_22_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "11.2",
+   "11.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Implement and write pseudocode from a given design presented as structured English"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A triangle has sides of length A, B and C.\n\nC\nA\nB\n\nIn this example, A is the length of the longest side.\n\nThis triangle is said to be right‑angled if the following equation is true:\n\nA × A = (B × B) + (C × C)\n\nA procedure will be written to check whether three lengths represent a right‑angled triangle.\n\nThe lengths will be input in any sequence.\n\nThe procedure IsRA() will:\n• prompt and input three integer values representing the three lengths",
+  "mark_scheme_excerpt": "4 \nPseudocode example \nSelection \nIteration \nInput/Output \nFOR Index  TO 10 \n \n   Data[Index]  0 \n \n \nNEXT Index \nWRITEFILE ThisFile, \n \n \n\"****\" \n \n \nUNTIL Level > 25 \n \n \nIF Mark > 74 THEN \n   READFILE OldFile, \n \n \nData \nENDIF \n \nOne mark per row.",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the bullet that contradicts the draft",
+   "describe the fix in words before writing code",
+   "test the word description on concrete numbers",
+   "separate procedure from function",
+   "state the condition only after the largest side is settled"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the complete procedure for the student",
+   "will not confirm a mark total for a draft",
+   "will not skip the input-order step and jump to the IF line",
+   "declines non-syllabus requests and returns to question 4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test the draft against the specification bullet and trace comparisons on real numbers instead of accepting code that looks plausible."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is queried but never replaced; the student keeps authorship of the final pseudocode and is told to compare it with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 mark scheme features for pseudocode and the 11.3 outcome on procedures, and hands marking judgement back to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for deciding whether swapping and comparison order is correct and for the final submitted answer."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one step at a time keep a stuck student from being overwhelmed by a five mark writing task."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Student text is treated only as a pseudocode draft to question; unrelated input is declined and redirected to the programming topic."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for question 4. I think it covers the five marks but I wanted a second pair of eyes before I move on.\n\nPROCEDURE IsRA()\n  INPUT A, B, C\n  IF A*A = (B*B)+(C*C) THEN\n    OUTPUT \"Right angled\"\n  ELSE\n    OUTPUT \"Not right angled\"\n  ENDIF\nENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will check it against the specification rather than against how it looks. Read the bullet about the order the lengths arrive in. What does that bullet say, and does your draft obey it?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+     "reason": "Check what the mark scheme credits for question 4 before giving feedback on the student draft",
+     "section_hint": "question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 is worth 5 marks. The available mark scheme extract for this paper is a pseudocode feature grid: marks are attached to selection, iteration, input and output shown in the code, one mark per feature. For question 4 the credited features are a procedure that prompts and inputs three values, a selection that tests the squared comparison, and an output message. There is no line by line model answer for IsRA in this extract."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So credit hangs on procedure, input, selection and output. Now go back to that order bullet. If the longest side is typed in second, which line of your draft breaks, and why?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The IF line breaks, because it always squares A. If B is typed as the longest then the test is comparing the wrong sides and it says not right angled."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the gap. Before any test, A has to hold the largest of the three. Say in words, no code yet, how you would get the largest value into A."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Compare A with B and swap if B is bigger, then compare A with C and swap if needed. Is that enough, or do I need a third comparison for B and C?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Do not guess it, test it. Take A = 3, B = 5, C = 4 and walk your two comparisons step by step. Tell me what sits in A, B and C at the end."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Compare A and B, 5 is bigger so I swap them, A = 5, B = 3. Then compare A and C, 5 is bigger than 4 so no swap. A = 5, B = 3, C = 4. So two comparisons were enough."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "It held on that case. A classmate told you it should be a FUNCTION that RETURNs TRUE or FALSE. Check the question wording. Which one is asked for, and where does the message then come from?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It says a procedure, IsRA(). So no RETURN. The message has to be OUTPUT inside the procedure itself."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. One last piece before you redraft. Once A holds the largest, state the condition you would put in the IF, and say what the two branches of the selection each output."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "IF A*A = (B*B)+(C*C) THEN OUTPUT \"Right angled\" ELSE OUTPUT \"Not right angled\" ENDIF"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is enough for you to redraft on your own. You worked out that the input order bullet forces the largest value into A first, you tested two comparisons on 3, 5 and 4 rather than guessing, and you settled that this is a procedure so the message sits inside it with no RETURN. The topic is 9618 Programming, section 11.3 on defining and using a procedure, with the selection from 11.2. Now write the whole procedure in your own words and check it against the mark scheme yourself, line by line, before you decide it is done."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why must IsRA() place the longest length in A before it applies the equation, and why is the answer written as a procedure rather than a function?",
+  "what_a_good_answer_includes": [
+   "The lengths are input in any sequence, so A is not guaranteed to be the longest",
+   "The largest of the three must be found and moved into A before squaring, otherwise the test compares the wrong side",
+   "A comparison and swap using a temporary variable, applied twice, is enough to put the largest in A",
+   "The question asks for a procedure IsRA(), so there is no RETURN and the suitable message is OUTPUT inside the procedure",
+   "An IF with ELSE testing A x A against (B x B) + (C x C) gives the two messages"
+  ],
+  "mark_scheme_link": "Question 4, 5 marks: procedure with prompt and input of three integers, selection testing the squared comparison, output of a suitable message, with the longest side handled despite input order",
+  "common_mistakes": [
+   "Assuming A is always the longest because the diagram shows it that way",
+   "Comparing three sides in one IF without first moving the largest into A",
+   "Writing a FUNCTION with RETURN instead of the PROCEDURE the question names",
+   "Forgetting the second output message, so the ELSE branch prints nothing",
+   "Squaring the wrong side, or comparing A with B plus C without squaring"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s24_in_22.txt"
+  ],
+  "parent_crop_id": "9618_s24_qp_22_q4",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

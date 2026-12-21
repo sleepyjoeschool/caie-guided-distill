@@ -1,0 +1,351 @@
+{
+ "crop_id": "9618-2021-mj-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm",
+   "Apply object-oriented programming concepts to declare a class, attributes and methods",
+   "Write code to perform file-processing operations",
+   "Use exception handling when reading a file"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_42_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_42.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/42/M/J/21\n© UCLES 2021\n3\nA computer game requires users to travel around a world to find and open treasure chests. Each\ntreasure chest has a mathematics question inside. The user enters the answer. The number of\npoints awarded depends on the number of attempts before the user gives the correct answer.\n\nThe program will be created using object-oriented programming (OOP).",
+  "mark_scheme_excerpt": "3(a) \n9618/42 \n \n===== PAGE 22 =====\nMay/June 2021 \n \n8 \n \nMarks \npublic treasureChest(String questionP, Integer answerP, Integer pointsP){ \n",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "annotate the class diagram before writing code",
+   "trace the three-line file read order",
+   "trace the attempts counter through one correct and one incorrect answer",
+   "check each part against the mark scheme bullets"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for complete program code are turned into questions and partial hints.",
+   "Off-topic requests are declined and redirected to syllabus topic 20.",
+   "Requests for finished test screenshots are redirected to the student running their own program."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to read the class diagram, trace file reads and test getPoints cases instead of supplying code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not produce a complete program for pasting; it prompts checks against the student's own evidence document."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to 9618 mark scheme bullets and leaves final judgement of the code to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the submitted code and the two test screenshots; the tutor only guides."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have got the treasure chest OOP question. Can you help me start part (a)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we touch code, look at the class diagram for TreasureChest. Which parts are the attributes and which parts are the methods?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_42.txt",
+     "reason": "Need the exact wording and class diagram for question 3 before guiding the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "The source file confirms question 3 is Paper 4 variant 2 for May/June 2021. Part (a) asks only for class TreasureChest with private attributes question, answer and points plus a constructor, and says no other methods. Part (b) asks for readData to read question, answer and points in that order, create TreasureChest objects, append them to arrayTreasure, and handle a missing file. Later parts cover getQuestion, checkAnswer, getPoints, the main program and two tests."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now use the diagram. In part (a), what exactly are you asked to declare, and what does it say you must not write?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It says declare class TreasureChest, and do not write any other methods. The attributes are private."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "What three attributes does the diagram list, and what data type is each?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "question string, answer integer, points integer. Does private mean I cannot change them later?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Private means other code should not access them directly, not that they never change. How could the constructor set them if they are private?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Inside the class? So the constructor takes question, answer and points as parameters."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "For Python, the question also says include attribute declarations using comments. What should your draft show before the constructor?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "I wrote class TreasureChest: then question answer points with comments. I have not used private labels. Is that okay?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "For Python, the comment declarations are what the question asks for. Check your constructor parameter names and make sure they match the attributes. What will you paste as your part (a) draft now?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Okay, I will fix that. Part (b) confuses me. Do I read the whole file in one go, or three lines at a time?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Look at the file order given: question, answer, points. What has to be read before you can create one TreasureChest object?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Three lines per chest. And I need five objects in an array. What about the file not found bit?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is the exception handling bullet. Which block catches a missing file, and what should the user see?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "A try except around opening and reading, and print a message. I keep forgetting to close the file."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Closing the file belongs in the normal path. Where would you put the close so it still runs after reading all five?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "After the loop. For getPoints, I think attempts 4 means points DIV 2 because 4 attempts is half."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Re-read the getPoints bullets in the question. What does it say for attempts 3 or 4, and what happens for attempts 5?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Oh, 3 or 4 gives points DIV 4. Five or more gives 0. And attempts 1 full points, 2 half."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Now the main program. If the user answers correctly on the first try, what value should the attempts counter have after that first check?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "One. So start at zero and add one before checking? Then getPoints gets one."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "That matches the mark scheme loop pattern. Explain back in one sentence how the main loop stops and how attempts is counted."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "It loops while checkAnswer returns False, and adds one to attempts each time the user answers. Then calls getPoints with attempts."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out the class declaration with private attributes and a constructor, the three line file read into an array with exception handling, the method logic for getQuestion, checkAnswer and getPoints, and the main loop with an attempts counter. This sits in 9618 topic 20, Further Programming: 20.1 programming paradigms for OOP and 20.2 file processing and exception handling. Check your own code against the mark scheme now, part by part."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Without writing code, explain the decision structure you need for getPoints and why the order of conditions matters.",
+  "what_a_good_answer_includes": [
+   "attempts as parameter",
+   "returns an integer",
+   "attempts 1 returns points",
+   "attempts 2 returns points DIV 2",
+   "attempts 3 or 4 returns points DIV 4",
+   "any other attempts value returns 0"
+  ],
+  "mark_scheme_link": "Question 3(c)(iii) mark scheme bullets for attempts as parameter, returning integer, attempts 1, attempts 2, attempts 3 or 4, and otherwise 0.",
+  "common_mistakes": [
+   "using normal division instead of integer DIV",
+   "forgetting the else case that returns 0",
+   "starting attempts at 1 and incrementing after the check",
+   "reading answer and points in the wrong order from the file"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "crop_id": "9618_w22_qp_23_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Define and use a procedure or function"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/22\n© UCLES 2022\n6\nComponents are weighed during manufacture. Weights are measured to the nearest whole gram.\n\nComponents that weigh at least 3 grams more than the maximum weight, or at least 3 grams less\nthan the minimum weight, are rejected.\n\nA component is rechecked if it weighs within 2 grams of either the maximum or minimum weight.\n\nThe final outcome of weighing each component is shown below:",
+  "mark_scheme_excerpt": "6(a) \nOne mark per row \n5 \n \nExamples: \n \nTest \nComponent \nExpected return \nMin \nMax \nTest number \n1 \n300 \n290 \n315 \n'A' \n2 \n> 317 \n290 \n315 \n'R'",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the outcome table before writing code",
+   "Separate reject, accept, and recheck conditions",
+   "Check boundary values against the table",
+   "Trace the draft with one test row"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the finished Status() function for you.",
+   "I will not give the test plan rows directly.",
+   "I will ask you to justify each condition from the question wording."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests a draft against the question table and mark scheme categories rather than accepting code unchanged."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to write the final function and keeps the student tracing their own conditions."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme categories to structure questioning without replacing the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final pseudocode and checks it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here's my pseudocode for part b. I think it's close but the mark scheme probably says no.\nFUNCTION Status(Actual, Min, Max : INTEGER) RETURNS CHAR\n  IF Actual > Max + 3 OR Actual < Min - 3 THEN\n    RETURN 'R'\n  ELSE\n    RETURN 'A'\n  ENDIF\nENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+     "reason": "Check the exact wording of question 6 and the outcome table before giving feedback on the draft",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6 defines Status() with three integer parameters: component weight, minimum weight, and maximum weight. It must return 'A' for accept, 'R' for reject, and 'C' for recheck. Reject means at least 3 grams above max or at least 3 grams below min. Recheck means within 2 grams of either boundary."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft returns only two of the three outcomes. Which outcome from the question is missing from the function body?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Recheck, the 'C' one. I didn't put it in because I wasn't sure where it goes."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Put the recheck question aside for a moment. Look at your reject line and read the question wording again: at least 3 grams more than the maximum weight. Is your +3 in the right place for that boundary?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Maybe? I thought +3 meant three grams more. But the table has Max + 2 as recheck, so maybe the reject starts after that."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Exactly, the table gives you the boundaries. What weight values sit between Max and Max + 2, and what outcome should they get?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Between Max and Max + 2 is still recheck? Because it says within 2 grams of the max."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes. So if a component weighs Max + 1, which condition in your draft would catch it, and which should catch it?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "My draft would go to ELSE and return 'A'. That's wrong, it should be 'C'. So my IF is too wide for reject and my ELSE is too narrow."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good diagnosis. Now what about the lower boundary? A component at Min - 2: does the table put that in recheck or accept?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Min - 2 is recheck. Wait, the table shows Recheck at Min - 2 and Accept at Min + 2. So Min - 2 is still close to the minimum."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right. So the accept condition cannot simply be the ELSE. What two comparisons would you use to decide that a weight is safely inside both limits?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Actual < Max - 2 AND Actual > Min + 2? But what about equal to? If Actual is exactly Max - 2, it's recheck, so accept needs strict less than. And exactly Min + 2 is recheck, so strict greater than."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That matches the table. Before we check the return, tell me what your function should return if none of the IF conditions are met."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Should it return 'C' as the default? Because recheck is the leftover case."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Yes, the mark scheme allows defaulting to the third option. Now compare your draft's structure with the mark scheme points: heading, local variable or result mechanism, reject check, accept check, recheck or default, and return. Which of those is your draft still missing?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "I need a local Result variable or I can return directly. The mark scheme says reasonable attempt at return. I also need the accept check and the default. My heading looks okay."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You worked out that the recheck case can be the default, that the reject boundary is not Max + 3 but the outer edge shown in the table, and that accept needs both strict comparisons inside Min + 2 and Max - 2. You also matched your draft against the six mark scheme points. This is syllabus 11.2, pseudocode selection with IF statements. Check your final code against the mark scheme and trace one row from your test plan through it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What should the pseudocode for Status() include, and how would you test the boundary at Max + 2?",
+  "what_a_good_answer_includes": [
+   "A function heading with three integer parameters and a CHAR return",
+   "A local result variable or a direct return mechanism",
+   "A reject condition using the outer boundaries from the table",
+   "An accept condition using strict comparisons inside Min + 2 and Max - 2",
+   "A recheck outcome as the third case or default",
+   "A return statement that follows a reasonable attempt"
+  ],
+  "mark_scheme_link": "Question 6(b) mark scheme: one mark each for heading and ending with parameters, local result declaration, reject check, accept check, recheck or default, and return.",
+  "common_mistakes": [
+   "Using +3 in the reject condition instead of the boundary shown in the table",
+   "Using ELSE to return 'A' so recheck is lost",
+   "Treating Max - 2 or Min + 2 as accept instead of recheck",
+   "Forgetting the return statement or the local result variable",
+   "Writing a test plan with values that do not hit exact boundaries"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w22_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_23_q6",
+  "variant": 2
+ }
+}

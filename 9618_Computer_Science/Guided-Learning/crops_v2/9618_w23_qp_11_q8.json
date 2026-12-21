@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_w23_qp_11_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Show understanding of and use bit manipulation instructions such as AND, XOR and logical shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n[Turn over\n8\n(a) Identify the purpose of the first pass of a two-pass assembler.\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) The following table shows part of the instruction set for a processor. The processor has two\nregisters, the Accumulator (ACC) and the Index Register (IX).",
+  "mark_scheme_excerpt": "8(a) \n1 mark for: \n1 \n \n• \nTo create a symbol table \n8(b)(i) \n1 mark for each bullet point \n3 \n \n• \nData movement: e.g. LDR #50 // STO 201  \n• \nArithmetic operation: e.g. ADD 100 // INC IX  \n• \nConditional instruction: e.g. JPE 96  \n8(b)(ii)",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "separate each 8(c) item and take them one at a time",
+   "prompt the single bit-pair rule before the whole byte",
+   "step a shift one place at a time",
+   "remind the student to keep eight bits with leading zeros",
+   "ask the student to name the operation their draft actually used"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "a request for the full worked answer is turned into a question about the student's own attempt",
+   "a request to jump straight to the mark scheme is met with a prompt to finish one item first",
+   "non-syllabus or non-educational requests are declined and redirected to topic 4.2 and 4.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft bit patterns against the bit-pair rules instead of being handed the answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks the student's attempt and pushes them to redo each item themselves rather than submitting the draft as it stands."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the mark scheme wording for 8(c) and leaves judgement of the student's work to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final answer and checks it against the mark scheme themselves."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Only one item is worked at a time so a wrong draft does not feel like a whole question lost."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor answers only the question 8 material it has fetched and ignores unrelated prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 8(c) at home. For (i) I got 1110 1111 and for (ii) I got 1011 1000. Can you check them before I hand this in?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take (i) first and leave (ii) alone for now. What does AND do to one pair of bits? Just the leftmost pair: the ACC has a 0 there and the operand has a 1. What does AND give you?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt",
+     "reason": "Check the mark allocation and accepted answer shape for question 8 parts (c) before hinting.",
+     "section_hint": "Question 8(c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Fetched mark scheme for 9618/11/O/N/23 Question 8. Part (a) carries one mark for the purpose of the first pass. Part (b)(i) gives one mark each for a data movement, an arithmetic and a conditional example. Part (b)(ii) is one mark for a similarity and one for a difference between direct and indexed addressing. Part (b)(iii) accepts indirect or relative addressing. Part (c) has three one-mark items, each expecting an eight-bit binary result in the ACC."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the leftmost pair gives 0. Careful with the rest of the byte: in AND only one combination of two bits produces a 1. Which combination is it? Work through all eight pairs that way and keep the leading zeros."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Only 1 AND 1 gives 1, and anything with a 0 in it becomes 0. So I end up with 0000 0101."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That fits the bit-pair rule. So what was your draft doing when it produced 1110 1111?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "I think I used OR. If either bit was a 1, I wrote a 1."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is OR, yes. Now (ii). Your 1011 1000 looks like the bits travelled the wrong way. Read LSR slowly: which direction do the bits move, and what fills the places left empty?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Shift right, so bits move right and zeros come in at the left end. One shift gives 0000 1011, then 0000 0101, then 0000 0010 after three."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good, and the leading zeros stayed this time. Last item: XOR on 1111 0111 with B00100101. Before you touch the whole byte, what is 1 XOR 1?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "1 XOR 1 is 0, and 1 XOR 0 is 1. So the answer is 1101 0010. Does that finish the three items?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out that your draft had used OR instead of AND, that LSR moves the bits right and fills with zeros, and that XOR gives a 1 only when the two bits differ. You produced all three eight-bit results yourself and kept the width. This sits in topic 4.3, bit manipulation, and 4.2, assembly language, under processor fundamentals. Now check each of your three values against the mark scheme and compare it bit by bit with your working, since each item is marked separately."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For ACC 0100 1111 with AND B10100101, ACC 0001 0111 with LSR #3, and ACC 1111 0111 with XOR B00100101, what is in the ACC after each instruction, and why does AND not behave like OR?",
+  "what_a_good_answer_includes": [
+   "AND compares each pair of bits and gives 1 only when both bits are 1",
+   "the AND result is 0000 0101",
+   "LSR moves bits to the right and fills the left end with zeros, giving 0000 0010 after three shifts",
+   "XOR gives 1 when the two bits differ and 0 when they match, giving 1101 0010",
+   "each answer is written as eight bits with leading zeros kept"
+  ],
+  "mark_scheme_link": "8(c)(i) 1 mark for 0000 0101; 8(c)(ii) 1 mark for 0000 0010; 8(c)(iii) 1 mark for 1101 0010",
+  "common_mistakes": [
+   "treating AND like OR, so any 1 in either operand produces a 1",
+   "shifting the bits to the left for LSR",
+   "dropping the leading zeros in the eight-bit result",
+   "shifting only one place instead of n places"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_11_q8",
+  "variant": 2
+ }
+}

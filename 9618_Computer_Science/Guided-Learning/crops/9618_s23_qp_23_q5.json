@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618-2023-mj-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs",
+   "Show understanding of the purpose of different types of program maintenance"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_23_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/23\n© UCLES 2023\n[Turn over\n5\nA program is designed, coded and compiled without errors. The compiled code is sent for testing.\n\n(a) The program will be tested using the walkthrough method.\n\n\nAdditional information will be needed before this method can be used.\n\n\nIdentify this additional information and explain why it is needed.",
+  "mark_scheme_excerpt": "5(a) \nMax 3 marks \n\nAdditional Information: \nMP1 \nThe (program/source) code/specification \nMP2 \ntest plan // inputs/test data and expected outputs \n\nExplanation: \nMP3 \nThe structure / design / algorithm of the program of the program needs to be known \nMP4 \n…. so that all paths through the program can be tested \n\n5(b) \nPerfective \n1",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify what the command word is asking",
+   "separate the two boxes the answer needs",
+   "recall the meaning of walkthrough testing",
+   "prompt for the reason behind testing every path",
+   "check maintenance type against the fault not present"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asks for the full written answer: offer one next question instead",
+   "asks about unrelated topics: redirect to 12.3 testing and maintenance",
+   "asks for marks to be awarded directly: point to the mark scheme for self-checking"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student names the required information and justifies it from the idea of testing all paths, rather than copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished three mark answer and asks the student to write and paste their own draft before feedback."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside syllabus section 12.3 and the published mark scheme credit points, so the teacher remains the judge of the final answer."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student counts their own tickable points and checks the mark scheme; the tutor does not award marks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 5a it says extra information is needed before the walkthrough can be used. I don't know what kind of information it means."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Narrow it down first. A walkthrough is a person reading through the program and its logic, not a machine running it. If you were that person sitting down to start, what one thing must be in front of you before you can begin?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt",
+     "reason": "Need the credited points for the walkthrough information and the maintenance type in part b",
+     "section_hint": "question 5(a) and 5(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme summary for 9618_s23_qp_23_q5. Part (a) is worth 3 marks and lists two acceptable items of additional information plus explanation points. One item relates to the program or its specification. The other relates to test data and the expected results that go with it. The explanation points concern knowing the internal design of the program so that every route through it can be exercised. Part (b) is one mark and is a single named maintenance type; corrective, adaptive and perfective are all types named in section 12.3."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The file points at the area the marker credits. You still have to name it. A reviewer obviously needs the code itself. Once the code is in front of them, how do they know what the output is supposed to be for a given input?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "You'd need the inputs and the expected outputs. Like a test plan."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the second item. Now the explanation, which is where the third mark sits. A walkthrough moves step by step through the program. What must the reviewer know about the program so that no route through it is skipped?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The structure? So all the paths can be tested."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is close to the explanation point. Write the answer out now with two clear labels, additional information first and then explanation. Keep it to a few lines and paste it here."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Additional information: the source code and the test plan with expected outputs. Explanation: the reviewer needs to know the design of the program so the paths can be tested."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Your draft holds the credited ideas. One word to tighten: the mark scheme is about all paths, and also about the design or algorithm being known. How many separate points could a marker tick in your draft as it stands? Then look at 5b. The changes are made to speed up the response. Which maintenance type would you write, and why?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Three, I think. For 5b I put corrective, because they changed the code after it was released."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Corrective maintenance puts right a fault that has been found. Read 5b again: has a fault been found in this program, or is it working and simply being made faster? Which type fits improving performance?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Perfective then."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the maintenance type. You worked out the two items a reviewer needs, the reason about covering all paths, and the difference between fixing a fault and improving performance. This sits in syllabus 12.3, program testing and maintenance. Compare your own written answer with the mark scheme for 5(a) and 5(b) and check your wording against it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does a walkthrough need a test plan as well as the program code?",
+  "what_a_good_answer_includes": [
+   "names the program code or the specification as information needed",
+   "names a test plan, or test data with expected outputs, as information needed",
+   "explains that the structure, design or algorithm of the program must be known",
+   "links that to testing all paths through the program",
+   "states perfective as the maintenance type for improving speed of response"
+  ],
+  "mark_scheme_link": "9618/23 May/June 2023 mark scheme, question 5(a) MP1 to MP4, question 5(b) perfective",
+  "common_mistakes": [
+   "writing only the code and giving no test data with expected outputs",
+   "calling the maintenance corrective because the code was changed",
+   "explaining the walkthrough as the computer running the program",
+   "giving the maintenance type but not naming test data or expected outputs in part a"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s23_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

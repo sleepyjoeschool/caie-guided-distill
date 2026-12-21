@@ -1,0 +1,324 @@
+{
+ "crop_id": "9618_w22_qp_11_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables",
+   "Queries including SELECT... FROM, WHERE and COUNT",
+   "Show understanding of the characteristics of a normalised (3NF) database",
+   "Show understanding of database terminology including tuple"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/22\n© UCLES 2022\n4\nA photographer creates a relational database to store data about photographs taken at birthday parties.\n\nThe database, PHOTOGRAPHS, stores details of the customer, the party, the photographs taken and the cameras used.\n\nThe photographer has several cameras that are used for taking the photographs at the parties.\n\nEach camera has a specific lens type (for example, XY32Z) and lighting type (for example, F1672).\n\nData about each photograph is stored in the database including the party at which it was taken, the time it was taken and the camera used.\n\nThe database has these four tables:\n\nCUSTOMER(",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each correct relationship: \n3 \n \n• \n1:M between CUSTOMER and PARTY \n• \n1:M between PARTY and PHOTO_DATA \n• \n1:M between CAMERA_DATA and PHOTO_DATA \n \nCUSTOMER \nPARTY \nPHOTO_DATA \nCAMERA_DATA \n4(b) \n1 mark for each bullet point (max 3): \n3 \n \n• \nno repeating groups of attributes // data is atomic   \n• \nno partial key dependencies   \n• \nno non-key dependencies // no transitive dependencies \n© UCLES 2022",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the command verb in the question before writing SQL",
+   "separate structure changes (DDL) from data changes (DML)",
+   "use the sample PHOTO_DATA rows to test a definition against real data",
+   "one hint at a time, student writes the line before being told anything",
+   "ask the student to read their own draft back and spot the flaw"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not type out the finished ALTER TABLE statement for part (d)",
+   "will not give the tuple definition outright, asks the student to test it against a row",
+   "will not list the 3NF bullets as a ready answer",
+   "declines non-syllabus requests and returns to topic 8"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own INSERT INTO draft against the word 'fields' in the question instead of accepting a corrected script."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished SQL line or the tuple definition, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme order for part (d) and part (c), one step at a time, leaving the teacher in control of the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final wrap-up sends the student to the published mark scheme to judge their own working rather than take a verdict from the model."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The long multi-part question is broken into small single steps to keep the load manageable."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the supplied question, mark scheme and syllabus extract are used as grounding; no invented exam facts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (d) already. I wrote INSERT INTO CAMERA_DATA (NumberStored, LastUsed) VALUES (INTEGER, DATE). Can you check it before I move on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the part (d) wording again first. Does it ask for two new fields in CAMERA_DATA, or two new records? Say which one, then look at what your script actually does."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+     "reason": "Need the exact wording of part (d) so the student can compare 'fields' with their INSERT INTO draft",
+     "section_hint": "question 4 part (d), page 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part (d) reads: Write an SQL script to include two new fields in CAMERA_DATA to store the number of photographs currently on the camera and the date the camera was last used. It carries 3 marks. The mark scheme expects a structure-change command on CAMERA_DATA, two field names with their data types, and correct comma placement."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now you have the wording in front of you. Which type of SQL changes a table's structure, DDL or DML? And which one is your INSERT INTO script?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "DDL changes the structure I think. INSERT is adding data so that's DML. So mine is the wrong type."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the flaw. So you need a different command. It begins with ALTER and it works on an existing table. Write the start of the line, table name included, then stop before the field names."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "ALTER TABLE CAMERA_DATA ADD NumberStored INTEGER ADD LastUsed DATE"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You have written ADD twice. When two fields are listed after one ADD, what has to sit between them? Fix that and give me the finished line."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "ALTER TABLE CAMERA_DATA ADD NumberStored INTEGER, LastUsed DATE; \n\nAnd while I'm here, (c)(i) says tuple. I put 'a column in a table' but I'm not sure that's right."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "We will come back to your part (d) line at the end, it looks tidy now. For the tuple, use the sample PHOTO_DATA table. Look at the value ST23-56. Is that a column or one row?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It's the first entry in a row. The whole line has BD987 and 08:34 and NIK-02 in it."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "So a tuple is not a column. What word would you now use for one single row, and can you write out one whole row from the sample data as your example?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Tuple is a single row in a table. Example: ST23-56, BD987, 08:34, NIK-02"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Last piece, part (c)(ii). It wants cameras whose ID starts with CAN. Inside a LIKE clause, which symbol stands in for the remaining characters, and what goes inside the COUNT brackets?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "COUNT(PhotoID), and the wildcard is 'CAN*'. Could it be 'CAN%' too?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Both forms appear in the accepted answer for this paper, so pick one and keep the quotes. Write the whole three-line SELECT out and check it against the empty spaces in the question."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "SELECT COUNT(PhotoID) FROM PHOTO_DATA WHERE CameraID LIKE 'CAN*';"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That wraps this session. You corrected your own part (d) script from a data command to a structure command once you spotted the word 'fields', you placed the comma between the two new fields, and you rebuilt the tuple definition by testing it against a row instead of calling it a column. You also produced the COUNT line with a wildcard in the WHERE clause. This all sits under syllabus topic 8, Databases, subtopics 8.1 and 8.3. Now open the published mark scheme for 9618/11/O/N/22 question 4 and mark your own written lines against it part by part."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A database needs two extra fields added to an existing table, and you are asked to describe a tuple and to count rows matching a pattern. Which SQL clause changes structure, and how do you state a tuple with an example?",
+  "what_a_good_answer_includes": [
+   "recognition that new fields are a structure change, so DDL is needed",
+   "ALTER TABLE followed by the table name and ADD with the two field names and their data types, separated by a comma",
+   "tuple described as a single row in a table, with one full row from PHOTO_DATA quoted as the example",
+   "COUNT of a column inside SELECT, the correct table in FROM, and a LIKE pattern such as 'CAN*' or 'CAN%' in quotes"
+  ],
+  "mark_scheme_link": "Question 4 parts (c)(i), (c)(ii) and (d) of the 9618/11/O/N/22 mark scheme",
+  "common_mistakes": [
+   "using INSERT INTO to add fields instead of ALTER TABLE",
+   "repeating ADD instead of a comma between the two new field definitions",
+   "calling a tuple a column or an attribute",
+   "using COUNT(*) wording without naming the PhotoID column, or forgetting the quotes around the LIKE pattern"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_11_q4",
+  "variant": 2
+ }
+}

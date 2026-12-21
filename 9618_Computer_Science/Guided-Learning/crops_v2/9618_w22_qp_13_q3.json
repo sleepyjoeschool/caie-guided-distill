@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618_w22_qp_13_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 5,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "5.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain why a computer system requires an Operating System (OS)",
+   "Show understanding of the need for the operating system to carry out management tasks",
+   "Recognise the most appropriate description of hardware, security, memory and process management"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q3",
+  "source_file": "9618_w22_qp_13.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n3\nDraw one line from each Operating System (OS) management task to its most appropriate\ndescription.\nhardware management\nsecurity management\nmemory management\nprocess management\nOS Management task\ndynamically allocates memory to\nprocesses\nmarks unallocated file storage\nfor availability\ninstalls programs for devices\nconnected to external ports\nallows processes to transfer",
+  "mark_scheme_excerpt": "3 \n \nPurpose: \n• \nto act as temporary storage // to store (downloaded) data \n• \n... before it is used by the receiving device \n• \n... to allow processes / devices to operate at different speeds // \nindependently of each other \n \n1 mark for each example (max 1): \nExamples: \n• \nprinter buffer used when data is transferred from a computer to a printer \n• \nvideo buffer when streaming videos",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "count the items on each side before matching",
+   "read the whole description aloud, not just the keyword",
+   "justify each line with one sentence of reasoning",
+   "separate the task names you have left once obvious lines are settled"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state all four matched lines as a single answer",
+   "will not mark the student's draft directly",
+   "will not confirm a match without the student giving a reason",
+   "declines non-syllabus requests and returns to the matching task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must justify every line by reading the full description and testing keyword assumptions rather than accepting the tutor verdict."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not mark the draft or hand over the finished matches; the student writes and checks their own lines against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints stay inside 9618 topic 5.1 and stop short of the answer so the teacher keeps control of delivery in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the decision maker for each match; the tutor only asks questions and the final check against the mark scheme stays with the student and their teacher."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The turn is short and step by step so a stuck student is not flooded with content or made to feel behind."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the question text and syllabus extract are used, and off topic or personal data in the chat is redirected back to the matching task."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did attempt this one already, here is what I put. hardware management = dynamically allocates memory to processes. security management = validates user and process authenticity. memory management = allows processes to transfer data to and from each other. process management = installs programs for devices connected to external ports. Can you check it for me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not mark your four lines for you, but we can test the thinking behind them. Count the labels on the left and count the descriptions on the right. What does the difference in those two counts tell you about this question?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "The student has pasted a draft of four matches and I need the exact wording of the task labels and descriptions before asking about them",
+     "section_hint": "Question 3, OS management task matching table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 is a matching item worth 4 marks. The paper shows four OS management tasks on the left and five descriptions on the right. The task list contains hardware management, security management, memory management and process management. The descriptions include one about file storage that has no matching task on the left."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "There are five descriptions and only four tasks in the paper. Which of the five did your draft leave unused, and does that leftover description name anything that appears on the task list at all?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I left out the file storage one. It says marks unallocated file storage for availability. None of the tasks say anything about files, so I assumed it was a decoy. Is that allowed?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "In a matching question an extra description is normal, and you just spotted one that does not fit any task name. Now look at where you sent hardware management. You sent it to memory allocation. If a printer is plugged into a port, what has to happen before the computer can print to it, and which description sounds like that job?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "So the installs programs for devices connected to external ports one? Because when you plug a printer in, the OS has to set it up before anything works."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Take your reason one step further and say it back. What is the hardware task really looking after in that printer example, the memory inside the computer or the device attached to the port?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The device attached to the port. Giving it the software it needs. But then what does process management actually do? I thought processes talking to each other sounded like they were sharing memory."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Two descriptions on the paper mention processes. One hands space out to a process, the other lets two running programs exchange data between them. Which one of your two remaining task names is about handing out space, and which is about the exchange?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Memory management is the one handing out the space, so dynamically allocates memory to processes. Process management is the exchange one, allows processes to transfer data to and from each other. I had those two swapped."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Before you write your final lines, explain the security one in a single sentence. Why does checking whether a user is genuine belong to security management rather than to process management?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Because security is about proving who is allowed in. The description about validating user and process authenticity is checking identity, so that line must be security management."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You counted five descriptions against four tasks and found the one that fits no task, then used the plugged in printer to settle the hardware line, then separated the two descriptions that mention processes by asking what the OS is handing out in each case, and you justified the security line with the idea of proving identity. That is 5.1 Operating Systems in the 9618 syllabus, the management tasks and the descriptions that go with them. Write your four lines out cleanly, then open the mark scheme for question 3 and compare it against your own reasoning, not against anything I said."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why an operating system has separate management tasks for hardware, security, memory and processes, rather than one general task.",
+  "what_a_good_answer_includes": [
+   "each task named with the resource it controls",
+   "hardware management covers devices attached to ports and the software that makes them work",
+   "security management covers checking that users and processes are genuine",
+   "memory management allocates memory to processes as they need it",
+   "process management allows processes to exchange data and be coordinated",
+   "recognition that a description about unallocated file storage belongs to file management and matches no task listed"
+  ],
+  "mark_scheme_link": "Question 3 is marked one mark per correct line, four marks in total, and each line must join the task to its most appropriate description",
+  "common_mistakes": [
+   "matching on one keyword such as processes without reading what is actually being done",
+   "treating physical memory chips as hardware management and ignoring devices and their software",
+   "forcing the file storage description onto a task because five descriptions must mean five answers",
+   "swapping memory management with process management"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_13_q3",
+  "variant": 2
+ }
+}

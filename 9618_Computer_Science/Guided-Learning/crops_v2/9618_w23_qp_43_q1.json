@@ -1,0 +1,287 @@
+{
+ "crop_id": "9618_w23_qp_43_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of recursion",
+   "Rewrite an iterative algorithm as a recursive function",
+   "Implement a recursive function with a base case and a recursive call"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_43_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/43/O/N/23\n© UCLES 2023\n1\nThis iterative pseudocode algorithm for the function IterativeVowels() takes a string as a\nparameter and counts the number of lower-case vowels in this string.\n\nThe vowels are the letters a, e, i, o and u.\n\nFUNCTION IterativeVowels(Value : STRING) RETURNS INTEGER\n\n   DECLARE Total : INTEGER\n\n   DECLARE LengthString : INTEGER\n\n   DECLARE FirstCharacter : CHAR",
+  "mark_scheme_excerpt": "1(a)(i) \nOne mark each to max 5 \n5 \n• \nFunction header (and end where appropriate) taking one string parameter \n• \nCalculating length of parameter string \n• \nLooping correct number of times  \n• \nChecking the first character against all vowels \n• \nAccessing the remainder of the string",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "hand trace on a tiny string before editing code",
+   "count the expected result on paper first",
+   "compare each line of the draft against a named mark scheme point",
+   "one branch of the recursion at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete corrected function",
+   "will not state the number of marks earned by the draft",
+   "will not confirm a full answer before the student traces it",
+   "declines off-syllabus requests and redirects to recursion"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the draft by hand and locates the faulty base case instead of being handed corrected code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a complete function, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can review the dialogue and adjust the scaffolds for the class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final decision about the fix and checks it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my attempt at 1(b)(i). It runs but the count looks off.\n\ndef RecursiveVowels(Value):\n    Total = 0\n    if len(Value) == 1:\n        return 0\n    else:\n        FirstCharacter = Value[0]\n        if FirstCharacter == 'a' or FirstCharacter == 'e' or FirstCharacter == 'i' or FirstCharacter == 'o' or FirstCharacter == 'u':\n            Total = Total + 1\n        return Total + RecursiveVowels(Value[1:len(Value)])\n\nOn \"imagine\" it prints 3 but I make it 4 vowels."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Hold on the code for a moment. Write out the letters of \"imagine\" one at a time and mark each one that is a, e, i, o or u. Which number should come back from the function?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "i, m, a, g, i, n, e. So i, a, i and e, that is 4. Mine gives 3, so one vowel is going missing."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_43.txt",
+     "reason": "Check the published marking points for 1(b)(i) so the hints match the six mark bullets",
+     "section_hint": "1(b)(i) recursive function"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Mark scheme 1(b)(i) has six marking points: a recursive call; a function header taking a string parameter and returning an integer; a base case that checks the length is 0 and returns 0; extracting the first character and testing it against the vowels; if it is a vowel, returning 1 plus the recursive call on the string with one less character; if it is not a vowel, returning the recursive call on the string with one less character. Part 1(b)(ii) is one mark for calling the function with \"imagine\" and outputting the return value."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Your overall shape is close to what is wanted. Look at the line that stops the recursion. You stop when the length is 1 and send back 0. What is the shortest string this function could ever be handed, and what should it return for that string?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The shortest is the empty string, length 0. I suppose it should return 0 there because there are no vowels left. I stopped at 1 because an empty call felt like a wasted call."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Test that choice with a trace. Take the string \"a\" and run your version by hand. Which branch does it take and what value goes back to the caller?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Length is 1 so it hits my base case and returns 0. But \"a\" has one vowel, so it should be 1. That is why my \"imagine\" lost the last e, the e is handed over as a string of length 1."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the base case has to fire on an empty string, not on one character. Now look at where the vowel gets counted. You add it into Total. The mark scheme wording puts the counting inside the return. What could replace that Total line in the vowel branch?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Then it would be return 1 + RecursiveVowels(Value[1:len(Value)]) when the first character is a vowel, and Total disappears completely."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Two loose ends. In the branch where the first character is not a vowel, what exactly should the function send back? And once the rewrite is done, what single line does part (b)(ii) need so \"imagine\" is called and the result shown?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "In the non-vowel branch it just calls itself on the shorter string, nothing added on. And (b)(ii) is one print line, something like print(RecursiveVowels(\"imagine\")). I will run it and check the output."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the key parts yourself: the recursion must stop on an empty string and return 0, a vowel returns 1 plus the call on the string with one fewer character, a non-vowel returns the call alone, and the running Total is not needed. That is topic 19.2, recursion, in the 9618 syllabus. Type the fixed function, check the screenshot shows the number you counted by hand, then compare it line by line with the mark scheme for 1(b)(i) and 1(b)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the recursive version needs a base case testing a length of 0, and why the vowel branch puts the 1 inside the return statement instead of adding to a Total variable.",
+  "what_a_good_answer_includes": [
+   "the base case ends the recursion when no characters remain and returns 0",
+   "a string of length 1 must still be processed so the last character can be tested",
+   "the count of 1 is added to the value returned by the recursive call so each call contributes one vowel if found",
+   "the non-vowel branch returns the recursive call with nothing added",
+   "the argument passed down is the string with the first character removed"
+  ],
+  "mark_scheme_link": "1(b)(i) six marking points: recursive call, header with string parameter returning integer, base case on length 0 returning 0, first character extracted and tested against vowels, vowel returns 1 plus recursive call, non-vowel returns recursive call.",
+  "common_mistakes": [
+   "stopping the recursion at length 1 so the final character is never tested",
+   "keeping the FOR loop from the iterative version inside the recursive function",
+   "adding to a Total variable instead of returning 1 plus the recursive call",
+   "forgetting to shorten the string before the recursive call so the function never terminates",
+   "adding 1 in the non-vowel branch as well"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_43_q1",
+  "variant": 2
+ }
+}

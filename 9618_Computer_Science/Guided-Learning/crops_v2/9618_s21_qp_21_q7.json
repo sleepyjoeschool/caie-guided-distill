@@ -1,0 +1,287 @@
+{
+ "crop_id": "9618_s21_qp_21_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "11.2 Use pseudocode to write an IF statement including the ELSE clause and nested IF statements, a count-controlled loop, a post-condition loop and a pre-condition loop",
+   "11.3 Define and use a procedure or function with parameters and a return value"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "A program is needed to take a string containing a full name and produce a new string of initials.\n\nSome words in the full name will be ignored. For example, \"the\", \"and\", \"of\", \"for\" and \"to\" may all\nbe ignored.\n\nEach letter of the abbreviated string must be upper case.",
+  "mark_scheme_excerpt": "7(a) \nFUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER \n  DECLARE Index, ThisPos, NumFound : INTEGER \n  DECLARE ThisChar : Char \n \n  CONSTANT SPACECHAR = ' ' \n \n  Index ← -1 \n  Numfound ← 0 \n  ThisPos ← 1",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the student's own draft on the worked example from the question",
+   "confirm substring and length function behaviour from the insert before rewriting",
+   "handle the special case of the first word separately from the counting loop",
+   "describe part (b) algorithm steps in words before any pseudocode",
+   "compare finished work against mark scheme wording line by line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full GetStart or AddWord solution",
+   "declines to state the number of marks earned",
+   "redirects off-topic or non-computer-science requests back to topic 11 string handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft on the worked example and finds the off-by-one error instead of being handed corrected code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies completed pseudocode or the algorithm description, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme structure for parts (a) and (b) and stop short of the model answers."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the rewrite of GetStart and the written description of AddWord, and is told to verify against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for 7(a). I think it works, can you check it?\n\nFUNCTION GetStart(WordNum : INTEGER) RETURNS INTEGER\n  DECLARE Index, NumFound, ThisPos : INTEGER\n  Index ← -1\n  NumFound ← 0\n  ThisPos ← 1\n  WHILE ThisPos <= LENGTH(FNString)\n    IF MID(FNString, ThisPos, 1) = ' ' THEN\n      NumFound ← NumFound + 1\n      IF NumFound = WordNum - 1 THEN\n        Index ← ThisPos\n      ENDIF\n    ENDIF\n    ThisPos ← ThisPos + 1\n  ENDWHILE\n  RETURN Index\nENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I am not marking it yet. Test it first. Put FNString as \"hot and cold\" and call GetStart(3). Which character position does your draft return, and which position does the question say it should return?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s21_in_21.txt",
+     "reason": "confirm the exact MID and LENGTH definitions and how character positions are numbered, so the trace hint is accurate",
+     "section_hint": "STRING Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/21 lists the STRING functions. MID(ThisString, x, y) returns a string of length y starting at position x. LENGTH(ThisString) returns the number of characters in the string. Examples given: MID(\"ABCDEFGH\", 2, 3) returns \"BCD\" and LENGTH(\"Happy Days\") returns 10. Positions are counted from 1. TO_UPPER converts all characters in a string to upper case."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The insert confirms positions start at 1 and MID needs a start position plus a length. In your trace, once the loop finds the space, where is the first letter of word 3 compared with that space position?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The space is position 8 and 'cold' starts at 9, so one more than the space. Mine returned 8. So it needs Index ← ThisPos + 1? Is that the bug?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one bug. Now keep the same string and call GetStart(1). Your loop only sets Index when NumFound equals WordNum - 1, which is 0 here. Does the loop ever find a space that makes that true before the first word begins?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "No. 'hot' is right at the start and there is no space before it, so NumFound stays at 0 and Index never changes. It returns -1. But GetStart(1) should return 1, so word 1 needs its own handling."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right. Answer two things in words before you rewrite anything. What value should Index hold before the loop runs, and what must be true for the loop to keep going?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Index should start at -1 so it means not found yet. The loop should carry on while there are characters left and Index is still -1. But why set Index before the loop at all, why not just set it inside like I did?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Because the question says the module returns -1 when the word does not exist, so the function has to return something even when the loop never reaches the line that sets Index. Now move to part (b). AddWord stores a word only if it is not already in IgnoreList and only if a free element exists, and the empty strings can sit anywhere in the ten elements. How many separate jobs does that make, and what are they? Say it in words, no pseudocode."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Three I think. First loop through the array and compare each element with the word, return FALSE if it matches. Then a second loop to find an element holding \"\" and store the word there and return TRUE. If no empty element turns up then return FALSE. Could I do the duplicate check and the empty slot search in one loop instead of two?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "One loop or two, your written description has to make each step obvious to the examiner, so keep the array index variable, the loop, the duplicate check and the store step clearly separate in your wording and then compare it with the mark scheme yourself. Today you found the off-by-one on the space position, handled the first word case, kept the -1 return for a missing word, and listed the AddWord jobs in order. This sits in topic 11, structured programming with string handling and functions. Read your rewritten GetStart and your AddWord description against the mark scheme line by line and see what is still missing."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In GetStart, why must the function return -1 for a word that does not exist, and why does word 1 need separate handling from the counting loop?",
+  "what_a_good_answer_includes": [
+   "a function heading with an INTEGER parameter and an INTEGER return type",
+   "Index initialised so that the not-found case is covered",
+   "a loop that reads one character at a time with MID while characters remain and the word has not been located",
+   "a space count compared with WordNum - 1, adjusted to the initialisation used",
+   "Index set to the position after the space, not the space itself",
+   "special handling so GetStart(1) returns 1",
+   "the found position or -1 returned at the end"
+  ],
+  "mark_scheme_link": "7(a) mark scheme: function heading and end, loop counting spaces, MID character extraction in a loop, comparison with SPACECHAR and increment, comparison with WordNum - 1, Index set to ThisPos + 1, return of Index, special case for word 1. Maximum 7 marks.",
+  "common_mistakes": [
+   "returning the position of the space instead of the position of the following letter",
+   "no separate case for word 1 so the function returns -1 for the first word",
+   "leaving Index unset before the loop so the not-found case returns nothing meaningful",
+   "letting the loop run to the end of FNString after the word has already been found",
+   "describing AddWord with pseudocode when the question asks for a description"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_21.txt",
+   "Inserts/9618_s21_in_21.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_21_q7",
+  "variant": 2
+ }
+}

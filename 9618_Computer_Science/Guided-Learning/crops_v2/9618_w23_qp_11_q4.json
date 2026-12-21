@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_w23_qp_11_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2023,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Apply gate behaviour to complete a truth table for a given logic expression",
+   "Construct a logic circuit from a given logic expression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n4\n(a) Complete the truth table for the logic expression:\nX = NOT (A NAND B) XOR (NOT B AND (B NOR C))\nA\nB\nC\nWorking space\nX\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1\n1\n1\n0\n1\n1\n1\n\n[2]\n\n(b) Draw a logic circuit for the logic expression:\nX = (A AND NOT (B OR C)) AND (B NOR C)\nX\nA\nB\nC\n\n[2]\n9\nwww.dynamicpapers.com",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each set of 4 rows (shaded) \n2 \n \nA \nB \nC \nX \n0 \n0 \n0 \n1 \n0 \n0 \n1 \n0 \n0 \n1 \n0 \n0 \n0 \n1 \n1 \n0 \n1 \n0 \n0 \n1 \n1 \n0 \n1 \n0 \n1 \n1 \n0 \n1 \n1 \n1 \n1 \n1 \n© UCLES 2023 \nPage 6 of 10",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "student pastes their own row and is asked for the intermediate values",
+   "two gates compared on the same pair of inputs",
+   "bracket read aloud before any drawing",
+   "gate count listed before the circuit is drawn"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not output the completed truth table",
+   "does not draw the finished circuit for the student",
+   "does not hand over row values before the student attempts them",
+   "declines off-syllabus requests and returns to logic gates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own XOR rule against two test cases before accepting any row value."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the truth table or the circuit; the student's own working is the only submitted product."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside syllabus 3.2 gate behaviour and follows the mark scheme split without replacing the teacher's judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which row is correct after testing, and the final check against the mark scheme stays with them and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did the first row of 4(a) and got X = 0 for A=0, B=0, C=0. Here is what I wrote down: NOT(A NAND B) = 0, then NOT B = 1 and B NOR C = 1, so the right side is 1. I am not sure about the XOR bit at the end."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Leave the XOR for one moment. Take the left half first. With A = 0 and B = 0, what does A NAND B give, and what does the NOT turn it into?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+     "reason": "Confirm the exact expression and truth table layout for question 4 before guiding any further",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4, Paper 1 variant 1, October/November 2023. Part (a): complete the truth table for X = NOT (A NAND B) XOR (NOT B AND (B NOR C)), columns A, B, C, Working space, X, eight rows, 2 marks. Part (b): draw a logic circuit for X = (A AND NOT (B OR C)) AND (B NOR C), 2 marks. Mark scheme for (a) gives one mark for each set of four rows. Mark scheme for (b) gives one mark for both AND gates and one mark for the NOT, OR and NOR gates."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your row feeds a 0 from the left half and a 1 from the right half into the XOR. Put in your own words what the XOR gate does with its two inputs."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I thought XOR gives 1 only when both inputs are 1. That is why I wrote 0 for that row."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test that idea. Feed 1 and 1 into an OR gate and then into an XOR gate, and say what each one outputs. Then do the same for 1 and 0."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "OR with 1 and 1 gives 1, XOR with 1 and 1 gives 0. With 1 and 0 both give 1. So XOR is 1 only when the two inputs are different."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Use that rule on your own row and tell me what X should be, with one short reason. Then run a second check: with B = 1 and C = 1, what does B NOR C give?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "So 0 XOR 1 is 1, my first row should be 1 not 0. And B NOR C with both inputs 1 gives 0, so the second bracket is 0 there. Part (a) feels okay now. For part (b) I am stuck. Where does the NOT go in (A AND NOT (B OR C)) AND (B NOR C)?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Read the brackets from the inside out. Which gate is sitting inside the bracket that the NOT is attached to, and which gate joins the two big brackets at the end?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Inside the NOT bracket is B OR C, and the NOT comes after that OR. The two big brackets are joined by the last AND."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Before you draw anything, list every gate the drawing will need and how many of each. No lines yet, just the list."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Two AND gates, one NOT, one OR and one NOR. No XOR in this one."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You tested the XOR rule yourself on 1 and 1 and on 1 and 0, then corrected your own first row from 0 to 1. You checked B NOR C with both inputs at 1 and saw the second bracket fall to 0. For 4(b) you read the bracket order before drawing and listed two AND gates, one NOT, one OR and one NOR. This is syllabus 3.2, Logic Gates and Logic Circuits. Now draw the circuit for 4(b) and fill the rest of the X column, then check your table and your drawing against the mark scheme beside your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For X = NOT (A NAND B) XOR (NOT B AND (B NOR C)), complete the eight row truth table, then describe the circuit needed for X = (A AND NOT (B OR C)) AND (B NOR C).",
+  "what_a_good_answer_includes": [
+   "left half worked as NAND first then NOT, for every row",
+   "right half worked as NOT B AND the NOR of B and C, for every row",
+   "XOR applied correctly so X is 1 only where the two halves differ",
+   "circuit has B and C into an OR gate whose output passes through a NOT gate",
+   "A and that NOT output into one AND gate",
+   "B and C into a NOR gate, and that NOR output into a second AND with the first AND output",
+   "no XOR gate used in part (b)"
+  ],
+  "mark_scheme_link": "4(a) one mark for each set of four rows; 4(b) one mark for both AND gates and one mark for the NOT, OR and NOR gates.",
+  "common_mistakes": [
+   "treating XOR as OR, or believing XOR needs both inputs at 1",
+   "reading NOT (A NAND B) as NOT A NAND B",
+   "confusing NOR with NAND when both inputs are 1",
+   "placing the NOT after the final AND instead of on the B OR C bracket",
+   "missing that B NOR C is a separate bracket feeding the final AND"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_11_q4",
+  "variant": 2
+ }
+}

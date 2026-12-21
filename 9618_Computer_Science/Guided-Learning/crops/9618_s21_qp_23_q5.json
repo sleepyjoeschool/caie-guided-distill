@@ -1,0 +1,284 @@
+{
+ "crop_id": "9618-2021-mj-q23-05-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n5\nA global 2D array Result of type INTEGER is used to store a list of exam candidate numbers\ntogether with their marks. The array contains 2000 elements, organised as 1000 rows and\n2 columns.\n\nColumn 1 contains the candidate number and column 2 contains the mark for the corresponding\ncandidate. All elements contain valid exam result data.",
+  "mark_scheme_excerpt": "5 \nStatement \nError \nShould be arithmetic \noperator (not &) // 2 and 4 \nResult ← 2 & 4 \nshould be CHAR / STRING \nSubString ← MID(\"pseudocode\", 4, 1) NO ERROR  \nNot Boolean values / \nincorrect operator // \nIF x = 3 OR 4 THEN \nCondition incorrect  \nINT(X/2) doesn't evaluate \nto a boolean value / \nResult ← Status AND INT(X/2) \nincorrect operator \nMessage ← \"Done\" + LENGTH(MyString) Can’t add string to number / \n\"Done\" is not a number",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask student to name the array columns and the sort key",
+   "recall the swapped flag used for early exit",
+   "prompt loop bounds using the last valid row pair 999 and 1000",
+   "test the mistake of swapping only the mark column",
+   "ask student to explain flag placement before writing full pseudocode"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the complete Sort() procedure",
+   "will not state the final mark allocation",
+   "will redirect off-topic requests back to 9618 algorithm design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to predict loop bounds, test the candidate number swap and justify early exit instead of reading out pseudocode."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor does not supply the finished procedure; the student drafts the pseudocode and checks it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffold follows 9618 pseudocode expectations and leaves the final draft for teacher review."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student keeps authorship of the pseudocode and decides the final version; tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 5 has a 2D array with candidate numbers and marks. I do not know where to start with the efficient bubble sort."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the array. What is stored in column 1, what is in column 2, and which column decides the sort order? Answer in one sentence."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "Need the exact question 5 wording and array layout before scaffolding the bubble sort",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5: Result is a global 2D INTEGER array with 1000 rows and 2 columns. Column 1 stores the candidate number and column 2 stores the mark. Sort() must sort the array into ascending order of mark using an efficient bubble sort. The question is worth 8 marks. No insert values are needed for this part."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now think about the word efficient. A basic bubble sort keeps making passes even when no swaps happen. What could you add to a pass so the procedure knows it can stop early?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A flag? If no swaps happen in a pass then it is sorted, so stop."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Keep that flag for later. First check your bounds. In a 1000 row array, what is the first pair of marks you compare, and what is the last valid pair of rows you can compare?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "First pair is rows 1 and 2. Last pair is rows 999 and 1000. Row 1001 would be outside the array."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Test a swap now. If you swap the two marks but not the candidate numbers, what goes wrong for the exam results?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The candidate number would point to the wrong mark. So I need to swap both columns. My draft only swapped the marks. Can you check that part?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That correction is the key one. Show me your loop idea in words, not full pseudocode. Where does the flag get set before the inner loop, where does it change, and when do you stop?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Set Swapped <- FALSE before the inner loop. Inside, if I swap then Swapped <- TRUE. After the inner loop, if NOT Swapped then stop. The inner loop can shrink because the biggest mark settles at the end."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Wrap-up: you worked out that the mark column is the sort key, that neighbouring marks are compared in row r and row r+1, and that the candidate number must swap together with the mark. You also worked out that an efficient bubble sort needs a flag set before each pass, changed when a swap happens, and checked after the inner loop so the procedure can stop early. The inner loop shrinks because the largest mark settles at the end, and the last valid row pair is 999 and 1000. This is syllabus topic 9, Algorithm Design and Problem-solving, subtopic efficient bubble sort. Now write your full pseudocode in exam style and check it line by line against the question 5 mark scheme, especially your loop bounds, flag reset and both column swaps."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What makes a bubble sort efficient in this procedure, and which array cells must move together when a swap happens?",
+  "what_a_good_answer_includes": [
+   "PROCEDURE Sort() with correct 9618 pseudocode syntax",
+   "outer loop controlling passes over the 1000 rows",
+   "inner loop comparing adjacent rows and shrinking after each pass",
+   "comparison uses column 2, the mark column",
+   "swap uses a temporary variable and swaps both the candidate number and the mark",
+   "a Boolean flag is reset before the inner loop, set when a swap happens, and checked after the inner loop to stop early"
+  ],
+  "mark_scheme_link": "Use the 9618/23/M/J/21 Paper 2 question 5 mark scheme and check loop bounds, flag handling and both column swaps.",
+  "common_mistakes": [
+   "swapping only the mark column and leaving the candidate number behind",
+   "comparing candidate numbers instead of marks",
+   "using an inner loop bound that reaches row 1000 and compares row 1001",
+   "forgetting to reset the swapped flag before each pass",
+   "not using the flag to stop early when the array is already sorted"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s21_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "crop_id": "9618-2022-on-q36-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including nested IF statements",
+   "Use pseudocode to write a function that returns a single value"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/22\n© UCLES 2022\n6\nComponents are weighed during manufacture. Weights are measured to the nearest whole gram.\n\nComponents that weigh at least 3 grams more than the maximum weight, or at least 3 grams less\nthan the minimum weight, are rejected.\n\nA component is rechecked if it weighs within 2 grams of either the maximum or minimum weight.",
+  "mark_scheme_excerpt": "6(a) \nOne mark per row \n5 \n \nExamples: \n \nTest \nComponent \nExpected return \nMin \nMax \nnumber \nweight \nvalue \n1 \n300 \n290 \n315 \n'A' \n2 \n> 317 \n290 \n315 \n'R' \n3 \n317 \n290 \n315 \n'C' \n4 \n288 \n290 \n315 \n'C' \n5 \n< 288 \n290 \n315 \n'R' \n© UCLES 2022 \nPage 6 of 9",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one prompting question per turn",
+   "fixed min and max given to reduce choice load",
+   "boundary one at a time",
+   "draft sent before any judgement",
+   "part b shaped by mark scheme structure, not by code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full pseudocode for Status()",
+   "will not fill in all five test plan rows for the student",
+   "will not confirm an answer as correct before the student has checked it against the rule",
+   "declines off-topic requests and redirects to topic 11 Programming"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student derives every test row and every condition from the wording of the question, and checks the tutor's draft feedback themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the five test plan rows or the finished pseudocode, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 mark scheme structure for 6(a) and 6(b) without handing over the marks."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student, not the tool, decides the min, max and weights, and is told to compare their work with the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 6 and I don't get part a. Do I just make up the min and max numbers?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "You can choose the min and max yourself, the question does not fix them. Before we pick any numbers, tell me the three outcomes the function can return."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+     "reason": "Need the exact wording of the weighing rules for question 6 before guiding the student",
+     "section_hint": "Question 6, parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6 of 9618/23 October/November 2022. Weights are to the nearest whole gram. A component is rejected if it weighs at least 3 grams more than the maximum weight or at least 3 grams less than the minimum weight. It is rechecked if it weighs within 2 grams of either limit. The function Status() takes the component weight, the minimum and the maximum as integers and returns 'A' for accept, 'R' for reject or 'C' for recheck. Part (a) is a five row test plan with component weight, min, max and expected return, worth 5 marks. Part (b) asks for pseudocode of Status(), worth 6 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The sheet with the built in functions only lists string and character ones, so nothing there helps with weighing. Look at the diagram in the question. When a component weighs exactly the maximum, what outcome does the diagram give it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "At the max weight... I think that's recheck, because it's within 2 grams of the max."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You're reading the diagram right. So how far below the max does a component stay in recheck, and where does accept start instead?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "So from max minus 2 up to max it's recheck, and below max minus 2 it's accept. Same on the min side but the other way."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Use min 290 and max 315 for all five rows. Give me one component weight that should return 'A' and say why it does."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "300 should be 'A' because it's less than 313 and more than 292."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That checks out. Now the tight one. With min 290, what is the smallest whole gram weight that is still a recheck rather than a reject?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "288? Because 290 minus 2 is 288, and anything lower like 287 is 3 grams under so it gets rejected."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now write your five rows as a draft and send them over. One row for accept, and make sure the other four are not two copies of the same test."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "1: 300, 290, 315, 'A'. 2: 320, 290, 315, 'R'. 3: 317, 290, 315, 'C'. 4: 288, 290, 315, 'C'. 5: 285, 290, 315, 'R'. Is that enough?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Before I comment, test row 3 yourself. 317 against a max of 315: is that recheck or reject, and where exactly does reject begin on that side?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "315 plus 2 is 317, so recheck. 318 would be reject."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Right, and that boundary is the one the question wants tested. Now part b. How many separate decisions does Status() have to make, and does it matter which one you check first?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Three outcomes, so three checks? And ordering... if reject comes first does that break accept?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_23_q6",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 20,
+   "role": "tool",
+   "text": "Part 6(b) is marked out of 6, one mark per point: a function heading and ending that include the parameters; a declaration of a local variable for the result; a check for reject; a check for accept; a check for recheck or a default to the third option; a return of the result after a reasonable attempt."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That tells you the shape the examiner expects, not the code. If you set the result to 'C' before any checks, which two conditions are left to test, and what happens to anything that falls through?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Then I only need reject and accept, everything else stays 'C'. And I need a local variable to hold it. Can we do another test plan like this for practice afterwards?"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "We can do a similar one on another function next lesson. Today you worked out that the five rows need the boundary weights, that a component at max minus 2 is still a recheck while 3 grams under the min is rejected, and that starting the result at 'C' with a local variable leaves you only two conditions to check. This is topic 11 Programming, mostly 11.2 Constructs, using IF statements plus a test plan. Now put your five rows and your pseudocode next to the mark scheme yourself and tick off which points you already have."
+  }
+ ],
+ "knowledge_check": {
+  "question": "With min 290 and max 315, why does 317 return 'C' while 318 returns 'R', and why does 287 return 'R' while 288 returns 'C'?",
+  "what_a_good_answer_includes": [
+   "317 is exactly max plus 2, which is still within 2 grams of the max, so it is rechecked",
+   "318 is 3 grams above the max, so it meets the reject rule",
+   "287 is 3 grams below the min, so it is rejected",
+   "288 is exactly min minus 2 and still within 2 grams of the min, so it is rechecked",
+   "whole gram weights, so only integer values are used"
+  ],
+  "mark_scheme_link": "6(a) one mark per row, with example rows 300/'A', above 317/'R', 317/'C', 288/'C', below 288/'R'",
+  "common_mistakes": [
+   "using max plus 2 as the start of reject instead of max plus 3",
+   "making all five rows accept tests so reject and recheck are never covered",
+   "putting decimal weights in because the question says nearest whole gram",
+   "checking accept first without a default, so an unset result is returned",
+   "forgetting to declare a local variable or to state the return type in the heading"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w22_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "crop_id": "9618-2023-w23-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "3\n9618/31/O/N/23\n© UCLES 2023\n[Turn over\n3\nDescribe what is meant by enumerated and pointer data types.\nEnumerated ......................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n",
+  "mark_scheme_excerpt": "3 \n• \nconversion of 65.25 to binary seen e.g. 1000001.01 = 65.25 // \n64 + 1 + 0.25 / ¼  \n \nOne mark per mark point (Max 2) \n• \ncorrect mantissa  \n• \ncorrect exponent  \n                                   Mantissa                                         Exponent \n \n \n0 \n1 \n0 \n0 \n0 \n0 \n0 \n1 \n0 \n1 \n0 \n0 \n \n0 \n1 \n1 \n1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "definition frame: what it is, what values it holds, one example",
+   "contrast named values with memory addresses",
+   "ask for a short draft before judging it",
+   "give one correction point at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 4-mark answer",
+   "will not give the marks before the student attempts the descriptions",
+   "will redirect off-topic requests back to 13.1 user-defined data types"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to build, test and revise their own two descriptions instead of copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds a complete answer and asks the student to check their wording against the official mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The prompts are tied to the exact question wording, the 4-mark allocation and syllabus section 13.1."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer; tutor turns only prompt and check."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns are short and do not overload the student with a full essay answer."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Off-topic or unsafe requests are declined and redirected to the syllabus topic."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 3 wants me to describe enumerated and pointer data types for 4 marks. I know pointers a bit but enumerated I am not sure about."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Read the exact wording of question 3 before prompting the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Paper 3, October/November 2023, question 3 reads: Describe what is meant by enumerated and pointer data types. It is worth 4 marks. No insert and no diagram. The mark scheme page held in this crop opens on a floating-point answer, so the Q3 answer points are not in this excerpt."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Right, 4 marks for two descriptions, so about two marks each. Leave pointers for now. For enumerated, if I said it is a data type where you list the possible named values it can hold, what would you add to that to make it a full description?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Like the days of the week? So the variable can only be one of those names."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good example. Two things to pin down: the programmer fixes that list when the type is defined, and the variable holds one of those names at a time. Which of those two would you put in your answer?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Both I think. But I don't get how it is different from a string variable that holds \"Monday\"."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Think about what a string will accept. Could someone store \"Mondayish\" or \"Funday\" in a string? Now what does the enumerated type stop you doing?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Oh, it stops invalid values getting in. Draft for pointer: it stores the data of another variable so you don't have to copy it."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Careful with that one. If a pointer stored the data itself, it would just be a second copy of the variable. What does a pointer actually hold?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The memory address where that variable is stored. So it points at it rather than copying it."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is what you worked out: an enumerated type is fixed by the programmer to a list of named values, and a variable of that type can only hold one of them, which blocks invalid values. A pointer holds a memory address rather than the data itself. This sits in syllabus 13.1, user-defined data types. Write your two descriptions in full sentences, then check them line by line against the Q3 section of the official mark scheme and see which points you actually made."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe what is meant by an enumerated data type and by a pointer data type.",
+  "what_a_good_answer_includes": [
+   "enumerated type is defined by the programmer as a fixed list of named values (identifiers)",
+   "a variable of an enumerated type can only take one of those listed values, so invalid values are rejected",
+   "pointer type stores a memory address",
+   "that address is the location of another variable, so the pointer refers to it rather than holding the data itself"
+  ],
+  "mark_scheme_link": "Question 3 on 9618/31/O/N/23, 4 marks, roughly two marks per data type. The mark scheme excerpt stored with this crop begins at a different question, so check the Q3 section of the official mark scheme for the exact credited points.",
+  "common_mistakes": [
+   "describing an enumerated type as just a list of strings or numbers",
+   "saying a pointer stores the value or data of another variable instead of its address",
+   "giving only an example with no description of the type",
+   "confusing a pointer with a variable that holds a copy of the data"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt_does_not_cover_question_3"
+  ]
+ }
+}

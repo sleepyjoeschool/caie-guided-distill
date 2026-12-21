@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_s24_qp_13_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2024,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Explain the use of IP addresses in the transmission of data over the internet",
+   "Difference between a public IP address and a private IP address and the implications for security",
+   "Difference between a static IP address and a dynamic IP address"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "5\nA multimedia design company has an office with a LAN (local area network). The LAN can have\nup to 20 devices connected with cables and other devices connected using wireless access.\n\n(a) The company has private cloud storage for its employees to store their work.\n\n(i) Define the term private cloud.",
+  "mark_scheme_excerpt": "5(a)(i) \n1 mark for: \n1 \n \nDedicated/bespoke services/storage on a remote server only available to \ncompany  \n5(a)(ii) \n1 mark each to max 3: \n3 \n \ne.g. \n Not reliant on a third party  \n ... gives greater control over security/privacy  \n ... gives greater control over backup  \nStorage can be tailored/scalable to company requirements",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the draft back line by line",
+   "name the device that does the detecting",
+   "separate the signal from the abort from the retry",
+   "push the student from the mechanism to the drawbacks",
+   "explain back in two sentences"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full model answer for 5(c)",
+   "will not give every drawback in one turn",
+   "will not award marks or predict a grade",
+   "will not answer questions outside the 9618 syllabus"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student critiques their own pasted draft against the mechanism rather than accepting the tutor's verdict."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to complete part (c) and sends the student to the mark scheme wording to compare their own sentences."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor hints at the mark scheme ideas one at a time so the class teacher keeps control of how much is revealed."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who writes the answers and judges whether the draft was sound."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did parts (a) and (b) already and had a go at (c). My draft for (c)(i) is: 'When two devices send at the same time the switch detects the collision and stops the transmission. Then both devices send their data again straight away.' For (c)(ii) I put 'it is slow' and 'the signal can be jammed'. Can you check it before I move on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will take (c)(i) first. Before I say anything about your draft, tell me what the four letters in CSMA/CD stand for, and which piece of equipment you think is doing the detecting."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt",
+     "reason": "Need the exact mark scheme wording for 5(c) before giving any feedback on the student's draft",
+     "section_hint": "5(c)(i) and 5(c)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme 5(c)(i), 2 marks: jamming signal is transmitted by the sending device; transmission is aborted; the sending device waits a random time before trying to send again, and if further collisions occur the wait time is increased. Mark scheme 5(c)(ii), 2 marks from: random time increased each time so can be infinite waiting; constant jamming signal so nothing ever sends; certain nodes cannot be prioritised; high power consumption; only suitable for short distance network; not scalable, more nodes means exponentially longer waiting times."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The mark scheme wording for (c)(i) never mentions a switch deciding anything. So go back a step: while a device is transmitting a frame, which device is in a position to notice that a collision has happened?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The one that is sending it? Because it is the one listening on the cable while it sends."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, that is the device. Now the sender reacts the moment it realises. It puts out a special signal so the other devices know the frame is dead. Do you know the name of that signal, and can you say what happens to the transmission that was in progress?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Is it a jamming signal? And then the sending stops, it aborts the transmission."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You have two of the marks there. Your draft said the devices resend straight away. Picture twenty devices all restarting the instant the line goes quiet. What should a sender do before it makes another attempt, and would a fixed wait time work?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It has to wait. If the time was fixed they would all start together again, so it needs to be a random time."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the remaining idea in (c)(i), and there is one more thing the mark scheme says about that random time when collisions keep happening. Hold that thought. Now look at your (c)(ii). Using the waiting you have just described, give me one drawback."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The waiting could keep growing, so a device might wait forever before it gets a turn to send."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is one. For a second drawback, move away from the waiting. Think about which device gets to send first on this network, and then think about how far this method can run. Does CSMA/CD let any device go ahead of the others?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "No, everyone is treated the same, so an important device cannot be prioritised. And I think it only suits a short distance network because of the timing of the detection."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Both of those are in the mark scheme. Now say it back to me in two sentences: what the sender does when it detects a collision, and what it does next."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It transmits a jamming signal and aborts the transmission. Then it waits a random time before trying again, and the wait gets longer if there are more collisions."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You pulled your own draft apart and rebuilt (c)(i) and (c)(ii) from the mechanism: who detects, the jamming signal, aborting, the random wait that grows, and two drawbacks that follow from it. Part (d) is still untouched, so work out both halves of static private IP address yourself before you check anything. The topic is 2.1, networks including the internet. Put your sentences next to the 5(c) lines in the mark scheme and compare the wording, especially who transmits the jamming signal and what happens to the wait time on repeated collisions."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe how a collision is managed by CSMA/CD, and give two drawbacks of using it.",
+  "what_a_good_answer_includes": [
+   "the sending device transmits a jamming signal",
+   "the transmission is aborted",
+   "the sending device waits a random time before trying again",
+   "the wait time is increased if further collisions occur",
+   "two drawbacks such as infinite waiting, constant jamming, no prioritisation, high power consumption, short distance only, not scalable"
+  ],
+  "mark_scheme_link": "5(c)(i) and 5(c)(ii), 2 marks each, mark scheme page 7 of 9618/13/M/J/24",
+  "common_mistakes": [
+   "saying the switch detects the collision instead of the sending device",
+   "saying the devices resend immediately with no random wait",
+   "giving a fixed retry time rather than a random one",
+   "offering vague drawbacks such as 'it is slow' with no link to the mechanism"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "parent_crop_id": "9618_s24_qp_13_q5",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

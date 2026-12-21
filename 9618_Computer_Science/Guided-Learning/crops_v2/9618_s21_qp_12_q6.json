@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618_s21_qp_12_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_12_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/21\n© UCLES 2021\n6\nA computer uses the ASCII character set.\n\n(a) State the number of characters that can be represented by the ASCII character set and the\nextended ASCII character set.\n\n\nASCII ...........................................................\n\n\nExtended ASCII ...........................................................\n\n[2]\n\n(b) Explain how a word such as ‘HOUSE’ is represented by the ASCII character set.",
+  "mark_scheme_excerpt": "6(a) \n1 mark for each correct answer \n2 \n \nASCII = 128 // 27 \n \nExtended ASCII = 256 // 28 \n6(b) \n1 mark per bullet point to max 2 \n2 \n \n• \nEach character has its own unique code \n• \nEach character in the word is replaced by its code \n• \nThe codes are stored in the order in the word",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify what each sub-part asks for",
+   "recall bit width and powers of two",
+   "break part b into stored code features",
+   "use place values for hexadecimal",
+   "link digit character codes to denary sequence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Does not write the complete final answer",
+   "Does not give all part answers in one turn",
+   "Does not complete homework for the student",
+   "Redirects off-topic requests back to the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to check counts and conversions step by step rather than accepting the first answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final written answer with the student and asks them to check the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark scheme structure to guide the sequence of prompts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for deciding what to write and for verifying it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at question 6. For 6(a) I wrote ASCII 256 and extended ASCII 65536. Is that right? I am stuck on 6(c)(i)."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's slow that down. Before we check the numbers, tell me which part of the question your 256 and 65536 belong to, and what the question asks for in 6(a)."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+     "reason": "Check the exact wording of question 6 parts a, b and c before giving feedback.",
+     "section_hint": "Question 6 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6 has three parts. (a) asks for the number of characters in ASCII and in extended ASCII, worth 2 marks. (b) asks for an explanation of how a word such as HOUSE is represented, worth 2 marks and marked from bullet points to a maximum of 2. (c)(i) asks for the hexadecimal value of the Unicode character '1' given denary 49, worth 1 mark. (c)(ii) asks for the denary value of the Unicode character '5', worth 1 mark."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your 256 is too big for plain ASCII, and 65536 is far too big for extended ASCII. Start with plain ASCII: how many bits does it use for each character code, and what power of two does that give?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I think ASCII uses 7 bits. So 2 to the 7 is 128. Then extended adds one bit, so double it to 256? I had them swapped."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That matches the bit widths. Keep those two counts for your answer, but write them in the right boxes. Now move to 6(b): what has to happen to each letter in HOUSE before the computer stores the word?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Each letter gets its own code, and the codes are stored in order? Is that enough for two marks?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You have order and you have each letter getting a code. What else has to be true about a character's code so two different letters cannot share it?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Each character has a unique code. So the word is each character replaced by its unique code, stored in order. That is three points, right?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That covers 6(b) without me writing it for you. For 6(c)(i), denary 49 needs to become hex. What is the place value of the left hex digit, and how many whole sixteens are in 49?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A hex digit goes up to 15. There are three sixteens in 49, remainder 1. So is it 31?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out the hex conversion. Keep going with 6(c)(ii): it asks for the denary value of Unicode character '5'. The question gives '1' as 49. What pattern links the digit characters '0' to '9' in Unicode?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The digits go up by one each time? So '1' is 49, '2' is 50, and '5' is 53? I think."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You corrected the two character counts from the bit width, built the three points for how HOUSE is stored, used sixteens to change 49 into hex, and used the digit sequence to get the value for '5'. This is the Information representation topic, character sets. Check your own working against the mark scheme for question 6."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Question 6: state the character counts for ASCII and extended ASCII, explain how HOUSE is represented, and convert between denary and hexadecimal for Unicode digit characters.",
+  "what_a_good_answer_includes": [
+   "ASCII has 128 characters (2^7)",
+   "Extended ASCII has 256 characters (2^8)",
+   "Each character has its own unique code",
+   "Each character in the word is replaced by its code",
+   "The codes are stored in the order of the word",
+   "Denary 49 is hexadecimal 31",
+   "Unicode character '5' has denary value 53"
+  ],
+  "mark_scheme_link": "6(a) 2 marks for the two counts; 6(b) 2 marks from bullet points; 6(c)(i) 1 mark for 31; 6(c)(ii) 1 mark for 53.",
+  "common_mistakes": [
+   "Swapping the ASCII and extended ASCII counts",
+   "Treating extended ASCII as 65536 characters or as 16-bit Unicode",
+   "Explaining HOUSE as one code for the whole word",
+   "Writing denary 49 as hex 49",
+   "Adding 5 to 49 instead of using the sequential digit codes"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_12.txt"
+  ],
+  "validation_flags": [
+   "second_dialogue_variant",
+   "no_full_answer_revealed"
+  ],
+  "parent_crop_id": "9618_s21_qp_12_q6",
+  "variant": 2
+ }
+}

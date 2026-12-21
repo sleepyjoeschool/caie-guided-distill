@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_s22_qp_32_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Compare the performance of linear and binary search using Big O order of time complexity"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_32_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/22\n© UCLES 2022\n[Turn over\n8\nA binary search or a linear search can be used to look for a specific value in an array.\n\n(a) Complete this pseudocode algorithm for a linear search.\n\nDECLARE MyList : ARRAY[0:9] OF INTEGER\n\nDECLARE MaxIndex : INTEGER\n\nDECLARE Index : INTEGER\n\nDECLARE Found : BOOLEAN\nDECLARE ValueToFind :  ......",
+  "mark_scheme_excerpt": "8(b)(i)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate what Big O actually measures before judging the student's sentence",
+   "small numeric example (16 sorted values) to count halvings",
+   "misconception test on O(1) using the counted steps",
+   "explain-back of why the step count is logarithmic",
+   "ask for one written comparison sentence rather than all marks at once"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full three mark comparison for the student",
+   "will not state both complexity orders outright before the student reasons them out",
+   "will not answer questions outside the 9618 syllabus, redirects to the topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student counts halvings on a small array and tests their own O(1) claim instead of being told the order."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished comparison sentence, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hint order and question wording follow the teacher's reading of question 8 and the mark scheme, which the student checks at the end."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer and is told to verify their own working against the mark scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one hint at a time keep the cognitive load low for a multi part exam question."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only question text and file paths for this paper are used, and off topic requests are redirected."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for 8(c): \"A binary search is O(1) because it goes straight to the middle and finds the value quickly, and a linear search is O(n)\". Can you tell me if it gets the 3 marks before I carry on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I say anything about that sentence, remind me what Big O is actually measuring about an algorithm. Not seconds on a stopwatch, something else."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+     "reason": "Need the exact wording of part (c) and its mark allocation to keep hints grounded",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8, 9618/32 May/June 2022. Part (a) fill four blanks in a linear search pseudocode, 4 marks. Part (b)(i) state the condition a binary search needs, 1 mark. Part (b)(ii) describe how to perform a binary search, 4 marks. Part (b)(iii) explain how binary search performance varies with the number of values, 1 mark. Part (c) compare the performance of binary search and linear search using Big O order of time complexity, 3 marks. Part (c) asks for an order for each algorithm plus a comparison."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So (c) wants an order for each search and then a comparison, three marks in total. Back to my question: what does Big O describe? Give me a few words, not the final sentence."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "How the time grows when the number of items grows? Like the worst case?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good enough to work with. Try it on a small case. Sorted array of 16 values, and each step halves the range you are still looking in. How many comparisons at most before you either hit the value or the range runs out?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "16 then 8 then 4 then 2 then 1, so 4? Or is it 5 if you count the last check?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Your sentence said O(1) because it finds the value straight away. If that were true, the 16 value case would take one comparison. You just counted more than one. So what does that tell you about O(1) as the answer for binary search?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "That it's wrong. It does take several steps. So is it log n then? I've seen O(log n) somewhere."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Say why it is log n and not n, in your own words. Use the halving you just did on the 16 values."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Because each step cuts what's left in half, so the number of steps is how many times you can halve n, not n itself. Doubling the array only adds one step."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now put both searches into one sentence with their orders and say which is better for a large array, and why. Keep it to what the 3 marks need."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Linear search is O(n) worst case because it might check every element. Binary search is O(log n) because it halves the range each time, so it is much faster on large arrays. Does that cover it?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You took a paste that claimed O(1) and tested it against a counted example, then worked out why the binary search step count grows as the log of n while the linear search grows with n, and you wrote your own comparison sentence for 19.1 Algorithms, the searching part of the 9618 syllabus. For practice, take a sorted array of 1000 values and count the halvings yourself, then check your sentence and your count against the mark scheme for question 8, part (c) and see where your wording differs from the answer points."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Part (c): compare the performance of binary search and linear search using Big O notation for order of time complexity.",
+  "what_a_good_answer_includes": [
+   "linear search has order O(n), worst case it may examine every element",
+   "binary search has order O(log n), the range is halved on each comparison",
+   "a comparison point, for example binary search is far more efficient for large arrays while linear search becomes slow",
+   "optional credit-worthy detail, binary search needs the array to be sorted before it can be used"
+  ],
+  "mark_scheme_link": "Question 8(c), 3 marks, orders for both algorithms plus a comparison",
+  "common_mistakes": [
+   "saying binary search is O(1) because it starts in the middle",
+   "giving O(n log n) or O(n squared) for binary search",
+   "stating just one order and no comparison, losing a mark",
+   "confusing O(log n) with O(n) by arguing that binary still looks at many items",
+   "claiming binary is always faster without mentioning sorted data"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt",
+   "D:/Crops/9618_Computer_Science/Syllabus/9618_2026_syllabus.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_32_q8",
+  "variant": 2
+ }
+}

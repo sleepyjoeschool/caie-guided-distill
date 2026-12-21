@@ -1,0 +1,311 @@
+{
+ "crop_id": "9618-2023-MJ-q22-q5-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n5\nA programmer has produced the following pseudocode to output the square root of the numbers\nfrom 1 to 10.\n\nLine numbers are for reference only.\n\n\n10  DECLARE Num : REAL\n\n\n11  Num  1.0\n\n...\n\n40  REPEAT\n\n41     CALL DisplaySqrt(Num)\n\n42     Num  Num + 1.0\n\n43  UNTIL Num > 10\n\n...\n\n50  PROCEDURE DisplaySqrt(BYREF ThisNum : REAL)\n\n51     OUTPUT ThisNum\n\n52     ThisNum  SQRT(ThisNum)       // SQRT returns the square root",
+  "mark_scheme_excerpt": "5(a) \nOne mark per point: \n \n \n parameter / Num has been passed by reference // should have been \npassed by value \n \n so when the value / ThisNum is modified (in procedure \nDisplaySqrt()) \n \n the new value will be used in the loop (lines 40-43) // Num will be \nchanged to modified value \n \n \n5(b) \n1 \nThe rules of the language have not been broken // there are no syntax \nerrors",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "point to a single line before asking about the whole procedure",
+   "trace a value through the loop with real numbers",
+   "separate compile-time checking from run-time behaviour",
+   "match an IDE tool to the job it does"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the full written answer before the student has attempted a part",
+   "declines off-syllabus requests and redirects to topic 12.3",
+   "declines requests to read out all marks at once before a draft exists"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces values through the pseudocode and justifies the error themselves rather than being handed the explanation."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the model answer; it asks for a draft and tells the student to check it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme points in order so a teacher can see exactly which point the student reached."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the written answer and the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 5. Something about square roots and the program giving unexpected results? I do not get how it can be wrong if it compiles."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "This is question 5 on Paper 2, on testing and IDE tools. Let's take part (a) first. Look at line 50 only, the PROCEDURE heading. Which keyword there tells you how Num is passed in?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+     "reason": "Need the exact pseudocode for question 5 lines 10 to 54 before prompting",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 2, 9618/22, May/June 2023, question 5. Pseudocode: Num is declared REAL and set to 1.0. A REPEAT loop calls DisplaySqrt(Num), then does Num = Num + 1.0, until Num > 10. Procedure DisplaySqrt has heading BYREF ThisNum : REAL, outputs ThisNum, sets ThisNum = SQRT(ThisNum), then outputs the result. The question states that the code compiles without errors but gives unexpected results caused by a design error."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So part (a) is about that BYREF. If line 52 changes ThisNum, does anything happen to Num back at line 40? Answer yes or no and say why."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Yes I think it does. So Num is not the counting value any more after the call."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Try it with numbers. Num is 1.0 at line 41. Run DisplaySqrt, then line 42. What is Num now?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Square root of 1 is 1, so Num stays 1, plus 1 is 2. Next time DisplaySqrt makes it square root of 2, about 1.41, plus 1 is 2.41. So it jumps about. That is the weird result."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the effect. Now write part (a) as two sentences and use the words pass, modify and loop. Send me your draft, do not polish it."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Draft: Num is passed by reference so the procedure can modify it. The modified value goes back into the loop, so the loop uses square roots instead of whole numbers and counts wrongly."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_22_q5",
+     "part": "a"
+    }
+   }
+  },
+  {
+   "turn": 12,
+   "role": "tool",
+   "text": "Mark scheme 5(a) allows one mark per point: parameter or Num is passed by reference and should have been passed by value; the value ThisNum is modified in procedure DisplaySqrt; the modified value is then used in the loop at lines 40 to 43."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Your draft covers those points. Part (b) asks why the compiler does not identify the error. What does a compiler actually check in a program?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Syntax, isn't it. So the code is legal, the rules of the language are not broken, it is the logic that is wrong. Is that the one mark?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Say it the way the examiner wants, in terms of the language rules being broken or not broken. Then move on. For part (c), which IDE feature would stop the program at line 52 so you can look at Num?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "A breakpoint. Then step through one statement at a time, and use a watch window to see Num changing. Can I have a short practice question on this after we finish?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "I will set one once this question is done. Part (d) says the statement must stay in the program but the compiler must ignore it. What does the compiler do with a line that is written as a comment?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It skips it. So I change the statement into a comment and it is ignored."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that Num is passed by reference, so the procedure changes the loop counter and the loop stops counting in whole numbers. You also worked out that the compiler only checks the language rules, that a breakpoint, stepping and a watch window can expose the changing value, and that a comment makes the compiler ignore a line. This is syllabus 12.3, program testing and maintenance, on exposing faults in programs. Check your written answers against the mark scheme for question 5 parts (a) to (d) and mark each point yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the program produces unexpected results and why the compiler does not identify this error (question 5 parts a and b).",
+  "what_a_good_answer_includes": [
+   "Num is passed by reference when it should have been passed by value",
+   "the procedure modifies ThisNum, which is the same variable as Num",
+   "the modified value is used again in the REPEAT loop at lines 40 to 43",
+   "the compiler finds no syntax errors because the language rules are not broken"
+  ],
+  "mark_scheme_link": "5(a) one mark per point, maximum 3; 5(b) one mark for the rules of the language not being broken or no syntax errors",
+  "common_mistakes": [
+   "saying the square root function is wrong",
+   "saying the program will not compile",
+   "describing a logic error as a syntax error",
+   "naming an IDE tool without saying what it is used for"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

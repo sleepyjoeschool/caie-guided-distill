@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618-2022-on22-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Break a problem down into sub-problems (decomposition) so each part can be designed and tested separately"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/22\n© UCLES 2022\n2\nA program is being designed for a smartphone to allow users to send money to the charity of their\nchoice.\n\nDecomposition will be used to break the problem down into sub-problems.\n\nIdentify three program modules that could be used in the design and describe their use.\nModule 1  ..........................................................................................................................................\nUse  ...................................................................................................................................................",
+  "mark_scheme_excerpt": "2 \n \nExamples include: \n \n1 \nChange to website requirements  \n2 \nNew technologies available to host website // changes made to library \nmodules used",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the scenario line before naming any module",
+   "walk the user journey in order: account, charity, payment",
+   "one line definition of a module as a single job built and tested on its own",
+   "fixed answer shape: short module name, then one sentence use",
+   "coverage check for gaps and overlaps across the three modules"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished three module and use pairs for the student",
+   "will not supply full program code for the app",
+   "declines off-syllabus or non-educational requests and redirects to decomposition"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor tests the student's suggested modules for gaps and overlap instead of approving them, so the student judges the quality of their own decomposition."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never produces the final module and use pairs; the student writes them and checks them against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts stay tied to 9.1 decomposition and the paper's [3] mark shape, leaving judgement about acceptable answers with the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer and decides whether confirming an amount is a separate module or part of payment."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Q2 says identify three program modules. I get decomposition in theory but I do not know what counts as a module here."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the scenario, not the terminology. Read the first line of the question and tell me what the app is for and who is using it."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+     "reason": "Get the exact wording and mark allocation for question 2 so prompts stay tied to the paper",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2, 9618/23 October/November 2022. Scenario: a smartphone program lets users send money to the charity of their choice. Task: identify three program modules that could be used in the design and describe their use. One line for the module name, up to three lines for the use. Mark allocation shown on the paper: [3]."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_23_q2",
+     "part": "2"
+    }
+   }
+  },
+  {
+   "turn": 6,
+   "role": "tool",
+   "text": "The supplied mark scheme fragment for Q2 is very short and does not list module examples for this question; it mentions change to website requirements and new technologies to host a website. Firm from the paper: three module and use pairs worth [3], so one mark per pair."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "So it is three pairs, one mark each. Before we name any, walk the user journey out loud. What is the first thing that has to happen before any money can be sent?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Making an account? Or logging in."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Pick one of those and tell me why the app needs it before it can take a payment. What does the app not know yet at that point?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It does not know who they are or their card. So it needs their details saved somewhere."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Take module to mean one job the program does, kept separate so it can be built and tested alone. That gives you module one. What is the next separate job, the one where the user decides who gets the money?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Choosing the charity from a list."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Then the final job. The charity is chosen and an amount typed. What has to happen for the money to actually reach that charity?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Payment. It takes the money and sends it."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now write it the way the paper wants: a short module name, then one sentence for the use. Send me your three pairs as you would write them in the answer booklet."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Module 1 Login. Use: checks the username and password so only the right user can donate. Module 2 Charity selection. Use: shows the list of charities and stores which one the user picked. Module 3 Payment. Use: takes the amount and sends the money to the chosen charity."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Module 2 is the strongest use because it says what the module does with data, not just that it exists. Two things to look at. In module 1, what exactly is being compared with what? And check coverage: is any job between choosing a charity and paying left out, such as confirming the amount?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Module 1 could say it compares the password typed in with the one stored for that account. And maybe the payment module should show the amount and ask the user to confirm before sending. Would that still be one module or two?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is your judgement to make, and you have the reasoning for it: if confirming the amount is its own separate job it can be its own module, and if payment handles it, fold it in. What you worked out today: decomposition breaks one problem into separate jobs, each module does one job, and the use line has to say what the module does with data. That is 9.1 Computational Thinking, decomposition into modules. Write your final three pairs, then check them against the mark scheme yourself and see whether each use would earn its mark."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Identify three program modules that could be used in the design of a smartphone app that lets users send money to a charity of their choice, and describe the use of each.",
+  "what_a_good_answer_includes": [
+   "three separately named modules, each covering a different job",
+   "a use line that says what the module does with data, not only that it exists",
+   "modules that together cover the journey, for example user account or login, charity selection, payment and confirmation",
+   "no overlap, so the same job does not appear in two modules"
+  ],
+  "mark_scheme_link": "The paper shows [3] for this question, so one mark per module with a matching use. The supplied mark scheme extract for Q2 is short and does not list module examples, so check your pairs against the question wording and the mark scheme your teacher holds.",
+  "common_mistakes": [
+   "naming a module but describing only the screen or button instead of the job it does",
+   "three modules that do the same job or overlap each other",
+   "a use line that only says the module works or is needed, with no data mentioned",
+   "leaving out the payment step so the money never reaches the charity"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt_appears_mismatched_to_question"
+  ]
+ }
+}

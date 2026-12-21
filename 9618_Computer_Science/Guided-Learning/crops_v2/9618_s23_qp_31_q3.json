@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618_s23_qp_31_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the methods of file organisation and select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/23\n© UCLES 2023\n3\n(a) A hashing algorithm is used to calculate storage locations for records in a random access file.\nIt calculates hash values by using the function modulus 3.\n\n\nThe function modulus gives the remainder after integer division.\n\n\nFor example, 1030 modulus 3 = 1. Therefore, the record key 1030 gives a hash value of 1.\n",
+  "mark_scheme_excerpt": "3(a) \nOne mark for each correct hash value (Max 2) \n2 \n \nRecord key \nHash value \n1030 \n1 \n1050 \n0 \n1025 \n2 \n \n4 \n3(b) \nOne mark per mark point (Max 4) \nMP1 A collision occurs when the record key doesn’t match the stored record \nkey \nMP2 … this means the determined storage location has already been used \nfor another record.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the exact phrase different record key",
+   "separate storage from retrieval",
+   "compare main file route with overflow area route",
+   "turn the draft into correct wording",
+   "check each sentence against a mark point"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full part (b) answer",
+   "Will not give the complete part (a) table",
+   "Will not assign marks one by one during the dialogue",
+   "Will redirect unrelated requests back to 13.2 file organisation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test the overwrite draft against the phrase different record key rather than accept a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the corrected wording and checks it against the mark scheme; the tutor does not write the final answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequence targets the collision concept, storage routes and retrieval routes in line with section 13.2 and the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check stays with the student, who compares their own sentences to the mark scheme and decides what to add."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I drafted part b and want feedback. I wrote: 'A duplicate hash value means two records have the same key, so the second record overwrites the first one in the same location.' Is that close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt",
+     "reason": "Check the part (b) mark scheme points against the student's draft on duplicate hash values",
+     "section_hint": "3(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Short summary: 9618/31/M/J/23 Q3(b) refers to a duplicate hash value for a different record key. The mark scheme calls this a collision where the calculated storage location is already used by another record. It allows linear searching for storage or retrieval, using the main file or an overflow area."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft says two records have the same key. Read the question wording again. It says 'a duplicate of a previously calculated hash value for a different record key'. What does 'different record key' change about your draft?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So the keys are different but the hash lands on the same spot. Then it isn't the same record, so overwriting would lose the first one."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. The mark scheme calls that a collision. Now test your overwrite idea. If the first record is still needed, why would overwriting it be a problem for a file that stores many records?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The first record would be gone. That can't be right. So the new record has to go somewhere else. Does it go in the next slot?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one of the routes. The mark scheme names two storage routes. One searches the main file for the next free space. The other uses a separate overflow area. Which one sounds like 'next slot'?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The main file one, searching linearly from the used slot. That's closed hash, I think."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, closed hash. Now switch to retrieval. The slot you calculated holds a different record key. You are looking for a record that may have been pushed along. What should the search do?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Follow the same path from that slot and check each record key until it matches."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That fits closed hash retrieval. What about the overflow area route, open hash? Where is the record stored, and how do you look for it later?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It goes into the overflow area, and you search that area linearly for the matching key."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have corrected your draft. You spotted that a collision involves a different key hashing to an already used location, so the first record cannot simply be overwritten. You described searching linearly for the next free space in the main file, which is closed hashing, and using an overflow area, which is open hashing. You also described following the same path on retrieval until the matching key is found. This is syllabus section 13.2, file organisation and access. Check your final written answer against the mark scheme yourself, point by point, and see which of your sentences cover each mark."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain what happens on storage and retrieval when a calculated hash value duplicates a previous hash value for a different record key.",
+  "what_a_good_answer_includes": [
+   "A collision is when the record key does not match the stored record key and the calculated location is already used by another record",
+   "For storage, a linear search finds the next available space in the main file or in an overflow area",
+   "For retrieval, the search continues linearly from the calculated location or through the overflow area until the matching record key is found",
+   "If the matching key is not found, the record is not in the file"
+  ],
+  "mark_scheme_link": "Q3(b) mark scheme, max 4 marks, MP1 to MP9",
+  "common_mistakes": [
+   "Thinking a duplicate hash value means the record keys are the same and overwriting is safe",
+   "Saying the file is full or the record cannot be stored when a collision occurs",
+   "Forgetting to search for the next free space or to use an overflow area",
+   "Not saying what happens on retrieval when the slot holds a different key"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": [
+   "dialogue_does_not_reveal_full_answer",
+   "variant_2_distinct_opening",
+   "misconception_is_overwrite_not_file_full"
+  ],
+  "parent_crop_id": "9618_s23_qp_31_q3",
+  "variant": 2
+ }
+}

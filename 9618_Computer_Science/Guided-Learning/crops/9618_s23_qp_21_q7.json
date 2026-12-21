@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2023-mj-q17-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks",
+   "Express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/23\n© UCLES 2023\n7\nA school has a computerised library system that allows students to borrow books for a fixed length\nof time. The system uses text files to store details of students, books and loans.\n\nA new module is to be written which will generate emails to each student who has an overdue\nbook.\n\n(a) Decomposition will be used to break down the problem of designing the new module into\nsub-problems.",
+  "mark_scheme_excerpt": "7(a) \nExamples include: \n \nModule: GetOverdueLoan() \nUse: Identifies an overdue book \n \nModule: IdentifyStudent() \nUse: Identifies a student (with an overdue book)1 \n \nModule: GetStudentEmail() \nUse: Gets the email address of a student with an overdue book \n \nModule: CreateEmail() \nUse: Generates an email",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the library scenario in the student's words",
+   "verb plus object naming for modules",
+   "split part (a) from part (b)(i) from part (b)(ii)",
+   "shape prompt for selection before any drawing",
+   "parameter ownership prompt (which module holds the value)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to draw the final structure chart for the student",
+   "declines to list three finished modules and uses as a block",
+   "declines off-syllabus requests and redirects to topic 12.2 program design",
+   "does not give mark totals part by part"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests their own module names and chart links against the question wording rather than copying a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the full three modules or the finished drawing; the student produces their own working to compare with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher sets the pace and can switch to direct mode; the tutor's hints stay inside syllabus 12.2 and the published mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains the author of the design answer; the tutor asks and hints but does not decide for them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 7 part (a). Does decomposition just mean I list three procedures? I don't know what the modules are supposed to be."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+     "reason": "Need the exact wording of question 7 parts (a) and (b) before guiding the student",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Paper 2, May/June 2023, question 7. Context: library system using text files for students, books and loans. A new module generates emails to every student with an overdue book. Part (a) asks for three program modules used in the design, each with its use, worth 3 marks. Part (b) shows part of a structure chart with Module-A, Module-B, Module-C and Module-D. Part (b)(i) asks for the relationship between the four modules, worth 2 marks. Part (b)(ii) asks for a drawing of Module-D calling either Module-X (no parameters) or Module-Y (string and real number parameters, returns Boolean), worth 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Decomposition means splitting one big job into smaller jobs you could each write as a module. So start from the big job: the module sends emails to students with an overdue book. What has to be true about a loan before that student gets an email?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The book is late? Like the return date has already passed."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good, that check is one job. Now think about what the system still needs to know before an email can actually go out. Say one thing, and try naming it as a module with a verb first, like GetSomething()."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Module 1: GetStudentEmail(). Use: gets the email address of a student with an overdue book. Module 2: CheckLoan(). Use: checks if the loan is overdue. Module 3: Email. Use: sends the email."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Two of those will work. Look hard at Module 3: 'Email' is a thing, not an action. Name it for what it does, and tell me where the actual email text would be created before it is sent."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "So Module 3 should be SendEmail(). And maybe there's a CreateEmail() as well that builds the message. Then I'd have GetStudentEmail, CreateEmail and SendEmail. Is that three?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Check that against the scenario: something still has to find the overdue loan in the first place. Hold that thought and move to part (b)(i). Look at the structure chart. Where is Module-A placed compared with B, C and D?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "At the top. So A is the main one that calls B, C and D?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That gives the first point. The second point is about what the chart shows happening underneath. If the same work is needed for every student with an overdue book, what would the chart be telling you about those calls?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "That they happen again and again? Oh wait, is it the 'process is repeated' bit? And part (b)(ii) says D calls either X or Y, so I need a diamond for selection. Where do the string and real number go?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Ask yourself who owns those parameters: X has none, Y takes a string and a real number. When D calls Y, what belongs on the line between D and Y, and does the Boolean being returned change anything about that line? Sketch the three boxes and the diamond, then say each link out loud in one sentence."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Ok, D at the top, diamond in the middle, X and Y underneath. The line to Y has the string and the real number, the line to X is bare."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that decomposition means splitting the email job into smaller named jobs, that a module name should be a verb plus its object, and that the top module in the chart calls the ones below it, with those calls repeating for each student. You also got to a selection diamond for D choosing between X and Y, and you spotted that the parameters sit on the call to Y only. That is syllabus topic 12.2, program design with structure charts. Check your three modules and your sketch against the published mark scheme for 9618/21/M/J/23 question 7 and see which of your own points match, then fix anything that does not."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 7 part (a), name three program modules used in the design of the overdue email module and state the use of each, then describe what a structure chart must show about Module-A and Module-D calling X or Y.",
+  "what_a_good_answer_includes": [
+   "three modules each named as a verb plus object, for example getting the overdue loan, identifying the student, getting the student email, creating the email, sending the email",
+   "a use written for each module that links to the overdue book scenario",
+   "the statement that Module-A calls the other three modules in the chart",
+   "the statement that the process repeats, once per student with an overdue book",
+   "a drawing with rectangles labelled X, Y and D, the correct interconnections, parameters shown only on the call to Y, and a selection diamond at D"
+  ],
+  "mark_scheme_link": "9618/21/M/J/23 mark scheme question 7: (a) one mark per module name with its use, maximum 3; (b)(i) one mark for Module-A calls the other three and one mark for the process being repeated; (b)(ii) one mark for all rectangles correctly labelled and interconnected, one mark for all and only the correct parameters, one mark for the selection diamond.",
+  "common_mistakes": [
+   "naming a module with a noun such as Email instead of an action such as SendEmail()",
+   "writing a use that does not mention the overdue book or the student",
+   "drawing X and Y as calling D instead of D calling them",
+   "leaving the selection diamond out and drawing two plain lines",
+   "putting the string and real number on the call to Module-X, which has no parameters",
+   "showing X and Y calling each other rather than both being called by D"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_21.txt",
+   "9618 syllabus topic 12.2 Program Design"
+  ],
+  "validation_flags": []
+ }
+}

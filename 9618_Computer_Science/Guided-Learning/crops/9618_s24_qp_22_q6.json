@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618-2024-mj-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "11.2 Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "11.2 Use pseudocode to write a count-controlled loop, a post-condition loop and a pre-condition loop",
+   "11.3 Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/24\n© UCLES 2024\n6\nA music player stores music in a digital form and has a display which shows the track being\nplayed.\n\n(a) Up to 16 characters can be displayed. Track titles longer than 16 characters will need to be\ntrimmed as follows:\n•\nWords must be removed from the end of the track title until the resulting title is less than\n14 characters.",
+  "mark_scheme_excerpt": "6(a) \nExample solution: \n7 \n \nFunction Trim(Name : STRING) RETURNS STRING \n   CONSTANT Dots = \"...\" \n   CONSTANT Space = \" \"  \n    \n   IF LENGTH(Name) <= 16 THEN \n      RETURN Name \n   ENDIF \n \n   // Otherwise it has to be trimmed \n \n   WHILE LENGTH(Name) > 13  \n      REPEAT \n         Name  LEFT(Name, LENGTH(Name) - 1) // strip last char \n      UNTIL RIGHT(Name, 1) = Space // back to SPACE \n   ENDWHILE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "use the worked examples table to test each rule",
+   "trace the string on paper one character at a time",
+   "separate the short title branch from the trimming branch",
+   "name the string function before writing any code",
+   "write one line, check it against an example row, then continue"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not produce the full 7 mark pseudocode solution in one turn",
+   "will not give the answer before the student has traced at least one example row",
+   "will not confirm a draft line by line without the student testing it on a table example",
+   "declines non-syllabus requests and redirects to string manipulation in 11.1 and 11.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each trimming rule against a table example before accepting any line of pseudocode."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished function, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 mark scheme order: heading, short title branch, outer loop, inner loop, space removal, dots."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which comparison and which loop to use and justifies the choice."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The problem is broken into small steps so a 7 mark question does not feel overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the insert string function list and syllabus extracts are fetched; no personal data is requested from the student."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 6(a). It says write pseudocode for Trim() but I don't get how it knows which words to drop off the end."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the case that needs no work. Look at the row for Bat out of Hull and the row for Paperbook Writer. For Bat out of Hull the display is the same as the original. What does that tell you about titles that already fit?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+     "reason": "Need the insert list of string and character functions the student is allowed to use in pseudocode",
+     "section_hint": "part (a) and insert page 2 string functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert page 2 lists LEFT(ThisString, x) returning the leftmost x characters, RIGHT(ThisString, x) returning the rightmost x characters, LENGTH(ThisString) returning the integer length, and MID with three parameters. Concatenation of strings is allowed wherever the pseudocode in this paper concatenates strings. The question assumes words are separated by a single space, with no space before the first word or after the last word, and the first word is always under 14 characters."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "With those functions in front of you, which one would you use to cut one character off the end of a string, and which one would you use to test what the last character currently is?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "LEFT(Name, LENGTH(Name) - 1) for cutting one off, and RIGHT(Name, 1) to look at the last character. But how many times do I cut?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the right pair. Now the stop rule. The question says the resulting title must be less than 14 characters. Write down what that means as a number, then say what comparison your loop should test on LENGTH(Name)."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Couldn't I just chop the last 3 characters off? That would be way shorter code."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Test that idea on Bohemian Symphony. Chop 3 characters and say what is left, then compare it to the display row in the table. What has gone wrong?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It leaves Bohemian Symph, so half a word is showing. The table shows Bohemian... so whole words have to go."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So you cut back until the last character you are looking at is a space. At the moment your loop stops, what is still sitting at the end of the string, and what has to be added after it? Give me the order of those two steps."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The space is still on the end, so I take it off with LEFT again, then join the three dots. My loop stops when RIGHT(Name, 1) is a space and LENGTH is 13 or less."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Explain back to me why the length check has to happen again each time a word is removed, and why that check sits inside a loop rather than running once."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Because one word might not be enough, like Chris Sings the Blues losing two words. Also, is my heading right: Function Trim(Name : STRING) RETURNS STRING, and IF LENGTH(Name) <= 16 THEN RETURN Name before the loop? And can you give me a similar one to practise after this?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out the heading with a STRING parameter and a STRING return, the short title branch that returns the title untouched, an outer loop that keeps trimming while the length is too big, an inner strip back to the last space, removal of that space, and joining the three dots. That is topic 11.1 and 11.2, writing pseudocode from a given design using IF and loops with the insert string functions. Write your full function out, run it by hand on Chris Sings the Blues and Green Home Alabama, then check each line against the mark scheme yourself. For practice, do the same trace on a title of your own that is 20 characters with three words."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the function Trim() that takes an original track title and returns the string shown on the display.",
+  "what_a_good_answer_includes": [
+   "a function heading with a STRING parameter and a STRING return type, and a matching end",
+   "a branch that returns the original string unchanged when its length is 16 or less",
+   "a loop that repeats while the string is still too long, using the less than 14 rule",
+   "an inner loop or second condition that strips characters back to the space before the last word",
+   "removal of the space left at the end of the trimmed string",
+   "concatenation of the three dots and returning the result"
+  ],
+  "mark_scheme_link": "6(a): heading, ending, parameter and return type; short string returned unchanged; conditional loop until short enough; inner loop or second condition to find the word to remove; strip back to a space; correct word removal plus final space removal; dots concatenated and returned. Max 7 marks.",
+  "common_mistakes": [
+   "cutting a fixed number of characters instead of whole words",
+   "using <= 14 or < 13 instead of the less than 14 rule for the trimmed title",
+   "forgetting to remove the space that is left in front of the removed word",
+   "adding the dots before the space has been removed",
+   "using a procedure with no return type instead of a function",
+   "leaving the loop with no condition that rechecks the length after each word is dropped"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

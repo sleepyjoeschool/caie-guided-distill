@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618_s23_qp_33_q11-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of how an Abstract Data Type can be implemented in pseudocode",
+   "Write pseudocode to declare a constant, an array and integer variables for a queue ADT implemented with an array",
+   "Write pseudocode to remove an item from a circular queue using front pointer, rear pointer and length",
+   "Show understanding of how a queue can be implemented using two stacks"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q11",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 11,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/23\n© UCLES 2023\n11 Pseudocode is to be written to implement a queue Abstract Data Type (ADT) with items of the\nstring data type. This will be implemented using the information in the table.\nIdentifier\nData type\nDescription\nFrontPointer\nINTEGER\npoints to the start of the queue\nRearPointer\nINTEGER\npoints to the end of the queue\nLength\nINTEGER\nthe current size of the queue\nQueue\nSTRING\n1D array to implement the queue\n\nA constant, with identifier MaxSize, limits the size of the queue to 60 items.",
+  "mark_scheme_excerpt": "11(a) \nOne mark per mark point (Max 3)\ncorrectly defined constant\ncorrectly defined array\nthree correctly defined integers\nCONSTANT MaxSize = 60\nDECLARE Queue : ARRAY[1:60] OF STRING // DECLARE Queue : ARRAY[0:59] OF STRING // DECLARE Queue : ARRAY[1:MaxSize] OF STRING\nDECLARE FrontPointer : INTEGER\nDECLARE RearPointer : INTEGER\nDECLARE Length : INTEGER",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "table in the question used as the starting point",
+   "one blank of the Dequeue function at a time",
+   "student draft kept on screen and edited line by line",
+   "pointer versus length test framed as a concrete example with one item"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not type out the completed Dequeue function",
+   "will not give the value of the wrap-around assignment directly",
+   "will not confirm marks for a draft",
+   "will not answer off-syllabus questions, redirects to topic 19.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against a one-item example instead of accepting the tutor's correction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The completed Dequeue is never supplied; the student rewrites the lines and checks them against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor works from the published mark points for 11(b) and steps through the function one blank at a time."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which version of the function to submit; the tutor only asks and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for 11(b) before I try 11(c):\nIF FrontPointer < RearPointer THEN\n  Item ← Queue[FrontPointer]\n  FrontPointer ← FrontPointer + 1\nIF FrontPointer > MaxSize THEN\n  FrontPointer ← 0\nENDIF\nDid I get the four marks?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt",
+     "reason": "Check the published mark points for 11(b) so the feedback matches the four lines marked",
+     "section_hint": "11(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "11(b) mark scheme summary: four marks, one for each correctly completed line. The marked lines are the empty-check condition on the first IF, the item taken from the queue, the pointer update together with the length update after removal, and the reset of FrontPointer inside the second IF. The array declared in 11(a) is indexed from 1 to MaxSize."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the 11(b) mark scheme open: four marks, one per line you complete. Before I comment on the draft, look at the table in the question. Length sits beside the two pointers. Why would a queue bother storing its own size?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So it knows how many items are in there? But the pointers already say where the front and the end are, so it feels like a spare."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the bit worth testing. Suppose the queue holds exactly one item, so FrontPointer and RearPointer both point at that same slot. What would your test, FrontPointer < RearPointer, say about the queue in that moment?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It would say the queue is empty. But there is one item sitting in it. So that check is wrong for one item."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Exactly, pointer comparison lets you down there. So which variable should the first blank test, and what comparison goes with it?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Length > 0. So IF Length > 0 THEN, and then Item ← Queue[FrontPointer] underneath it."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That covers the first two marked lines. Removing an item changes more than the front position. Read your own draft after the Item assignment and tell me which values about the queue have to change."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FrontPointer moves up by one. And Length goes down by one, which I left out completely."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Add that missing line, then look at your second IF. You set FrontPointer to 0 when it runs past MaxSize. Go back to what you declared in part (a). What index range did you give Queue, and what is the first valid index there?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I declared ARRAY[1:MaxSize], so the first index is 1. That means FrontPointer ← 1, not 0, or the item written at index 0 is outside the array."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. One branch is left. Inside the removal there is IF Length = 0 THEN CALL Initialise. When does Length drop to zero straight after a removal, and why reset the pointers at that point?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "When the last item comes out. Then the queue is empty, so putting the pointers back to the start keeps them from drifting away over time."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have worked through the parts yourself: you caught that pointer comparison fails when the queue holds one item, switched the empty test to the Length check, put back the Length decrement, fixed the wrap-around to the first valid index, and explained when Initialise runs. This sits under 9618 topic 19.1, algorithms and the queue ADT. Part (c) on two stacks is still yours to do. Compare your corrected Dequeue with the mark scheme line by line and count which of the four lines you would now earn."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the array implementation of the queue, why is Length used to test for an empty queue instead of comparing FrontPointer and RearPointer?",
+  "what_a_good_answer_includes": [
+   "FrontPointer and RearPointer can point at the same slot when the queue holds one item, so a pointer comparison cannot reliably signal empty",
+   "Length stores the number of items currently in the queue",
+   "The empty test is Length > 0 before taking the item",
+   "Removing an item assigns Item from Queue[FrontPointer], increments FrontPointer and decrements Length",
+   "FrontPointer resets to 1 once it passes MaxSize because the array is indexed from 1",
+   "Initialise is called when that removal leaves Length at 0"
+  ],
+  "mark_scheme_link": "11(b) mark points: IF Length > 0 THEN; Item ← Queue[FrontPointer]; FrontPointer ← FrontPointer + 1 with Length ← Length - 1; FrontPointer ← 1 when FrontPointer > MaxSize.",
+  "common_mistakes": [
+   "Testing FrontPointer < RearPointer to detect an empty queue",
+   "Omitting Length ← Length - 1 after removal",
+   "Resetting FrontPointer to 0 instead of 1",
+   "Forgetting the CALL Initialise branch when Length becomes 0",
+   "Declaring MaxSize as a variable rather than a constant in part (a)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_33_q11",
+  "variant": 2
+ }
+}

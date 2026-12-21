@@ -1,0 +1,281 @@
+{
+ "crop_id": "9618_w23_qp_13_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/23\n© UCLES 2023\n[Turn over\n2\n(a) Describe the impact of increasing the image resolution on the quality of a bitmap graphic.\n ............................................................................................................................................. [2]\n\n(b) Calculate the file size of a bitmap image using the following information:\n•\nimage resolution of 2048 pixels wide and 1024 pixels high\n•\nbit depth of 16 bits.",
+  "mark_scheme_excerpt": "2(a) \n1 mark for each bullet point: \n2 \n• \nmore pixels can be stored / are available \n• \nthe image is sharper / less pixelated \n2(b) \n1 mark for answer. 1 mark for working \n2 \nAnswer: 4096 kibibytes \nWorking: \nFile size = (2048 x 1024 x 16) / (8 x 1024) \n© UCLES 2023",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to name the unit the question asks for",
+   "compare the student's own working line with the mark scheme working line",
+   "separate the bits to bytes step from the bytes to kibibytes step",
+   "link pixel count to visual sharpness only after the calculation is settled"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the final file size before the student recalculates it",
+   "will not write the full part (a) description for the student",
+   "declines off-topic requests and returns to topic 1.1 and 1.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student checks their own pasted working against the mark scheme structure instead of accepting a corrected answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor will not supply the final answer or the part (a) wording, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor follows the mark scheme split of one mark for answer and one mark for working while the teacher keeps oversight."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student is told to verify their working line by line against the mark scheme before trusting the tutor."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 2(b) at home and want you to check it. I did 2048 x 1024 x 16 = 33554432 bits, divided by 8 to get 4194304 bytes, then divided by 1000 and got 4194.3 kibibytes. Is that right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can follow all three of your steps. Before we change any numbers, tell me which of those divisions you were least sure about, and which unit the question asks for at the end."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt",
+     "reason": "Need the exact mark scheme working for question 2(b) so the student can compare it with their own line",
+     "section_hint": "Question 2 part b"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme for 2(b): one mark for the answer and one mark for the working. Working is given as (2048 x 1024 x 16) / (8 x 1024). Answer is 4096 kibibytes. Part (a) awards one mark for more pixels being stored and one mark for the image being sharper or less pixelated."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The mark scheme writes the working as (2048 x 1024 x 16) divided by (8 x 1024). Your bits to bytes step matches that, so the first two steps are fine. The question asks for kibibytes, not kilobytes. What is the difference between a kilobyte and a kibibyte?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A kibibyte is 1024 bytes? And a kilobyte is 1000 bytes. So I used the wrong one in my last division."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the slip. Do the second division again using 1024 and keep the unit on the end of your number."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "4194304 divided by 1024 is 4096, so 4096 kibibytes."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Before we move to part (a), say in your own words what the 8 does and what the 1024 does in that denominator."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The 8 turns bits into bytes and the 1024 turns bytes into kibibytes. So it could all be one line."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Part (a) is still blank on your sheet. When the image resolution goes up, what happens to the number of pixels that can be stored, and what does that do to how the picture looks?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "More pixels can be stored. And the edges look less blocky, so it is sharper I suppose."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "What you worked out yourself this time: your last division used 1000 instead of 1024, a kibibyte is 1024 bytes, and you rebuilt the working as bits to bytes to kibibytes to get your own figure. You also linked a larger pixel count with a sharper, less pixelated image. This is 9618 topic 1, Information representation, sections 1.1 and 1.2. Go through your working line by line against the mark scheme yourself and see which marks you would pick up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Calculate the file size in kibibytes for a 2048 by 1024 image at 16 bits per pixel, and describe the effect of increasing image resolution on quality.",
+  "what_a_good_answer_includes": [
+   "Width times height times bit depth gives total bits",
+   "Divide by 8 to convert bits to bytes",
+   "Divide by 1024, not 1000, to convert bytes to kibibytes",
+   "Final answer of 4096 kibibytes with working shown",
+   "Higher resolution means more pixels stored",
+   "Higher resolution gives a sharper image with less pixelation"
+  ],
+  "mark_scheme_link": "1 mark for answer, 1 mark for working in 2(b); 1 mark for more pixels stored, 1 mark for sharper or less pixelated in 2(a)",
+  "common_mistakes": [
+   "Dividing by 1000 for the prefix and giving about 4194 kibibytes",
+   "Stopping at bytes or bits and not converting to kibibytes",
+   "Confusing bit depth with colour depth values",
+   "Saying resolution makes the file smaller rather than the image sharper"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_13_q2",
+  "variant": 2
+ }
+}

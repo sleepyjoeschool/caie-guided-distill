@@ -1,0 +1,280 @@
+{
+ "crop_id": "9618_w22_qp_43_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_43_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_43.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/43/O/N/22\n© UCLES 2022\n3\nA binary tree consists of nodes. Each node has 3 integer values: a left pointer, data and a right\npointer.\n\nThe binary tree is stored using a global 2D array.\n\nThe pseudocode declaration for the array is:\n\nDECLARE ArrayNodes : ARRAY[0:19, 0:2] OF INTEGER\n\nFor example:\n•\nArrayNodes[0, 0] stores the left pointer for the first node.\n•\nArrayNodes[0, 1] stores the data for the first node.\n",
+  "mark_scheme_excerpt": "3(a) \n1 mark per point: \n3 \n \n• \nDeclaring (global) 2D array ArrayNodes  \n• \nlooping through all 20 3 elements of array  … \n• \n…. storing -1 in each element \n \nExample program code: \n \nJava \n \npublic static Integer[][] ArrayNodes = new \nInteger[20][3]; \nfor(Integer X = 0; X<20; X++){ \n  for(Integer Y = 0; Y<3; Y++){ \n    ArrayNodes[X][Y] = -1 \n}}",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the outline bullets back before judging code",
+   "trace one recursive call by hand",
+   "predict output before running",
+   "compare with the worked example output"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete working program",
+   "will not confirm marks for an unwritten answer",
+   "declines off-topic requests and returns to the traversal task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft against the outline bullets and traces a call themselves before any correction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints only, so the procedure pasted into the evidence document stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the wording of the question and mark scheme and leaves the final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for testing the procedure and checking the mark scheme against their own code."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "hi, ive pasted my post order procedure for 3(d), we are using python. is it right?\n\ndef PostOrder(RootNode):\n    print(str(RootNode[1]))\n    if RootNode[0] != -1:\n        PostOrder(ArrayNodes[RootNode[0]])\n    if RootNode[2] != -1:\n        PostOrder(ArrayNodes[RootNode[2]])"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I say anything about the code, I want the exact wording of part (d) in front of me. While I fetch it, read the three bullets of the outline yourself. Which bullet tells you when the root is output, and where does that bullet sit in the list?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_43.txt",
+     "reason": "Need the exact PostOrder() outline bullets and the example output in part (d) before giving feedback on the student's draft",
+     "section_hint": "Question 3(d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 3(d) outline: if the left node is not empty, make a recursive call with the left node as the root; if the right node is not empty, make a recursive call with the right node as the root; output the current root node. Example tree has root 50, left subtree 25 with children 3 and 9, right child 60, and the given output is 3 9 25 60 50. The procedure takes the root node as a parameter. Part 3(d) is worth 7 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the bullets put the output at the end of the three steps. Look at your own draft: which statement runs first when the procedure is called, and what would your version print first on the example tree whose root holds 50?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "the print runs first in mine. so mine would print 50 first but the example output starts with 3 9 25 60 50. so my order is wrong? whats the difference between pre order and post order then"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Post order is exactly what those bullets say: left, right, then the root. Pre order outputs the root before its children. Same nodes visited, only the position of the output moves. Move your print line and paste the new draft."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "ok print moved to the end:\n\ndef PostOrder(RootNode):\n    if RootNode[0] != -1:\n        PostOrder(RootNode[0])\n    if RootNode[2] != -1:\n        PostOrder(RootNode[2])\n    print(str(RootNode[1]))"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That part is better. Now trace the very first call. From main you pass ArrayNodes[RootPointer], and ArrayNodes[0] is the row [1, 20, 5]. Your left check then passes RootNode[0] into the next call. What is RootNode inside that next call, and what would RootNode[1] be there?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "it passes 1. so in the next call RootNode is 1, which isnt a row at all, and RootNode[1] would just fail. i should pass ArrayNodes[RootNode[0]] like i had before"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes, that is the slip. Write both recursive calls that way and check the right branch does the same thing. Then tell me in one sentence why the parameter has to be a whole row of ArrayNodes rather than a single index."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "left call is PostOrder(ArrayNodes[RootNode[0]]) and the right is PostOrder(ArrayNodes[RootNode[2]]), each inside an if that checks the pointer is not -1. i think the parameter is the row because a single index is only one number, so there would be no data to print at RootNode[1]"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out that the outline ends with the output, so the print belongs after both calls. You traced the first call and found that a bare index is not the row the procedure needs, and you fixed both recursive calls with the null check around them. That is recursion over a binary tree, syllabus 19.2, sitting inside algorithms in 19.1. Type the finished procedure into your evidence document and check it line by line against the 3(d) mark scheme yourself, then look at part (e)(i) and decide what argument PostOrder should be given from main."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (d), why does PostOrder take a row of ArrayNodes as its parameter rather than an index, and in what order do the left call, the right call and the output appear?",
+  "what_a_good_answer_includes": [
+   "procedure header with one parameter (the root node) and at least one recursive call",
+   "left pointer checked for -1, then recursive call with ArrayNodes[RootNode[0]]",
+   "right pointer checked for -1, then recursive call with ArrayNodes[RootNode[2]]",
+   "output of RootNode[1] placed after both recursive calls",
+   "the parameter holds the whole row of three values so the data and both pointers are available in the next call"
+  ],
+  "mark_scheme_link": "9618/43/O/N/22 mark scheme, question 3(d), 7 marks: header with one parameter and a recursive call, left check and call, right check and call, output of the row's data, all three in the correct order",
+  "common_mistakes": [
+   "outputting the root before the recursive calls, which gives pre order not post order",
+   "passing RootNode[0] or RootNode[2] as a bare index instead of ArrayNodes[...]",
+   "recursing without checking the pointer is not -1",
+   "outputting the pointer value instead of the data at index 1"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_43_q3",
+  "variant": 2
+ }
+}

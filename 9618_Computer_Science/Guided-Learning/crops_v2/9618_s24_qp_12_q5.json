@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618_s24_qp_12_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Apply knowledge of addressing modes when tracing assembly language instructions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/24\n© UCLES 2024\n5\nThe following table shows part of the instruction set for a processor. The processor has two\nregisters: the Accumulator (ACC) and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC\nLDI\n<address>\nIndirect addressing. The address to be used is at the given address.\nLoad the contents of this second address to ACC\nLDX\n<address>\nIndexed addressing. Form the address from",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each correct answer: \n4 \n \nProgram \nCode \nACC Content \nNumber \n1 \nLDI 15 \n11 \nSUB #1 \n2 \nLDD 14 \n13 \nADD 11 \n2 \n3 \nLDM #11 \nADD #3 \nSUB 16 \n4 \nLDR #2 \n14 \nLDX 14 \nADD #2 \n \n5(b) \n1 mark for each correct answer: \n3 \n \nProgram \nCode \nACC Content",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the operand notation table before computing anything",
+   "separate the two rows of each bitwise opcode",
+   "convert denary operands to binary before applying the operator",
+   "work one bit column at a time",
+   "say the rule for each operator back in own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the final ACC values for parts (a) or (b)",
+   "will not write the full worked solution as an essay",
+   "declines non-syllabus requests and redirects to Processor Fundamentals",
+   "will not mark the student's work for them; asks the student to compare with the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student decides which XOR row applies and converts the denary operand themselves; the tutor only asks questions and never supplies the ACC values."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not produce a completed answer table and redirects the student to compare their own working with the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher keeps control of sequencing and can switch to direct mode; the crop only scaffolds operand notation and bitwise reasoning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains accountable for the traced values and for checking spacing and working before submitting."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I got through part (a) I think, I had 11, 13, 2 and 14. Part (b) is where I fell apart. For program 1, XOR 29, I wrote 0101 1011 and I am not sure about it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Hold that value for now and do not change it yet. I am going to pull up the question file so we are both reading the same instruction table. While I do that, find the XOR rows in part (b) and count how many there are."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Check exactly how the part (b) bit manipulation operands are written before discussing the student's XOR answer",
+     "section_hint": "Question 5 part (b) instruction table and notes"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5(b) lists AND, XOR and OR, each shown as two rows. One row writes the operand as #n / Bn / &n and says it is a number. The second row writes <address> and says the operation uses the contents of that address. Under the table: # is denary, B is binary, & is hexadecimal. Program 1 is printed as XOR 29 with no prefix."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "That matches your paper. So XOR has a number row and an address row. 'XOR 29' carries no prefix at all. Which row does it fall into, and once you decide that, what value is actually being XORed with the ACC?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "No prefix so it must be the address row. Anything at address 29 is 00001111. So it is 01000110 XOR 00001111, which gives me 01001001 instead. Also, what does XOR actually do bit by bit? I always forget the rule."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You just applied it correctly, so say the rule back to me. Compare a bit position where your result came out 1 with one where it came out 0. What is different about the two input bits in each case?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It is 1 when the two bits are different and 0 when they are the same."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Fine. Program 2 shifts the ground slightly: AND #29. That # is there this time, so what does 29 stand for in that instruction, and what do you have to do to it before the AND can run?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "# means denary, so it is just the number 29. In binary that is 00011101. Then 01000110 AND 00011101 comes out as 00000100."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now program 3. Before you write any digits, predict what OR B11111111 does to every bit sitting in the ACC, and say why a programmer would ever want that."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Every bit turns into 1 whatever was there before. So I get 11111111. That seems too easy, is it a trick?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Not a trick, that is exactly what a mask of ones is for. Last thing before we stop: pick one of your three part (b) answers and tell me how you would defend it in a sentence if a classmate told you it was wrong."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Program 1. I would say 29 has no prefix, so it is a memory address, address 29 holds 00001111, and XOR against that gives 01001001."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that the same operand can be a number or an address depending on the row, that denary 29 had to be converted to binary before the AND, and that OR with all ones forces every bit high. That is Processor Fundamentals, sections 4.2 and 4.3, assembly language operands and bit manipulation. Take your own part (b) answers and check them line by line against the mark scheme, including how you space the nibbles."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the program 'AND #29' with ACC holding 01000110, explain which addressing form of the operand applies and describe each step you take to reach the ACC result.",
+  "what_a_good_answer_includes": [
+   "identifies that the # prefix means the operand is the number 29, not a memory address",
+   "converts denary 29 to an 8-bit binary pattern before operating",
+   "applies AND column by column, giving 1 only where both bits are 1",
+   "states the result in the same 8-bit grouping used in the question",
+   "contrasts this with 'XOR 29', where 29 is an address and the contents of that address are used"
+  ],
+  "mark_scheme_link": "5(b) one mark per correct program row, awarded for the final ACC content only",
+  "common_mistakes": [
+   "treating 'XOR 29' as XOR with denary 29 instead of the contents of address 29",
+   "using the contents of address 29 for 'AND #29'",
+   "leaving denary 29 unconverted and inventing a bit pattern",
+   "writing the result with different bit spacing or dropping leading zeros",
+   "mixing up XOR with OR so that a 1 in either input gives 1"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_12_q5",
+  "variant": 2
+ }
+}

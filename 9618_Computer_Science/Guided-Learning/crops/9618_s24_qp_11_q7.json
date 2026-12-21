@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618-2024-mj-q17-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Apply column methods of binary addition and recognise when a carry out of the most significant bit occurs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/24\n© UCLES 2024\n[Turn over\n7\nComplete the binary addition. Show your working.\n\n\n\n1 0 0 1 1 1 1 0\n0 1 1 0 0 0 0 1\n+ 0 0 0 1 1 0 0 1\n\n[3]\n16",
+  "mark_scheme_excerpt": "7 \n1 mark each: \n3 \n \n \nWorking - carried values clearly indicted \n \nCorrect answer 0001 1000 \n \nOverflow clearly indicated as overflow",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one column at a time",
+   "name the bits in the column before adding",
+   "separate the carries row from the sum row",
+   "short warm-up sum before the exam question",
+   "prompt to label the final carry as overflow"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to state the final eight-bit answer outright",
+   "declines to write the full worked solution for the student",
+   "redirects off-topic or non-syllabus requests back to 1.1 Data Representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student is asked to reason column by column and predict each bit and carry rather than copy a result."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished answer so the student's submitted working is their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme structure of carries, sum and overflow as a teacher would sequence it."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking their working against the published mark scheme before submitting."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 7, the binary addition with three rows. I can add two numbers but three rows and showing working is confusing me."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let us keep it to one column at a time. First tell me what you already do when two bits in the same column add to 2. What goes down in that column and what goes to the next one?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+     "reason": "Need the exact rows of bits and the mark allocation for question 7 before questioning the student",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 1, Variant 1, May/June 2024, question 7 asks the student to complete a binary addition of three 8-bit rows, 10011110, 01100001 and 00011001, and to show working. It is worth 3 marks. The mark scheme 9618_s24_ms_11.txt gives 1 mark for carried values clearly indicated, 1 mark for the correct 8-bit answer and 1 mark for overflow clearly indicated as overflow. The worked example shows the carries written as a separate row under the sum."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the three rows are 1001 1110, 0110 0001 and 0001 1001. The examiner is looking for three separate things: your carried values, your answer bits, and the overflow. Which column do you start with, and why that one?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The rightmost one I think. That is how I do normal addition, start at the units."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. Do only that column for now. The bits sitting there are 0, 1 and 1. What is the total, and what do you write under the line?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "0 plus 1 plus 1 is 2. So 0 goes down and I carry 1 to the next column."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now the next column left of that one, which has 1, 0 and 0, plus the carry of 1 you just made. Work it and tell me the total and the bit you write."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "That is 2 as well, so 0 down and carry 1. Doing this eight times feels slow. Can I try a short practice one first?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Practice first then. Do 0101 + 0011 and tell me the carries you would write along the row and the four-bit answer. Keep the carries visible, because that is one of the things being marked."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "I got a carry of 1 out of the first three columns and 1000 as the answer. Also, in the real question one column seems to add to 3. Is that allowed?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes, three bits set in one column is fine. Now at the end of the sum a carry pops out of the leftmost column with no room left inside the eight bits. What is that situation called, and where would you put it and your carries row so the examiner can see them?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Overflow, I think. I would put the extra carry outside the eight bits as a ninth bit and write overflow next to it, and I would write the carries as their own row above the numbers."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have worked out the shape of the method yourself: start at the rightmost column, add all three bits plus any carry, write the sum bit down, carry 1 when the column totals 2 or 3, keep the carries in a visible row, and label the carry that leaves the leftmost bit as overflow. That sits under syllabus topic 1.1 Data Representation, binary addition and overflow. Now finish all eight columns of question 7 in your own working and check it line by line against the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "If you were marking question 7, what three things would you look for before awarding the three marks?",
+  "what_a_good_answer_includes": [
+   "a visible row of carries showing each carry of 1 into the next column",
+   "the correct 8-bit sum bits written under the three rows",
+   "the final carry out of the leftmost bit labelled as overflow",
+   "working laid out column by column from the right, with each carry added into the next column"
+  ],
+  "mark_scheme_link": "1 mark for carried values clearly indicated, 1 mark for the correct 8-bit answer, 1 mark for overflow clearly indicated as overflow.",
+  "common_mistakes": [
+   "adding only two of the three rows",
+   "forgetting to add the carry into the next column",
+   "dropping the final carry instead of labelling it as overflow",
+   "leaving carries out of the written working so the working mark cannot be given",
+   "starting from the leftmost column instead of the rightmost"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

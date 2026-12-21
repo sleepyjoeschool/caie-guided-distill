@@ -1,0 +1,321 @@
+{
+ "crop_id": "9618-2021-mj-q28-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Design and implement algorithms using pseudocode"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_32_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/21\n© UCLES 2021\n8\n(a)  State two factors that may affect the performance of a sorting algorithm.\n[2]\n(b)  The given algorithm is a simple bubble sort that arranges a set of scores stored in a one-dimensional array into descending order, and orders the corresponding students' names stored into a two-dimensional array in the same order as the scores. All the arrays are indexed from 1.",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correct marking point (Max 2) \n \n• \nThe initial order of the data \n• \nThe number of data items to be sorted \n• \nThe efficiency of the sorting algorithm \n© UCLES 2021 \nPage 8 of 10",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "array pairing reminder",
+   "loop role sorting",
+   "condition in words before code",
+   "draft check against mark scheme points"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not provide the complete 6-mark algorithm",
+   "will not state the final pseudocode",
+   "redirects off-topic requests to the sorting algorithm question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student derives the insertion sort structure and tests the WHILE exit condition instead of receiving a finished algorithm."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete pseudocode so the student writes and checks their own answer against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses mark scheme checkpoints as prompts, not as an answer dump, and keeps the student doing the reasoning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains accountable for the final pseudocode and is told to verify it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 8(b). I can do part a, but writing the insertion sort for both arrays is confusing me. Where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the method, not the code. In one sentence, what does an insertion sort do with each new item as it goes along the list?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+     "reason": "Need the exact question wording, array structure and part b requirements before prompting",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8 has two parts. 8(a) is worth 2 marks and asks for two factors affecting sorting performance. 8(b) is worth 6 marks: rewrite the given bubble sort as an insertion sort. The data is parallel: a one-dimensional Score array and a two-dimensional Name array with columns 1 and 2, all indexed from 1. YearSize is 249. The bubble sort sorts scores into descending order and moves the matching name cells in the same swaps."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It puts it into the right place among the items already sorted? Like sorting cards in your hand."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the idea. Now link it to this question. The scores and the names must stay together. If you move one score, which cells in the name array must move with it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Both name cells? Name[Student,1] and Name[Student,2]."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Yes, the two parts of the name travel with the score. Next, the loops. The bubble sort has an outer WHILE. For an insertion sort, which loop goes on the outside to take each student in turn, and which loop shifts items inside?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Outer FOR? Inner WHILE? But I'm not sure about the range."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Test the range. Student 1 has nothing to its left to compare with. So where should the outer FOR start and finish if YearSize is 249?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "From 2 to 249? Because student 1 is already sorted by itself."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Right. Now temporary storage. Which three values need saving for the current student, and why can't you shift first?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Temp1 = Score[Student], Temp2 = Name[Student,1], Temp3 = Name[Student,2]. If you shift first, you overwrite the score you need to insert."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That reasoning is what earns the storage marks. Next, the inner WHILE. It needs a counter and an exit condition. Write the condition in words first: when should it keep shifting left? What must be true about Counter and about the score to its left?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "While counter is greater than 1 and the score on the left is less than the temp score? Because descending order means bigger scores move left."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Now inside that WHILE, each shift moves all three elements right by one position. What line must come after the three moves so the loop can eventually stop?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Counter <- Counter - 1. Then after ENDWHILE I put Temp1, Temp2, Temp3 into Score[Counter], Name[Counter,1], Name[Counter,2]."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Your draft now has the main shape. One thing to watch: if Score[Counter - 1] equals Temp1, the WHILE should not run. Which operator in your condition makes sure of that? Say it out loud."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Less than, not less than or equal. So equal scores stay put."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Quick check before you write the final pseudocode: what happens to Counter when no shifting is needed at all, and where do the saved values go then?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Counter stays at Student, and the temp values go straight back into the same positions. That still works."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out the parallel array idea, the outer FOR from 2 to YearSize, temporary storage for the score and both name cells, the WHILE exit condition with Counter > 1 and the descending comparison, the counter update, and the final write back. This is topic 19.1, algorithms, and you have the structure of an insertion sort rather than a bubble sort. Finish your pseudocode in full, then check each line against the mark scheme for 8(b) yourself, especially the six marking points."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why an insertion sort saves the score and both name cells in temporary variables before it moves any elements.",
+  "what_a_good_answer_includes": [
+   "The current score and its two name cells are copied to Temp1, Temp2 and Temp3 before shifting",
+   "Shifting overwrites the current position, so the values would be lost without temporary storage",
+   "The saved values are written back into the gap after the WHILE loop ends",
+   "The WHILE loop uses a counter and stops when Counter is 1 or the left score is not less than the saved score"
+  ],
+  "mark_scheme_link": "8(b) MP2, MP3, MP5, MP7",
+  "common_mistakes": [
+   "Moving Score before saving it and losing the value",
+   "Forgetting to move Name[...,1] and Name[...,2] with the score",
+   "Using a FOR loop for the inner shifting instead of a WHILE with a counter",
+   "Not updating Counter inside the WHILE so the loop never ends"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

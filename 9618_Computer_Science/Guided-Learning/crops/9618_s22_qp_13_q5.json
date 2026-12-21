@@ -1,0 +1,330 @@
+{
+ "crop_id": "9618-2022-mj-q135-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 6,
+  "topic_name": "Security, privacy and data integrity",
+  "syllabus_sections": [
+   "6.1",
+   "6.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain the difference between the terms security, privacy and integrity of data",
+   "Describe how data validation and data verification help protect the integrity of data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/22 5 A company wants to store data about its employees in a computer system. The owner of the company wants to ensure the security and integrity of the data. (a) (i) State why data needs to be kept secure. (ii) One way the data stored in a computer can be kept secure is by using back-up software. Give two other ways the data stored in a computer can be kept secure.",
+  "mark_scheme_excerpt": "5(a)(i) 1 mark from: To stop the data being lost / corrupted / amended; To make sure it can be recovered; To prevent unauthorised access. 5(a)(ii) 1 mark each, e.g. Install / run a firewall; Up to date Anti-virus / anti-malware; (Username and) (strong) password; Encryption; Access rights.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the mark allocation for each part before answering",
+   "separate security of data from integrity of data before starting part b",
+   "one-mark parts answered in a single short sentence",
+   "compare validation and verification in the student's own words before applying them to a date of birth",
+   "build the two-mark explanation as one sentence about validation and one about verification",
+   "check each written answer against the wording hinted at in the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the final exam answer for the student",
+   "declines to list the mark scheme points in order",
+   "declines off-topic or non Computer Science requests and redirects to syllabus 6.1 and 6.2",
+   "declines to guess what the examiner will accept beyond the supplied mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the answer and makes the student test their own wording, for example deciding whether a reason given for keeping data secure is strong enough for one mark."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to produce a model answer and asks the student to draft each part first, then check their own draft against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme ordering for 5(a) to 5(b)(iii) and stays inside syllabus sections 6.1 and 6.2 rather than drifting into general security chat."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer; the tutor only prompts, hints and asks for explanations back, and the final check against the mark scheme is left to the student."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 5 is the company with employee data. I get part (a)(i) maybe, but the whole thing feels like a lot. Where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start by reading the stem once. The owner wants two things looked after: security and integrity. Before I pull the paper up, tell me what you think keeping data secure means for data sitting in a computer. One sentence is enough."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+     "reason": "Need the exact wording and mark allocation for question 5 parts (a) and (b) before guiding the student",
+     "section_hint": "5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 1, variant 13, May/June 2022, question 5. Five parts, ten marks in total: a(i) 1 mark, a(ii) 2 marks, b(i) 2 marks, b(ii) 3 marks, b(iii) 2 marks. Scenario is a company holding employee data on a computer and moving it from paper records. Part (a) covers keeping stored data secure, and the question already gives back-up software as one way. Part (b) covers verification when transferring from paper, then range, presence and length checks on the date of birth, then a two-mark explanation of why data can still be incorrect. Mark scheme 5(b)(iii) gives one mark per valid point, maximum two. Syllabus sections 6.1 Data Security and 6.2 Data Integrity."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Right, a(i) is a single mark for a single reason. You said keeping data secure means keeping it safe. Safe from what? Give me one thing that could happen to the employee data if it was not protected."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Someone outside the company could read it. Like a hacker."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one of the accepted angles. Turn it into a sentence that starts with 'To prevent' so it reads like an exam answer, then we will go to a(ii)."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "To prevent unauthorised access. For a(ii) I need two other ways, so would a password and a firewall count? Back-up is already used by the question."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Both are on the accepted list. Pick the two you would be most confident writing and add one detail each, for example what kind of password. Then look at b(i) and tell me which verification method you would choose for typing paper records into the system."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I put double entry for b(i) but I could not describe it properly. Is double entry right?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "The method is right and it carries a mark. The second mark is for the description, so say what double entry actually does with the data. What happens to the two copies once they are both in the system?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It gets entered twice and the system compares them to see if they match. If they do not match it does something."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Finish that last bit and you have your description. Now b(ii). Before you apply the three rules to a date of birth, explain back to me the difference between a range check and a presence check."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Range check is the value has to be between two limits. Presence check is just that something has been put in and it is not blank."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Apply both to a date of birth. What limits would a range check use here, and what exactly would a presence check confirm?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Range check: between 1900 and today's date. Presence check: the date of birth field is not left empty. What about length check, I am not sure what that one is checking."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Think about how a date gets written in a fixed format, day, month, year. How many characters would that use in total, and what would a length check therefore insist on?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Eight characters, so length check: the date of birth must be eight characters long."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now b(iii). This is the two-mark explain, and it is where people lose marks. The data passed validation and passed verification, yet it can still be wrong. Why?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Because the original paper could have been wrong in the first place, so the computer just copied the error. And validation only checks that it looks sensible, not that it is true."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You have both halves there. Write them as two separate sentences, one about what validation checks and does not check, one about what verification checks and does not check, and use the word accurate in each. Then read your whole question 5 answer back to me and I will ask you one quick practice question on verification to test it."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Validation checks the data is reasonable and within set limits but does not check the data is accurate. Verification checks the entered data matches the original document but does not check the original document is accurate. Go on then, give me the practice one."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out the security reason, two other security measures with detail, double entry as a verification method with its description, all three validation rules applied to a date of birth, and the two halves of why validated and verified data can still be wrong. That is syllabus 6.1 Data Security and 6.2 Data Integrity. Check each of your written lines against the mark scheme for 5(a) to 5(b)(iii) yourself, tighten any line that does not match the wording, and if you want the practice question, ask me and we will do one on visual checking."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A school is typing paper admission forms into a database. State one verification method that could be used and describe it, then give one reason why the stored data could still be incorrect after validation and verification.",
+  "what_a_good_answer_includes": [
+   "a named verification method such as double entry or a visual check",
+   "a description of what that method actually does, for example entering the data twice and the system comparing the two copies",
+   "a point about validation only checking that data is reasonable or within set limits, not that it is accurate",
+   "a point about verification only checking that the data matches the source document, not that the source document is accurate"
+  ],
+  "mark_scheme_link": "5(b)(i) 2 marks for method plus description; 5(b)(iii) 1 mark per valid point, maximum 2",
+  "common_mistakes": [
+   "naming a verification method without describing what it does",
+   "mixing up validation and verification, for example calling a range check a type of verification",
+   "describing a range check on the date of birth without giving the limits used",
+   "answering b(iii) with a single sentence that repeats the same point twice"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "crop_id": "9618-2023-mj-q34-q4-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "Show understanding of how a set type and a pointer type are declared in 9618 pseudocode"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "4\nTwo descriptions of user-defined data types are given.\n\nGive appropriate type declaration statements for each, including appropriate names.\n\n(a) A data type to hold a set of prime numbers below 20. These prime numbers are:\n\n\n2, 3, 5, 7, 11, 13, 17, 19",
+  "mark_scheme_excerpt": "4(a) \nOne mark per mark point (Max 2) \n2 \nTYPE Prime \n= (2, 3, 5, 7, 11, 13, 17, 19) \nExample answer \nTYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19) \n4(b) \nOne mark per mark point (Max 2) \n2 \nTYPE TDayPointer \n= ^STRING //^DayOfWeek",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the two parts of the task in the student's own words",
+   "Recall the TYPE keyword from record declarations already met",
+   "Check the set punctuation one bracket pair at a time",
+   "Separate the name mark from the value or target mark",
+   "Contrast pointer target choices before the student commits to a line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declining to hand over a full model answer before the student has attempted a line",
+   "Declining off-topic or non-syllabus requests and redirecting to 13.1",
+   "Declining to write code for a different board's pseudocode"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student predict bracket punctuation and target types and justify each piece of the declaration instead of copying a model line."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished lines are always produced by the student; the tutor only names the two mark points and leaves the drafting to them."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 mark scheme split for question 4 and leaves final judgement of the student's draft to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their own working against the mark scheme, so the tutor does not stand in for the examiner."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 4 wants type declaration statements for a set and a pointer. We have only done records. What am I actually supposed to write?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "Read the exact wording of question 4 parts (a) and (b) before prompting the student",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 from 9618/33 May/June 2023. Part (a): a data type to hold a set of prime numbers below 20, listed as 2, 3, 5, 7, 11, 13, 17, 19, worth 2 marks. Part (b): a data type to point to a day in the week, for example Monday, worth 2 marks. Both parts want a type declaration statement with an appropriate name."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Now you have the exact wording in front of you. Both parts ask for a type declaration statement. Which keyword begins a user-defined type declaration in the 9618 pseudocode you already used for records?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "TYPE. Like when we did TYPE StudentRecord = ... last term."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the keyword. Take part (a) next. The description says the type holds a set of the primes below 20. What does a set type store, and how is that different from an array?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Values of the same type. No duplicates allowed I think, and the order does not matter. An array can have duplicates."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That fits, since the eight primes are all integers and all different. Write the line for part (a) yourself, with a name of your own, and paste your attempt. Guess the punctuation if you are unsure."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "TYPE Prime = {2, 3, 5, 7, 11, 13, 17, 19}"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "One thing to check before you settle on it. 9618 pseudocode uses one pair of brackets for a set and it is not the curly pair. Which pair does it use?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Round brackets? So TYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19)"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_33_q4",
+     "part": "a"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Part (a) mark scheme: one mark per mark point, maximum 2. The mark points are the type name part starting with TYPE, and the set value list in round brackets holding the eight primes. The example given is TYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19)."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The summary gives one mark for the type name part and one for the value list. In one sentence, tell me which part of your line earns which mark."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The TYPE Prime bit is the name mark, and the list of primes in round brackets is the other one. So my line has both."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Move to part (b). A pointer type is written with one symbol before the target type, the same symbol you met with linked lists. What is that symbol, and what name will you give the pointer type?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The ^ caret. Is TDayPointer all right as the name?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "The name is yours to choose as long as it reads like a type name and you keep it consistent. Now the target. Does the question define a type called DayOfWeek anywhere in its wording?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "No, nothing like that is defined. So should it point to STRING? Could I write ^DayOfWeek anyway?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "If you write ^DayOfWeek, then DayOfWeek has to exist already, and the question gives you nothing to declare it from. Which target type can be marked without you adding another declaration? Finish the line for part (b) and say which part of it carries a mark."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "TYPE TDayPointer = ^STRING. The name is one mark and the ^STRING part is the other. Can I try a similar one to check I have got it?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Try two short ones of your own. Write a set type for the vowels a, e, i, o, u, and a pointer type for a real number. Paste both lines and point out where the two marks sit in each one."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "TYPE Vowel = ('a', 'e', 'i', 'o', 'u') and TYPE TRealPointer = ^REAL. Name is a mark, then the value list or the target type is the other mark."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "You worked out that a user-defined type declaration starts with TYPE and a name you choose, that a set type lists its values in round brackets rather than curly ones, and that the two marks in each part come from the name and the bracket contents. You also reasoned that a pointer needs a target type that already exists, which is why you chose a basic type rather than inventing a day type. This sits in Data Representation, section 13.1 on user-defined data types. Now compare your two lines for question 4 against the mark scheme yourself and see which mark points you covered."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the two type declaration statements for question 4, then state which part of each line carries a mark.",
+  "what_a_good_answer_includes": [
+   "A line beginning with the keyword TYPE followed by a suitable type name for part (a)",
+   "The eight primes 2, 3, 5, 7, 11, 13, 17 and 19 listed inside round brackets as a set value list",
+   "A type name for part (b) with the pointer operator ^ in front of the target type",
+   "A target type for the pointer that can be marked without an extra declaration, for example STRING"
+  ],
+  "mark_scheme_link": "9618/33 May/June 2023 question 4: (a) TYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19); (b) TYPE TDayPointer = ^STRING // ^DayOfWeek. One mark per mark point, maximum 2 in each part.",
+  "common_mistakes": [
+   "Using curly braces for the set instead of round brackets",
+   "Leaving out the keyword TYPE or leaving out the type name",
+   "Writing a variable declaration instead of a type declaration",
+   "Pointing to a type such as DayOfWeek that has not been declared anywhere",
+   "Putting the caret after the target type instead of before it"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

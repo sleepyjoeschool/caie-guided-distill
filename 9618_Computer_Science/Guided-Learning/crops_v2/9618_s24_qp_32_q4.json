@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618_s24_qp_32_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how encryption works"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n[Turn over\n4\nSheila has a customer called Fred. Fred wants to send Sheila a confidential document as part of a\ntransaction.\n\nExplain how Fred uses asymmetric encryption to send his document securely.",
+  "mark_scheme_excerpt": "4 \n3 \n2 \n4 \n \n \nMarks \nMarks \nMarks \nwww.dynamicpapers.com\nFred’s computer sends the cipher text to Sheila’s computer The cipher text can only be decrypted using Sheila’s",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "annotate the student's draft",
+   "test key ownership",
+   "test encrypt and decrypt direction",
+   "order the key generation before Fred acts"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full four mark answer",
+   "declines to confirm a draft as fully correct",
+   "redirects off-syllabus questions back to 17.1 encryption"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to test a drafted answer against key ownership and decryption logic rather than accept the first version."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete answer and directs the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The hint sequence follows the mark scheme ideas for asymmetric encryption and avoids inventing exam facts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer; the tutor only questions and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at Q4 but I'm not sure. My draft says Sheila sends her private key to Fred, Fred encrypts the document with it, then Sheila decrypts with her public key. Is that right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Need the exact Q4 wording and mark scheme points for asymmetric encryption",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source summary: Q4 is worth 4 marks. The mark scheme mentions Sheila's computer generating a matching key pair, Fred's computer acquiring Sheila's public key, Fred encrypting the document to cipher text with that public key, and Sheila decrypting the cipher text with her private key."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft has one sentence I would stop and check straight away. If Sheila sends her private key to Fred, what has she lost control of?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Her private key. Then anyone who gets it could read things meant for her."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. So where should the private key stay, and which key is safe to travel to Fred?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Private key stays with Sheila. Public key goes to Fred. But I'm still confused about cipher text. Is that the encrypted document?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Yes, cipher text is the scrambled output. If Fred encrypts with Sheila's public key, which key can undo that scrambling?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Sheila's private key? But can Fred's public encrypt and Sheila's private decrypt? That seems backwards from what I wrote."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Test it with this small story. Two keys belong to Sheila. Fred only has one of them. Which one should Fred use so that only Sheila can reverse it?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Her public one. Because only her private one matches it. So Fred encrypts with public, Sheila decrypts with private."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now where in the four mark answer does the key pair get created, before Fred does anything with the document?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "On Sheila's computer. She generates a matching private and public pair."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You spotted that your draft shared the wrong key, you corrected which key is safe to send, and you checked the direction of encrypt and decrypt. You also noticed the key pair has to exist before Fred acts. That is 17.1 Security, asymmetric encryption. Check the mark scheme against your own written answer now, sentence by sentence."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a 4 mark answer, what sequence must Fred and Sheila's computers follow for asymmetric encryption?",
+  "what_a_good_answer_includes": [
+   "Sheila's computer generates a matching public and private key pair",
+   "Fred's computer acquires Sheila's public key",
+   "Fred's computer encrypts the document or plain text using Sheila's public key to create cipher text",
+   "Sheila's computer uses Sheila's private key to decrypt the cipher text"
+  ],
+  "mark_scheme_link": "9618/32/M/J/24 Q4 mark scheme points",
+  "common_mistakes": [
+   "sending Sheila's private key to Fred",
+   "encrypting with the private key and decrypting with the public key",
+   "omitting the key pair generation step",
+   "confusing cipher text with the original document"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": [
+   "variant_2",
+   "no_full_answer_in_dialogue"
+  ],
+  "parent_crop_id": "9618_s24_qp_32_q4",
+  "variant": 2
+ }
+}

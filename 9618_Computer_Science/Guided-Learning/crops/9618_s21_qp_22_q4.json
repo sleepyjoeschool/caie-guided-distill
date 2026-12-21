@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2021-mj-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/21\n© UCLES 2021\n4\nA teacher uses a paper-based system to store marks for a class test. The teacher requires a\nprogram to assign grades based on these results.\n\nThe program will output the grades together with the average mark.\n\nWrite a detailed description of the algorithm that will be needed.",
+  "mark_scheme_excerpt": "4 \nVariable \nExample data value \nData type \nSTRING \nName \n\"Catherine\" \nINTEGER \nIndex \n100 \nBOOLEAN \nModified \nFALSE \nDATE \nHoliday \n25/12/2020 \n \nOne mark per data type \n \n1(a)(ii) \n4 \nExpression \nEvaluates to \nFALSE \nModified OR Index > 100",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify what a detailed description of an algorithm means in Paper 2",
+   "separate input, loop, decision and output before any drafting",
+   "ask for a running total and count to be named before the average",
+   "use the student draft as the object of feedback, not a model answer",
+   "keep grade boundaries for the student to propose"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full algorithm for the student",
+   "will not give a complete model answer or mark-by-mark answer",
+   "will not invent grade boundaries or class size not stated in the question",
+   "will not discuss topics outside 9618 syllabus content"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student evaluates their own draft against checks the tutor names, rather than copying a finished algorithm."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never produces the answer text the student would submit; the student writes and revises the description."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolds follow Paper 2 algorithm description conventions and the 9618 topic 9 outcomes, with teacher judgement kept in the loop."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final description and for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 4 says write a detailed description of the algorithm for the grades and the average. Does that mean code, or just English?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I explain anything, tell me what you already know. In Paper 2, what do you think a detailed description of an algorithm should contain? One sentence is enough."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+     "reason": "Check the exact wording of question 4 and see what the paper actually asks for",
+     "section_hint": "Question 4 on page 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 of 9618/22/M/J/21 is worth 6 marks. It says the teacher requires a program to assign grades based on class test results, and the program will output the grades together with the average mark. It asks for a detailed description of the algorithm needed. No grade boundaries and no class size are given in the question text. The insert for Paper 22 lists string, number and character functions only; it contains no grade boundaries or mark data."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The question names two outputs, grades and the average mark. Start with input. Where do the marks come from, and what is the program dealing with, one value or a whole set?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Marks are from the class test on paper. So a set of marks, one per student I suppose. You would input them one at a time."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You said input them one at a time. If the program does the same thing for every student, what construct repeats that step? Name it and say what it repeats."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A loop. It repeats for each student until all the marks are done."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Inside that repeated part, two things happen to each mark: a grade is decided and a running total is built. Which of those needs a decision, and which construct expresses a decision?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The grade needs the decision. So an IF or a CASE. If mark >= 90 then grade is A, else if it is >= 80 then B, and so on."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now test this idea for me. Another student puts average = total / count inside the loop, so it is calculated every time round. What value does that produce before the last mark arrives, and where should the average really be calculated?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It would divide by a count that is too small, so the average is wrong until the very end. It should be after the loop, when everything is added."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Two details the description still needs: something must be set to zero before the loop starts, and something must be output once at the end. Tell me both, then write a short draft of the whole description so I can react to it."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Set total to 0 and count to 0 before the loop. At the end output the average. Draft: total = 0, count = 0, loop for each student, input mark, if mark >= 90 grade = A else grade = B, total = total + mark, count = count + 1, end loop, average = total / count, output average. Enough for 6 marks?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Read your draft against three checks. Does it input every mark, does every possible mark land in a grade, and is each grade actually output as well as worked out? Which check fails first in that draft?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Input is there, so that one passes. The boundaries fail, I only have A and B, and a mark of 40 gets B which is wrong. And I never output the grade, only the average."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have worked out that the description needs a loop over every mark, a decision that covers all the grade boundaries, a running total and a count that are set before the loop, the average calculated after the loop, and the grades output as well as worked out. That sits in topic 9, Algorithm Design and Problem-solving, sections 9.1 and 9.2 on expressing a solution as defined steps and using logic statements. Take your revised description and check it line by line against the mark scheme yourself, then tell me which part of your working you are least sure about."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write a detailed description of the algorithm a teacher needs to assign grades from class test marks and output the grades with the average mark.",
+  "what_a_good_answer_includes": [
+   "A repeated section that processes every mark in the class",
+   "Input of each mark inside that repeated section",
+   "A decision (IF or CASE) that assigns a grade, with boundaries that cover every possible mark",
+   "A running total of marks and a count of marks, both set before the repetition starts",
+   "The average calculated once after all marks are processed, as total divided by count",
+   "Output of the grades as well as the average, in a sensible order"
+  ],
+  "mark_scheme_link": "Question 4, 6 marks: marks come from the algorithm steps described, covering iteration over all marks, selection for grade assignment, total and count, average after the loop, and output of grades and average.",
+  "common_mistakes": [
+   "Calculating the average inside the loop before all marks are added",
+   "Grade boundaries that leave some marks without a grade",
+   "Assigning a grade but never outputting it",
+   "Forgetting to initialise the total and the count",
+   "Writing program code when a description of the steps was asked for"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_22.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt supplied with the record appears to come from question 1(a), not question 4; tutor turns avoid quoting it as Q4 content"
+  ]
+ }
+}

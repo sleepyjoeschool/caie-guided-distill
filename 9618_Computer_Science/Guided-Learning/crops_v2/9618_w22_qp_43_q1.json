@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_w22_qp_43_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Write program code to apply a standard sorting algorithm to a 1D array",
+   "Store and process data read from a text file using a 1D array"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_43_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_43.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/43/O/N/22\n© UCLES 2022\n1\nThe text file IntegerData.txt stores 100 integer numbers between 1 and 100 inclusive. A\nprogram is required to read in this data and perform searching and sorting on the data.\n\n(a) Write program code to declare a global 1D array, DataArray, with space for 100 integer\nvalues.\nSave your program as Question1_N22.\nCopy and paste the program code into part 1(a) in the evidence document.\n",
+  "mark_scheme_excerpt": "1(a) \n1 mark per point: \n2 \n• \n(global) 1D (Integer) array DataArray \n• \n100 elements \n \nExample program code: \n \nPython \nDataArray = [0 for I in range (100)] \n \nJava \npublic static Integer[] DataArray = new Integer[100]; \n \nVB.NET \nDim DataArray(99) As Integer \n1(b) \n1 mark per point: \n6 \n• \nProcedure ReadFile() header (and end where appropriate) \n• \nopening file IntegerData.txt (for read)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the part aloud and restate the task in your own words",
+   "trace a short hand-written list through the draft code",
+   "predict the output before running the program",
+   "compare each mark scheme point to one line of the draft",
+   "explain the fix back in your own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished program code for any part of the question",
+   "will not produce the evidence document, pasted code answers or screenshots for the student",
+   "declines questions outside 9618 syllabus content and redirects to topic 19",
+   "will not award or predict a mark, points the student to the mark scheme instead"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces a small list through their own single-loop draft and discovers the sorting flaw themselves before any corrected code appears."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished bubble sort, so the code the student submits in the evidence document is their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The hint sequence follows the mark scheme points for 1(e): procedure with print and call, outer loop, inner loop, swap, and leaves the final judgement of correctness to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides what to write and what to submit, and is told to check their own code against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I finished parts (a) to (d) but part (e) will not work. My loop sorts some of the numbers and then stops. It is one loop: for I in range(99): if DataArray[I] > DataArray[I+1]: swap them. Can you just tell me what to change?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not hand you the fixed code, but we can find the fault together. Read part (e) on the paper again and tell me everything the procedure is told to do, not just the sorting."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_43.txt",
+     "reason": "Need the exact wording of part 1(e) so the hints match the paper, not my memory of it",
+     "section_hint": "Question 1 part (e)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 1(e) is worth 4 marks. It asks for program code for the procedure BubbleSort(). The procedure must perform a bubble sort on the array DataArray, print the contents of the sorted array, and the procedure must be called from the main program. The mark scheme examples use two nested loops and a swap involving a temporary value."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the procedure has three jobs: sorting, printing, and being called from main. Your draft only attempts one of them. Which two are missing?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Printing for one. I never printed anything. And I did not call it at the end of the main program either."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Leave printing aside for now. Take the list 3, 2, 1 and walk your single loop through it by hand, writing the list after each comparison. What list do you end up with?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "3 and 2 swap, so 2, 3, 1. Then 3 and 1 swap, so 2, 1, 3. Then the loop finishes. That is not sorted. I thought one pass would do it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is exactly the flaw, and you found it yourself. One pass only moves a value one place along. For 100 numbers, how many passes like that are needed before the array is settled, and what tells you that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "99 passes? Each pass pushes the biggest value to the end and it stays there, so you need one pass per value."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now think about pass 1 compared with pass 5. The end of the array is already sorted by then. Does the inner loop still need to compare the same number of pairs every pass?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "No. After pass 1 the last item is fixed, after pass 2 the last two, so the inner loop gets shorter each time. Something like range(99 - I)?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Do not trust that range yet. Put I = 0 with 100 items and count the pairs on paper. Your code compares DataArray[J] with DataArray[J+1], so say what the largest J can be before J+1 goes past the end of the array."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "First pass has 99 pairs, so J runs 0 to 98 and the last pair is 98 and 99. range(99) with I = 0 gives 0 to 98, so that is right. In later passes it stops earlier and J+1 is still inside the array."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Then the loops are settled. Say how you will print every element of the sorted array in your language, and where the call to BubbleSort() belongs in the main program."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "print(DataArray) shows the whole list in Python. The call goes in the main program after ReadFile() and after the line that prints how many times FindValues() found the number, so the sort happens last."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You rebuilt part (e) yourself. You showed that one pass cannot sort 3, 2, 1, worked out that 100 items need up to 99 passes, saw that the inner loop can shrink because the tail is already in place, and then placed the printing and the call from main. That is topic 19, algorithms, standard sorting in 9618. Run your program with the input 61 and go through the mark scheme points for 1(e) line by line against your own code to see which ones you already earn."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Part 1(e) asks for a procedure that bubble sorts DataArray of 100 integers and prints the sorted contents. Explain why the single loop comparing DataArray[I] with DataArray[I+1] once cannot sort the array, and describe the loop structure and extra steps the mark scheme expects.",
+  "what_a_good_answer_includes": [
+   "states that one pass moves each value at most one position, so the array is not guaranteed to be sorted",
+   "an outer loop controlling the passes, with 100 items needing up to 99 passes",
+   "an inner loop comparing adjacent pairs that shortens as the sorted section grows at the end",
+   "swapping adjacent elements when they are in the wrong order, using a temporary value in languages that need one",
+   "the procedure declared and ended correctly, the sorted contents printed after the sort, and the procedure called from the main program"
+  ],
+  "mark_scheme_link": "1(e): 1 mark for procedure declaration plus printing the array contents and calling the procedure from main, 1 mark for a correct outer loop, 1 mark for a correct inner loop, 1 mark for swapping elements that are in the incorrect order.",
+  "common_mistakes": [
+   "using one loop only and assuming a single pass sorts the data",
+   "running the inner loop over the full array on every pass so J+1 goes out of range",
+   "finding the smallest value and swapping it into place, which is a selection sort rather than a bubble sort",
+   "printing inside the inner loop before the sort has finished",
+   "forgetting to print the sorted array at all, or forgetting to call BubbleSort() from the main program"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_43_q1",
+  "variant": 2
+ }
+}

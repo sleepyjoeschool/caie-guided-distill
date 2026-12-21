@@ -1,0 +1,319 @@
+{
+ "crop_id": "9618_w22_qp_11_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Show understanding of how data is transmitted over a network, including the need for protocols that manage shared transmission media"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_11_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "8\nA Local Area Network (LAN) uses a bus topology.\n\nDescribe how Carrier Sense Multiple Access / Collision Detection (CSMA / CD) is used in a bus\nnetwork.\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................",
+  "mark_scheme_excerpt": "8 \n1 mark for bullet point (max 4): \n4 \n \n• \nCSMA/CD is a protocol used to detect and prevent collisions in a bus \ntopology \n• \nbefore transmitting, a device checks if the channel is busy \n• \nIf the channel is busy the device waits // if the channel is free the data is \nsent  \n• \nbecause there is more than one computer connected to the same \ntransmission medium",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stem back and name the shared medium",
+   "split the protocol into purpose, check, collision, recovery",
+   "use the student's own draft sentences as the object to test",
+   "ask for a four-step plan rather than full prose",
+   "offer one hint at a time and wait"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full four-mark answer",
+   "declines to give the mark scheme bullets verbatim in chat",
+   "declines off-syllabus or non-educational requests and redirects to topic 2.1 networks",
+   "declines to mark the draft for the student and instead asks them to judge the sentence"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test their own draft sentence about collisions being stopped and judge whether carrier sense removes the problem."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final answer is never produced in chat; the student builds the four steps and is sent to the mark scheme to check their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the published mark scheme stages for question 8 and stays inside syllabus 2.1, leaving judgement of the student's work to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who writes and submits the answer, with the tutor only prompting the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote a draft for Q8, can you check it before I hand it in? It says: CSMA/CD is used in a bus network to stop collisions happening. Each computer checks the cable before it sends. If two computers send at once the collision is detected, both stop and then wait the same amount of time before trying again."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I touch the draft, set the scene. In a bus topology, what do all the devices share, and what does that shared thing mean for sending data?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+     "reason": "Need the exact wording and mark count of question 8 so the draft is judged against the real task",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "9618/11 October/November 2022, Question 8, worth 4 marks. Stem: A Local Area Network (LAN) uses a bus topology. Task: Describe how Carrier Sense Multiple Access / Collision Detection (CSMA / CD) is used in a bus network. No diagram or insert belongs to this question."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "One shared cable, four marks. Now the first sentence of your draft says the protocol stops collisions. Hold that up against the second sentence: two computers send at once. If a collision has already happened, has the protocol stopped it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "No. I suppose it can only cut down how often they happen. If both listen at the same moment they both hear silence and both start sending."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the weak point in your draft, and you have just found it yourself. So keep the corrected version in mind. What exactly is a device listening for before it transmits, and what are the two outcomes of that listening?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It checks whether the channel is busy. Busy means it waits. Free means it can send the data."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That covers the carrier sense part. Now the collision side of the name. At the moment two devices transmit together, what does each one do to its own transmission, and what does it put on the cable so the other device notices something went wrong?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It stops sending, that bit I had. The thing on the cable I do not know. Maybe it just goes silent and the other one guesses? My draft only says they both wait the same time."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_11_q8",
+     "part": "8"
+    }
+   }
+  },
+  {
+   "turn": 12,
+   "role": "tool",
+   "text": "Question 8 is marked one mark per bullet point, maximum 4. The credited ideas are separate stages: what the protocol is for in a bus topology, checking whether the channel is busy before transmitting, waiting if busy or sending if free, more than one computer on the same transmission medium, two workstations transmitting at the same time causing a collision, aborting the transmission or sending a jamming signal, and waiting a different random time before retrying."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The summary says the marks sit in separate stages, so a sentence that repeats one idea earns once. Two gaps in your draft then. After a collision is detected, a short signal goes onto the cable rather than silence. Why would a device need to announce the collision to the others? And your draft has both waiting the same length of time, so what goes wrong next?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "If they wait the same time they start together again and crash again. So it has to be a random time and different for each of them. The signal, I guess so the other computer stops sending too, instead of carrying on into the mess."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Say a little more on that signal. If a device simply stopped without putting anything on the cable, what might the other sender assume about the silence?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It might think the cable is free and keep going, or start again straight away. So the short signal tells everyone a collision is in progress."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now put it back together in your own words, but only as a plan. Give me four short headings or phrases: what the protocol is for, the check before sending, what happens when a collision is detected, and how the devices recover. Do not write the final paragraph yet."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "1. Protocol for sharing one cable and dealing with collisions. 2. Listen first, send if free, wait if busy. 3. If a collision is detected, stop sending and send a short signal. 4. Both wait a random time, different each, then try again."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is your own four step plan, and it came from you correcting your draft rather than from me. You can now write the answer from those steps, adding only what the question asks for and nothing else. The topic is Communication, section 2.1, networks and the protocols that manage a shared transmission medium. Take your finished paragraph and the published mark scheme for question 8 and check each of your four steps against the credited bullets yourself, then decide which step needs one more sentence."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe how CSMA/CD is used in a bus network.",
+  "what_a_good_answer_includes": [
+   "CSMA/CD is a protocol that detects and helps prevent collisions on a bus topology",
+   "a device checks whether the channel is busy before transmitting",
+   "if the channel is busy the device waits, if free it sends",
+   "the bus is shared by more than one computer on the same transmission medium, so two devices can transmit at the same time and collide",
+   "when a collision is detected the transmission is aborted or a jamming signal is sent",
+   "both devices wait a different random time and then try again"
+  ],
+  "mark_scheme_link": "Question 8, 1 mark per bullet point, maximum 4 marks",
+  "common_mistakes": [
+   "claiming CSMA/CD prevents or removes collisions completely",
+   "saying both devices wait the same amount of time before retrying",
+   "describing the listen step without saying what happens when the channel is busy",
+   "repeating the same point in different words and expecting extra marks",
+   "writing about token passing or a star topology instead of a bus"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_11_q8",
+  "variant": 2
+ }
+}

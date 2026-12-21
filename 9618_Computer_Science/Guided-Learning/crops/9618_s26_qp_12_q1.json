@@ -1,0 +1,331 @@
+{
+ "crop_id": "9618-2026-s26-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_12_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/26\n© Cambridge University Press & Assessment 2026\n1\n(a) Tick (3) one box to identify the correct definition of a pixel in a bitmap image.\n\na colour in an image\n\na row of consecutive identical colours in an image\n\nthe binary code for one colour in an image\n\nthe smallest element of an image that can be one colour\n[1]\n\n(b) Describe the difference between the terms image resolution and screen resolution.",
+  "mark_scheme_excerpt": "1(a)\n1 mark for a correct tick\n1 Correct answer only\n•\nThe smallest element of an image that can be one colour\n1(b)\n1 mark for each correct answer\n2 Accept horizontal and/or vertical for wide and/or high\n•\nImage resolution is the number of pixels wide by pixels high that form the image and screen resolution is the number of pixels wide by pixels high that can be displayed on a screen.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "fetch the exact question wording first",
+   "separate pixel as a unit from colour as a value",
+   "compare image resolution with screen resolution",
+   "count distinct colours before choosing bit depth",
+   "draft a compression explanation in the student's own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for the complete answer",
+   "declines non-syllabus queries and redirects to topic 1.2 or 1.3",
+   "does not write a full model answer during the dialogue"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each pixel definition and to count colours before choosing a bit depth."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full answer and asks the student to check their own working against the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark scheme guidance to sequence prompts and avoid inventing facts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer and for checking it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 1(a). Is a pixel just a colour in the image?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's use the exact paper wording before I explain. I will fetch the question file. While I do that, tell me what 1(a) asks you to do with the four options."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+     "reason": "Need the exact wording and options for question 1(a) before prompting the student.",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(a) asks for one tick to identify the definition of a pixel. The four options are a colour in an image, a row of consecutive identical colours, the binary code for one colour, and the smallest element of an image that can be one colour. 1(b) asks for the difference between image resolution and screen resolution. 1(c) asks for one other bitmap file header item. 1(d)(i) asks for the smallest bit depth for a colour grid. 1(d)(ii) asks how the image can be compressed using lossless compression."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at the last option in your own words. What does the phrase smallest element suggest about a pixel?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "That it is the tiny part of the picture, not the whole colour? But a pixel does have a colour."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the key distinction. The pixel is the unit; the colour is the value stored for that unit. Which option describes a unit rather than a value?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "So the last one, smallest element of an image that can be one colour?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is a strong candidate. Now part 1(b). What do you remember about resolution? Answer in one sentence first."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Resolution is how clear the image is? Or the number of pixels?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Those are close but not the same. An image file has pixels across and down; a screen has pixels it can show. Which one has a physical limit?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A screen has a physical limit, so screen resolution is pixels the monitor can display. Image resolution is pixels in the image file."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good separation. For 1(c), the header already stores resolution and colour depth. Name one different item that could be in the header."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "File size? Or maybe file type."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Both are plausible. Now part 1(d)(i). Look at the letters in the grid. Count the different colours before you pick a bit depth."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "I see R, W, B. That is three colours. So do I need 2 bits?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have a candidate. Test it: two bits gives four possible codes. Can every colour in the grid be given a different code with that number?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Yes, red, white and blue, with one spare code. So 2 bits works."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "For 1(d)(ii), give me a draft in one or two sentences. Start with the repeated colours you can see in the grid."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Could we store a run of the same colour once with a count? I wrote R2 W4 B2 for the top row. But I do not know if that is lossless."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Your draft has the right idea: one colour plus a repeat count. That is run length encoding. Which part of the image would you use as your example, and why can the original still be rebuilt exactly?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "The top row is R R W W W W B B, so R2 W4 B2. It is lossless because the original can be rebuilt exactly. Can you give me a quick practice question on bit depth?"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You have checked the pixel definition against the options, separated image resolution from screen resolution, named a header item, and linked the number of distinct colours to bit depth. Your compression draft uses one colour plus a repeat count and the idea that the original can be rebuilt exactly. This is topic 1.2 on multimedia graphics and 1.3 on compression. For practice, use the same method on a new grid and count distinct colours, then check the mark scheme against your own working, especially the wording for 1(b) and 1(d)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What is the smallest bit depth for the given grid, and how could the image be compressed losslessly?",
+  "what_a_good_answer_includes": [
+   "Pixel is the smallest element of an image that can be one colour",
+   "Image resolution is pixels across and down in the image, while screen resolution is pixels the screen can display",
+   "One other bitmap header item such as file size or file type",
+   "Smallest bit depth is 2 because three colours need four codes",
+   "Lossless compression can use run length encoding, storing a repeated colour once with a count and allowing the original image to be rebuilt exactly",
+   "A reference to the grid, such as repeated runs of colours in the image"
+  ],
+  "mark_scheme_link": "9618/12/M/J/26 Mark Scheme Question 1",
+  "common_mistakes": [
+   "Confusing a pixel with a colour value",
+   "Using bits or characters when describing pixels",
+   "Repeating resolution or colour depth as the other header item",
+   "Choosing lossy compression for 1(d)(ii)",
+   "Giving RLE without any reference to the given image"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s26_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

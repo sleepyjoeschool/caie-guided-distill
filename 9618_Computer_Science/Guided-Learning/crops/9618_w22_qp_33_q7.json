@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618-2022-w22-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Produce truth tables for logic circuits including half adders and full adders"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "7\n9618/33/O/N/22\n© UCLES 2022\n[Turn over\n7\n(a) Complete the Karnaugh map (K-map) for the Boolean expression.\nZ = ¯A. B. ¯C. ¯D + ¯A. B. ¯C. D + A. B. ¯C. ¯D + A. B. ¯C. D + A. ¯B. ¯C. ¯D + A. ¯B. ¯C. D\n00\n00\n01\n11\n10\nAB\nCD\n01\n11\n10\n\n[2]\n\n(b) Draw loop(s) around appropriate group(s) in the K-map to produce an optimal\nsum-of-products.\n[2]",
+  "mark_scheme_excerpt": "7(a) \nTwo marks if no errors present \n2 \nOne mark if one error present \n \n \nAB \n00 \n01 \n11 \n10 \nCD \n00 \n0 \n1 \n1 \n1 \n01 \n0 \n1 \n1 \n1 \n11 \n0 \n0 \n0 \n0 \n10 \n0 \n0 \n0 \n0 \n7(b) \nOne mark for correct loop (Max 2) \n2",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask student to identify variables in each product term",
+   "prompt cell-by-cell K-map placement",
+   "check loop shape and size",
+   "read constant variables in a group",
+   "factor a common literal"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not fill the K-map for the student",
+   "Will not state the final simplified expression",
+   "Will not mark a full draft in one turn"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each K-map placement and each loop against the Boolean term instead of accepting a draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the completed map or final expression; it keeps the student's own working as the basis for checking."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme structure to guide the order of steps while leaving the final judgement to the student and teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the cell entries, loops and final simplification, with the tutor only prompting the next check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For Q7 I can fill the K-map but then I get lost with loops. Can you start me on part (a)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the expression. How many variables are in Z, and what does one product term like not A AND B AND not C AND not D fix in the map?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+     "reason": "Need the exact Q7 expression and K-map axes before guiding part (a).",
+     "section_hint": "Question 7, parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Q7(a) asks for a completed 4-variable K-map for Z. The axes are AB and CD. Q7(b) asks for loops that give an optimal sum-of-products. Q7(c) asks for a simplified sum-of-products and then the simplest form."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Use the first term. Which row of AB and which column of CD does it mark?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Row AB = 01 and column CD = 00. Is that right?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. The second term is the same except D is not negated. Where does that 1 go compared with the first?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Next column? But I thought K-maps don't care about columns, just put all ones in a row."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Test that. If a term fixes D = 0, can the same term also be true when D = 1?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No. So only the cell with D=0 is a 1. The next term puts a 1 in D=1. Are groups only pairs?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Groups can be 1, 2, 4, 8 or 16 cells, as long as they are rectangular and cover only 1s. In part (b), what do you think optimal is asking you to do?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Make the loops as big as possible so there are fewer terms. I marked all six 1s. My draft has a group of four on the left and I wrote Z = B AND NOT C. Is that a valid term?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check it. In that group, which variables change and which stay the same? If a variable changes, it is dropped from the term."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "In the group of four, A changes and B stays 1, C stays 0. So B AND NOT C. Then there is another group on the right top, A stays 1 and C stays 0, so A AND NOT C. Is that the simplest?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have two terms. Now use Boolean algebra on them. Is there a common factor you can take out, and would that make the expression simpler?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Both terms have NOT C, so maybe I can factor it out. Would that make it simpler? Can I try a practice one after?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out which cell each product term marks, corrected the idea that a term fixes every variable, chose the largest legal groups, read off the constant variables in each group, and looked for a common factor. That is 9618 topic 15.2, Boolean algebra and logic circuits, K-map simplification. Check your part (a) cell entries, your loops and your part (c) working against the mark scheme using your own draft, then decide which parts need another check."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What does an optimal group in a K-map look like, and how do you turn that group into a product term?",
+  "what_a_good_answer_includes": [
+   "A group covers only 1s and its size is 1, 2, 4, 8 or 16 cells in a rectangle.",
+   "Every 1 should be covered by at least one loop.",
+   "A term keeps the variables that stay constant in the group and drops the variables that change.",
+   "A simpler expression may come from factoring a common literal across the terms."
+  ],
+  "mark_scheme_link": "Q7(a) 2 marks for no errors, 1 mark for one error; Q7(b) up to 2 marks for correct loops; Q7(c) 3 marks for terms, operator use and simplest form.",
+  "common_mistakes": [
+   "placing a product term in more than one cell",
+   "looping a group that includes a 0",
+   "using a diagonal or non-rectangular group",
+   "keeping a variable in the term when it changes inside the loop",
+   "not covering every 1 in the map",
+   "missing a common factor in part (c)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": [
+   "tool_call_before_explanation",
+   "misconception_test_included",
+   "draft_feedback_included",
+   "practice_request_included"
+  ]
+ }
+}

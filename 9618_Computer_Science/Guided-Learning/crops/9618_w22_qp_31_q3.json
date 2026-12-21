@@ -1,0 +1,329 @@
+{
+ "crop_id": "9618-2022-on-q31-q3-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "13.1 User-defined data types: enumerated, pointer and composite types"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_31_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/31/O/N/22\n© UCLES 2022\n3\n(a) State what is meant by the term enumerated data type.\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) State what is meant by the term pointer data type.",
+  "mark_scheme_excerpt": "3(a) \nA (user-defined non-composite) data type with an ordered list of possible values. \n1 \n3(b) \nA user-defined non-composite data type used to reference a memory location. \n1 \n3(c) \nMarks as shown in the square brackets: \n2 \n \nTYPE Quarter1 = (January, February, March)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task and mark weight",
+   "ask student for a rough first definition before hinting",
+   "remind student of the pseudocode keyword pattern already used in class",
+   "compare student draft line by line with the wording of the question"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write full model answers for the student",
+   "declines questions outside the 9618 syllabus and redirects to topic 13",
+   "declines to guess exam content not present in the paper or mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to produce and then revise their own definitions and pseudocode lines; the tutor only prompts and hints."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Model answers are withheld; the student is told to check their own lines against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the 9618 pseudocode conventions for type definitions, declarations and record field access."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of every line; the tutor never writes the finished answer for them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm doing question 3 on 9618/31 October November 2022. Parts (a) and (b) ask for enumerated and pointer data types and I always mix them up. Can you help me work through the whole thing?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's get the task clear first. In your own words, what do you think a user-defined data type is, and why would a programmer bother making one?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+     "reason": "check the exact wording and mark allocation for question 3 parts (a) to (d)(ii)",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 of 9618/31 October/November 2022. Part (a) is 1 mark: state what is meant by enumerated data type. Part (b) is 1 mark: state what is meant by pointer data type. Part (c) is 2 marks: pseudocode to define data type Quarter1 to hold the names of the first three months. Part (d)(i) is 1 mark: pseudocode to set up a variable for one record of the composite data type Pet. Part (d)(ii) is 3 marks: pseudocode to store the given pet details in that variable. Pet fields are PetName String, AnimalType String, PetAge Integer, PetGender Char, OwnerName String. Given data: Tibbles, Cat, 8, M, Jasmine Smith."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Four parts, seven marks. Start with (a). Give me your roughest sentence for an enumerated type, even if it is not tidy yet."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "An enumerated type is a list of values you can pick from. Like the days of the week."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That's the shape of it. Sharpen two things: the programmer writes the list rather than the language, and the values sit in a fixed order. Say it again in one sentence with both of those in it."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "An enumerated type is a data type where the programmer writes an ordered list of possible values. Is that enough for the mark?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Check it against the mark scheme at the end, but you have the key ideas. Now (b). What does a pointer store, and is it composite or non-composite?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A memory address. It points at another variable. Non-composite, and user-defined because the programmer creates it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Put all of that into one sentence out loud before you go on. Then part (c): which keyword starts a type definition in 9618 pseudocode, and what brackets hold the list of months?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A pointer is a user-defined non-composite data type that stores a memory address. For (c): TYPE Quarter1 = [January, February, March]."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The keyword is right, the brackets are not. Square brackets are for arrays. An enumerated list in 9618 pseudocode uses round brackets. Rewrite the line and copy the month names exactly as the question spells them."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "TYPE Quarter1 = (January, February, March)"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now tell me where the two marks sit in that line. Then move to (d)(i): how do you set up one variable called Pet1 of the composite type Pet?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "One mark for the TYPE Quarter1 = part and one for the three months in order. For Pet1 I'm stuck, I can't remember the keyword."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "It's the keyword you have used at the start of every variable declaration in your pseudocode answers. Write that single line for Pet1."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "DECLARE Pet1 : Pet"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That's the line. Now (d)(ii). To store a value in one field of that variable, what notation sits between the variable name and the field name, and how many assignment lines do five fields need?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Pet1.PetName <- \"Tibbles\"? And five lines for five fields. Do strings get double quotes and does the M get single quotes? Can I have a practice item on user-defined types after this?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Strings sit in double quotes, a single character sits in single quotes. Write the five assignment lines, then answer this practice item: pseudocode to define a type called Weekday holding Monday to Friday and to declare one variable of that type, two lines only."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "TYPE Weekday = (Monday, Tuesday, Wednesday, Thursday, Friday) and DECLARE Day1 : Weekday. I'll finish the five Pet lines in my notes."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out what an enumerated type and a pointer type are, the keyword and bracket pattern for a type definition, how to declare a record variable, and how dot notation reaches a field. That is syllabus 13.1, User-defined data types, inside topic 13 Data Representation. Take your own written lines and check them against the mark scheme for question 3, part by part, especially the brackets in (c) and the quote marks in (d)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State what is meant by an enumerated data type and by a pointer data type, then write pseudocode to define Quarter1 for the first three months, and to declare and populate one variable of composite type Pet.",
+  "what_a_good_answer_includes": [
+   "Enumerated type: a user-defined non-composite data type with an ordered list of possible values",
+   "Pointer type: a user-defined non-composite data type used to reference a memory location",
+   "Part (c): TYPE Quarter1 = (January, February, March) with the TYPE keyword and round brackets",
+   "Part (d)(i): DECLARE Pet1 : Pet",
+   "Part (d)(ii): five assignments using dot notation, strings in double quotes, the char in single quotes, age 8 as an integer, with one mark each for the string set, the char and the integer"
+  ],
+  "mark_scheme_link": "9618/31/O/N/22 mark scheme, question 3 parts (a) to (d)(ii)",
+  "common_mistakes": [
+   "Describing an enumerated type as composite or as an array",
+   "Using square brackets instead of round brackets for the enumerated list",
+   "Leaving out the TYPE keyword in part (c)",
+   "Putting the char value in double quotes, or leaving quotes off string values",
+   "Forgetting the dot notation between the record variable and the field name",
+   "Writing more or fewer than five assignment lines in part (d)(ii)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

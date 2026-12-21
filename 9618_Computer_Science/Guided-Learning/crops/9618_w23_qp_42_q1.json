@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618-2023-w23-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/23\n© UCLES 2023\n1\nA program stores lower-case letters in two stacks.\n\nOne stack stores vowels (a, e, i, o, u) and one stack stores consonants (letters that are not\nvowels).\n\nEach stack is implemented as a 1D array.\n\n(a) (i) Write program code to declare two 1D global arrays: StackVowel and StackConsonant.\n\n\n Each array needs to store up to 100 letters.",
+  "mark_scheme_excerpt": "1(a)(i) \nOne mark each \n2 \n• \nTwo arrays with correct identifiers of type string/character  \n• \nEach has 100 elements  \n \nExample program code: \n \nJava \n \npublic static String[] StackVowel = new String[100]; \npublic static String[] StackConsonant = new String[100];",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the pointer meaning in the question's own words",
+   "Trace one push and one pop on paper",
+   "Separate the vowel branch from the consonant branch",
+   "Use a try and exception checklist for the file",
+   "Check the while loop inside the five-letter loop"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete program code for any part",
+   "Will not list full mark scheme answers during the dialogue",
+   "Will not answer non-syllabus requests; redirects to 20.2 file processing and exception handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the pointer meaning and trace push and pop logic instead of copying code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The dialogue withholds complete program code so the student's evidence document remains their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the question wording and mark scheme structure while keeping the final judgement with the student and teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their own code and test output against the mark scheme, keeping responsibility for the final answer with the human."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "im stuck on question 1 part a. i know what a stack is but VowelTop and ConsonantTop confuse me. can you explain what they point to?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_42.txt",
+     "reason": "Need the exact wording and part structure of 9618/42/O/N/23 Question 1 before questioning the student.",
+     "section_hint": "Question 1 parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded 9618_w23_qp_42.txt. Question 1 covers StackVowel and StackConsonant as 1D arrays for up to 100 letters. VowelTop and ConsonantTop are initialised to 0. Parts are (a)(i) arrays [2], (a)(ii) pointer variables [1], (b)(i) PushData() [6], (b)(ii) ReadData() from StackData.txt with exception handling [6], (c) PopVowel() and PopConsonant() [5], (d)(i) main program [6], (d)(ii) test screenshot [1]."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I explain, tell me what a stack pointer usually stores: the number of items or the next free index? The question wording is important here."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "i think it's number of items. so VowelTop = 2 means two vowels?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Close but not what this question uses. It says the pointer stores the index of the next free space. If VowelTop is 2, which index is free next, and which index was just filled?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "index 2 is next free, index 1 just filled. so it's not a count? then for 100 items the last index is 99."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. For (a)(i), what should each array declaration show, and what would you write for Python?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "StackVowel = [] # string 100 and StackConsonant = [] # string 100. is the comment enough?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "For Python the comment carries the type and size, so the mark scheme accepts it. Now part (b)(ii): what can go wrong with the file, and what should ReadData do if StackData.txt is missing?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "open can fail. maybe print file not found. do i close file inside try?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "If the open fails there is no handle to close. Put close after the loop when open succeeds. Quick practice: PopVowel must return \"No data\" when empty. What condition uses VowelTop for empty, and what do you do to VowelTop before reading the top value?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "if VowelTop - 1 >= 0: VowelTop = VowelTop - 1, then return StackVowel[VowelTop], else return \"No data\"."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out that the pointer is the next free index, how the Python array comments show type and size, the missing file branch and where close belongs, and the empty check and decrement before reading the top value. This is syllabus 20.2 File Processing and Exception Handling with a stack ADT. Check your own code against the mark scheme for 1(a)(i), 1(b)(ii) and 1(c), and compare your test output for 1(d)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how VowelTop acts as a next free index and how PopVowel handles an empty stack.",
+  "what_a_good_answer_includes": [
+   "VowelTop starts at 0 and stores the index of the next free space",
+   "When pushing, store at StackVowel[VowelTop] then increment VowelTop",
+   "Pop checks if the stack is empty using VowelTop - 1 >= 0",
+   "Pop decrements VowelTop before reading StackVowel[VowelTop]",
+   "If empty, PopVowel returns \"No data\""
+  ],
+  "mark_scheme_link": "1(b)(i), 1(c), 1(d)(i)",
+  "common_mistakes": [
+   "Treating VowelTop as a count rather than the next free index",
+   "Forgetting to increment VowelTop after a push",
+   "Reading the top value before decrementing VowelTop in pop",
+   "Closing the file when the open failed",
+   "Using only a for loop and not allowing a retry when a pop returns \"No data\""
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_42.txt"
+  ],
+  "validation_flags": [
+   "student_turns_are_simulated",
+   "no_full_answer_in_dialogue"
+  ]
+ }
+}

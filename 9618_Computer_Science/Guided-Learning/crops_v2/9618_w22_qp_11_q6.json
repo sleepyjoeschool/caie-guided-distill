@@ -1,0 +1,324 @@
+{
+ "crop_id": "9618_w22_qp_11_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/22\n© UCLES 2022\n6\nThe following table shows part of the instruction set for a processor. The processor has one\ngeneral purpose register, the Accumulator (ACC), and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC",
+  "mark_scheme_excerpt": "6(a)(i) \n1 mark for each set of highlighted rows. \n4 \n \nMemory address \nInstructio\nACC \nIX \nOutput \nn address \n100 101 110 111 112 \n \n \n \n0 \n0 \n66 \n65 \n35 \n \n77 \n \n0",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one bit column at a time before the whole byte",
+   "student's own pasted draft used as the starting point",
+   "recall of the XOR, AND, OR and LSR definitions from the instruction table",
+   "symbolic address example to explain why a first pass is needed",
+   "sorting individual tasks in 6(c) rather than filling all eight ticks at once"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print the finished bit patterns for 6(b) as a block",
+   "will not fill in the eight ticks of 6(c) for the student",
+   "will not write out the trace table for 6(a)(i)",
+   "declines non-syllabus requests and redirects to topic 4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never hands over a bit pattern. It asks the student to test their own XOR rule on one column, then generalise, so the reasoning stays with the learner."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is checked line by line and the student is sent to the mark scheme to compare against their own working rather than to a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme structure for 6(b) and 6(c) without exposing the ticks, so the teacher keeps control of when answers are released."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor states the syllabus reference and defers final judgement to the teacher and the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have done 6(b) and want it checked before I start part (c). My answers are XOR 1101 1111, AND 1001 0000, OR 1101 1111, LSR 0010 0100."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+     "reason": "Need the exact ACC bit pattern and the instruction definitions for question 6(b) before responding to the student's draft.",
+     "section_hint": "Question 6, part (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6(b) on 9618/11/O/N/22. Each of (b)(i) to (b)(iv) starts with ACC = 1 0 0 1 0 0 1 1. The instruction table defines AND, XOR and OR of ACC with a denary operand or a binary operand, and LSR #n which shifts the bits in ACC logically n places to the right with zeros introduced at the left-hand end. The mark scheme gives 1 mark for each of the four 8-bit results."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your AND and LSR lines I will leave for now. Look at the XOR line only. In your own words, what does XOR do to a pair of bits that are both 1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "XOR is the same as OR isn't it? If one bit or the other is 1 then the answer is 1."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Try it on a single column. The right-hand bit of ACC is 1 and the right-hand bit of B00011111 is also 1. Put those two bits through your XOR rule. What comes out?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Ah, 1 and 1 gives 0. So the last bit should be 0, not 1. That is where my 1101 1111 came from."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the difference to hold on to. Now work leftwards one column at a time, writing the operand bit under the ACC bit if that helps. Tell me the full 8 bits you end up with."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Bit by bit I get 1 0 0 1 1 1 0 0, so 1001 1100."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That follows your corrected rule, so keep it on your page. You mentioned part (c) next. Of the four tasks in that table, which one are you least sure about?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The two passes bit. I do not see why the assembler would read the program twice if it can translate a line as soon as it sees it."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "4",
+     "subtopic": "4.2"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Syllabus 4.2 asks for understanding of the relationship between assembly language and machine code. The two-pass assembler is the link between the two: the first pass gathers what the translation needs, the second pass produces the machine code. The syllabus does not list the individual pass tasks; question 6(c) tests them."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Think about a symbolic address. In the first pass the assembler reaches a jump to a label whose address it cannot know yet. What does it have to record at that moment, and why does that matter for the second pass?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It has to note the label down so that later on it can put the real address into the jump instruction."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Use that idea on the table. One of the four tasks can only happen once every address is known. Say which task that is and which pass it belongs to."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Then generating the object code has to be second pass. What about removing comments, is that second pass as well or does it go with the reading?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Two things to test there. Is a comment ever turned into object code, and when is it safe to throw one away? Also, which pass would check the opcode against the instruction set before any translation can start?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "A comment never becomes code, so it can go in the second pass when the code is being built. And checking the opcode feels like it belongs to the first pass, before anything else is done with the line."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You corrected your own XOR rule by testing one bit column, you rebuilt the XOR result from that rule, and you worked out why a first pass has to record label addresses before the second pass can produce object code. You also had a reason for where comment removal and the opcode check sit. This is topic 4 Processor Fundamentals, using 4.2 assembly language and 4.3 bit manipulation. Take your four bit patterns and your 6(c) ticks and compare them with the mark scheme yourself, one row at a time."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What should a complete answer to 6(b) and 6(c) contain?",
+  "what_a_good_answer_includes": [
+   "for 6(b)(i), an 8-bit result from a bit-by-bit XOR of 1001 0011 with 0001 1111, where a bit is 1 only where the two bits differ",
+   "for 6(b)(ii), 1001 0000, the AND keeping the left four bits and clearing the right four",
+   "for 6(b)(iii), 1101 1111, the OR setting every bit where either operand has a 1",
+   "for 6(b)(iv), 0010 0100, the logical right shift of two places with zeros brought in on the left",
+   "for 6(c), correct ticks placed in the first pass or second pass column for each of the four tasks, with both passes ticked for reading the program one line at a time"
+  ],
+  "mark_scheme_link": "6(b) one mark for each correct 8-bit result, four marks in total. 6(c) one mark for each correctly matched pair of rows, two marks in total.",
+  "common_mistakes": [
+   "treating XOR as OR, so a 1 paired with a 1 is given as 1",
+   "shifting right but bringing in ones on the left instead of zeros for LSR",
+   "putting remove comments in the first pass",
+   "placing generate object code in the first pass",
+   "ticking only one of the two passes for reading the program one line at a time"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_11_q6",
+  "variant": 2
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2023-on-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling when processing files"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_43_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/43/O/N/23\n© UCLES 2023\n2\nA linear queue is implemented using the 1D array, Queue. The index of the first element in the\narray is 0.\n\n(a) (i) Write program code to declare:\n•\nQueue - a global array with space to store 50 IDs of type string\n•\nHeadPointer - a global variable to point to the first element in the queue,\ninitialised to -1\n•\nTailPointer - a global variable to point to the next available space in the queue,\ninitialised to 0.\nSave your program as Question2_N23.",
+  "mark_scheme_excerpt": "2(a)(i) \nOne mark each \n2 \n• \n(Global) array with identifier Queue with (minimum) 50 elements (of type string)  \n• \nTailPointer (integer) initialised to 0, HeadPointer (integer) initialised to -1  \n \nExample program code: \n \nJava \n \npublic static String[] Queue = new String[50];  \npublic static Integer HeadPointer = -1;  \npublic static Integer TailPointer = 0;",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall empty and full queue states",
+   "trace pointer order in Enqueue and Dequeue",
+   "separate file opening, reading, closing, and exception handling",
+   "check own code against mark scheme wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asks for complete program code or a full solution",
+   "asks for unrelated non-computer-science help",
+   "asks for marks to be given before attempting the step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to predict queue states and test full and empty boundary cases before confirming any code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints and checks wording, while the student writes the program code and evidence document themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 mark scheme and syllabus outcome for file processing and exception handling, and staff can switch to direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final code, testing, and evidence document submitted to the teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on 2(a)(ii) Enqueue and my check is if TailPointer = 50. Then I set Queue[TailPointer] and add one. But I don't know when HeadPointer changes."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+     "reason": "Need the exact queue setup and Enqueue wording for Q2(a)(ii) before giving a hint.",
+     "section_hint": "Question 2(a)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source file confirms Q2(a) sets Queue as a global array with 50 string elements, HeadPointer to -1 and TailPointer to 0. The Enqueue mark scheme rewards a string parameter header, a full-queue test at TailPointer 50, insertion at the next space, TailPointer increment, and setting HeadPointer to 0 when it was -1."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we touch the code, tell me what the queue looks like when it is empty. What are HeadPointer and TailPointer at that moment?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "HeadPointer is -1 and TailPointer is 0. The array is empty."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. When the first item goes in, which pointer has to move, and which one changes from -1? Say it in your own words."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "TailPointer goes up by one after I store it. HeadPointer becomes 0 only if it was -1. But do I set HeadPointer before or after storing?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Which order keeps the return value in Dequeue correct? Think about Dequeue returning Queue[HeadPointer - 1] after it increments HeadPointer."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "So Dequeue increments HeadPointer then returns the item before the new head. For Enqueue, I store first at TailPointer, then increment TailPointer, then if HeadPointer is -1 set it to 0. Is my order okay?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the shape. Now test your full check. If TailPointer is 50, what should happen before any array access? And where does the queue-full test sit?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It should print a suitable message and not store anything. The test must wrap the else. I keep forgetting exception handling in 2(b). Can I ask about that?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes. For 2(b), what two file operations must happen even when a file error occurs? One is opening the file. What is the other?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Closing the file. And catch the file error and output a message. I think I also need to loop through each line and call Enqueue."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right. Give me one sentence on why the Enqueue call belongs inside the read loop, not after it."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Because each ID from the file has to go into the queue one at a time."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked through the empty and full cases, the order of storing and moving TailPointer, and when HeadPointer changes. You also linked reading the file to calling Enqueue and closing it in an exception block. This is syllabus 20.2, File Processing and Exception Handling, with a linear queue ADT. Check your own code against the mark scheme for 2(a)(ii) and 2(b), line by line, before you paste it into the evidence document."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 2(a)(ii) and 2(b), explain how Enqueue handles a full queue and how ReadData uses Enqueue while reading the file safely.",
+  "what_a_good_answer_includes": [
+   "Enqueue header with a string parameter",
+   "Full check using TailPointer at 50 and an output message",
+   "Insertion into Queue at TailPointer, then TailPointer increment",
+   "HeadPointer set to 0 when it was -1 on the first item",
+   "ReadData opens the file, loops through data, calls Enqueue for each value, closes the file, and uses exception handling with output"
+  ],
+  "mark_scheme_link": "2(a)(ii) and 2(b) mark scheme points",
+  "common_mistakes": [
+   "Using HeadPointer instead of TailPointer to test a full queue",
+   "Forgetting to set HeadPointer to 0 when the first item is added",
+   "Off-by-one errors when testing TailPointer at 50",
+   "Not closing the file in ReadData",
+   "Calling Enqueue once outside the read loop",
+   "Missing the exception handler and error message"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_43.txt"
+  ],
+  "validation_flags": []
+ }
+}

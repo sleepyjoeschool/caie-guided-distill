@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2022-w22-q29-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how an OS can maximise the use of resources",
+   "Explain the need for process scheduling",
+   "Describe scheduling routines and identify a benefit for each"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_32_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/22\n© UCLES 2022\n9\n(a) Explain the need for scheduling in process management.\n ...................................................................................................................................................\n ...................................................................................................................................................\n",
+  "mark_scheme_excerpt": "9(a) \nOne mark for each point (Max 3) \n3 \n \n• \nProcess scheduling allows more than one program/task to appear to be executed at the same time / enables multi-\ntasking / multiprogramming. \n• \nTo allow high priority jobs to be completed first. \n• \nTo keep the CPU busy all the time",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Ask the student to define the scheduler in their own words before naming benefits",
+   "Break part (a) into fairness, priority and CPU use prompts",
+   "Handle part (b) one routine at a time, then join description and benefit",
+   "Use student draft wording and ask for a read back before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "If asked for a complete model answer, ask the student for their current draft and point them to the mark scheme outline",
+   "If asked to mark their answer fully, ask them to match each sentence to one routine and one benefit first",
+   "If the chat moves off syllabus 16.1, redirect to process scheduling or OS resource use"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to build the need for scheduling from consequences such as waiting processes and CPU idle time."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply finished exam wording and asks the student to check their own answer against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside 9618 syllabus 16.1 and uses the mark scheme limits without turning the chat into a model answer."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final written answer and the tutor only prompts the next step."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one routine at a time reduce overload when the question has several parts."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor only uses the supplied question, mark scheme and syllabus extract for this topic."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am looking at question 9 part (a). I do not really get why an OS needs scheduling. Can you explain the idea first?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+     "reason": "Need the exact wording and marks for question 9 parts (a) and (b) before prompting the student.",
+     "section_hint": "Question 9(a) and 9(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 9(a) is worth 3 marks and asks for an explanation of the need for scheduling in process management. Question 9(b) is worth 6 marks and asks for a description of shortest job first, round robin and first come first served, with one benefit for each routine."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I explain anything, tell me what you think a scheduler does with processes."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It chooses which process gets the CPU next?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, that is its job. If one process could keep the CPU and never give it up, what would happen to the other processes?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "They would wait a long time. Some might never get a turn. Is that starvation?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one effect to mention. What else might an OS want to do with important jobs, and with the CPU itself? Give me three short ideas."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Maybe important jobs should go first, and the CPU should not sit idle. And scheduling lets several programs appear to run at the same time, while giving fair access so no process starves."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is a workable draft for 9(a). Now move to 9(b). For shortest job first, what order are processes run in, and what benefit does that give for throughput?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Shortest CPU time first. More processes finish in less time, so throughput goes up. But I mix up round robin. Does it run the longest job first?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "No, you are mixing it with shortest job first. Round robin gives each process a fixed time slice in turn. If every process gets a turn, what problem does that avoid?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Starvation, because every process gets a turn. Then first come first served queues requests as they arrive. Is its benefit that there is no complex logic and less overhead?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have the right shape. Put each routine with one benefit in your own words, then tell me which one you are least sure about."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Shortest job first runs shortest CPU jobs first and raises throughput. Round robin gives a fixed time slice to each process, so no starvation. First come first served queues jobs in arrival order, so less overhead and no starvation. Round robin still feels shaky."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out why scheduling is needed as fairness, priority handling, CPU use and letting several tasks appear to run. You also worked out a description and a benefit for shortest job first, round robin and first come first served. This is syllabus 16.1, purposes of an OS and process scheduling. Now check your own wording against the mark scheme for question 9 and rewrite your answers in the space."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain the need for scheduling in process management, then describe shortest job first, round robin and first come first served, giving one benefit for each routine.",
+  "what_a_good_answer_includes": [
+   "Part (a): three separate points from appearing to run more than one task, high priority jobs first, keeping the CPU busy, efficient execution, reduced wait times or fair access and preventing starvation.",
+   "Part (b) shortest job first: processes run in ascending order of CPU time, and the benefit is increased throughput.",
+   "Part (b) round robin: each process gets a fixed time slice in turn, and the benefit is that starvation does not occur.",
+   "Part (b) first come first served: each request is queued as it arrives and run one by one, and the benefit is no complex logic, no starvation or less overhead."
+  ],
+  "mark_scheme_link": "9618/32/O/N/22 mark scheme Question 9(a) and 9(b), pages 12-13.",
+  "common_mistakes": [
+   "Confusing round robin with shortest job first and saying the longest job runs first.",
+   "Giving a definition of a routine without a separate benefit.",
+   "Treating first come first served as priority based scheduling.",
+   "Writing part (a) as one long sentence that repeats the same fairness point.",
+   "Forgetting to link the benefit to the named routine."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_32.txt"
+  ],
+  "validation_flags": [
+   "tool_call_before_explanation",
+   "no_complete_answer_in_dialogue"
+  ]
+ }
+}

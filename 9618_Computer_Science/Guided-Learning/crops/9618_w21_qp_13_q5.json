@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618-2021-on-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables, including SELECT, FROM, WHERE, ORDER BY, GROUP BY, COUNT and INSERT INTO"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/21\n© UCLES 2021\n5\nJavier owns many shops that sell cars. He employs several managers who are each in charge of\none or more shops. He uses the relational database CARS to store the data about his business.\n\nPart of the database is shown:\n\nSHOP(ShopID, ManagerID, Address, Town, TelephoneNumber)\n\nMANAGER(ManagerID, FirstName, LastName, DateOfBirth, Wage)",
+  "mark_scheme_excerpt": "5(a) \n1 mark for 2 or 3 correct ticks, 2 marks for 4 correct ticks \n2 \n \nPrimary \nForeign \nTable \nField name \nKey (PK) \nKey (FK) \n \nMANAGER \nManagerID \n \nSHOP \nManagerID \n \nCAR \nRegistrationNumber \n \nCAR \nShopID \n \n3 \n5(b) \n1 mark per bullet point",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "test uniqueness before naming a key",
+   "separate authentication from access rights",
+   "map the wording of the question to SQL clauses",
+   "turn bullet-point notes into full sentences",
+   "ask the student to explain their reasoning back before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write out the completed tick table or the full SQL statements",
+   "declines to give marks or a finished answer",
+   "redirects off-topic requests back to topic 8 Database Concepts"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each field for uniqueness and repetition instead of being handed the key classifications."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor hints at mark-scheme ideas but never supplies the completed table or DML statements, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The line of questioning follows the teacher's chosen order of parts (a), (b) and (c) and keeps the syllabus wording visible."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hands the next step back at every turn and tells the student to check their own working against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 5 is the databases one. Part (a) wants me to tick primary key or foreign key for four fields and I always mix them up. What is the actual difference?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the MANAGER table: MANAGER(ManagerID, FirstName, LastName, DateOfBirth, Wage). Which field in that table is guaranteed to be different for every manager, and why can it never repeat?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+     "reason": "confirm the exact table definitions and the four fields listed in the part (a) table before prompting",
+     "section_hint": "Question 5, parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 tables: SHOP(ShopID, ManagerID, Address, Town, TelephoneNumber), MANAGER(ManagerID, FirstName, LastName, DateOfBirth, Wage), CAR(RegistrationNumber, Make, Model, NumberOfMiles, ShopID). Part (a) rows are MANAGER/ManagerID, SHOP/ManagerID, CAR/RegistrationNumber and CAR/ShopID, worth 2 marks. Part (b) asks how access rights protect the database, worth 3 marks. Part (c)(i) has three gaps for a SELECT COUNT statement with GROUP BY, worth 3 marks. Part (c)(ii) has two gaps for the statement that inserts one car, worth 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So MANAGER has ManagerID at the front of the field list. In that table, what job is ManagerID doing?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It holds a different value for each manager, so it identifies each one. That makes it the primary key of MANAGER."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right test. Now apply it to SHOP. Javier employs managers who are each in charge of one or more shops. Does that tell you whether ManagerID can repeat in the SHOP table?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It has to repeat, because the same manager can appear in several shop rows. So in SHOP it is not unique, which makes it a foreign key that links each shop back to its manager."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Use that same test on CAR before you tick anything. Look at RegistrationNumber and ShopID. Which one is unique to a single car, and which one points at something in another table?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "RegistrationNumber is unique per car so that is the primary key, and ShopID repeats across cars so that is the foreign key. Part (a) done. For part (b) I wrote \"set a password on the database so nobody else can get in\". Would that get the three marks?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That covers account security, which is only one strand of the three. Assume Javier and each manager have logged in. Should every logged-in user be allowed to do exactly the same things to the data? What might a manager need to see, and what should they not be allowed to change?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Each manager gets their own account. They only need the data for their own shops, not the other managers' shops. Maybe they should only be able to read it and not change it, and they could just be given a view of their own rows."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That gives separate accounts, different levels of rights and a view showing only their own rows, so write each strand as a full sentence later. Move to part (c)(i). The statement counts cars for each shop. Which column goes inside COUNT, and which table does it come from?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "COUNT(RegistrationNumber) and FROM CAR, I think. The last line is blank and I do not know what goes there."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Two of the three gaps are done. The last line has to place the cars into one group per shop before the counting happens. Which SQL clause does that grouping?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "GROUP BY ShopID? So the count is done for each shop separately."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Check it against the wording: count per shop, so the grouping comes last. Now part (c)(ii). Which DML statement adds a whole new row to a table, and what keyword comes before the list of values?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "INSERT INTO CAR, then VALUES, with the five values in the same order as the fields in the table."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You have worked out the uniqueness test for part (a), the three access-rights strands for part (b), and the shape of both DML statements. This is topic 8, Database Concepts, with DDL and DML from 8.3. Now open the mark scheme for question 5 and compare it line by line with your own working, especially how the text values are written in the INSERT statement and the quoting around them. Come back with anything that does not match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State how you decide whether a field is a primary key or a foreign key, describe three ways access rights protect Javier's database, and write the two DML statements in full.",
+  "what_a_good_answer_includes": [
+   "ManagerID is the primary key of MANAGER because it is unique for each manager",
+   "ManagerID is a foreign key in SHOP because the same manager can appear in more than one shop row",
+   "RegistrationNumber is the primary key of CAR and ShopID is a foreign key in CAR",
+   "separate accounts or logins for Javier and each manager",
+   "different access rights per account, for example read only, no access, read and write",
+   "views assigned so a manager only sees the data for their own shop or shops",
+   "SELECT COUNT(RegistrationNumber) FROM CAR GROUP BY ShopID",
+   "INSERT INTO CAR VALUES with the five values in field order and the text values in quotes"
+  ],
+  "mark_scheme_link": "5(a) 2 marks for four correct ticks, 5(b) 1 mark per valid point up to 3, 5(c)(i) 1 mark per correctly completed line up to 3, 5(c)(ii) 1 mark per correct line up to 2",
+  "common_mistakes": [
+   "ticking ManagerID as a primary key in SHOP as well as in MANAGER",
+   "describing passwords only and never reaching access rights or views",
+   "writing COUNT(ShopID) or COUNT(*) instead of counting the car registration",
+   "leaving out GROUP BY ShopID so the count is for the whole table",
+   "getting the value order or the quoting wrong in the INSERT statement",
+   "using UPDATE or SELECT instead of INSERT INTO"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618-2021-mj-q23-2-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n2\n(a) Four program modules form part of a program for a library.\n\nA description of the relationship between the modules is summarised as follows:\nModule name\nDescription\nUpdateLoan()\n•\nCalls either LoanExtend() or LoanReturn()\nLoanExtend()\n•\nCalled with parameters LoanID and BookID\n•\nCalls CheckReserve() to see whether the book has been reserved for another library user\n•\nReturns TRUE if the loan has been extended, otherwise returns FALSE",
+  "mark_scheme_excerpt": "2(a) \n \nOne mark for: \n \n1 \nAll four boxes correctly labelled and positioned \n2 \nSelection diamond (only on UpdateLoan and no iteration arrows) \n3 \nParameters to and from LoanExtend() \n4 \nParameters to and from CheckReserve() \n5 \nParameters to and from LoanReturn() \n2(b) \n2 \nPROCEDURE LoanReturn (LoanID, BookID : STRING,   \n                      BYREF Fine : REAL)",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's words",
+   "identify modules and call relationships",
+   "separate data going in from data coming out",
+   "header syntax checklist",
+   "flowchart functional groups"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "requests for the full answer are redirected to the next small step",
+   "non-syllabus or non-educational queries are declined",
+   "requests to bypass the mark scheme are refused"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the placement of the selection diamond and to justify parameter directions instead of copying a chart."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete structure chart, header and flowchart, and asks the student to build and check each part against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses syllabus section 12.2 and the mark scheme ideas to sequence the task from module calls to parameters, header syntax and flowchart groups."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for drawing the final chart and flowchart, and for checking their own work against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't get what a structure chart is supposed to look like. Do we just draw boxes?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the job of part (a). It asks you to show four modules and the parameters that move between them. Before shapes, which module sits at the top of the chart, and which modules does it call?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "check the exact wording and mark allocation for question 2 parts a to c",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2 has three parts. Part (a) asks for a structure chart for four library modules with parameters, marked out of 5. Part (b) asks for the pseudocode header for the amended LoanReturn() module, marked out of 2. Part (c) asks for a program flowchart for 50 unique integer values, output the largest value and output the average excluding the largest value, marked out of 6."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The fetch confirms three parts. For (a), name the top module and the two possible calls it makes. Then say which module LoanExtend() calls."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "UpdateLoan() is top. It calls LoanExtend() or LoanReturn(). LoanExtend() calls CheckReserve()."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now list only the arrows between modules. What goes into LoanExtend() and what comes back out?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "LoanID and BookID go in, TRUE or FALSE comes out. CheckReserve gets BookID and sends TRUE or FALSE. LoanReturn sends a REAL fine."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "A common mistake is putting a selection diamond on every module. Where does the diamond belong, and why?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "On UpdateLoan(), because that is the module choosing between LoanExtend and LoanReturn. Not on CheckReserve."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. For (b), draft the pseudocode header for LoanReturn. Include the module name, parameter names, types and the direction for Fine."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "PROCEDURE LoanReturn(LoanID, BookID : STRING, Fine : REAL). Is that close?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Close, but check the mark scheme idea. Fine is given a new value inside the module, so how does the header show that the new value must go back?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "By putting BYREF before Fine? So BYREF Fine : REAL. For the flowchart, I would set MAX to the first input and total to zero, then input 49 more values. Do I replace MAX when the input is bigger, then subtract MAX from total and divide by 49?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out the module calls, the parameter directions and the selection diamond on UpdateLoan(). You also spotted that Fine needs BYREF in the header. For the flowchart, you set up MAX, a total and the loop rule, and you saw that the average needs the largest value removed. The syllabus topic is 12.2 Program Design, structure charts, pseudocode headers and flowcharts. Check the mark scheme against your own working, line by line, before you write the final chart and flowchart."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What should a structure chart for part (a) make clear about UpdateLoan(), LoanExtend(), CheckReserve() and LoanReturn()?",
+  "what_a_good_answer_includes": [
+   "all four modules labelled and positioned with UpdateLoan() at the top",
+   "selection diamond on UpdateLoan() only",
+   "parameter arrows into and out of LoanExtend(): LoanID and BookID in, TRUE or FALSE out",
+   "parameter arrows into and out of CheckReserve(): BookID in, TRUE or FALSE out",
+   "parameter arrows into and out of LoanReturn(): LoanID and BookID in, REAL fine out",
+   "no iteration arrows"
+  ],
+  "mark_scheme_link": "Question 2(a), mark points 1 to 5.",
+  "common_mistakes": [
+   "putting a selection diamond on every module",
+   "adding loop arrows to the structure chart",
+   "missing return values or parameter directions",
+   "using BYVAL for Fine in part (b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s21_in_23.pdf"
+  ],
+  "validation_flags": [
+   "dialogue_does_not_reveal_full_answer",
+   "tool_call_before_explanation"
+  ]
+ }
+}

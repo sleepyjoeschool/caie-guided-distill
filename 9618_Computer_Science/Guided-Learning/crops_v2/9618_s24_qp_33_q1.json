@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618_s24_qp_33_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Apply two's complement to the mantissa and exponent of a floating-point number",
+   "Apply normalisation to a floating-point representation"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_33_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/24\n© UCLES 2024\n1\nReal numbers are stored in a computer system using floating-point representation with:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\ntwo’s complement form for both the mantissa and the exponent.\n\n(a) Calculate the denary value of the given normalised floating-point number.\n\n\nShow your working.",
+  "mark_scheme_excerpt": "1(a) \n1(b) \n9618/33 \n \n===== PAGE 5 =====\nMay/June 2024 \n2 \n2 \n2 \nMarks \nwww.dynamicpapers.com",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the two fields and their bit widths before touching any numbers",
+   "isolate the mantissa, then the exponent, then combine",
+   "weight ladder for the mantissa fraction: sign bit -1, then 1/2, 1/4 down to 1/512",
+   "read the exponent as a signed integer before using it as a power of two",
+   "ask the student to say the method back in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the final denary value or the final bit pattern for the student",
+   "will not mark the draft for them; asks them to locate the faulty step instead",
+   "declines off-topic requests and redirects to floating-point representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never blesses the student's draft; it asks the student to find the faulty step and justify each weight and sign."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Final values and bit patterns stay with the student, who is told to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme working points and the 13.3 outcome, leaving the teacher to confirm the finished answer."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the calculation and the checking; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (a) but I think it's wrong. I read the mantissa 0010011111 as a normal binary number, so that's 159. The exponent 000100 is 4, so 159 x 2^4 = 2544. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+     "reason": "I need the exact wording and bit layout of question 1 before I feed back on this draft",
+     "section_hint": "Question 1, parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 states a 10-bit mantissa and a 6-bit exponent, both held in two's complement. Part (a) asks for the denary value of the given normalised number with working, 3 marks. Part (b) asks for the normalised representation of -102.75 in the same system with working, 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft treats the mantissa as a whole number with place values like 512 and 256. That is where it slips. Just look at the leftmost mantissa bit. In two's complement, what weight does that bit carry?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Is it minus something? If it was ten bits on its own I'd say -512."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Not -512, because the mantissa here is a fraction, not an integer. The sign bit is worth -1 and each bit after it is a fraction of one. So what is the second mantissa bit worth, and what is the tenth one worth?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Second one is 1/2. The tenth would be 1/512? That seems really tiny."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "It is tiny, and that is normal for the far end of a mantissa. Now add up only the mantissa bits that are 1, using those fraction weights. Tell me the total you get."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I get 0.25 + 0.03125 + 0.015625 + 0.0078125 + 0.00390625 + 0.001953125, which is 0.310546875. Is the mantissa finished now?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the mantissa value. Now leave it and look at the exponent, the six bits 000100. Its leftmost bit is also a sign bit. What integer does that exponent represent, and is it positive or negative?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Sign is 0 so it's positive, and the rest is 4. So do I multiply the mantissa by 16?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Work that out yourself, don't take my word. Say the last step in your own words and give the denary answer with the working line you'd show in the exam, then tell me one way you'd check it."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "So the value is 0.310546875 x 2^4 and I'd write that line down. I'm still not sure what normalised actually means though. Does it matter for part (a), and can I try part (b) next?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out that the mantissa is a fraction with the sign bit at -1, that the set bits add to 0.310546875, that the exponent is a positive 4 read in two's complement, and that the exponent scales the mantissa by a power of two. That is syllabus topic 13.3, floating-point representation and manipulation, inside Data Representation. Normalisation is a definition to look up in your notes, where the sign bit and the bit after it must differ, so for part (a) it only acts as a check on the given pattern. Start part (b) from 102.75 in binary and work it yourself, then check the mark scheme against every line of your working rather than just the final bit pattern."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a 10-bit mantissa and 6-bit exponent, both two's complement, how do you turn the bit pattern in part (a) into a denary value, and what steps do you follow in reverse for part (b)?",
+  "what_a_good_answer_includes": [
+   "state that the mantissa is a fraction: sign bit weight -1 and the remaining nine bits weight 1/2, 1/4 down to 1/512",
+   "sum only the mantissa bits that are set, with the working shown",
+   "read the 6-bit exponent as a two's complement integer, so a leading 0 means positive",
+   "combine as mantissa value multiplied by 2 to the power of the exponent",
+   "for part (b): convert 102.75 to binary, place the binary point so the mantissa is normalised, record the shift as the exponent, and use two's complement for the negative mantissa",
+   "each part is worth 3 marks with credit for working, not just the final answer"
+  ],
+  "mark_scheme_link": "Question 1(a) and 1(b) of 9618/33/M/J/24, 3 marks each, awarded for correct method stages as well as the final value or bit pattern",
+  "common_mistakes": [
+   "reading the mantissa bits as integer place values such as 512, 256, 128",
+   "treating the exponent as unsigned and ignoring its sign bit",
+   "adding the sign bit as +1 instead of -1, or forgetting it entirely",
+   "multiplying by the exponent instead of treating it as a power of two",
+   "writing part (b) without normalising, so the point is in the wrong place and precision is lost",
+   "negating the mantissa with a plain sign change instead of two's complement"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_33_q1",
+  "variant": 2
+ }
+}

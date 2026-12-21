@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2023-33-q7-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how an OS can maximise the use of resources",
+   "Show understanding of the purposes of an operating system, including the user interface",
+   "Show understanding of process states and how a process moves between them"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "7\n9618/33/O/N/23\n© UCLES 2023\n[Turn over\n7\n(a) A student buys a new computer.\n\n\nState one benefit to the student of a user interface and give an example.\nBenefit  ......................................................................................................................................\nExample  ....................................................................................................................................\n",
+  "mark_scheme_excerpt": "7(a) \nOne mark for a benefit (Max 1) e.g. \n2 \nMP1 \nThe user interface hides the complexities of the computer hardware/operating system from the user \nMP2 \nIt provides appropriate access systems for users with differing needs \nMP3 \nComplex commands involving memory locations/buses/computer hardware/ are avoided \n \nOne mark for a valid example (Max 1) e.g. \nClicking on icon rather than writing code",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the exact command word before writing anything",
+   "separate the benefit from the example in part (a)",
+   "recall the named process states before describing transitions",
+   "link each transition to what the scheduler does"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full model answer for the student",
+   "declines to award or estimate marks inside the chat",
+   "declines off-topic requests and redirects to syllabus topic 16.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished answer and makes the student test their own wording, such as checking whether an example is really a benefit."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes every answer line themselves and is sent to the mark scheme to compare, rather than given a script to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts follow the 9618 mark scheme wording for process states and the teacher can step in at any point to correct or extend."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final judgement on the answer and on any score stays with the student and the teacher, not the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 7 on paper 33, the one about the student buying a computer. Part (a) asks for a benefit of a user interface and I don't know what counts as one."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We'll take it in small parts and you'll do the wording. For a moment forget the exam. When you sit down at a computer, what are you actually looking at and clicking on?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "The desktop I suppose. Windows and icons, folders, the mouse pointer."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact wording of question 7 parts (a), (b) and (c) so the prompts match the paper",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 7 of 9618/33/O/N/23. Part (a): state one benefit to the student of a user interface and give an example, 2 marks. Part (b): identify one process state other than running and ready, 1 mark. Part (c): outline conditions under which a process could change from running to ready, 2 marks."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So part (a) is two marks, one for the benefit and one for the example. Picture the student as someone who is not a programmer. What does the interface save them from having to do or know?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "They don't have to type in a bunch of commands or know where things are in memory?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is close to the mark scheme idea, which is about the interface hiding the complexity of the hardware and the operating system. Write your benefit in that shape, then add one thing the student actually does instead of typing commands."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Benefit: the interface hides how complicated the hardware and OS are from the user. Example: the student clicks an icon instead of writing code. Is that 2 marks?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "The shape fits. I'm not scoring it for you here, you'll compare it with the mark scheme at the end. Now part (b). Which process states do you remember apart from running and ready?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I wrote waiting for part b. Is waiting a state?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "There's the trap. People say waiting in normal speech, but the spec uses a different name for a process that cannot continue until something happens, such as waiting for input or for a file. What word does the syllabus use for that?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Blocked. Ok. Part (c) is the one I'm really unsure about. I put 'when the process finishes', but finishing is running to terminated, right?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right, finishing takes it to terminated, so that is not your answer for running to ready. Keep the process able to run and something takes the CPU away from it. What takes the CPU away in a round robin scheduler, and what else can interrupt a running process?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The timer interrupt, when the time slice runs out it goes back to ready. And if a higher priority process turns up the running one gets pre-empted. I can't think of a third one."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Here is what you worked out yourself. You wrote the part (a) benefit as the interface hiding the complexity of the hardware and OS, and gave clicking an icon rather than writing code as the example. You caught your own error in part (b) and changed waiting to blocked. For part (c) you linked running to ready with the time slice expiring and with a higher priority process pre-empting the running one. That is syllabus topic 16.1, purposes of an operating system, covering the user interface and process states. Take your three answers and check them line by line against the mark scheme for question 7, especially part (c) where there is another cause you could still add yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 7 of 9618/33/O/N/23: state one benefit of a user interface with an example, name a process state other than running and ready, and outline conditions for a process to move from running to ready.",
+  "what_a_good_answer_includes": [
+   "Part (a) benefit: the user interface hides the complexities of the computer hardware and operating system from the user, or similar wording about avoiding complex commands to memory locations or buses.",
+   "Part (a) example: clicking an icon rather than writing code, or using a GUI and icons for navigation.",
+   "Part (b): blocked state.",
+   "Part (c) condition one: the time slice of the running process expires under round robin.",
+   "Part (c) condition two: a process with a higher priority is in the ready queue, so the running process is pre-empted.",
+   "Part (c) condition three: an interrupt arrives at the CPU and the running process is pre-empted."
+  ],
+  "mark_scheme_link": "9618_w23_ms_33, question 7 parts (a) to (c)",
+  "common_mistakes": [
+   "Writing waiting instead of blocked for the other process state.",
+   "Offering an example where a benefit is asked for, or a benefit where an example is asked for.",
+   "Answering part (c) with 'when the process finishes', which is running to terminated.",
+   "Describing the process as no longer able to run, rather than able to run but not currently on the CPU.",
+   "Giving only one condition when two marks are available."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

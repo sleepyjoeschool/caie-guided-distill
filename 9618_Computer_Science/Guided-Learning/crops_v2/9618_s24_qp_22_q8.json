@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618_s24_qp_22_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a count-controlled loop and a pre-condition loop",
+   "Define and use a procedure",
+   "Use string functions to process and manipulate text"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/24\n© UCLES 2024\n8\nA teacher is designing a program to process pseudocode projects written by her students.\n\nEach student project is stored in a text file.\n\nThe process is split into a number of stages. Each stage performs a different task and creates a\nnew file.\n\nFor example:\nFile name\nComment\nMichaelAday_src.txt\nStudent project file produced by student Michael Aday\nMichaelAday_S1.txt\nFile produced by stage 1\nMichaelAday_S2.txt\nFile produced by stage 2\n\n(a) Suggest a reason why the teacher's program has been split into a number of stages",
+  "mark_scheme_excerpt": "8(a) \nOne mark for reason, one for benefit \n \nReason: (Program is) easier to design / implement / test / debug / modify \n \nBenefit: Easier to check that each stage works as expected  \n© Cambridge University Press & Assessment 2024 \nPage 10 of 12 \n \n===== PAGE 11 =====\n8(b) Example algorithm based on finding position of first non-space character and then using substring function",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module description in the student's own words",
+   "hand trace of the student's own draft on the worked example",
+   "single live hint per turn, one bug at a time",
+   "insert page as the only allowed function reference",
+   "student rewrites one line before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete working DeleteSpaces function",
+   "will not write out the full 6 mark answer for 8(b)",
+   "will not answer part (c) while part (b) is unfinished",
+   "will not mark the draft for the student, only ask questions that let them mark it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student hand traces their own draft on the worked example and finds the overwrite bug themselves instead of being handed corrected code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives one hint at a time and never supplies a full working solution, so the submitted pseudocode stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 8(b) mark scheme order and the insert string function list, so the teacher can see which stage of the module the student is stuck on."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor points the student to the published mark scheme to check their finished pseudocode and leaves the final judgement with the teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "here is my answer for 8(b), can you check it before I move on? FUNCTION DeleteSpaces(Line : STRING) RETURNS STRING DECLARE X : STRING X <- \"\" FOR i <- 1 TO LENGTH(Line) IF MID(Line, i, 1) <> \" \" THEN X <- MID(Line, i, LENGTH(Line)) ENDIF NEXT i RETURN X ENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+     "reason": "Student has pasted a draft for 8(b). Need the exact module description and the before and after example so feedback matches the paper.",
+     "section_hint": "Question 8, part (b), module DeleteSpaces()"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8(b) of 9618/22/M/J/24 asks for the pseudocode of DeleteSpaces(Line : STRING) RETURNS STRING and is worth 6 marks. The module takes a line of pseudocode and returns it after removing any leading space characters. The worked example shows Before: \"      IF X2 > 13 THEN\" and After: \"IF X2 > 13 THEN\". Spaces inside the line are untouched."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the module description on the paper again, then look at your loop. In one sentence, say what the returned string should look like compared with the line that came in."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "same line but with nothing at the start. only the spaces before the first real character go, the ones between the words stay."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. Now trace your own draft on that example. There are six spaces before the I. Work through positions 7, 8 and 10 by hand and tell me what X holds after each one."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "at 7 it sets X to \"IF X2 > 13 THEN\". then 8 is a letter so it sets X to \"F X2 > 13 THEN\"? that cannot be right. and by 10 I think X is \"X2 > 13 THEN\". so it keeps overwriting the answer."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "wait, is that because my IF has no way of knowing it already found the start of the line?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the bug in your draft. Once the loop passes the leading spaces, your IF keeps firing on every later character. What single value could you set the first time you hit a non-space character, and then test on every later pass, so X is not overwritten again?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "a Boolean? set it TRUE inside the IF and check in the condition that it is still FALSE."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That shape works. You also need the number of spaces you are trimming. At the moment the flag flips, which value already in your loop tells you how many leading spaces there were?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "the counter minus 1. and then can I cut with RIGHT(Line, LENGTH(Line) - numspaces)? also does the insert have a TRIM function, that would save all this mess"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The insert for this paper lists LEFT, RIGHT, MID, LENGTH, TO_UPPER, TO_LOWER, NUM_TO_STR and STR_TO_NUM, and there is no TRIM in it. Given that list, which function builds the new line from the count you worked out, and what is the very last statement your function still needs before ENDFUNCTION?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "RIGHT then, and I still need the RETURN X line. I will rewrite the draft. one more thing, for part (c) does Stage_2 open the output file for append, and where do I count the blank lines?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Pause part (c) until 8(b) is finished. You worked out that your loop kept overwriting X after it had found the start of the real line, that a Boolean flag stops that, that the counter minus one gives the number of leading spaces, that RIGHT with the length minus that count builds the new line, and that a RETURN is still missing. This sits in topic 11.1, programming basics, with string manipulation and a function that returns a value. Check your rewritten DeleteSpaces against the mark scheme for 8(b) line by line, then bring part (c) back and we will look at the file modes and the counting together."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the pseudocode for DeleteSpaces(Line : STRING) RETURNS STRING so that the line \"      IF X2 > 13 THEN\" is returned as \"IF X2 > 13 THEN\".",
+  "what_a_good_answer_includes": [
+   "A FUNCTION heading with one STRING parameter and RETURNS STRING, closed with ENDFUNCTION",
+   "A loop that runs to LENGTH(Line)",
+   "A character extracted from the line inside the loop, for example with MID",
+   "A test that identifies the first non-space character and stops the search once it is found",
+   "The number of leading spaces recorded, for example the counter minus one",
+   "A new string built without those leading characters, for example with RIGHT and LENGTH",
+   "A RETURN statement that returns that new string"
+  ],
+  "mark_scheme_link": "Mark scheme 8(b), 6 marks: loop to length of parameter, extract a character in a loop, identify first non-space character in a loop, attempt at removing leading spaces, leading spaces removed, return a string after a reasonable attempt.",
+  "common_mistakes": [
+   "Removing every space in the line instead of only the leading ones",
+   "Letting the assignment to the result variable fire again after the first non-space character is found",
+   "Using a fixed number of leading spaces instead of counting them from the line",
+   "Building the substring with the wrong length value, so characters are lost from the end",
+   "Writing the loop and the trimming but forgetting RETURN, or returning the space count instead of the string"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s24_in_22.pdf"
+  ],
+  "parent_crop_id": "9618_s24_qp_22_q8",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

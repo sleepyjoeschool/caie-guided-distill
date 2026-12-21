@@ -1,0 +1,326 @@
+{
+ "crop_id": "9618-2024-mj-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Trace simple assembly language programs that use different addressing modes",
+   "Perform bitwise AND, OR and XOR on binary values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/24\n© UCLES 2024\n5\nThe following table shows part of the instruction set for a processor. The processor has two\nregisters: the Accumulator (ACC) and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC\nLDI\n<address>\nIndirect addressing. The address to be used is at the given address.\nLoad the contents of this second address to ACC\nLDX\n<address>\nIndexed addressing. Form the address from <address> + the contents\nof the index register. Copy the contents of this calculated address to\nACC\nLDR\n#n\nImmediate addressing. Load the number n to IX\nADD\n#n/Bn/&n\nAdd the number n to the ACC\nADD\n<address>\nAdd the contents of the given address to the ACC\nSUB\n#n/Bn/&n\nSubtract the number n from the ACC\nSUB\n<address>\nSubtract the contents of the given address from the ACC\nINC\n<register>\nAdd 1 to the contents of the register (ACC or IX)\n<address> can be an absolute or a symbolic address\n# denotes a denary number, e.g. #123\nB denotes a binary number, e.g. B01001010\n& denotes a hexadecimal number, e.g. &4A",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each correct answer: \n4 \n \nProgram \nCode \nACC Content \nNumber \n1 \nLDI 15 \n11 \nSUB #1 \n2 \nLDD 14 \n13 \nADD 11 \n2 \n3 \nLDM #11 \nADD #3 \nSUB 16 \n4 \nLDR #2 \n14 \nLDX 14 \nADD #2 \n \n5(b) \n1 mark for each correct answer: \n3 \n \nProgram \nCode \nACC Content \nNumber \n1 \nXOR 29 \n0100 1001 \n2 \nAND #29 \n0000 0100 \n3 \nOR B11111111 \n1111 1111",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the addressing mode row in the instruction table before tracing",
+   "trace each program one instruction at a time against the memory map",
+   "list place values when converting denary to binary",
+   "evaluate one bit pair at a time using a truth table"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines a request to print all four program answers at once",
+   "declines requests for answers to other questions or papers",
+   "declines off-syllabus or non-educational requests and redirects to assembly language tracing"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks each value against the memory map rather than accepting a written answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished table; the student produces the values and later checks them against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can see exactly which addressing mode or bitwise idea the student has missed and step in."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The wrap-up hands responsibility for verifying the working back to the student and teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 5 part a. For program 1 I wrote ACC has 10 and it looks wrong. Can you walk me through LDI?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Need the exact instruction table, memory contents and starting ACC and IX values for question 5",
+     "section_hint": "Question 5 part (a), instruction table and memory table"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5 part (a), 4 marks. Instruction table lists LDM, LDD, LDI, LDX, LDR, ADD, SUB, INC with their addressing modes. Memory cells 10 to 16 hold 1, 3, 5, 11, 10, 16, 12. Starting ACC is 10 and IX is 0. Part (b), 3 marks, adds AND, XOR and OR. Memory cells 25 to 29 hold 11000110, 11100001, 10000001, 11001101, 00001111. ACC is reloaded with 01000110 before each program in part (b)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "No explanation from me yet. Read the LDI row of the table out loud to yourself. It says the address to be used is at the given address. The operand in program 1 is 15. Which memory cell do you read first, and what is stored there?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Cell 15 holds 16. So I put 16 into ACC? That is what I did and it felt wrong."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You stopped after the first read. The 16 is a pointer, not the data. Follow the pointer and read that cell. What number is in ACC after the second read, and what is left after SUB #1?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Cell 16 holds 12, so ACC is 12 after the LDI, then minus 1 is 11."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Check cell 16 against the memory table once more before you trust that. Then look at program 3. What does LDM #11 do that LDD does not?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "LDM takes the number itself, no memory read at all. So ACC gets 11, add 3 is 14, then subtract the contents of cell 16 which is 12, so 2."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Program 4 is the one with the index register. What does LDR #2 put into IX, and then how does LDX 14 use that value?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "IX becomes 2. Then LDX 14 loads from address 2 because that is in IX."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Read the LDX wording again with me: form the address from the address in the instruction plus the contents of the index register. So is the address being used 2, or is it 14 plus 2? And what is stored in the cell you land on?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "14 plus 2 is 16, and cell 16 has 12. Then ADD #2 makes it 14."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is part a. Part b reloads 01000110 into ACC each time. Before any bitwise work, convert #29 to binary. Which place values add up to 29?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "16 plus 8 plus 4 plus 1, that is 29, so 00011101."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Now program 2, AND #29. Start with the leftmost pair only, the ACC bit against the 00011101 bit. What does AND give there, and then what does it give across all eight pairs?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Leftmost is 0 AND 0 which is 0. I end up with 00000100, but I keep mixing AND up with OR."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Settle that in your own words for a single bit pair. When does AND give 1, and when does OR give 1?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "AND gives 1 only when both bits are 1. OR gives 1 when at least one bit is 1. Could I have one quick practice on XOR before I finish part b?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Practice only, not from the paper. ACC holds 10110011 and the code is XOR B00001111. Give me the eight bits of the result and say how you got each pair."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "0 and 0 give 0, 1 and 1 give 0, and where they differ I put 1. So 10110011 XOR 00001111 is 10111100."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out that LDI needs two memory reads, that LDM takes the number directly, and that LDX forms its address from the operand plus the value in IX, not from IX alone. You also traced the AND bit by bit and separated AND, OR and XOR for a single pair. That sits under 9618 topic 4, Processor Fundamentals, sections 4.2 Assembly Language and 4.3 Bit manipulation. Go back to your table for programs 2 and 4 in part a and the three programs in part b, then check each of your values against the mark scheme yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain what direct, indirect and indexed addressing each do with the operand, then trace LDI 15 and LDX 14 using the memory map from question 5.",
+  "what_a_good_answer_includes": [
+   "LDD reads the cell at the given address; LDI reads a cell whose address is held at the given address; LDX adds the operand to the contents of IX to form the address",
+   "part (a) values: 11, 13, 2, 14",
+   "part (b) values: 01001001, 00000100, 11111111",
+   "each program traced one instruction at a time with ACC updated after every line",
+   "#29 converted to 00011101 before the bitwise operation"
+  ],
+  "mark_scheme_link": "One mark per correct ACC value: four marks in part (a) and three marks in part (b).",
+  "common_mistakes": [
+   "Treating LDI as direct addressing and loading the pointer instead of the data",
+   "Using the address held in IX rather than the value in IX when forming an LDX address",
+   "Forgetting that ACC is reloaded with 01000110 before each part (b) program",
+   "Converting #29 to the wrong binary value and then applying the bitwise operation",
+   "Confusing AND with OR when checking a bit pair"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

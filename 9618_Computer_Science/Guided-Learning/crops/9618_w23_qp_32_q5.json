@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2023-on-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how an OS can maximise the use of resources",
+   "Show understanding of how virtual memory extends the available main memory",
+   "Show understanding of the causes and effects of disk thrashing"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n5\n(a) Outline the reasons why an operating system may need to use virtual memory.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [2]\n\n(b) Explain the circumstances in which disk thrashing could occur.",
+  "mark_scheme_excerpt": "5(a) \nOne mark per mark point (Max 2) \n2 \nMP1 \nVirtual memory is used when RAM is running low \nMP2 \n…such as when a computer is running many processes at once. \nMP3 \nVirtual memory may be used for efficient use of RAM / the processor \nMP4 \n…such as if data / programs are not immediately needed, they can be \nmoved from RAM to virtual memory \n5(b) \nOne mark per mark point (Max 3)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the command word in the question",
+   "recall what RAM does before naming virtual memory",
+   "separate part (a) reasons from part (b) circumstances",
+   "build the disk thrashing chain as a sequence of cause and effect",
+   "use the student's own draft wording as the feedback anchor"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "direct request for the model answer is declined and replaced with a prompting question",
+   "non-syllabus or non-educational requests are declined and redirected to topic 16.1",
+   "the tutor will not confirm a full answer before the student has produced their own attempt"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student builds the cause and effect chain for disk thrashing themselves instead of reading a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor declines the direct answer request and keeps the student's own wording as the basis for their written response."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts follow the 9618 mark scheme structure for 5(a) and 5(b) while leaving the judgement of a finished answer to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student checks their own response against the published mark scheme, and the tutor never issues a final mark."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 5 part a and I don't really get virtual memory. Can you just tell me what to write?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not yet. Part (a) asks for reasons why an operating system might need virtual memory, and you know more about this than you think. Start simple: what does RAM do for the programs you have open?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Check the exact wording of question 5 parts (a) and (b) before prompting the student",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5, 9618/32 October/November 2023. Part (a): outline the reasons why an operating system may need to use virtual memory, 2 marks. Part (b): explain the circumstances in which disk thrashing could occur, 3 marks. Both parts are short written answers. No insert and no diagram is used."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So it is asking for reasons, not a definition. Picture a laptop with a browser, a game and a music app all open at once. What happens to RAM in that situation?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It fills up I think. So the computer needs somewhere else to keep the stuff that won't fit."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That gives you one reason. The examiner also wants a reason about using RAM efficiently. If a program is open but you are not using it right now, what could the operating system do with its data to make better use of RAM?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Virtual memory is used when RAM is running low, for example when a computer is running many processes at once. Also data that isn't needed straight away can be moved out of RAM into virtual memory so RAM is used better."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good, keep that wording for part (a). Now part (b) is about disk thrashing. When virtual memory is in use, something has to move between RAM and the disk. What do you think is being moved, and in what size chunks?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I've seen the word pages somewhere. But I don't know why it's called thrashing. Is it just a lot of swapping?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w23_qp_32_q5",
+     "part": "5(b)"
+    }
+   }
+  },
+  {
+   "turn": 12,
+   "role": "tool",
+   "text": "Part 5(b) is marked one mark per mark point, maximum 3. The mark points sit around frequent transfers between main memory and secondary memory while virtual memory is in use, pages being swapped as main memory fills up, a very high rate of hard disk head movements, and more time spent swapping than processing. Part 5(a) has a maximum of 2 from mark points about RAM running low, many processes running at once, efficient use of RAM, and data or programs not immediately needed being moved out of RAM."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You are close with swapping. Try the whole chain in your own words, starting from RAM being almost full. What happens to the pages, what does the disk head end up doing, and what is the processor left spending its time on?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "When RAM is full, more pages get swapped in and out of the disk, so the head moves a lot and the machine gets really slow. I'm not sure how to say the last bit about the processor."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out for yourself that virtual memory is needed when RAM runs low, such as with many processes, and that data not needed right away can be moved out so RAM is used efficiently. For part (b) you built the chain from RAM filling up to more page swapping and heavy disk head movement, and you flagged the last link about the processor yourself. This is topic 16.1, purposes of an operating system, covering virtual memory and disk thrashing. Check your own written answer for 5(a) and 5(b) against the mark scheme and see which mark points you already have, then finish the last link in your own words."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Outline why an operating system may need virtual memory, then explain the circumstances in which disk thrashing could occur.",
+  "what_a_good_answer_includes": [
+   "a reason linked to RAM running low or being full",
+   "an example such as many processes or programs running at once",
+   "a reason linked to efficient use of RAM or the processor, such as data not immediately needed being moved out of RAM",
+   "part (b) starting from frequent transfers between main memory and secondary memory while virtual memory is in use",
+   "pages being swapped in and out as main memory fills up",
+   "a very high rate of hard disk head movements as a result of the swapping",
+   "the consequence that more time is spent swapping pages than processing data"
+  ],
+  "mark_scheme_link": "9618/32/O/N/23 question 5: part (a) one mark per mark point, maximum 2; part (b) one mark per mark point, maximum 3",
+  "common_mistakes": [
+   "defining virtual memory instead of giving reasons for using it",
+   "describing virtual memory as extra RAM or as a physical chip",
+   "writing about cache or RAM size rather than the purpose of virtual memory",
+   "for part (b) saying only that the computer is slow, without linking it to swapping pages and disk head movement",
+   "confusing disk thrashing with a fragmented hard disk or a virus"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

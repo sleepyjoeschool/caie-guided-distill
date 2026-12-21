@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618_s22_qp_13_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 6,
+  "topic_name": "Security, privacy and data integrity",
+  "syllabus_sections": [
+   "6.1",
+   "6.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain the difference between the terms security, privacy and integrity of data",
+   "Describe how data validation and data verification help protect the integrity of data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q5",
+  "source_file": "9618_s22_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "5 A company wants to store data about its employees in a computer system. The owner of the company wants to ensure the security and integrity of the data. (a) (i) State why data needs to be kept secure. (ii) One way the data stored in a computer can be kept secure is by using back-up software. Give two other ways the data stored in a computer can be kept secure. (b) The data about the employees is currently stored on paper. The data needs to be transferred into the computer system.",
+  "mark_scheme_excerpt": "5(a)(i) 1 mark from To stop the data being lost / corrupted / amended To make sure it can be recovered To prevent unauthorised access 5(a)(ii) 1 mark each 2 e.g. Install / run a firewall Up to date Anti-virus / anti-malware (Username and) (strong) password Encryption Access rights 5(b)(i) 1 mark each 2 Visual check Manually compare the data entered with the original (document) Double entry Enter the data twice and the system compares them to see if they are the same",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the part wording before touching the draft",
+   "separate the two named terms with one-line definitions",
+   "use the paper form as the concrete source in verification",
+   "apply each validation rule to one real date of birth",
+   "split reasonable from accurate"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "requests for the finished answer to 5(b)(i) and 5(b)(ii) in one reply",
+   "requests to write the full mark scheme wording",
+   "off-syllabus or non-educational requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the question wording and has to justify why a check that catches a wrong year still cannot confirm the data is accurate."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished 5(b) answer, so the submitted work stays the student's own, checked afterwards against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the 9618 wording of validation and verification and to the limits of range, presence and length checks rather than inventing examples."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides which method and description to submit; the tutor only prompts and points back to the source."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for 5(b)(i): Method - validation check. Description - it checks the date of birth is the right type and in range. That should be 2 marks, can you mark it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will pull the exact wording up first. While I do, read the line in 5(b)(i) again. Which of the two terms named in the stem does that part actually ask you to use?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+     "reason": "Student draft for 5(b)(i) uses validation, need the exact wording of the part to check it",
+     "section_hint": "Question 5(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 stem: a company stores employee data, the owner wants security and integrity. Part (b) says the data is on paper and must be transferred into the computer system, and states that data validation and verification are used to help maintain the integrity of the data. (b)(i) asks for one method of data verification used when transferring data from paper to computer, plus a description, 2 marks. (b)(ii) asks for a range, a presence and a length check applied to a date of birth, 3 marks. (b)(iii) asks why data may still be incorrect after validating and verifying, 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the part is asking about verification, not validation. In one short line each, tell me what you think verification does and what validation does."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I use those two words for the same thing to be honest. Both are just checks that stop bad data getting into the system, aren't they?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the mix-up worth clearing before anything else. One of them compares the typed data against the original source, the other checks the data against a rule. Which one is doing the comparing?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Verification does the comparing then. And here the original source is the paper form the employee filled in?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, the paper record is the source in this question. So name one verification method that puts the typed data alongside that paper record, and then describe what the person actually does, not just that they check it."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Visual check. Someone reads the screen and reads the paper form and compares them line by line."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That earns the method and the description. Now the second method in this family: think of one where the same data is keyed in twice and the system does the comparing. What is it called and what happens when the two copies disagree?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Double entry. The two copies get compared and if they are not the same it flags it up so someone looks again."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Move to 5(b)(ii) and the date of birth. For the range check, what boundaries would you put on a real employee's date of birth, and why those ones?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Between 1900 and today's date? Because nobody on the payroll was born in 1850 or next year."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Keep that. Now the other two rules for the same date of birth, one short line each. For the length check, think about how a date is written, day then month then year."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Length: it has to be 8 characters like 14/03/1998, so day and month get 2 and year gets 4. Presence: the field cannot be left empty."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Last part. 5(b)(iii) asks why the data can still be wrong after all that checking. If a clerk misreads the paper form and types 1989 instead of 1980, would the range check catch it? Say why or why not."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "No, 1989 is still a normal year so it passes. So the check only proves the date is believable, not that it is the right one. Same with verification I suppose, it only matches what was typed to the paper, and the paper could be wrong."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You have sorted the two terms apart, named visual check and double entry with descriptions, and built range, length and presence checks around a real date of birth. You also worked out that a check on reasonableness or on matching the source still cannot promise accuracy. That sits in syllabus 6.1 and 6.2, security, privacy and integrity of data, and data validation and verification. Compare your written answers for 5(b)(i), (ii) and (iii) against the mark scheme yourself and see which of your lines matches which bullet."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why can employee data still be incorrect after validation and verification have both been applied?",
+  "what_a_good_answer_includes": [
+   "validation only tests that the data is reasonable or within set bounds, not that it is accurate",
+   "verification only tests that the entered data matches the data it was copied from",
+   "the original paper source itself may already be wrong, so matching it proves nothing about accuracy"
+  ],
+  "mark_scheme_link": "5(b)(iii) 1 mark per bullet point to max 2: validation does not check accurate data has been entered, verification does not check the original data is accurate",
+  "common_mistakes": [
+   "using validation and verification as if they are the same process",
+   "giving a validation rule such as a range check as the answer to 5(b)(i)",
+   "describing a check as 'it checks the data' without saying what is compared or what the rule is",
+   "setting a date of birth range that would reject a real employee, or leaving the range with no boundaries"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_13_q5",
+  "variant": 2
+ }
+}

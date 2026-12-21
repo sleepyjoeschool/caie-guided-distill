@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_w22_qp_42_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_42_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/22\n© UCLES 2022\n3\nA program uses a linear queue to store up to 100 integers.\n\n(a) A 1D array, Queue, is used to store the data. The head pointer points to the first number stored in the queue and the tail pointer points to the next free space in the queue.\n\nWrite program code to:\n• declare the global array Queue\n• declare the global variable head pointer and assign an appropriate initial value\n• declare the global variable tail pointer and assign an appropriate initial value.",
+  "mark_scheme_excerpt": "3(a)\n1 mark per point:\n3\n•\n1D array with 100 (Integer) spaces\n•\nhead pointer declared initialised to appropriate value e.g. -1\n•\ntail pointer declared initialised to 0\nExample program code:\nJava\npublic Integer[] queue = new Integer[100];\npublic Integer HeadPointer = -1;\npublic Integer TailPointer = 0;",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the iterative pseudocode line by line",
+   "compare first index added with recursive call parameter",
+   "trace a small call to expose reset local variables",
+   "use the loop bound to identify base case",
+   "use TailPointer to derive last occupied index"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for complete program code for 3(d) are declined and redirected to one next step question.",
+   "Requests to skip straight to the mark scheme are declined until the student has attempted the reasoning.",
+   "Non-syllabus or non-educational queries are declined and redirected to recursion or queue concepts."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare the iterative loop bound with the recursive draft and to justify each return value."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the full program code and prompts the student to check their own code against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside the 9618 recursion outcome and the queue ADT context from the paper."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the final code and decides when to test it in their own environment."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I finished parts (a) and (b) but my recursive function for 3(d) returns 0 every time. This is what I wrote:\ndef RecursiveOutput(Start):\n    Total = 0\n    if Start == 0:\n        return Total\n    else:\n        Total = Total + Queue[Start]\n        return RecursiveOutput(Start - 1)\nI cannot see why the answer is always zero."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Your draft returns zero every time, so test it against the iterative version first. In the question's FOR loop, when Start is 20, which queue index is added on the very first pass? Tell me the index, not the total."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+     "reason": "Need the exact iterative pseudocode in part 3(d) and the call requirement in 3(e)(i) so I can guide without inventing details",
+     "section_hint": "Question 3(d) and 3(e)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(d) shows IterativeOutput(Start) setting Total to 0, looping Count from Start - 1 down to HeadPointer, adding Queue[Count] to Total, then returning Total. Part 3(e)(i) asks for a main program call to the recursive function and output of the returned value. The queue holds the numbers 1 to 20 after part 3(c)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the first pass adds Queue[Start - 1]. Your draft starts by adding Queue[Start]. If Start is 20, what is the difference in the first index your recursive version reads?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It reads Queue[20] instead of Queue[19]. But only indices 0 to 19 are filled, so that could go out of range."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one problem. Now look at your base case. It returns Total, and you reset Total to 0 at the top of every call. What value comes back from the deepest call where Start is 0?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Zero. Then each return adds zero? Wait, my else adds Total plus the recursive call, but Total is local. I think it returns zero all the way up."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You are close. In the iterative version, Total keeps its value from one pass to the next. In a recursive version, where can the partial sum live so it is not reset?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "In the return value? Like return Queue[Start] + RecursiveOutput(Start - 1)? So I do not need a Total variable at all."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test that idea with two calls. If the recursive call returns the sum of the earlier queue items, what must you add to it before returning?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The current item, Queue[Start]. So return Queue[Start] + RecursiveOutput(Start - 1). But what stops it?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The stopping point comes from the loop bound. The loop stops at HeadPointer, and after the enqueues HeadPointer is 0. Which queue index must be included when the recursion reaches the bottom?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Queue[0]. So if Start == 0, return Queue[0]. Is that the base case?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That matches the queue data starting at index 0. For part 3(e)(i), you need to call it with the last occupied index, not the next free space. Which pointer tells you the next free space, and what expression gives the last occupied index?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "TailPointer is next free, so last occupied is TailPointer - 1. Call RecursiveOutput(TailPointer - 1) and print it."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out that the recursive start value is one less than the iterative Start, that the partial sum must travel back through the return values instead of a reset local Total, that the base case includes Queue[0], and that the main program passes TailPointer - 1. This is syllabus 19.2 Recursion with a linear queue ADT. Check your final code against the mark scheme for question 3(d) and 3(e)(i) and compare your own reasoning line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, explain why the recursive function should return Queue[Start] plus the recursive call rather than adding to a local Total.",
+  "what_a_good_answer_includes": [
+   "identifies the base case at Start == 0 returning Queue[0]",
+   "recursive case adds Queue[Start] to the value returned by RecursiveOutput(Start - 1)",
+   "main program calls the function with TailPointer - 1 and outputs the returned value",
+   "explains that a local Total reset on each call loses the partial sum"
+  ],
+  "mark_scheme_link": "Question 3(d) mark scheme points cover function header with parameter, stopping condition, returning the last queue value, recursive call with pointer - 1, and returning the final total. Question 3(e)(i) covers calling the function and outputting the return value.",
+  "common_mistakes": [
+   "resetting Total inside every recursive call",
+   "using Queue[Start] when the iterative loop starts at Start - 1",
+   "base case returns 0 instead of a queue value",
+   "calling the function with TailPointer instead of TailPointer - 1",
+   "forgetting to output the value returned by the recursive call"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_42.txt"
+  ],
+  "parent_crop_id": "9618_w22_qp_42_q3",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

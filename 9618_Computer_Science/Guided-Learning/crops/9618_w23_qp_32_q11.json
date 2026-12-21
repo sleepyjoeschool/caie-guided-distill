@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2023-on-q211-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm, including the declarative approach",
+   "Represent facts as clauses and query them with goals using a variable",
+   "Write a rule that combines facts with logical operators"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q11",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 11,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n11 A declarative programming language is used to represent some facts about people and their\nhobbies.\n\n01 hobby(music).\n\n02 hobby(caving).\n\n03 hobby(climbing).\n\n04 hobby(camping).\n\n05 hobby(baking).\n\n06 hobby(travelling).\n\n07 person(toby).\n\n08 person(natasha).\n\n09 person(fatima).\n\n10 person(joseph).\n",
+  "mark_scheme_excerpt": "11(a) \nOne mark for each correctly completed clause (Max 4) \n4 \n \n20 person(carlos). \n21 hobby(cycling). \n22 enjoys(carlos, cycling). \n23 dislikes(carlos, music). \nP = toby, nina \n11(b) \n1 \n11(c) \nOne mark per mark point (Max 4) \n4 \n• \nperson(N) \n• \nhobby(H) \n• \ndislikes(N, H) \n• \nall logical operators correct with no additional code",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "say each clause back in plain English before writing code",
+   "compare a new clause to an existing clause that uses the same predicate name",
+   "check argument order by asking who comes first in the brackets",
+   "list the conditions in words first, then attach logical operators",
+   "check the answer layout against the layout the paper already gave"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the four finished clauses outright",
+   "declines to state the returned value for the goal in part (b)",
+   "declines to write the finished rule for part (c)",
+   "redirects non-syllabus requests back to declarative facts, rules and goals"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads each clause, predicts the query result and checks their own clause order against the paper's examples instead of copying a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor stops short of giving the completed lines 20 to 23 and the might_enjoy rule, and sends the student back to the mark scheme to judge their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The steps follow the teacher's chosen sequence for 20.1, facts first, then goals, then rules, so classroom teaching stays in control."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who writes the clauses and the rule, and the final check of marks is left to a person."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have only ever used Python and this declarative question with hobby(music) and person(toby) makes no sense to me. Can you explain the idea first before I try part (a)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Need the exact clauses 01 to 19 and the wording of parts a, b and c before prompting the student",
+     "section_hint": "Question 11"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 11 on 9618/32/O/N/23. Lines 01 to 19 are declarative facts using hobby(), person(), enjoys() and dislikes(), for example 13 is enjoys(natasha, travelling) and 19 is dislikes(toby, caving). Part (a) asks for four new lines, 20 to 23, for Carlos who enjoys cycling but does not like music. Part (b) shows the goal enjoys(P, camping) returning P = elijah, joseph and asks for the result of enjoys(P, climbing). Part (c) asks for a might_enjoy(N, H) rule worth four marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Look at clause 13, enjoys(natasha, travelling). The word before the brackets is not a variable. What do you think that word is doing, and what do the two items inside the brackets stand for?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The word is like a label for what is being said? And inside is who and which hobby. So natasha enjoys travelling."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the shape of every fact here. Now part (a): Carlos is a person, he enjoys cycling, and he does not like music. Which clause types do you need for those three statements, and does cycling need a line of its own? Tell me the answers in words, no code yet."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "He is a person so person(carlos). Cycling is not in the list of hobbies so it needs hobby(cycling). Then enjoys for cycling and dislikes for music."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now write those four as lines 20 to 23 exactly in the style of lines 01 to 19. Keep the full stops and the lower case names the paper uses. Type what you would put on the answer lines."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "person(carlos). hobby(cycling). enjoys(cycling, carlos). dislikes(carlos, music)."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Three of those four match the pattern of the existing facts. One has the arguments the wrong way round. Put enjoys(cycling, carlos) next to clause 14 and tell me which argument comes first in every enjoys clause."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Clause 14 is enjoys(toby, climbing), so the person comes first and the hobby second. Mine should be enjoys(carlos, cycling)."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Part (b) now. The goal enjoys(P, camping) returned elijah and joseph. What is P standing for, and what will enjoys(P, climbing) have to search for? Run your eye down the enjoys clauses and list the people who appear with climbing."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "P is the person variable, so it collects all the names that match. Climbing is in the toby line and the nina line. So toby and nina. P = toby, nina?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Check that answer against the layout part (b) already shows you, including the order of the names. Then part (c). You need a rule, not a fact. In might_enjoy(N, H), what has to be true about N, about H, and about the dislikes relation?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "N has to be a person, H has to be a hobby, and N must not dislike H."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "How is 'not' written in this language, and how do you join three conditions so the rule works? The mark scheme wants the logical operators correct with no extra code. Write the IF line only, using exactly the conditions you just listed."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "IF person(N) AND hobby(H) AND NOT dislikes(N, H)"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out what a declarative fact is, then built the four Carlos clauses by matching the existing predicate names and the person first argument order, then queried the enjoys clauses with the variable P, then turned three conditions into a rule using NOT and AND. That is topic 20.1, programming paradigms, looking at facts, goals and rules in a declarative language. Go through the part (a), (b) and (c) mark points yourself and check your four lines, your P result and your IF line against them, then tell your teacher where you think you lost a mark."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the same facts 01 to 19, write the clauses for Carlos, give the result of enjoys(P, climbing), and write the might_enjoy(N, H) rule with its conditions.",
+  "what_a_good_answer_includes": [
+   "Four lines for part (a): person(carlos), hobby(cycling), enjoys(carlos, cycling), dislikes(carlos, music)",
+   "Person first then hobby as the argument order in every enjoys or dislikes clause",
+   "Part (b) result P = toby, nina with the names in the order the enjoys clauses appear",
+   "Part (c) conditions person(N), hobby(H) and NOT dislikes(N, H) joined with AND, with no extra code",
+   "Lower case names and a full stop at the end of each fact"
+  ],
+  "mark_scheme_link": "9618/32/O/N/23 mark scheme, question 11 parts (a), (b) and (c), one mark per clause, one mark for the goal result and one mark per rule mark point to a maximum of four",
+  "common_mistakes": [
+   "Swapping the arguments so it reads enjoys(cycling, carlos)",
+   "Leaving out hobby(cycling) because cycling is not in the original hobby list",
+   "Using a capital letter for Carlos when all existing facts use lower case",
+   "Writing the part (b) answer as a list without the P = format the paper showed",
+   "Leaving NOT out of the rule, or adding an extra condition so no mark is given for logical operators"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

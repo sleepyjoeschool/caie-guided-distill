@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618_w22_qp_31_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Apply normalisation to an 8-bit mantissa and 8-bit exponent system using two's complement"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/31/O/N/22\n© UCLES 2022\n1\nReal numbers are stored in a computer system using floating-point representation with:\n•\n8 bits for the mantissa\n•\n8 bits for the exponent\n•\ntwo’s complement form for both mantissa and exponent.\n\n(a) Write the normalised floating-point representation of +202 in this system.",
+  "mark_scheme_excerpt": "1(a) \nTwo marks for working \n3 \nOne mark for correct answer \n \nWorking: \nConversion to binary + 202 = 11001010 // repeated division by 2 // 128 + 64 + 8 + 2 \nAppropriate shifting of binary point for + 202 = 0.1100101  28 // exponent = 8 \n \nAnswer: \n= 01100101 00001000 (stored as mantissa and exponent)  \n1(b) \nTwo marks for working \n3 \nOne mark for correct answer \n \nWorking: \n• \nAppropriate method of conversion e.g.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the exponent field as a two's complement integer first",
+   "compare the fraction value before and after shifting the mantissa",
+   "keep the overall value unchanged while the mantissa changes",
+   "verify the new exponent by writing it out in 8-bit two's complement",
+   "explain normalisation in the student's own words using sign bit and fraction"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the finished mantissa and exponent pair for the student",
+   "will not confirm a draft as fully correct without the student checking each field",
+   "declines non-syllabus requests and redirects to topic 13.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft exponent rather than accepting a correction, and tests it against two's complement."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply the finished field values and points the student back to their own working and the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses mark scheme wording to guide the check without replacing the taught method for normalisation."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who writes and submits the answer; the tutor only questions the reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Quick check on part (c) please. For (i) I wrote that the mantissa starts with 00 so it is not normalised. For (ii) I shifted the mantissa left twice to 01111000 and changed the exponent to 00011010. Is my exponent right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt",
+     "reason": "check how question 1(c) is marked before commenting on the student's draft",
+     "section_hint": "Question 1(c)(i) and 1(c)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1(c)(i) awards 1 mark for stating the mantissa does not begin with 01 or 10; accepted wording includes the mantissa begins with 00 or the first two digits are the same. Question 1(c)(ii) awards 2 marks, one for a correct mantissa and one for a correct exponent, so each field is marked separately and a slip in one field does not remove the other mark."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let us separate the two fields, because they are marked separately. Take the exponent you were given, 00011000, and read it as a two's complement integer. What denary value is it?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "24? 16 + 8. it's positive so no sign stuff on the end."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, 24. The stored number is the mantissa fraction multiplied by 2 to the 24. Compare the fraction in your shifted mantissa 01111000 with the original 00011110. Did shifting the bits left make that fraction larger or smaller?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "larger. i moved it two places left so it's 4 times bigger."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Agreed. The value held in the two fields together has to stay the same, so if the mantissa part became four times larger, what must the exponent do to cancel that out?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "go down by 2? so 22 instead of 26. i added 2 by mistake."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Do not trust that yet. Write 22 in 8-bit two's complement and check it fits the exponent field with the right number of bits."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "00010110. 16 + 4 + 2. that's 8 bits."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now explain back to me why the original mantissa 00011110 was not normalised. Use the words sign bit and fraction in your answer."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "the sign bit is 0 and the first fraction bit is also 0, so the first two digits are the same. normalised ones start with 01 or 10 so no bits get wasted."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You read 00011000 as 24, saw that shifting the mantissa two places left made its fraction four times larger, worked out that the exponent therefore has to drop by 2, and checked the new exponent value in two's complement. You also explained normalisation using the sign bit and the first fraction bit. That is topic 13.3, floating-point representation, in the Data Representation topic. Now put your own working beside the mark scheme for question 1(c) and check each field against it yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why a two's complement mantissa that begins with 00 is not normalised, and explain what happens to the exponent when the mantissa is shifted left by two places.",
+  "what_a_good_answer_includes": [
+   "the mantissa does not begin with 01 or 10, so the first two bits are the same",
+   "leading bits that repeat the sign bit waste precision in the mantissa",
+   "shifting the mantissa left by two multiplies the fraction value by 4",
+   "the exponent must decrease by 2 so the overall value is unchanged",
+   "the new exponent checked as an 8-bit two's complement value"
+  ],
+  "mark_scheme_link": "Question 1(c)(i) is 1 mark for the normalisation statement; 1(c)(ii) is 1 mark for the mantissa and 1 mark for the exponent.",
+  "common_mistakes": [
+   "increasing the exponent when the mantissa is shifted left",
+   "shifting the mantissa but leaving the exponent unchanged",
+   "thinking normalised means the first bit must be 1",
+   "forgetting that negative exponents need two's complement handling",
+   "dropping or adding a bit so the field is no longer 8 bits"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_31_q1",
+  "variant": 2
+ }
+}

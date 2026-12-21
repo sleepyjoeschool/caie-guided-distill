@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618-2021-w21-q22-q6-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "11.2",
+   "11.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Use pseudocode to write a 'count-controlled' loop and a 'pre-condition' loop",
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Implement and write pseudocode from a given design presented as structured English"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/21\n© UCLES 2021\n6\nA mobile phone has a touchscreen. The screen is represented by a grid, divided into 800 rows and 1280 columns.\n\nThe grid is represented by a 2D array Screen of type INTEGER. An array element will be set to 0 unless the user touches that part of the screen.\n\nMany array elements will set to 1 by a single touch of a finger or a stylus.\n\nThe following diagram shows a simplified touchscreen. The dark line represents a touch on the screen. All grid elements",
+  "mark_scheme_excerpt": "6(a) \nFUNCTION FirstRowSet() RETURNS INTEGER \n  DECLARE Row, Col : INTEGER \n  DECLARE Found : BOOLEAN \n   \n  // array is 1280 × 800 \n  Row ← 1 \n      \n  Found ← FALSE \n  WHILE Row <= 800 AND Found = FALSE // top to bottom \n     Col ← 1 \n     WHILE Col <= 1280 AND Found = FALSE // left to right \n        IF Screen[Row,Col] = 1 THEN   \n           Found ← TRUE // end function as soon as first ",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module purpose in the student's own words",
+   "name the array bounds before writing loops",
+   "separate the row loop from the column loop",
+   "flag variable as an early-exit device",
+   "return value check for the no-touch case"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the full working pseudocode for FirstRowSet()",
+   "will not list the mark scheme points as a checklist before the student has attempted them",
+   "will not answer questions outside the 9618 syllabus; redirects to the programming topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the model answer and makes the student justify each loop, the test condition and the early exit themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft feedback is given as questions about the student's own working, so the submitted pseudocode stays the student's work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the mark scheme order (heading, outer loop, inner loop, test, exit, increment, return) but stops short of writing it."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final answer and is told to mark their own work against the published scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns stay short and one step at a time so a seven-mark question does not feel overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the supplied question and insert context are used; off-topic input is declined and redirected."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 6a asks for efficient pseudocode for FirstRowSet. I get that it searches rows, but I don't know what it should return if nobody touched the screen."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the job itself before the code. Read the table row for FirstRowSet() and tell me in your own words what it searches for and what it hands back."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+     "reason": "Need the exact wording of the FirstRowSet() module description and the grid size before scaffolding the loops",
+     "section_hint": "Question 6, part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source file: Screen is a 2D array of INTEGER with 800 rows and 1280 columns, and the first row and first column are index 1. FirstRowSet() searches for the first row that has an element set to 1, returns the index of that row, and returns -1 if there are no elements set to 1. The mark scheme summary for part (a) covers a function heading with INTEGER return type, an outer loop over rows, an inner loop over columns, a test of the Screen element against 1, a flag that exits both loops, increments on both index variables, and a return of the row number or -1."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now you have the bounds. Which of the two loops sits on the outside, the row loop or the column loop, and why that order?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Row loop outside I think, because we want rows. But then why do I need a column loop at all? I'm only returning a row number."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Careful. A row only counts as a set row if at least one element in it equals 1. What must happen inside each row before you are allowed to say that row is the answer?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Oh, so for each row I check across the columns until I hit a 1. But once I've found one in row 3, do I keep going down to row 800?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is exactly the efficiency point in part (b). If you carried on to row 800 after finding a 1 in row 3, what would be wasteful about that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It does loads of checks for nothing. So I need something to remember I found it, like a flag that stops the loops?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "A flag is one way. Sketch the two loops and the test in rough for me, no polishing yet. I want to see where your loops start and where the flag changes."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "rough draft: Row = 1, Found = FALSE, WHILE Row <= 800, Col = 1, WHILE Col <= 1280, IF Screen[Row,Col] = 1 THEN Found = TRUE, Col = Col + 1, Row = Row + 1, RETURN Row"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Two things to look at in that draft. Your flag is set but never used to stop anything, and your RETURN is outside the loops but still inside the function. Which conditions on the WHILE lines could use Found to end the search immediately?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "So WHILE Row <= 800 AND Found = FALSE, and the same on the column loop? And what happens if Found never turns TRUE?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good, you have the exit conditions. Now the no-touch case and the return value. If Found stays FALSE, the table tells you a value to return, so where does that check go and what is returned? Also look closely at where Row is incremented. When the loops stop, has Row already moved on by one?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "If Found is FALSE then return -1. And yes, Row went up before the loop ended, so is it RETURN Row - 1? Also can you give me a practice question like this for LastRowSet()?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the structure yourself: the row loop outside, the column loop inside, a test for an element equal to 1, a flag that ends both loops early, a no-touch return of -1, and the off-by-one fix so the index you return is the real row. That last point is your own catch, and it is the one most people miss. This sits in 9618 topic 11, structured programming, with nested loops and a function that returns a value. Now compare your final pseudocode line by line with the published mark scheme for 6(a) and 6(b) and let the scheme decide the marks, not me. When you rewrite LastRowSet() as practice, reverse the row loop direction and keep the same flag logic."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does FirstRowSet() need a flag, and what should it return when no element in Screen is set to 1?",
+  "what_a_good_answer_includes": [
+   "a function heading with an INTEGER return type",
+   "an outer loop over rows 1 to 800 and an inner loop over columns 1 to 1280",
+   "a test of Screen[Row,Col] against 1",
+   "setting a flag to TRUE and using it in both loop conditions so the search stops at the first hit",
+   "incrementing both index variables",
+   "a return of -1 when nothing is found, and the correct row index otherwise"
+  ],
+  "mark_scheme_link": "6(a) marks 1 to 7 and 6(b) the early exit from the loops",
+  "common_mistakes": [
+   "searching the full grid even after a 1 is found",
+   "returning the row after the loop has already incremented it",
+   "forgetting the -1 case when no element is set",
+   "using a column loop that restarts outside the row loop",
+   "inventing a parameter the module does not take"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+   "Inserts/9618_w21_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

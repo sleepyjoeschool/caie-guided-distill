@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618-2022-mj-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n6\nA string represents a series of whole numbers, separated by commas.\n\nFor example:\n\n\n\"12,13,451,22\"\n\nAssume that:\n•\nthe comma character ',' is used as a separator\n•\nthe string contains only the characters '0' to '9' and the comma character ','.\n\nA procedure Parse will:\n•\ntake the string as a parameter\n•\nextract each number in turn\n",
+  "mark_scheme_excerpt": "6 \n4(a) \n   DECLARE ThisLine, LineX, LineY, LineZ : STRING \n \n   OPENFILE ThisFile FOR READ \n \n   LineY  \"\" \n   LineZ  \"\" \n \n   WHILE NOT EOF(ThisFile) \n      READFILE Thisfile, ThisLine        // read a line \n      LineX  LineY \n      LineY  LineZ \n      LineZ  ThisLine \n   ENDWHILE \n \n   CLOSEFILE ThisFile \n \n   OUTPUT LineX \n   OUTPUT LineY \n   OUTPUT LineZ \n   \nENDPROCEDURE \n \n",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the bullet list under the question to fix the input and the required outputs",
+   "recall which string functions the insert for 9618/22 actually provides",
+   "hold the digits of the current number as a string and convert once when the number ends",
+   "use LENGTH to bound the loop and MID with length 1 to take one character",
+   "remember the final number after the loop because the example has no trailing comma",
+   "separate total, count and average so the average is not divided by the wrong quantity"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full Parse procedure for the student",
+   "will not state the mark scheme allocation breakdown as the answer",
+   "will not confirm a draft as finished or correct",
+   "declines non-syllabus requests and redirects to topic 9"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student predicts what MID returns, tests their own draft for gaps and works out the missing final-number step before anything is confirmed."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The completed pseudocode is never produced in the dialogue; the student writes it and compares it with the Q6 mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside syllabus 9.2 and the string functions listed in the insert for 9618/22, and the teacher can switch to direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Every decision stays with the student and no generated pseudocode is presented as the model answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on Q6, the Parse procedure. I don't know where to start. Is there a SPLIT function that cuts the string at the commas?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what the procedure has to do, not with functions. Read the bullet list under Parse in the question. What does it take in, and what does it have to give out?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_22.txt",
+     "reason": "Need the list of string functions allowed in this paper to check whether any function splits a string on a separator",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert for 9618/22 lists LEFT, RIGHT, MID, LENGTH, LCASE, UCASE, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM and ASC. No function is provided for splitting a string on a separator."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So no SPLIT. So I have to look at the characters one at a time. Which function lets me pick out just one character?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have MID and LENGTH in front of you. If InString is \"12,13\", what does MID(InString, 2, 1) give you back?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "That would give \"2\"? Position 2 is one character. So I could loop from 1 to LENGTH and look at each one. But I still don't see how that turns into numbers, I thought MID could just grab the bit between commas."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "MID needs a start position and a length. It cannot search for a comma for you, so nothing tells MID where a number begins and ends. If you are reading one character at a time, what test tells you that you have reached a comma?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I'd compare the character with ','. If it's a comma, the number before it has finished. If it isn't, it must be a digit. So I keep the digits in something until I see a comma. Then I'm stuck on what to do with that pile of digits."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Hold them as a string and convert the whole number in one go when it ends. Which function in the insert turns a string of digits into a number, and what has to happen to your holding variable straight after you convert?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "STR_TO_NUM. And then I'd empty it, set it back to \"\" so the next number starts fresh. Here's what I have so far:\n\nREPEAT\n  ThisChar <- MID(InString, Index, 1)\n  IF ThisChar = ',' THEN\n    Total <- Total + STR_TO_NUM(NumString)\n    NumString <- \"\"\n  ELSE\n    NumString <- NumString & ThisChar\n  ENDIF\n  Index <- Index + 1\nUNTIL Index > LENGTH(InString)\n\nIs that the right shape? And how do I do the average?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The shape is right: you build a string of digits and convert only when a number ends. Three gaps to look at before the average. One, the example string ends in a digit, not a comma, so where does that last number get converted? Two, you have used Total, NumString, ThisChar and Index but written no declarations. Three, an average needs a count of how many numbers you added. Which of those three do you want to fix first?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The last one, I think. That 12 at the end never hits a comma so it never gets converted. So I need the same convert step after the loop. And I never declared anything either. For the count, is it just Count <- Count + 1 next to the Total line?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes, each time you convert a number you add one to a count. Before you go further, answer this quickly: if the same string had to output the largest number instead of the average, which variables would you keep and which would you change?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "I'd keep NumString and the loop the same, and ThisChar. Instead of Total I'd have a Biggest variable, and when I convert the number I check whether it's bigger than Biggest."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is the same extraction pattern as Q6, only the accumulation changes. In this session you worked out that no split function is provided, that MID with length 1 together with LENGTH lets you walk the characters, that a comma marks the end of a number, that digits must be held as a string and converted with STR_TO_NUM, that the final number needs handling after the loop because the example has no trailing comma, and that an average needs a count as well as a total. This sits in topic 9, Algorithm Design and Problem-solving, syllabus section 9.2 Algorithms, where an algorithm is a solution to a problem expressed as a sequence of defined steps. Now write out the whole procedure between PROCEDURE Parse(InString : STRING) and ENDPROCEDURE, then check every line of your own working against the mark scheme for Q6."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for PROCEDURE Parse(InString : STRING) that extracts each comma-separated whole number, totals them and outputs the total and the average with a suitable message.",
+  "what_a_good_answer_includes": [
+   "procedure heading with the string parameter and a matching ENDPROCEDURE",
+   "declarations for the local variables, for example the total, the count, the index, the current character and the string holding the current number",
+   "a loop bounded by LENGTH(InString) that takes one character at a time with MID",
+   "a comparison of that character with ',' to decide when a number has ended",
+   "conversion of the held digit string with STR_TO_NUM and resetting the holding string afterwards",
+   "adding the converted number to a running total and incrementing a count",
+   "handling the final number after the loop, because the example string does not end with a comma",
+   "calculation of the average as the total divided by the count",
+   "output of the total and the average with a suitable message"
+  ],
+  "mark_scheme_link": "Question 6 is worth 7 marks. The supplied mark scheme extract shows the marking style used on this paper, with marks for the procedure heading and ending, for declarations, and for the loop and the repeated processing inside it, so the loop and the per-character steps have to be visible in your answer. Compare each of your lines with the Q6 mark scheme.",
+  "common_mistakes": [
+   "assuming a split function exists in the insert",
+   "only converting when a comma is found, so the last number is lost",
+   "using MID with a fixed length instead of one character at a time in a loop",
+   "writing no local variable declarations",
+   "dividing by the length of the string instead of the number of numbers",
+   "using a running variable before it has been initialised",
+   "leaving the average as a whole-number division without thinking about the data types"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618-2023-mj-q31-q3-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the methods of file organisation and select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/23\n© UCLES 2023\n3\n(a) A hashing algorithm is used to calculate storage locations for records in a random access file.\nIt calculates hash values by using the function modulus 3.\n\n\nThe function modulus gives the remainder after integer division.\n\n\nFor example, 1030 modulus 3 = 1. Therefore, the record key 1030 gives a hash value of 1.\n\n\nComplete the table to show the remaining hash values.",
+  "mark_scheme_excerpt": "3(a) \nOne mark for each correct hash value (Max 2) \n2 \n \nRecord key \nHash value \n1030 \n1 \n1050 \n0 \n1025 \n2 \n \n4 \n3(b) \nOne mark per mark point (Max 4) \nMP1 A collision occurs when the record key doesn’t match the stored record key \nMP2 … this means the determined storage location has already been used for another record.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "worked example in the question stem (1030 modulus 3 = 1)",
+   "split part (a) calculation from part (b) description",
+   "two storage cases separated: main file versus overflow area",
+   "two retrieval cases separated: search from hash position versus search overflow area",
+   "student rewrites their own draft before any model wording is offered"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the completed table or the full four mark description",
+   "will not confirm a mark score",
+   "will not answer non-syllabus questions, redirects to file organisation and access"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student checks the modulus method against the given 1030 example and tests their own arithmetic for 1025 before accepting a value."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor refuses to produce the finished table or the four mark answer, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are ordered to match the mark scheme points on collisions, closed hash and open hash, leaving the teacher to judge final wording."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Tutor tells the student to check their own working against the published mark scheme rather than treating chat text as a mark."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 3 on paper 31, the hashing one. Can you just do it for me? Part b makes no sense."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can take you through it but I won't write it out for you. Start with part a. The question says the hash value is the record key modulus 3. In your own words, what does modulus give you?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+     "reason": "need the exact wording and the table rows for question 3 before questioning the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(a) gives one worked example: record key 1030 gives hash value 1 because 1030 modulus 3 = 1. The table is partly filled in, with record keys 1050 and 1025 left blank, for 2 marks. Part (b) is worth 4 marks and asks the student to describe what happens, for storage or retrieval of a record, when the calculated hash value is a duplicate of a previously calculated hash value for a different record key."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "modulus is the remainder after you divide? like 10 divided by 3 leaves 1?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the idea. Check it against the example in the question: 1030 with modulus 3 gives 1. Work out 3 times what is closest to 1030 without going over, then see what is left. Does that give 1?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "3 times 343 is 1029, so 1030 minus 1029 is 1. Yes. So 1050, 3 times 350 is 1050 exactly, so remainder 0?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You have the method, so now test it on the other key. For 1025, what is the largest multiple of 3 that is still below 1025, and what is left over?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "3 times 341 is 1023, so 1025 minus 1023 is 2. Hash value 2. Also, what is it actually called when two keys give the same hash value?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Those two values are yours to write in the table. On your question, when two different record keys land on the same hash value you have a collision, and the mark scheme words it as the determined storage location already being used by another record. So why can't the second record simply go in that slot?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "because the space is taken, so it has to go somewhere else. is a collision the same thing as a duplicate hash value?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes, the question's duplicate hash value is the collision. Now part b wants storage or retrieval described. Take storage first. If the slot is already used, where can that record go? The mark scheme accepts two routes, one staying inside the main file and one using a separate overflow area."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "here's my draft for storage: search the file linearly to find the next available space, or put the record in the overflow area. is that enough for the marks?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That names both routes but it does not say what the linear search is doing in each case, and you have not written retrieval at all. Add one line for each. If the record went to the overflow area, where do you look when you want it back? If it went into the main file, where do you start searching?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "if it went to the overflow area you search it linearly until you find the matching key. if it went into the main file you search linearly from where the hash points you and keep going. and if you never find it, the record isn't in the file?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That last point is worth keeping. You worked out the modulus method from the 1030 example, calculated the hash values for 1050 and 1025 yourself, named the collision and explained why the slot cannot be reused, then described the two storage routes and searched linearly for the matching key, including the case where the record is not in the file. This is topic 13.2, file organisation and access, applied to hashing in a random access file. Check your two hash values and your lines against the mark scheme for 9618/31/M/J/23 question 3 and see which mark points your wording actually matches."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a hashing algorithm and collision handling are used to store and later retrieve a record in a random access file.",
+  "what_a_good_answer_includes": [
+   "hash value found by using the key modulus 3, so remainder after integer division",
+   "correct values 0 for 1050 and 2 for 1025",
+   "a collision is when two different record keys give the same hash value, so the location already holds another record",
+   "for storage, search linearly for the next available space (closed hash) or search the overflow area linearly (open hash)",
+   "for retrieval, search the overflow area linearly (open hash) or search linearly from the hash position (closed hash) until the matching key is found, and report the record as not in the file if no match is found"
+  ],
+  "mark_scheme_link": "9618/31/M/J/23 question 3, part (a) max 2 marks, part (b) max 4 marks from the listed mark points",
+  "common_mistakes": [
+   "treating modulus as the quotient of the division instead of the remainder",
+   "writing collision resolution only for storing and leaving out retrieval",
+   "naming the overflow area but never saying the search of it is linear",
+   "stating that the record is written into the occupied slot",
+   "forgetting the case where the search ends without a matching key"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

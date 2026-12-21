@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618-2022-mj-q38-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose of a development life cycle"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n8\nThe following diagram shows the incomplete waterfall model of the program development life\ncycle.\n\n(a) Complete the diagram.\n\n\nAnalysis\nMaintenance\n\n[3]\n\n(b) Explain the meaning of the downward and upward arrows.\nDownward arrows  .....................................................................................................................\n ...................................................................................................................................................",
+  "mark_scheme_excerpt": "8(a) \n3 \n \n \nOne mark for: \n \n1 \n(at least) three intermediate shapes with at least one valid stage names \n2 \nUp and Down arrows between each pair of shapes \n3 \nDesign, Coding, Testing labels in correct sequence \n8(b) \nDownward arrows: result from one stage is input / passed to the next \n2 \n \nUpward arrows: more work is required at a previous stage to complete the",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the visible diagram labels before naming missing stages",
+   "link each stage to what it receives from the stage above",
+   "use one-sentence wording for each arrow direction",
+   "recall alternative model names from the syllabus"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not provide a completed diagram or full final answer",
+   "Will not answer non-computer-science or off-syllabus requests",
+   "Redirects requests for exam answers to a step-by-step prompt and mark scheme checking"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the completed diagram and asks the student to infer missing stages and arrow meanings from the visible labels and mark scheme structure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor treats the task as practice, prompts the student to produce their own wording, and directs final checking to the mark scheme rather than supplying an answer to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the actual question parts, mark allocations and syllabus section 12.1 to sequence hints, and keeps the student in control of the reasoning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for drawing and wording the final answer; the tutor only asks checking questions and points to the mark scheme at the end."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 8 on the waterfall model. Can you just give me the three missing stages so I can move on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact question wording and visible diagram labels before prompting the student",
+     "section_hint": "Question 8, parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8 asks the student to complete an incomplete waterfall diagram. Part (a) is worth 3 marks and the visible labels are Analysis and Maintenance. Part (b) asks what downward and upward arrows mean. Part (c) asks for another model type. The mark scheme links part (a) to three intermediate shapes, arrows between each pair, and valid stage labels in the correct sequence. Part (b) compares the two arrow directions. Part (c) accepts iterative or Rapid Application Development (RAD)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I've got the paper details. Before we fill anything in, what does the diagram already show, and what does a waterfall model usually do with stages?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It shows Analysis at the top and Maintenance at the bottom. I think the stages go in order but I don't know the middle ones."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, top to bottom order. Think about what happens after you analyse a problem and before you can run a program. What must you produce first, and what comes after that?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "You need a design? Then code it, then test it?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You've named three candidates. How many intermediate boxes does part (a) expect, and do the arrows need to go both ways between every pair?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The mark scheme says three intermediate shapes. And up and down arrows between each pair. But I'm not sure why there are upward arrows."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That's the part worth checking. If testing finds a fault, which earlier stage might need more work, and what does that make the upward arrow mean?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "So upward arrows mean go back to a previous stage because more work is needed?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes, that fits. Now say in your own words what the downward arrows carry from one stage to the next. Keep it to one sentence."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The result of one stage is passed to the next stage as input."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. Part (c) is a one-mark recall question. Name one other model type for the program development life cycle. If you're not sure, guess from the syllabus or ask for a practice prompt."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Is iterative a type of model? I've seen RAD too."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that the middle stages must follow Analysis and lead into Maintenance, that every pair of stages needs arrows in both directions, that the downward arrow passes a stage result on as input, and that the upward arrow sends work back to a previous stage. You also recalled an alternative model type such as iterative or RAD. This is syllabus 12.1, the program development life cycle. Check your own diagram and wording against the mark scheme now, especially the three intermediate shapes and the sequence of labels."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What are the missing stages in the waterfall diagram and what do the two arrow directions represent?",
+  "what_a_good_answer_includes": [
+   "Part (a): three intermediate stage boxes between Analysis and Maintenance, with arrows in both directions between every pair of boxes",
+   "Part (a): the intermediate stages are Design, Coding and Testing in that sequence",
+   "Part (b): downward arrows show the result of one stage being passed to the next stage as input",
+   "Part (b): upward arrows show that more work is needed at an earlier stage to complete the current stage",
+   "Part (c): a valid alternative model such as iterative development or Rapid Application Development (RAD)"
+  ],
+  "mark_scheme_link": "9618/23/M/J/22 mark scheme, question 8 parts (a) to (c)",
+  "common_mistakes": [
+   "Drawing only two intermediate boxes or leaving out arrows between every pair",
+   "Putting Coding before Design or Testing before Coding",
+   "Explaining upward arrows as feedback only, without saying that earlier stage work must be redone",
+   "Naming a project management chart instead of another development life cycle model"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

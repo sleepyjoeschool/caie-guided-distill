@@ -1,0 +1,351 @@
+{
+ "crop_id": "9618-2023-on-q19-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Apply algorithmic thinking to trace and interpret expressions and data structures"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9 (a) (i) Write the infix expression for this Reverse Polish Notation (RPN) expression: 5 2 - 5 4 + * 9 / [2] (ii) Show how the contents of the following stack will change as the RPN expression in part (a)(i) is evaluated. [4] (b) Explain how a stack can be used to evaluate RPN expressions. [3]",
+  "mark_scheme_excerpt": "9(a)(i) One mark per mark point (Max 2) 2 (5 - 2) / * (5 + 4) / 9 / Final correct expression (5 - 2) * (5 + 4) / 9 9(a)(ii) One mark per ring (Max 4) 9(b) One mark per mark point (Max 3) MP1 Evaluate the RPN expression from left to right MP2 Push each element onto the stack until an operator is reached",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall what infix notation looks like before touching RPN",
+   "reduce the RPN expression one operator at a time",
+   "use the student's own reduction order to decide bracket placement",
+   "trace one stack step before asking for the full grid",
+   "turn the (b) method into three spoken steps before writing"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished infix expression or the full stack grid for the student",
+   "will not give the three (b) mark points as a list to copy",
+   "declines non-syllabus requests and redirects to the RPN evaluation question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reduces the RPN expression and decides bracket placement themselves; the tutor only asks which operation ran first."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to produce the finished expression or stack grid and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme order for parts (a)(i), (a)(ii) and (b) without handing over the mark points."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer; the tutor frames hints as questions and stops before the final expression is written."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 9 part (a)(i) says write the infix expression for 5 2 - 5 4 + * 9 /. I know what infix is but this RPN thing just looks like scattered numbers to me."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's get the exact wording in front of us first, then we work it out. While I pull the paper, tell me this: in a normal infix expression like 5 - 2, where does the operator sit compared with the two numbers?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Need the exact wording and mark allocation for question 9 before any explanation",
+     "section_hint": "9(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "File 9618_w23_qp_31.txt, question 9. Part (a)(i): write the infix expression for the RPN expression 5 2 - 5 4 + * 9 /, worth 2 marks. Part (a)(ii): show how the contents of a stack change as that expression is evaluated, worth 4 marks, answered in a stack grid. Part (b): explain how a stack can be used to evaluate RPN expressions, worth 3 marks. The paper text contains no insert; the stack grid in the extract is blank."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Right, I have the wording now. So back to you: in 5 - 2 the operator sits in the middle. Where has it moved to in 5 2 -?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "After both numbers? So the minus is at the end, which must mean 5 minus 2, so it's 3. Is that all it is?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the move. An operator acts on the two values just before it, and those three symbols can be replaced by the result. Do that with 5 2 - and write out what is left of the expression."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "So it becomes 3 5 4 + * 9 /. Then the plus takes the 5 and the 4 and gives 9, so now I've got 3 9 * 9 /."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Before you carry on, a check. In ordinary maths, * and / have equal precedence so you read left to right. In an RPN expression, does precedence decide anything at all?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No I don't think so, the order is already fixed by where the operators sit. So I just keep taking the next operator that appears."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Then finish the reduction. What does the * act on, and what does the / act on after that?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The * takes 3 and 9, so 27. The / takes 27 and 9, so 3. So the whole thing is 3, but (a)(i) wants an expression, not a number, so now I'm stuck again."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The 3 is the value it evaluates to, that part is done. Part (a)(i) wants that same order written in infix. Which operation did you carry out first, and which one came second?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The 5 minus 2 was first. Then the 5 plus 4, because that was done before the multiply. Then the divide was last. So the pieces are (5 - 2) and (5 + 4) and then a divide by 9."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have all the pieces, so write the finished expression out in your notes yourself and keep it for checking later. I will not write it for you. Now part (a)(ii): before you draw anything, what do push and pop actually do on a stack?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Push puts something on and pop takes something off. I think it's the top both times but I always get nervous that push goes in at the bottom."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "The top is the only end you can reach, so both happen there. Now start the grid for real: push the first two values of 5 2 -. What sits on the stack, and what happens when the - arrives?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "5 at the bottom, then 2 on top of it. The - pops the 2 and the 5, does 5 minus 2, and pushes 3. So only 3 is left on the stack."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "One operator traced. There are four operators and the grid is worth 4 marks, so how many times does the stack change, and what is sitting on it at the very end?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Four changes then. And at the end one value, 3, is left. Part (a)(ii) is just me drawing that four times, isn't it?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That is the shape of it, and you draw the four states. Now part (b), three marks for the method in words. What is the first thing you would say about how the expression is read?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Left to right, pushing every number until an operator turns up. Then what do I put next? I never get three marks on these explain questions."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Describe what happens at the moment you hit an operator. Say it as one step."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Pop the top two off, apply the operator, push the result back on. Then keep going until one value is left. Can I try a different one before I move on?"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Try 3 4 + 2 *. Give me the infix version with brackets, and say what is on the stack after each step."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "(3 + 4) * 2. Push 3, push 4, the plus pops both and pushes 7, then push 2, then the * pops 7 and 2 and pushes 14. That felt easier than the exam one."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out the reduction order yourself, you placed the brackets to protect the 5 - 2 and the 5 + 4, you traced the stack states and you described the method in your own steps. The topic is computational thinking and problem solving, specifically evaluating RPN with a stack. Write your expression and grid down properly, then check them against the mark scheme for question 9 and see which of your own steps earned the marks."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain, in your own words, how a stack is used to evaluate an RPN expression such as 5 2 - 5 4 + * 9 /.",
+  "what_a_good_answer_includes": [
+   "The expression is read from left to right",
+   "Operands are pushed onto the stack until an operator is reached",
+   "The top two values are popped and the operator applied to them in the correct order",
+   "The result of the operation is pushed back onto the stack",
+   "The process repeats until the whole expression is evaluated and one value remains",
+   "For (a)(i) the infix keeps the same order, with brackets around 5 - 2 and around 5 + 4",
+   "For (a)(ii) the stack states show 3, then 9, then 27, then 3 at the end"
+  ],
+  "mark_scheme_link": "9(a)(i) 2 marks for the mark points and the correct bracketed expression; 9(a)(ii) 4 marks one per correct stack state; 9(b) 3 marks from the five method points",
+  "common_mistakes": [
+   "Applying BODMAS precedence instead of the order fixed by the RPN layout",
+   "Writing the infix without brackets, so the order of operations changes",
+   "Popping the two values in the wrong order for subtraction, giving 2 - 5",
+   "Forgetting to push the result of the operation back onto the stack",
+   "Describing push and pop but never saying what happens to the result"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

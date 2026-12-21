@@ -1,0 +1,327 @@
+{
+ "crop_id": "9618-2021-on-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of recursion",
+   "Show understanding of linear and binary searching methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "An ordered binary tree stores integer data in ascending numerical order.\n\nThe data for the binary tree is stored in a 2D array with the following structure:\nLeftPointer\nData\nRightPointer\nIndex\n[0]\n[1]\n[2]\n[0]\n1\n10\n2\n[1]\n-1\n5\n-1\n[2]\n-1\n16\n-1\n\nEach row in the table represents one node on the tree.\n\nThe number -1 represents a null pointer.",
+  "mark_scheme_excerpt": "3(a) \n1 mark per bullet point \n• \nDeclaring array named ArrayNodes of type integer  \n• \n…with 20 by 3 elements \n• \nRootPointer declared as integer and assigned -1 \n• \nFreeNode declared as integer and assigned 0 \n\nExample program code: \n\nPython \nArrayNodes=[[0 for X in range(3)] for Y in range(20)] \nRootPointer = -1 \nFreeNode = 0",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the stem sentence that defines the traversal order",
+   "Map a node row to its three columns: left pointer, data, right pointer",
+   "Establish that the parameter is the current node index, not the data",
+   "Use the -1 pointer as the stopping condition for each side",
+   "Split the procedure into three steps: left call, output, right call",
+   "Trace one chain of calls by hand before testing the code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the full finished program are turned back into a next-step question",
+   "Off-topic or non Computer Science requests are declined and redirected to the current topic",
+   "Requests to jump straight to the mark scheme are met with a prompt to attempt the step first"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student works out the call order and the pointer checks by tracing and predicting, not by copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the completed procedure, so the code submitted in the evidence document stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions follow the published mark scheme bands and syllabus section 19.2, keeping the tutor inside the taught content."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains accountable for the final program and for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 3 part (e)(i) of the October 2021 paper 41. I did parts a to d fine but the recursive traversal makes no sense to me. What is recursion actually doing here?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Part (e)(i) asks for a recursive procedure, so keep the question in front of you. The stem gives you the order in one sentence. Read that sentence and tell me the three steps of an in-order traversal in your own words."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+     "reason": "Confirm the exact wording of the in-order traversal stem and the three node ArrayNodes table before prompting",
+     "section_hint": "Question 3(e)(i) and the ArrayNodes table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(e)(i) asks for a recursive procedure InOrder() that performs an in-order traversal on the tree held in ArrayNodes, worth 7 marks. The stem states that an in-order traversal visits the left node, then outputs the root, then visits the right node. The sample table has three rows: index 0 holds data 10 with left pointer 1 and right pointer 2, index 1 holds data 5 with both pointers -1, index 2 holds data 16 with both pointers -1. Part (a) set RootPointer to -1 and FreeNode to 0 before any data is added."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So with that table, index 0 is the root and holds 10, its left pointer goes to the node holding 5 and its right pointer goes to the node holding 16. Following the order from the stem, what would the traversal print, and in what sequence?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "left then root then right, so 5 then 10 then 16"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the sequence. Now the part that makes it recursive. The procedure is called again once per node. What single value must be passed in each time so it can look up that node's left pointer, its data and its right pointer?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "the data? so 5 and then 10"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Careful. If you pass 10, how does the program find that node's row? Which column holds the pointers and which column holds the data?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "pointers are columns 0 and 2 and data is column 1. so it needs the index, like 0 for the root"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes, the index of the current node. Before the procedure goes left, one thing must be checked. What does a left pointer of -1 tell you, and what should the procedure do when it sees it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "means there is no left child, so skip the left call"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Right. So the left call only runs when the pointer is not -1. Now predict for me: the output of the node data goes before the left call, between the left and right calls, or after the right call? Give your reason."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Between, because it is left then root then right. I have written this much:\ndef InOrder(ArrayNodes, CurrentNode):\n    if ArrayNodes[CurrentNode][0] != -1:\n        InOrder(ArrayNodes, ArrayNodes[CurrentNode][0])\n    print(ArrayNodes[CurrentNode][1])"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w21_qp_41_q3",
+     "part": "3(e)(i)"
+    }
+   }
+  },
+  {
+   "turn": 16,
+   "role": "tool",
+   "text": "3(e)(i) carries 7 marks. The published bands reward the procedure declaration that takes a parameter, the check for an empty left pointer, the recursive left call, the output of the node data, the check for an empty right pointer, the recursive right call, and the overall left, root, right order. Example code is given for Python, VB.NET and Java, but no single solution is required."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Your print sits in the right place. Using that list of marked steps, what is still missing from your procedure, and what has to be checked before that missing part runs?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "the right side. check if ArrayNodes[CurrentNode][2] != -1 then call InOrder with ArrayNodes[CurrentNode][2]"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That completes the shape. One more check before you test it. In part (d)(ii) you entered ten values and the root holds 10. Starting at index 0, trace the left pointers until one of them is -1. Which index do you land on, and so which data value prints first?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "0 goes to 1 which is 5, then 1 goes to 9 which is 4, and 9 has no left. so 4 prints first"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That is the chain of calls that happens before anything is printed. Now the wrap-up. You worked out that in-order means left, then output the root data, then right; that the parameter must be the current node index; that the -1 pointer check guards each recursive call; and that the leftmost node prints first. This sits under syllabus section 19.2, recursion, in topic 19, computational thinking and problem solving. Run your own procedure with the ten test values from part (d)(ii), then read the published bands and check your working against them item by item. Do not copy the example code from the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A recursive procedure InOrder(ArrayNodes, CurrentNode) is called with the root index. Explain what it does at one node and why the order of the three steps matters.",
+  "what_a_good_answer_includes": [
+   "The parameter is the index of the current node, not the data value",
+   "The left pointer is checked for -1 before any recursive call is made",
+   "A recursive call is made with the left pointer as the new parameter when it is not -1",
+   "The data at column 1 of the current node is output between the two calls",
+   "The right pointer is checked for -1 and a recursive call is made with it when it is not -1",
+   "The whole procedure keeps the left, root, right order so an ordered tree prints in ascending order"
+  ],
+  "mark_scheme_link": "3(e)(i): 1 mark for the procedure with a parameter, 1 for the empty left check, 1 for the recursive left call, 1 for the data output, 1 for the empty right check, 1 for the recursive right call, 1 for the correct left, root, right order",
+  "common_mistakes": [
+   "Passing the data value instead of the node index",
+   "Printing before the left call so the order comes out wrong",
+   "Forgetting the -1 check and calling with a null pointer",
+   "Writing the recursive call without passing the left or right pointer from the current node",
+   "Using a loop instead of recursion"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618_s24_qp_43_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_43_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_43.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/43/M/J/24\n© UCLES 2024\n2\nA computer program will store data about trees.\n\nThe user can enter their requirements for a tree and a suitable tree will be selected.\n\nThe program is written using object-oriented programming.\n\nThe class Tree stores data about the trees.\nTree\nTreeName : STRING\nHeightGrowth : INTEGER\nMaxHeight : INTEGER\nMaxWidth : INTEGER\nEvergreen : STRING\nstores the name of the tree\nstores the number of cm the tree will grow each year\nstores the maximum height in cm that the tree will grow",
+  "mark_scheme_excerpt": "2(a)(i) \n9618/43 \n \n===== PAGE 15 =====\nMay/June 2024 \n \nMarks \nwww.dynamicpapers.com\nCambridge International AS & A Level - Mark Scheme \n    def __init__(self, Name, HGrowth, MaxH, MaxW, PEvergreen): \n    Sub New(Name, HGrowth, MaxH, MaxW, PEvergreen) \nPUBLISHED \nAnswer \nPage 15 of 38 \n \n        self.__HeightGrowth = HGrowth \n         self.__Evergreen = PEvergreen\n    Private HeightGrowth As Integer \n    Private MaxHeight As Integer",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the sub-task in the student's words",
+   "identify the required return type before writing code",
+   "separate exception handling from object creation",
+   "check the line split and cast step with a small example",
+   "ask the student to justify closing and returning"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the full ReadData() code for you",
+   "I will not list every mark scheme point at once",
+   "I will not solve all parts of question 2 in one turn"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare their pasted draft with the 2(b) bullet list and decide what is missing before any correction is offered."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply finished code and directs the student to check their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the supplied question paper and mark scheme, not memory, and keeps the dialogue tied to the file-processing outcome."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing, testing and correcting the program; the tutor only prompts the next small step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've written ReadData() but I think it's wrong. My draft opens Trees.txt, splits each line into strings, and returns that string array. I skipped try and catch because Trees.txt is in the folder. What should I change?\n\ndef ReadData():\n    File = open('Trees.txt')\n    TreeData = []\n    for Line in File:\n        TreeData.append(Line.split(','))\n    return TreeData"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I mark anything, tell me what 2(b) says ReadData() must hand back at the end. Look at the last word of the bullet list. What type is that?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_43.txt",
+     "reason": "Check exact 2(b) ReadData() requirements and return type",
+     "section_hint": "Question 2(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "2(b) asks ReadData() to create an array of type Tree, open Trees.txt, raise an exception if the file is not found, split each line into five values, create a Tree object for each tree, append each object to the array, and return the array."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The summary says the function must return an array of Tree objects, and it must raise an exception if the file is not found. Read your draft. What type does it return, and what happens when Trees.txt is missing?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Mine returns a string array. If Trees.txt is missing it just crashes. What is an exception meant to do here? I thought try and catch was optional."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "An exception is raised when something goes wrong, for example the file is not found. Catching it lets your program output a message instead of stopping. You said it is optional. If the examiner removes Trees.txt, where should the try start, at the open only or around the open and the reading?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Maybe just the open. Then the catch prints a message."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "If only the open is inside try, what happens when the file opens but a height value cannot be turned into an integer? Which line would raise the exception then?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The int conversion line. So the whole reading bit probably needs to be in try."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right. Park exception handling. You split Beech,30,400,200,No into five strings. Which three of those five must become integers before you create the Tree object?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Height growth, max height and max width. The name and evergreen stay strings."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now your array. You said it returns strings. What declaration should the array have, and what should happen to each new Tree object inside the loop?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It should be a Tree array with at least nine spaces. Each new Tree should go into the array at the next index."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Last check for today. Why does the mark scheme also expect the file to be closed and the array to be returned?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Closing it stops the file staying open. Returning it lets the main program use the Tree array."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out that ReadData() must return a Tree array, not a string array, that the file open and the reading need exception handling with a message, that a line splits into five strings and three of those need casting to integers, and that each Tree object is stored in the array before it is returned. This is Topic 20 Further Programming, sections 20.1 and 20.2. Check your own code against the mark scheme for 2(b) and see which of those you have actually written."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In 2(b), what must ReadData() do with each line from Trees.txt before storing it in the returned array?",
+  "what_a_good_answer_includes": [
+   "Creates an array of type Tree with at least nine elements",
+   "Opens Trees.txt for reading and closes it after use",
+   "Uses exception handling with a catch that outputs a message if the file is not found",
+   "Reads each line and splits it into five values",
+   "Casts height growth, maximum height and maximum width to integers",
+   "Creates a new Tree object using the five values and stores it in the Tree array",
+   "Returns the Tree array"
+  ],
+  "mark_scheme_link": "2(b) ReadData(), mark scheme points for array type, file open, exception handling, splitting, casting, object creation and return",
+  "common_mistakes": [
+   "Returning a string array or the raw file lines instead of Tree objects",
+   "Omitting try and catch because the file is expected to exist",
+   "Putting only the file open inside try and leaving the integer conversions outside",
+   "Forgetting to convert the three numeric fields from string to integer",
+   "Not storing each new Tree object in the array",
+   "Not returning the array"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_43_q2",
+  "variant": 2
+ }
+}

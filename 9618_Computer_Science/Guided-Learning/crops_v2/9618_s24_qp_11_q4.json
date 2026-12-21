@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618_s24_qp_11_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Show understanding of bit manipulation using AND, OR and XOR"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/24\n© UCLES 2024\n4\nThe following table shows part of the instruction set for a processor. The processor has two\nregisters: the Accumulator (ACC) and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC\nLDI\n<address>",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each correct answer: \n4 \n \nProgram \nCode \nACC \nNumber \nContent \nLDD 20 \n1 \n4 \nADD #2 \nLDX 22 \n2 \n5 \nLDI 25 \n3 \n1 \nINC ACC \nSUB 22 \nLDD 19 \n4 \n25 \nLDM #5 \nLDM #25 \n \n4(b) \n1 mark for each correct answer: \n3 \n \nProgram \nCode \nACC Content \nNumber \nAND 31 \n1 \n1001 1010",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall the ACC value reloaded before each program",
+   "one instruction at a time in part (b)",
+   "bit by bit comparison of ACC and operand",
+   "explain the operation back in the student's own words",
+   "redirect to own working when checking the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the three final ACC bytes for the student",
+   "will not write out a full worked trace of part (a) or part (b)",
+   "will not give the mark scheme wording in place of the student's own attempt",
+   "declines off-topic requests and returns to the instruction set question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test each draft byte against the instruction definition instead of accepting the tutor's number."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the bytes and checks them against the mark scheme, so the work stays theirs."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme structure, one mark per program in 4(b), leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor never confirms final answers, so the student and teacher remain responsible for the submitted work."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have had a go at part (b) and I want someone to check it before I move on. For program 1 I wrote 01110101, for program 2 I flipped every bit of the ACC and got 01100101, and for program 3 I put 11111111. Is any of that right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+     "reason": "Check the bit manipulation instruction table and the memory contents for question 4(b) so the feedback stays grounded.",
+     "section_hint": "Question 4(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4(b): the binary number 10011010 is reloaded into the ACC before each of the three programs runs. Memory holds address 30 = 01110101, 31 = 11111111, 32 = 00000000, 33 = 11001100, 34 = 10101010. AND, XOR and OR can take either an immediate value (# denary, B binary, & hex) or a memory address. The mark scheme gives 1 mark for each of the three program rows."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let's start with the setup rather than your answers. The question says 10011010 is reloaded into the ACC before each program runs. So what sits in the ACC at the start of program 1, and what sits there when program 2 begins?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "10011010 both times."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. Program 1 is AND 31, and address 31 holds 11111111. Take the leftmost bit of 10011010 and the leftmost bit of 11111111 through the AND. What do you get, and does your draft value of 01110101 survive that first bit?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "1 AND 1 is 1, so that bit stays as it was. I think I just copied what was in address 30 instead of actually doing the AND."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is what happened, and it is worth noticing. Every bit of 11111111 is a 1, so all eight bits of the ACC come through unchanged. Now program 2, where your draft flipped every bit. Compare bit one of 10011010 with bit one of B01001111, both are 1. What does 1 XOR 1 give, and what does the next pair, 0 XOR 1, give?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "0 for the first one, 1 for the second."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So XOR is not a blanket flip. Work through the other six bits against B01001111 and write the whole byte for program 2. What is your eight bit result?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "B01001111 is 0 1 0 0 1 1 1 1, so I get 1 1 0 1 0 1 0 1."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Check that pattern against the bit pairs you just did, then move to program 3, which is OR #30. What does the # in front of 30 tell you about the number, and what is 30 written as eight bits?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "# means denary, so 30 is 00011110. OR puts a 1 wherever either side has a 1, so 10011010 OR 00011110 should be 10011110."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You did the work here, so let me gather what you found. You spotted that your first draft copied the memory value instead of running the AND, and that a byte of all ones leaves the ACC alone. You worked out that XOR only flips a bit where the operand bit is 1, which took you away from treating XOR as a NOT. You read #30 as denary 00011110 and applied OR to get your last byte. This is the Processor Fundamentals topic, the assembly language and bit manipulation parts, and the marks in 4(b) come one per program row. Write your three bytes down and go through the mark scheme yourself, row by row, checking your own working rather than anything from me."
+  }
+ ],
+ "knowledge_check": {
+  "question": "The ACC holds 10011010 before each program in 4(b), address 31 holds 11111111, and address 30 holds 01110101. Explain what AND 31, XOR B01001111 and OR #30 each do to the ACC, and state when an XOR leaves an ACC bit unchanged.",
+  "what_a_good_answer_includes": [
+   "AND 31 leaves the ACC as 10011010 because every bit is ANDed with 1",
+   "XOR B01001111 gives 11010101, flipping only the bits where the operand bit is 1",
+   "OR #30 gives 10011110, with 30 read as denary 00011110",
+   "the rule that XOR leaves a bit unchanged when the operand bit is 0",
+   "one mark per program row in part (b)"
+  ],
+  "mark_scheme_link": "Question 4(b), 3 marks, one mark for each correct ACC content row",
+  "common_mistakes": [
+   "copying the data from the addressed memory location instead of applying the operation",
+   "treating XOR as a NOT that flips all eight bits",
+   "reading #30 as binary or as hexadecimal rather than denary",
+   "forgetting that the ACC is reloaded with 10011010 before each program"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_11_q4",
+  "variant": 2
+ }
+}

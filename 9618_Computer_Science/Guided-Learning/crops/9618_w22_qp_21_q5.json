@@ -1,0 +1,326 @@
+{
+ "crop_id": "9618-2022-w22-q15-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as structured English",
+   "11.2 Use pseudocode to write a count-controlled loop",
+   "11.3 Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/22\n© UCLES 2022\n5\nA program uses two 1D arrays of type integer. Array1 contains 600 elements and Array2\ncontains 200 elements.\n\nArray1 contains sample values read from a sensor. The sensor always takes three consecutive\nsamples and all of these values are stored in Array1.\n\nA procedure Summarise() will calculate the average of three consecutive values from Array1\nand write the result to Array2. This will be repeated for all values in Array1.",
+  "mark_scheme_excerpt": "5 \nReturn car / end hire",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "name the arrays and their sizes before writing code",
+   "one line of the procedure at a time",
+   "check each pass against the worked illustration",
+   "check index limits at the last pass"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to output a finished full-marks answer in one go",
+   "declines off-topic or non educational requests and redirects to topic 11",
+   "declines to confirm marks for a draft, points student to the mark scheme instead"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student predicts the three indexes for each pass and tests their own guess against the illustration instead of being handed the loop."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on the student's own draft and asks them to check it against the published mark scheme rather than supplying a submission-ready answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolds follow the syllabus outcomes for procedure definition and count-controlled loops, and the teacher can override or extend the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final pseudocode; the tutor only asks questions and flags what to check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 5. It says write pseudocode for Summarise() and I don't know what to do first."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what the procedure has to produce, not with the code. Read the question again and tell me what Summarise() is meant to calculate and where it puts the result."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+     "reason": "Need the exact wording of question 5 and the illustrated example before prompting the student.",
+     "section_hint": "Question 5, page 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary for 9618/21/O/N/22 question 5. Array1 is a 1D integer array of 600 sensor samples, and samples are always taken three at a time. Array2 is a 1D integer array of 200 elements. Procedure Summarise() must average three consecutive Array1 values and write each average into Array2, repeated across the whole of Array1. The illustration maps the first three Array1 values to the first Array2 slot and the next three to the second slot. Printed mark allocation is 5 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "That matches what you read. So how many values from Array1 go into one average?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Three, because the sensor takes three consecutive samples each time."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. Now the repetition. If Array1 has 600 values and each average uses three of them, how many times should the body run, and which array size confirms that number?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "600 divided by 3 is 200, and Array2 has 200 elements. So it runs 200 times."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now the awkward part. Suppose the loop counter is i and it runs from 1 to 200. On the very first pass, which three Array1 elements get added together? Have a guess before you commit."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I'd do Array1[i] plus Array1[i+1] plus Array1[i+2], so on the first pass it's elements 1, 2 and 3."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test that against the illustration. On the second pass, where i is 2, which three elements does your version pick up? And which three does the question say the second pass should use?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Second pass would pick 2, 3 and 4. But the question wants the next three fresh values, so 4, 5 and 6. Mine overlaps, so it's wrong."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "So the start index has to move on by three each pass, not by one. If i is 1, 2, 3, what simple expression on i gives start indexes of 1, 4 and 7?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "3*i - 2 gives 1, 4, 7. Then the other two are that plus 1 and plus 2. Do I need a local variable to hold the total, and what is the difference between a procedure and a function here? Can we do a similar practice one after this?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "A procedure is defined and then called to carry out a task, and here it only writes into Array2, so nothing is returned. The running total is a local variable you declare inside the procedure. We can do a practice question at the end. For now write out the whole procedure: heading, count-controlled loop, the sum of the three consecutive elements, the average, and the assignment into Array2."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "PROCEDURE Summarise()\nDECLARE Total : INTEGER\nFOR i = 1 TO 200\nTotal = Array1[3*i-2] + Array1[3*i-1] + Array1[3*i]\nArray2[i] = Total / 3\nNEXT i\nENDPROCEDURE"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Draft feedback, three checks for you. Does the loop reach the final three values in Array1? What happens to the average if Total is an integer and the division is not exact, and does the question's data type make that matter? Which check did you get right first time?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "The last pass, i = 200, gives indexes 598, 599 and 600, so it covers everything. The average might not be whole, and Array2 is integer, so that could be an issue. And yes, it's a count-controlled FOR loop."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out the loop count, the index step and the type issue yourself, which is the hard part of this question. Explain back to me in two sentences what Summarise() does and why the start index must jump by three each pass."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "It takes Array1 three values at a time, averages each group of three, and stores each average in the next slot of Array2. The start index jumps by three so the groups never overlap."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That is the idea. This sits in topic 11, Structured Programming, so you are defining and using a procedure with a count-controlled loop over two arrays. Check your own draft line by line against the mark scheme for 9618/21/O/N/22 question 5, and see which parts of your working already match and which you would change."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain in two or three sentences what Summarise() must do with Array1 and Array2, and why the start index has to move in steps of three.",
+  "what_a_good_answer_includes": [
+   "a procedure heading with a matching ENDPROCEDURE",
+   "a count-controlled loop whose passes cover all 600 elements of Array1 in groups of three",
+   "adding three consecutive elements of Array1",
+   "dividing the total by 3 to get the average",
+   "writing the average into the matching element of Array2"
+  ],
+  "mark_scheme_link": "Mark scheme for 9618/21/O/N/22 question 5, 5 marks. The mark scheme excerpt supplied with this crop is truncated, so compare your working against the published version.",
+  "common_mistakes": [
+   "using Array1[i], Array1[i+1] and Array1[i+2] so the groups overlap",
+   "looping 600 times instead of 200",
+   "forgetting to advance the Array2 index each pass",
+   "missing the procedure heading or the ENDPROCEDURE line",
+   "using the wrong array names when storing the result"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_21.txt",
+   "Inserts/9618_w22_in_21.pdf"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt is truncated in the supplied record",
+   "diagram_text in the supplied record does not match the question 5 illustration, so the dialogue refers to it only in general terms"
+  ]
+ }
+}

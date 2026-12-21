@@ -1,0 +1,333 @@
+{
+ "crop_id": "9618-2023-mj-q34-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2023,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file-based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file-based approach"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_13_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/23\n© UCLES 2023\n[Turn over\n4\nA shop rents cars to customers. The shop uses a relational database to store information about\nthe rentals.\n\n(a) Describe two ways in which a relational database addresses the limitations of a file-based\napproach.\n1  ................................................................................................................................................\n",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each bullet point. Mark in pairs. Max 2 for each description. \n \n\nReduces data redundancy \n\n... because linked tables mean that each data item is stored only once \n\nReduces program-data dependency \n\n... because the data is separate from the software so changes to the data do not require programs to be re-written \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify what the question is asking for",
+   "recall file-based and relational database terms",
+   "split part (c) into repeating data and table keys",
+   "compare validation checks with verification methods",
+   "use the student's draft to prompt a redesign"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines requests for the full answer or complete tables",
+   "Redirects off-topic or non-educational questions to the database topic",
+   "Does not give all mark scheme points in one turn"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare redundancy with inconsistency and to justify each table split instead of copying a final design."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete normalised design and asks the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark scheme to sequence prompts, leaving judgement about the final written answer to the student and teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing the definitions, tables and validation answers, and the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 4. Part (a) asks for two ways a relational database is better than a file-based approach. I can only think of 'it's easier to search'."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "That's a start. Before we use it, pin down what a file-based approach actually stores and how the data is kept. In your own words, what is one problem with keeping customer and rental data in separate files?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+     "reason": "Need the exact wording of question 4 parts (a) to (d) so the prompts stay grounded in the paper",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 covers car rentals. Part (a) wants two limitations of a file-based approach addressed by a relational database, 4 marks. Part (b) is a table of database terms and descriptions. Part (c) asks for a normalised design to 3NF. Part (d) covers validation and verification of car registration numbers."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Back to your idea. 'Easier to search' is not quite the mark scheme wording, but it points at linked tables. If the same car colour is stored in every booking row, what goes wrong when the colour is changed in one row only?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Then the other rows still have the old colour, so the data doesn't match. Is that data redundancy?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You have spotted the repeat. Redundancy and inconsistency are close, but they are not the same word. Which one describes the repeated storage, and which one describes the mismatch after an update?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Redundancy is the repeat. Inconsistency is the mismatch. For part (b) I don't get secondary key."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Think about a table with more than one key that could identify a row. If one key is chosen as the primary key, what is the other candidate key called?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A secondary key? Then a foreign key is the field that links to another table's primary key."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "You have the foreign key definition. Now part (c). You sent me this draft: BOOKING(CarRegistration, StartDate, EndDate, CarModel, CarColour, CustomerFirstName) and CUSTOMER(CustomerFirstName, CustomerLastName, EmailAddress, TelephoneNumber). What repeating data is still inside BOOKING?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "CarModel and CarColour repeat for every booking of the same car. And CustomerFirstName repeats. So maybe car details need their own table."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the split. Do not write the final tables yet. What primary key would you add to a new CAR table, and what field would you put in BOOKING to link to it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "CarRegistration could be the primary key in CAR. Then BOOKING needs CarRegistration as a foreign key. But what about customer? CustomerFirstName is not unique."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Exactly the problem. What identifier could you add to the CUSTOMER table so that BOOKING can link to one customer without using a name?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "CustomerID. So BOOKING gets CustomerID as a foreign key too. For part (d)(i), validation, I only know presence check. What else?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Look at the example A123AA. Count the characters and look at the pattern of letters and digits. Which validation check compares the length, and which one checks the letter-digit pattern?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Length check for six characters. Format check for the pattern. Is type check also allowed because it is alphanumeric?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Type check is one of the accepted answers. Keep two checks in your written answer. Now verification in (d)(ii). You type the registration in. What can a person do, and what can the computer do, to check it against the source?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "A visual check by comparing with the document. Double entry by typing it twice and the computer compares."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Now (d)(iii). If the format is valid, why can the registration still be wrong for that car?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Because the person might have copied the wrong registration from the document, but it still fits the format."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out the difference between redundancy and inconsistency, how a secondary key and foreign key fit, why repeating car and customer data means splitting tables and linking them with keys, and how length, format and type checks differ from visual and double-entry verification. The syllabus topic is Database Concepts, normalisation to 3NF. Check your written design and definitions against the mark scheme, especially the underlined primary keys and the foreign keys in BOOKING."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the original BOOKING table is not in 3NF and how you would split it into tables with the right keys.",
+  "what_a_good_answer_includes": [
+   "two limitations of a file-based approach, each with a matching linked explanation such as reduced redundancy or reduced inconsistency",
+   "the database terms Entity, Tuple, Secondary key and Foreign key matched to their descriptions",
+   "three tables for customer, booking and car, with primary keys underlined",
+   "CarRegistration and CustomerID used as foreign keys in BOOKING",
+   "length check, format check and type check as possible validation methods",
+   "visual check and double entry as verification methods",
+   "valid format can still contain the wrong registration number for that car"
+  ],
+  "mark_scheme_link": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_13.txt",
+  "common_mistakes": [
+   "confusing data redundancy with data inconsistency",
+   "copying the original unnormalised BOOKING table as the answer",
+   "using CustomerFirstName as a key when it is not unique",
+   "using presence check as one of the two other validation methods",
+   "treating validation and verification as the same thing",
+   "writing descriptions instead of the missing terms in part (b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

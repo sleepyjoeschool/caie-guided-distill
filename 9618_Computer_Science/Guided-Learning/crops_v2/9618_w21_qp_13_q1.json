@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618_w21_qp_13_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of the principles of binary addition and overflow",
+   "Convert between denary, binary and hexadecimal"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_13_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/21 © UCLES 2021 1 (a) Draw one line from each binary value to its equivalent (same) value on the right. 1 kibibyte 1 gigabyte 1 byte 1 kilobyte 1 gibibyte 1 megabyte 1 mebibyte 8 bits 8000 bits 1000 kilobytes 1024 mebibytes 8192 bits Binary value [5] (b) (i) Perform the following binary addition. Show your working.",
+  "mark_scheme_excerpt": "1(a) 1 mark for each correct line 1 kibibyte 8 bits 1 gigabyte 8000 bits 1 byte 1000 kilobytes 1 kilobyte 1024 mebibytes 1 gibibyte 8192 bits 1 megabyte 1 mebibyte 1(b)(i) 1 mark for answer 2 1 mark for working 1(b)(ii) The result is a larger number than can be stored in the given number of bits. 1 // The result is greater than 255 1(c) 240 1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "column by column walkthrough",
+   "single column rule check",
+   "register size analogy",
+   "place value table for hex",
+   "explain back in own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to state the finished 8-bit sum outright",
+   "declines to confirm right or wrong before the student shows the column work",
+   "declines to give the denary value of F0 without the place value step",
+   "redirects off-topic requests back to 9618 topic 1.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student audits their own column work and tests the carry equals overflow claim instead of accepting a checked answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the final sum and asks the student to produce and defend the working themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts are tied to the 9618 mark scheme wording for 1 mark overflow statements and to the 1.1 outcome on binary magnitudes."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer and is told to verify it against the published mark scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The student can say they are losing track of carries without judgement, and the task is chunked into smaller columns."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the paper question text is fetched, no personal data is requested or stored."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried 1(b)(i) and got 1100 0001 for 10101010 plus 00110111. I also wrote that overflow happens when the last column makes a carry of 1. Can you check both?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+     "reason": "Need the exact wording and mark split for Q1(b)(i) and (b)(ii) before checking the student draft",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 loaded. Part (b)(i) is 8-bit addition of 10101010 and 00110111, worth 2 marks: one for the answer and one for working. Part (b)(ii) is a one mark explanation of how overflow can occur. Part (c) converts hex F0 to denary for one mark."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the paper in front of me. Before I look at your answer, describe your method. Which bit column do you add first, and what rule do you use when a column is 1 plus 1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "You start at the right hand column. For 1 plus 1 I write 0 and carry 1 into the next column. Then that column had 1 plus 1 plus 1 and I think I wrote 1 and carried 1."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Fine. Write just the carry row above the two numbers, one digit per column, working right to left. Tell me how many carries you actually get and where the last one leaves the row."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I keep losing count, the carries blur together. Can you just say if 1100 0001 is in the right area? I do not need the whole thing."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "I am not going to hand you the sum. Take one column only: 1 plus 1 plus a carry of 1. Write that as binary and say what goes in the answer and what is carried."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "That is three ones, so 11. So I write 1 in the answer and carry 1 to the next column."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Use that rule across the left four columns. Give me the eight bits you finish with, then read your overflow sentence back to me exactly as you wrote it."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I get 1110 0001 now. My overflow line was: overflow happens when the last column makes a carry of 1."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Test that line. Suppose you add two 8-bit numbers in an 8-bit register and a carry does leave the left column. What does the register actually hold afterwards, and is that stored value the true sum?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It holds eight bits, so the extra 1 is dropped. So the stored number is smaller than the real one. But I thought a carry out was called overflow anyway?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Set the carry word aside and think about size. If the true sum needs 9 bits and only 8 bits are available, what has happened to the value? Try one sentence that would earn the 1 mark."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The result is too big to fit in the number of bits available, so it cannot be stored."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is your own sentence and it matches the idea in the mark scheme. Now part (c). F0. What place value does the F sit in, and what does the 0 contribute?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "F is on the left so it is the sixteens column, and 0 is units. F is 15, so 15 times 16 is 240."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out the carry rule from a single column, rebuilt your eight bits, rewrote overflow as a size problem rather than a carry, and converted F0 with place values. That is 9618 topic 1.1, Information representation, data representation. Check your working against the mark scheme for 1(b)(i), 1(b)(ii) and 1(c) yourself, then bring any part that still does not line up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain in one sentence how an overflow can occur when two 8-bit binary integers are added, and show how the hexadecimal value F0 is converted to denary using place values.",
+  "what_a_good_answer_includes": [
+   "a statement that the result is larger than can be stored in the given number of bits, or greater than the maximum value for 8 bits",
+   "reference to the fixed width of the register or the number of bits available",
+   "working shown for the addition, with carry row and the 8-bit result",
+   "the F column identified as the sixteens place, F taken as 15, then 15 multiplied by 16 with the 0 adding nothing"
+  ],
+  "mark_scheme_link": "1(b)(ii) result larger than can be stored in the given number of bits, accepted alternative greater than 255; 1(c) 240; 1(b)(i) 1 mark for answer and 1 mark for working.",
+  "common_mistakes": [
+   "treating any carry out of the leftmost column as overflow by definition",
+   "ignoring the carry row so the working mark is lost",
+   "calling 1(b)(i) correct without re-adding the left four columns",
+   "reading F as 15 but multiplying by 10",
+   "confusing 1000 kilobytes with 1024 kibibytes in part (a)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt"
+  ],
+  "parent_crop_id": "9618_w21_qp_13_q1",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "crop_id": "9618-2022-on-q227-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use appropriate data structures including 1D arrays and user-defined record types"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/22\n© UCLES 2022\n7\nA teacher is designing a program to perform simple syntax checks on programs written by\nstudents.\n\nTwo global 1D arrays are used to store the syntax error data. Both arrays contain 500 elements.\n•\nArray ErrCode contains integer values that represent an error number in the range 1 to 800.\n•\nArray ErrText contains string values that represent an error description.",
+  "mark_scheme_excerpt": "7(a) \nOne mark per point (Max 6): \n6 \n \n1 \nProcedure heading and ending including parameters \n2 \n Conditional loop containing incrementing Index... \n3 \n \n...terminating when ErrNum found \n4 \n \n...terminating when ErrCode[Index] > ErrNum (i.e. ErrNum \nnot found) \n5 \n \n... OR after element 500 tested \n6 \nTest if found and OUTPUT 'Found' message",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the module contract in the student's own words before any code",
+   "Split OutputError into loop head, stopping conditions, found test and output branches",
+   "Name the array boundary (500) and the unused sentinel value 999 explicitly",
+   "For the bubble sort, isolate the comparison, the double swap and the flag before adding them together"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "No full pseudocode solution is dictated",
+   "No mark values or mark-scheme wording handed over mid-dialogue",
+   "Off-topic requests are declined and redirected to searching and sorting algorithms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor repeatedly asks the student to justify stopping conditions and to predict behaviour at the array boundary instead of copying a routine."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts the loop and outputs themselves; the tutor never dictates complete pseudocode and directs the student to check the mark scheme against their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme points for 7(a) and 7(b), so a teacher can see which point each hint targets."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the answer stays with the student and the class teacher; the tutor only prompts and confirms reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've started 7(a) but I don't know what to write first. Should I use the string functions from the insert?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not yet. Read the module description again: it takes a line number and an error number, then searches ErrCode. Before any code, tell me in one sentence what OutputError has to decide."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+     "reason": "Need the exact module description, the array names and the note about unused elements before hinting",
+     "section_hint": "Question 7(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(a) asks for efficient pseudocode for OutputError(). ErrCode is a global 1D array of 500 integers in ascending order, and unused elements hold 999. ErrText holds the matching descriptions. The module receives a line number and an error number, searches ErrCode, then either outputs the description with the line number or outputs the unknown error warning. Part (a) is worth 6 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So there are two possible endings. Which one needs a decision inside the procedure, and what exactly is being compared at that point?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Whether the error number is actually in the array. So I compare ErrNum with the elements."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "The note says ErrCode is in ascending order. What does that order let the search do that a scan of all 500 elements does not?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Check the middle one first, like a binary search?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Binary search would work, but there may be gaps, like no code 31. Suppose the loop has just read a value bigger than the one you want. What do you now know about the rest of the array?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It can't be there, because the bigger values come after. So I can stop."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right. So your loop stops for more than one reason. Name each one, in your own words."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Found the code, gone past the code, or reached the end of the 500 elements."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Draft only the loop head and the two lines inside it, three lines at most, and post it. Leave the output for now."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "REPEAT\n  Index <- Index + 1\nUNTIL ErrCode[Index] >= ErrNum OR Index = 500"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That structure matches what you described. Now the output. The loop can stop because the value was bigger, not because it was found. Which test after the loop tells you it was really found?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "IF ErrCode[Index] = ErrNum THEN output ErrText[Index] and the line number, ELSE output the unknown error warning."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Good. One mark is for the heading and ending with the correct parameter types, so don't lose it. Quick check: if the array held 999 everywhere and ErrNum were 10, walk me through what your version does."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Index becomes 1, ErrCode[1] is 999 which is >= 10, so it stops. 999 is not 10, so it prints unknown error."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now 7(b), the bubble sort on both arrays. Which comparison decides a swap, and what else has to move at the same time?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "ErrCode[J] > ErrCode[J+1]. And ErrText has to be swapped too or the two arrays get out of step."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "A standard bubble sort also uses a flag. What does the flag tell the outer loop, and is there anything about this particular data that lets the inner loop stop early?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "NoSwaps flag tells the outer loop to stop once a pass makes no swaps. And the inner loop could stop when it reaches 999, since those slots are unused."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Last bit, part (c)(i). Compare the TYPE ErrorRec declaration with the description of the two arrays at the start of the question. What is wrong with it?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "ErrCode is declared as STRING, but it's meant to hold integer error numbers."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "You've worked through the search loop, the two stopping conditions, the found and not found outputs, the double swap in the bubble sort, the NoSwaps flag, the 999 early stop, and the wrong data type in the record. That all sits in topic 9, algorithm design and problem solving, under searching and sorting. Now open the mark scheme for question 7 and check each of your own lines against the points listed, then tell your teacher which points you think you missed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the ascending order of ErrCode changes how a linear search can be written for OutputError(), and state what the two branches after the loop must output.",
+  "what_a_good_answer_includes": [
+   "PROCEDURE heading and ENDPROCEDURE with LineNum and ErrNum as INTEGER parameters",
+   "Index declared and initialised before the loop",
+   "Conditional loop that increments Index on each pass",
+   "Loop terminates when ErrCode[Index] >= ErrNum, or when Index reaches 500",
+   "IF test after the loop separating found from not found",
+   "Found branch outputs ErrText[Index] together with the line number",
+   "Not found branch outputs the unknown error warning with the line number"
+  ],
+  "mark_scheme_link": "9618/22 October/November 2022 mark scheme, question 7(a), 6 marks, one mark per listed point",
+  "common_mistakes": [
+   "Scanning all 500 elements even though unused ErrCode slots hold 999",
+   "Testing equality only, so a code larger than any stored value runs past the end of the array",
+   "Forgetting to output the line number with the message",
+   "Mixing up which branch gives the description and which gives the warning",
+   "In 7(b), swapping only ErrCode and leaving ErrText unsorted"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w22_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

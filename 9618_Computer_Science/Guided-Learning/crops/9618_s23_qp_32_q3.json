@@ -1,0 +1,389 @@
+{
+ "crop_id": "9618-2023-mj-q32-3-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use Backus-Naur Form (BNF) to describe a language",
+   "Draw syntax diagrams to describe a language",
+   "Show understanding of how an interpreter can execute programs without producing a translated version"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_32_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/23\n© UCLES 2023\n3\nSeveral syntax diagrams are shown.\ndigit\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nletter\nA\nC\nE\nG\nI\nK\nM\nO\nQ\nS\nU\nW\nY\nvariable\nletter\ndigit\n5\n[Turn over\n\n(a) State whether each variable is valid or invalid and give a reason for your choice in each case.\n9SW  ...\nReason  ...\nUWY  ...",
+  "mark_scheme_excerpt": "3(a)\nOne mark per correct valid/invalid and reason combination (Max 2)\n2\n9SW\nReason: This begins with a digit and a variable must begin with a letter\nUWY\nReason: begins with a letter and is followed by two other letters",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the syntax diagram before reading the exam wording",
+   "trace the arrows left to right",
+   "separate the valid/invalid verdict from the reason",
+   "link the diagram loop to the BNF recursive case",
+   "check each character of an example against the allowed letter box"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished BNF line or draw the full diagram for the student",
+   "will not read out the mark scheme point by point",
+   "declines non-syllabus requests and redirects to topic 16.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student read the syntax diagram and trace arrows themselves instead of being handed the rule."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished BNF line and the final syntax diagram are left for the student to write and then self-check against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts follow the mark scheme order and wording expectations, and staff can switch to direct mode for planning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps the judgement about validity and reasons with the student, and points them back to their own working."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 3, the BNF and syntax diagrams one. Part (a) makes no sense to me. Where do I even start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+     "reason": "Need the exact syntax diagrams and the wording of question 3 parts (a) to (c)",
+     "section_hint": "Question 3, page 5 and page 6 including the letter and digit diagrams"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3 has four parts. Part (a) is worth 2 marks and asks for valid or invalid plus a reason for 9SW and for UWY. Part (b) is worth 3 marks and asks for BNF for <word> and then for <variable>. Part (c)(i) is worth 1 mark and asks for one valid vehicle registration. Part (c)(ii) is worth 3 marks and asks for a syntax diagram. The letter diagram lists only A C E G I K M O Q S U W Y. The variable diagram starts with a letter box and then a digit box with a arrow back to the digit box."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Put the exam wording down for a moment and read the variable diagram instead. The arrow leaves the variable box and goes into one symbol box first. Is that the letter box or the digit box?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Letter box first. Then it carries on to the digit bit."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, so the first character of every variable must be a letter. Now the first item, 9SW. What is its first character, and does that character fit the rule you just found?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It's 9, which is a digit. So it fails the rule. Invalid?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Invalid, yes. The mark is for the reason though, so write it as one full sentence in exam words starting with 'This begins with...'. Then do UWY the same way: valid or invalid, and what comes after the first letter?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "UWY is valid, U is a letter. Reason: it begins with a letter and then two letters follow. Is that enough for the reason?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That second point about what follows is the part students drop, so keep it in. Part (b) now. <word> is one or more letters, and BNF has no way to write 'one or more' directly. What technique does BNF use to repeat something an unlimited number of times?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Recursion? Like <word> ::= <letter> | <word><letter>."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": 16,
+     "subtopic": "16.2"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Topic 16.2 Translation software. Outcomes include using Backus-Naur Form to describe a language and drawing syntax diagrams to describe a language. This question sits in that subtopic."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Say in your own words why <word><letter> keeps the rule going, and which of your two options stops the expansion."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Because <word> appears on the right again, so it can keep growing. <letter> on its own is the stopping case."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Now <variable>. Read the diagram again: what does a variable consist of, and does the digit box have an arrow going back to itself?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "<variable> ::= <word> | <word><digit>. That looks like the answer."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_32_q3",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 19,
+   "role": "tool",
+   "text": "Part (b) is marked one mark per mark point, max 3. The three mark points are the base case for <word>, the recursive case for <word>, and the way <variable> combines <word> with a digit term. Exam wording accepts the recursion written either way round."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have the shape. Does the diagram allow more than one digit after the word, or does it stop at one? Look at where the arrow from the digit box goes and let that decide your <variable> line."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "The arrow loops back from the digit box, so more digits should be allowed. But the summary only mentions one digit term. Which one do I write?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Write what the diagram actually shows and be ready to say why. Now part (c)(i). Give me one registration you think is valid and check each character against the letters box on page 4."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "AB123. Two letters, then three digits."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Look carefully at the letters box. Is B in the list?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Oh. It's only A C E G I K M O Q S U W Y. So AB123 is out. AC123 then."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "Good. Part (c)(ii) is worth 3 marks. Before you draw anything, name the three things the examiner checks in the diagram."
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "Only two letters, then one to three digits, and the arrows and boxes and the diagram name have to be right."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "Now the hard bit. How do you draw the digits so that one, two or three are allowed but four is not? Which structure from the variable diagram in part (a) could you borrow?"
+  },
+  {
+   "turn": 29,
+   "role": "student",
+   "text": "Three digit boxes in a row, with arrows that can skip the second and third ones?"
+  },
+  {
+   "turn": 30,
+   "role": "tutor",
+   "text": "Explain back to me in two sentences what you now know about reading a syntax diagram and writing a BNF rule, without looking at your notes."
+  },
+  {
+   "turn": 31,
+   "role": "student",
+   "text": "You read a syntax diagram left to right along the arrows, and a loop means the same thing can repeat. BNF shows repetition with recursion, and it needs a base case so the rule can stop."
+  },
+  {
+   "turn": 32,
+   "role": "tutor",
+   "text": "You worked out that a variable must start with a letter, that the reason needs both the first character and what follows it, that recursion with a base case gives 'one or more', that the vehicle registration needs exactly two letters from the allowed list and up to three digits, and that the digits have to be drawn so a fourth one is impossible. That is topic 16.2, Translation software, the BNF and syntax diagram part. Now take your written answers to question 3 and check each mark point in the mark scheme against what you actually wrote, especially the reason lines in part (a) and the <variable> line in part (b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A variable must begin with a letter and may be followed by one or more digits. Give the BNF rule for <variable> using <word> and <digit>, and say how the syntax diagram for a vehicle registration shows that only two letters are allowed.",
+  "what_a_good_answer_includes": [
+   "9SW marked invalid with the reason that it begins with a digit and a variable must begin with a letter",
+   "UWY marked valid with the reason that it begins with a letter and is followed by two letters",
+   "<word> written with a base case of a single letter and a recursive case that adds a letter",
+   "<variable> written combining <word> with a digit term",
+   "A vehicle registration with exactly two letters from the allowed box and one to three digits",
+   "A syntax diagram with two letter boxes in sequence, digit boxes that allow one to three repetitions, correct arrows and the diagram name"
+  ],
+  "mark_scheme_link": "Question 3 parts (a), (b), (c)(i) and (c)(ii): 2 marks, 3 marks, 1 mark, 3 marks",
+  "common_mistakes": [
+   "giving the verdict without the reason, or writing a reason that only repeats 'valid' or 'invalid'",
+   "omitting the fact that two letters follow the first letter in UWY",
+   "writing <word> as a fixed list of letters instead of using recursion",
+   "forgetting the base case so the recursive rule never stops",
+   "using letters that are not in the letter diagram, such as B or Z",
+   "drawing digits as a fixed three digits instead of allowing one, two or three"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

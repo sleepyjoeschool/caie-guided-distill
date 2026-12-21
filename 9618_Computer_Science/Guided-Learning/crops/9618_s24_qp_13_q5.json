@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2024-mj-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Explain the use of IP addresses in the transmission of data over the internet, including the difference between a private IP address and a public IP address and between a static IP address and a dynamic IP address"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n5\nA multimedia design company has an office with a LAN (local area network). The LAN can have\nup to 20 devices connected with cables and other devices connected using wireless access.\n\n(a) The company has private cloud storage for its employees to store their work.\n\n\n(i) Define the term private cloud.",
+  "mark_scheme_excerpt": "5(a)(i) \n1 mark for: \n1 \n \nDedicated/bespoke services/storage on a remote server only available to \ncompany  \n5(a)(ii) \n1 mark each to max 3: \n3 \n \ne.g. \n• Not reliant on a third party  \n• … gives greater control over security/privacy  \n• … gives greater control over backup",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split the question into its lettered parts before writing anything",
+   "keyword prompts drawn from the wording of the question",
+   "one sentence at a time rewrites",
+   "recall of switch behaviour versus hub behaviour",
+   "short practice scenario before moving to the next part"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer for any part",
+   "will not read out complete mark scheme wording",
+   "declines requests that are not about this question or syllabus section 2.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student is asked to judge their own draft against the wording of the question and to test a hub style assumption about star topologies instead of accepting a supplied sentence."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the final answer and points the student back to the mark scheme so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to syllabus section 2.1 outcomes and the published mark allocations, leaving the teacher to confirm and extend in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the decision about what to write, and the tutor stops after a hint or a prompt rather than completing the response."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "This is question 5 from the 2024 paper 13, the multimedia company one. There are so many parts I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the stem first and count the lettered parts. Which part looks easiest to you, and which one are you least sure about?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Need the exact wording and mark allocation for question 5 before guiding the student part by part",
+     "section_hint": "Question 5 parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 is worth 11 marks. Parts: (a)(i) define private cloud, 1 mark; (a)(ii) benefits of private cloud storage instead of public cloud storage, 3 marks; (b) explain how packets are transmitted between two devices in a star topology, 2 marks; (c)(i) describe how a collision is managed using CSMA/CD, 2 marks; (c)(ii) two drawbacks of CSMA/CD, 2 marks; (d) state what is meant by a static private IP address, 1 mark. It sits in syllabus section 2.1, networks including the internet, which covers private and public IP addresses and static and dynamic IP addresses."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Right, six parts. I'll start with the first one. Is private cloud just another way of saying cloud storage?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Cloud storage is the general term. For this mark the examiner wants to know where the storage sits and who is allowed to use it. Try one sentence that mentions a remote server and the people who can access it."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Private cloud is storage on a remote server that only the company can use."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That has both ideas the mark scheme is looking for, and you are close to the word dedicated. Now part (a)(ii): with a private cloud, who owns and runs the server, compared with a public cloud?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "With public cloud a big provider runs it, with private the company runs its own. So does that mean the company controls its own security and backups?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "You have just answered your own question. Write that as one benefit sentence, then tell me which part of the question you want to take next."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Because the company runs it, it has more control over security and privacy. Next is part (b), the star topology. A packet goes to every device on the network, like a hub does, right?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is hub behaviour, a broadcast. Look at the stem again: in a star topology the central device is a switch or router. What does the switch read in the packet before it forwards it, and who does it send it to?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It reads the destination address and sends it only to that device. So the sending computer sends it straight to the switch first."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have the two steps for part (b). Quick practice before you move on: a school lab has 25 computers and one switch. A computer sends a packet to the printer. Describe the two steps in your own words."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The computer sends the packet to the switch, then the switch checks the destination address and forwards it only to the printer."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the definition of private cloud, one benefit that comes from running your own server, and both steps of packet transmission in a star topology. The collision handling in part (c) and the static private IP address in part (d) are still yours to do. This is syllabus section 2.1, networks including the internet. Compare what you have written with the mark scheme for question 5 and check which points you actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Define the term private cloud and explain how packets are transmitted between two devices in a star topology.",
+  "what_a_good_answer_includes": [
+   "dedicated or bespoke services or storage on a remote server that is only available to the company",
+   "a benefit such as not being reliant on a third party",
+   "a benefit such as greater control over security or privacy",
+   "a benefit such as greater control over backup, or storage that can be tailored or scaled to company requirements",
+   "the sending device transmits the packets to the switch or central device",
+   "the switch or central device checks the destination address of the packet and forwards it directly to that device"
+  ],
+  "mark_scheme_link": "9618/13/M/J/24 mark scheme, question 5(a)(i), 5(a)(ii) and 5(b)",
+  "common_mistakes": [
+   "describing cloud storage in general instead of saying what makes it private",
+   "giving public cloud advantages such as low cost or access from anywhere",
+   "saying a packet is sent to every device in a star topology",
+   "leaving out the step where the switch reads the destination address before forwarding"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

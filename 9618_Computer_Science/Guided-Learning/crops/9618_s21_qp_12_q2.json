@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618-2021-mj-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 7,
+  "topic_name": "Ethics and Ownership",
+  "syllabus_sections": [
+   "7.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for and purpose of ethics as a computing professional"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_12_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "Aisha manages a team of software developers.\n\n(a) Explain the reasons why it is important that Aisha acts ethically in relation to her team members. [2]\n\n(b) The team are developing a computer game where the user plays a board game (such as chess) against the computer.\n\nDescribe how the computer would use Artificial Intelligence (AI) to play the board game. [3]",
+  "mark_scheme_excerpt": "2(a) 1 mark per bullet point to max 2 • To make sure the team members feel valued • To get the best work out of the team • To enable them to work well together • To enable them to create the best product for the client 2(b) 1 mark per bullet point to max 3 • The rules / past moves / decision making algorithms of the game will be stored • The AI program is trained, by playing many times • AI will look (ahead) at possible moves",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the exact wording of the question before answering",
+   "turn a vague idea such as 'be fair' into exam-style reasons",
+   "separate what is stored from what the AI does with it",
+   "one table row at a time for the licence matching"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer to any part",
+   "will not list the mark scheme bullets as the reply",
+   "will not do the whole table for the student",
+   "redirects off-syllabus questions back to topic 7.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test their own vague idea of ethical behaviour and justify each reason before accepting it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never produces a model answer; the student drafts each part and checks it against the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the wording and mark allocation of 9618/12/M/J/21 Q2 rather than general chat about ethics."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer, including finishing the licence table without the tutor filling it in."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 2 part (a), the one about Aisha acting ethically. I honestly cannot think of anything that is not just 'be nice to people'."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+     "reason": "need the exact wording of question 2 parts (a), (b) and (c) before questioning the student",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2 on 9618/12/M/J/21 has three parts. (a) is 2 marks: explain why it is important that Aisha acts ethically towards her team members. (b) is 3 marks: describe how the computer would use AI to play a board game such as chess. (c) is a 4 mark table where each statement is matched to Free Software Foundation, Open Source Initiative, Shareware or Commercial Software."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Part (a) gives two marks for reasons, so we need more than a slogan. Imagine a project team where the manager lies to them or takes credit for someone else's work. What does that team lose?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Trust, I suppose. People would stop believing what she says. And I think they would stop putting in much effort."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the right direction. The mark scheme ties the reasons to how the team feel and to the work they produce. Try two short reasons in exam style, one starting 'to make sure the team...' and one starting 'to get the best...'."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "1. To make sure the team members feel valued. 2. To get the best work out of the team. Could I also say so that they work well together?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Both of those fit, and the third one you just suggested is close to another accepted point, so hold on to it. Now part (b). The program plays chess against the user. What must it have stored before it can choose a move at all?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The rules of chess? Like how each piece is allowed to move. And maybe past moves."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Rules on their own usually earns just one mark. The rest comes from what the AI does. Think about what it does with the games it has already played, and what it does with possible moves before it commits to one."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It could train by playing lots of games, look ahead at the possible moves, pick the one most likely to win, and learn from the moves that went badly."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is close to the three mark shape. Now part (c). First row of the table: which of the four licences allow a user to edit the source code?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Open Source and Free Software Foundation, I think. Commercial software would be no because you just buy and use it. Can I try the other rows myself and then check?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes, try rows two to four yourself. In this conversation you worked out that ethical treatment comes back to the team feeling valued and producing their best work, and that an AI playing a board game stores the rules and past moves, trains by playing many times, looks ahead and learns from the results of earlier choices. You also pinned down the first row of the licence table. This sits under syllabus 7.1 Ethics and Ownership. Take your written answers and compare each line with the mark scheme for question 2, parts (a), (b) and (c)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why should a manager such as Aisha act ethically towards her team, and how would an AI program play a board game such as chess?",
+  "what_a_good_answer_includes": [
+   "reasons linked to the team feeling valued and to getting the best work from them",
+   "reasons linked to the team working well together and producing the best product for the client",
+   "the rules, past moves or decision making algorithms of the game are stored",
+   "the AI is trained by playing many times",
+   "the AI looks ahead at possible moves or analyses patterns of past choices and chooses the move most likely to succeed",
+   "the AI learns from previous mistakes by storing positive or negative results and changing future choices",
+   "each licence statement matched to the correct licence: source code editing, paying before use, redistribution and trial period"
+  ],
+  "mark_scheme_link": "9618/12/M/J/21 mark scheme, question 2 parts (a), (b), (c)",
+  "common_mistakes": [
+   "answering part (a) with vague moral words such as 'be nice' or 'it is the law' instead of a reason",
+   "giving only stored rules in part (b) and stopping at one mark",
+   "describing the AI as simply following the rules without saying how a move is chosen or improved",
+   "ticking the same licence column for every statement in part (c)",
+   "confusing shareware with open source because both can be obtained without paying first"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

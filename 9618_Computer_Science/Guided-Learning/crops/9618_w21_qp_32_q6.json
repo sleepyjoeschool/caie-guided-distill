@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618-2021-on-q32-q6-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.1",
+   "14.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why a protocol is essential for communication between computers",
+   "Show understanding of circuit switching",
+   "Show understanding of packet switching and the role of routers in forwarding packets"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_32_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "6 (a) Explain how packet switching is used to transfer messages across the internet. [5]\n\n(b) Outline the function of a router in packet switching. [3]",
+  "mark_scheme_excerpt": "6(a) One mark for each correct marking point (Max 5): A large message is divided up into a group of smaller chunks of the same size called packets; The packet has a header and a payload; The header contains a source IP address, destination IP address (and sequence number); Each packet is dispatched independently ... and may travel along different routes / paths; The packets may arrive out of order ... and are reassembled into the original message at the destination; If packets are missing / corrupted a re-transmission request is sent.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Name the two parts of the question before starting",
+   "Anchor packet switching on a familiar example such as sending a video file",
+   "Separate the journey of a packet from what happens at the destination",
+   "Prompt one mark point at a time and let the student supply it",
+   "Ask the student to test the common router misconception themselves"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not give the finished 5 mark or 3 mark answer in one turn",
+   "Will not write the candidate's sentences for them",
+   "Declines non-syllabus or off-topic requests and redirects to topic 14 packet switching"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never delivers the model answer; the student predicts, checks each mark point, and judges whether the router misconception applies to their own wording."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to hand over a finished answer and instead keeps the student's own working as the thing that gets marked, pointing them to the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor scaffolds in the order of the mark scheme so the classroom teacher can see which mark point the student reached and where the gaps sit."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the written answer; the tutor only asks questions and offers one hint at a time."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 6 on paper 32, the packet switching one, and my mind is blank. Can you just give me the answer so I can move on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not straight away, because the writing has to be yours. Start small: in your own words, what do you think a packet is?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+     "reason": "Need the exact wording and mark allocation for question 6 so the questioning matches the paper",
+     "section_hint": "6(a) and 6(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6(a): Explain how packet switching is used to transfer messages across the internet, 5 marks. Question 6(b): Outline the function of a router in packet switching, 3 marks. No insert and no diagram in this question."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So part (a) is 5 marks and part (b) is 3. Let's take part (a) first. Imagine you send a large video file over the internet. What has to happen to that file before it goes anywhere?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It gets chopped up into smaller pieces, doesn't it? Then they all get sent."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good, that is one mark point. Chopped how, though? Is there anything the exam wants you to say about the size of those pieces, and what travels with each piece?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Same size chunks I think. And each one is a header plus the actual data."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Header and payload, that is another point. What would you actually put inside that header so the packet can find the right computer?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The IP address of the computer it's going to. And probably the sender's address too, so it knows where it came from."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Source IP and destination IP, that is a third point. Now predict for me: do all of the packets from that one video travel along the same route to the destination?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "No, they can go different ways. I think that's the whole point, they're sent separately."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Right, each packet is dispatched independently and may take a different path. So what problem does that create when the packets start arriving at the destination?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "They might turn up out of order. Then the computer has to put them back in the right order to rebuild the file. And if one is missing it asks for it again."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is reassembly at the destination, plus a re-transmission request for a missing or corrupted packet. That should cover part (a). Move to part (b) now, a router, 3 marks. A packet arrives at the router. What is the very first thing the router does with it?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Looks at the packet's header? To read the destination IP address."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Careful with the next bit, because this is where marks get lost. Some students write that the router knows the whole route to the destination and sends it all the way there. Is that true? What does the router actually keep that lets it make a decision?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "No, I don't think it knows the whole route. It has a routing table with the available hops and routes in it, and it picks the best next hop and sends the packet on to that one."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is the shape of part (b): header, destination IP, routing table, next hop. Now write your own full answer for 6(a) and 6(b) without looking back at this chat, then check each sentence against the mark scheme for 9618/32 October/November 2021 question 6 and count which marking points you actually hit. You worked out the packet splitting, header and payload, IP addresses, different routes, out of order arrivals, re-transmission and the routing table yourself, so the gaps you find now are the ones to fix. This sits in topic 14, Communication and internet, subtopics 14.1 and 14.2."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how packet switching is used to transfer messages across the internet (5 marks) and outline the function of a router in packet switching (3 marks).",
+  "what_a_good_answer_includes": [
+   "A large message is divided into smaller chunks of the same size called packets",
+   "Each packet has a header and a payload",
+   "The header holds a source IP address, destination IP address and a sequence number",
+   "Each packet is dispatched independently and may travel along different routes",
+   "Packets may arrive out of order and are reassembled in the correct order at the destination",
+   "A missing or corrupted packet triggers a re-transmission request",
+   "The router examines the packet header and reads the destination IP address",
+   "The router uses a routing table of hops, netmask, gateway and route status to decide the next hop",
+   "The router sends the packet on to that next hop"
+  ],
+  "mark_scheme_link": "9618/32 October/November 2021 mark scheme, question 6(a) 5 marks, question 6(b) 3 marks, one mark per correct marking point",
+  "common_mistakes": [
+   "Saying the router knows the whole route to the destination instead of deciding the next hop from a routing table",
+   "Describing packets as different sizes or forgetting the header and payload split",
+   "Leaving out reassembly at the destination after packets arrive out of order",
+   "Writing that packets all follow one fixed path, which is circuit switching, not packet switching",
+   "Naming the router's table without saying what it is used for"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

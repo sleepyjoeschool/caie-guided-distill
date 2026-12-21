@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618-2021-ON-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Show an understanding of abstraction"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "(a) An algorithm to sort a 1D array into ascending order is described as follows: move the largest value to the end, keep repeating until the array is sorted. Apply the process of stepwise refinement to this algorithm in order to produce a more detailed description. Write the more detailed description using structured English. Your explanation of the algorithm should not include pseudocode statements.",
+  "mark_scheme_excerpt": "2(a) One mark for reference to: 1 The use a variable as an index to the array 2 A loop to iterate through the array 3 An Inner loop (with a reducing range) 4 Test if current element is greater than next element 5 if so then swap elements 6 Description of swap 7 Attempt at efficient algorithm Max 6 marks",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to define the skill before any modelling",
+   "take one bullet of the question at a time",
+   "prompt for the index idea before the looping idea",
+   "use a small array in the student's head to test a wrong idea",
+   "turn a pseudocode draft back into sentences",
+   "ask for one sentence at a time rather than the whole description"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write the structured English description for the student",
+   "does not convert the flowchart in part (b) to pseudocode for the student",
+   "declines non-syllabus or non-educational requests and redirects to topic 9",
+   "will not confirm an answer as correct without the student checking it against the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor keeps the reasoning with the student: it prompts for the index, the repeated pass and the swap, and asks the student to test a weak idea on a small array rather than accepting a supplied description."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to write the structured English description or the part (b) pseudocode, and points the student to the mark scheme for self-assessment instead."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue is built from the 9618 mark scheme for 2(a) and syllabus section 9.2, and stays inside what the paper actually asks, including the ban on pseudocode in part (a)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the description and decides what to keep; the tutor only asks questions and gives one hint at a time, and the final check is done against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 2(a). It says write the description in structured English and no pseudocode statements. What's the difference? I always end up writing FOR loops and IF statements."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we get to that, start with the skill the question is testing. In your own words, what does stepwise refinement mean?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "Check the exact wording and mark allocation of question 2 before guiding the student",
+     "section_hint": "Question 2(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 2, Question 2. Part (a) is worth 6 marks: apply stepwise refinement to the sort described in two bullets, move the largest value to the end and keep repeating until sorted. The answer must be structured English and must not contain pseudocode. Part (b) is worth 6 marks and asks for pseudocode for the flowchart. The insert lists string and number functions and is not needed for part (a). The mark scheme awards a maximum of 6 marks from seven credit points for the level of detail in the description."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The question gives you two bullets, move the largest value to the end and keep repeating until sorted. Which of those two leaves out how the job is actually done?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The first one. It says move the largest value but it doesn't say how you find it or move it."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. To move something you have to know which positions you are looking at. In a 1D array, what do you use to point at one element?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "An index? Like a variable that holds the position. And then a loop to go along the array."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now shrink it to one pair of neighbouring items. If the item at your index is bigger than the item after it, what should the algorithm do with that pair?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "So something like FOR i = 1 TO n - 1, IF array[i] > array[i+1] THEN temp = array[i] and swap them. I wrote it as pseudocode there, sorry."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is pseudocode, and the question rules it out, so say the same thing in full sentences with no code words. Then think about the repeat part: after one pass over the array, where has the largest value ended up, and does the next pass need to compare that position again?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The largest ends up at the end, so the next pass can stop one place earlier and each pass gets shorter. Is that what a reducing range means? So inside each pass I compare each item with the next one, if the first is bigger I swap them using a holding value, and the repeat runs until nothing else needs moving. Can I have a practice one like this after?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You did the breaking down yourself: the vague bullet became a repeated pass, a position you point at, a comparison of two neighbours and a swap that keeps a copy so no value is lost. That is stepwise refinement to a level you could program from, syllabus section 9.2 under Algorithm Design and Problem-solving. Now take your own sentences and the published mark scheme for 2(a), check each credit point against your wording, and confirm you kept it all in structured English with no pseudocode. Bring back what you find and we will do that practice sort."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Using structured English only, give a more detailed description of the algorithm: move the largest value to the end, repeat until the array is sorted.",
+  "what_a_good_answer_includes": [
+   "a variable used as an index into the array",
+   "an outer loop that repeats until the array is sorted",
+   "an inner loop whose range reduces by one on each pass",
+   "a test comparing the current element with the next element",
+   "a swap of the two elements when they are in the wrong order",
+   "a description of how the swap is carried out without losing a value",
+   "some sign of an efficient approach, such as not rechecking the sorted end of the array"
+  ],
+  "mark_scheme_link": "Question 2(a): one mark per credit point from the list, maximum 6 marks.",
+  "common_mistakes": [
+   "writing pseudocode statements when the question asks for structured English",
+   "no index variable, so the description cannot say which elements are being compared",
+   "the inner loop runs over the whole array on every pass instead of a reducing range",
+   "the swap is named but not described, or a value is overwritten because no copy is taken",
+   "describing the whole sort in one sentence, which is not stepwise refinement"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618_s23_qp_32_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_32_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/23\\n© UCLES 2023\\n[Turn over\\n8\\n(a) Describe the use of pipelining in Reduced Instruction Set Computers (RISC).\\n ...................................................................................................................................................\\n ...................................................................................................................................................\\n ...................................................................................................................................................\\n ............................................................................................................................................. [2]\\n\\n(b) The processing of instructions is divided into five stages:\\n•\\ninstruction fetch (IF)\\n•\\ninstruction decode (ID)\\n•\\noperand fetch (OF)\\n•\\ninstruction execute (IE)\\n•\\nwrite back result (WB)\\n\\n\\nEach stage is carried out using a different register when pipelining is used.",
+  "mark_scheme_excerpt": "8(a) \\nOne mark per mark point (Max 2) \\nMP1 \\nPipelining allows several instructions to be processed simultaneously \\n/ concurrently.  \\nMP2 \\n… therefore, increasing the CPU instruction throughput / the number \\nof instructions completed per unit of time. \\nMP3 \\nEach instruction stage / subtask is completed during one clock cycle \\nMP4 \\nNo two instructions can execute their same stage of instruction / \\nsubtask at the same clock cycle. \\nMP5 \\n… e.g., while one instruction is being decoded, the next instruction \\ncan be fetched, etc.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the exact wording of part (a)",
+   "separate part (a) from part (b) table",
+   "one hint per turn",
+   "use the five stage names from the question",
+   "trace the diagonal shift in the table",
+   "explain back in one sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the final answer",
+   "declines to complete the table for the student",
+   "redirects off-topic requests to syllabus 15.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test a draft claim about multiple processors against the question wording and the stage overlap idea."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to rewrite the draft or fill the table, and tells the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question, mark scheme and syllabus outcome to prompt without replacing teacher judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the draft wording and the completed table; the tutor only asks checking questions."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 8a and 8b. For 8a I wrote 'Pipelining uses multiple processors to run several instructions at the same time, so each instruction finishes faster.' Can you tell me if that is right? For 8b I started the table but got stuck."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will check your draft one claim at a time. I will not rewrite it for you. Start with the wording of 8a: is the question about one processor or several processors?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+     "reason": "Confirm the exact wording of question 8 and the five stage names before giving any hints.",
+     "section_hint": "Question 8 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part (a) asks for the use of pipelining in RISC. Part (b) lists five stages IF, ID, OF, IE, WB and asks for a table for six instructions over 12 clock cycles; each stage uses a different register."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your draft says multiple processors. Does the question mention multiple processors in 8a, or is it about how a RISC processor handles instructions?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It just says RISC. So maybe one processor. But if it is one processor, how can several instructions be processed at the same time?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the tension to resolve. Think of the five stages as separate parts of one processor, each with its own register. Which stage could instruction 2 be in while instruction 1 is being decoded?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Could instruction 2 be in IF while instruction 1 is in ID? So the stages overlap."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes. Now test your first sentence. If stages overlap, what happens to the number of instructions completed per unit of time? Use the phrase from the question, not mine."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Throughput increases? And each stage takes one clock cycle. But my draft also says each instruction finishes faster. Is that true?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Careful: does a single instruction finish faster, or do more instructions finish across the same time? Keep that distinction in mind. Now look at your table. In cycle 1 which instruction and stage should be first?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Instruction 1 IF. Then in cycle 2, instruction 1 ID and instruction 2 IF."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the diagonal start. For six instructions, what should be in cycle 7 for the IF row, and what should appear in the WB row by cycle 10?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The IF row in cycle 7 should be empty because six IFs are done in cycles 1 to 6. The WB row in cycle 10 should be instruction 6 WB, because instruction 1 WB is cycle 5 and instruction 6 WB is cycle 10."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. What must not happen in any row or column if you want the table to stay a pipeline?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Two instructions in the same stage in the same cycle? Or adding extra sections to fit."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Exactly. Before we stop, explain in one sentence why multiple processors is not the right idea for 8a, and how the table shows overlap."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It is one processor with stages overlapping, not multiple processors running separate instructions. The table shifts each instruction one stage right each cycle."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that pipelining is about overlapping stages inside one RISC processor, that throughput rises, that each stage takes a clock cycle, that no two instructions share a stage in the same cycle, and how the six instruction table shifts diagonally. That is syllabus 15.1, processors and RISC. Now compare your 8a wording and your completed table with the mark scheme, using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What does pipelining do in a RISC processor, and how does the table show six instructions in five stages?",
+  "what_a_good_answer_includes": [
+   "several instructions are processed at the same time by overlapping stages inside one processor",
+   "throughput or the number of instructions completed per unit of time increases",
+   "each instruction stage is completed during one clock cycle",
+   "no two instructions use the same stage in the same clock cycle",
+   "the table shifts diagonally: IF has instructions 1 to 6 in cycles 1 to 6, the first instruction finishes by cycle 5, the sixth finishes by cycle 10, and no extra stage sections are added"
+  ],
+  "mark_scheme_link": "8(a) MP1 to MP5, max 2 marks; 8(b) four mark points for correct table structure and completion",
+  "common_mistakes": [
+   "thinking pipelining needs multiple processors",
+   "saying one instruction finishes all five stages in one clock cycle",
+   "starting all six instructions in IF in cycle 1",
+   "adding extra stage sections or rows to make the table fit"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_32_q8",
+  "variant": 2
+ }
+}

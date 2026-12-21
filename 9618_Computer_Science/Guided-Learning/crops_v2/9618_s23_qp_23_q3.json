@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s23_qp_23_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.3",
+   "10.4"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of why files are needed",
+   "Show understanding that an ADT is a collection of data and a set of operations on those data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/23\n© UCLES 2023\n3\nA program processes data using a stack. The data is copied to a text file before the program ends.\n\n(a) The following diagram shows the current state of the stack.\n\n\nThe operation of this stack may be summarised as follows:\n•\nThe TopOfStack pointer points to the last item added to the stack.\n•\nThe BottomOfStack pointer points to the first item on the stack.\n•\nThe stack grows upwards when items are added.",
+  "mark_scheme_excerpt": "3(a)(i) \n6 \n1 \n4 \n3(a)(ii) \n \nOne mark for: \nMP1 \nValues 'BBB' and 'AAA' \nMP2 \nValues 'XXX' to 'PPP' (unchanged) \nMP3 \nBoth pointers and labelled22 \nMP4 \nValues of both variables \n \n1 \n3(b)(i) \nSo that the data may be recovered / restored (the next time the program is run) // the data is permanently saved / data is not lost when the program terminates \n5 \n3(b)(ii) \nMax 5 marks \nMP1 \nOpen the text file in WRITE mode \nMP2 \nCheck there is a value on the stack \nMP3 \nPOP value ...",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Recall what POP does when the stack is empty",
+   "Separate the stack operation from the file operation",
+   "Choose the file mode by asking who receives the data",
+   "Place the empty-stack check relative to the POP",
+   "Chunk the algorithm into open, check, remove, store and repeat",
+   "Ask the student to explain the loop back to the check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not supply the finished five steps as a model answer",
+   "Will not award or confirm marks for a draft without the student checking each step",
+   "Will not answer requests outside the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the file-mode mistake and to justify the order of the check and the POP rather than accepting a draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to compare their own numbered steps with the mark scheme instead of copying a supplied answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays within syllabus 10.3 and 10.4 and the published mark scheme points for this question."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "A staff member remains responsible for checking the student's final written steps and advantage statement."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at 3(b)(ii) and pasted my five steps. Can you check it? 1 Open the file. 2 POP a value. 3 Write the value to the file. 4 Close the file. 5 End. I think it needs something about an empty stack but I'm not sure."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take it apart before any marks talk. If SaveStack runs when the stack is already empty, what would your step 2 do?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+     "reason": "Confirm the exact wording and mark split for question 3(b)(ii) before giving feedback on the student's draft steps.",
+     "section_hint": "3(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(b)(ii) asks for an algorithm for SaveStack() as five steps that could be used to produce pseudocode, worth 5 marks. The stem says the data from the stack is written to a text file. Part (b)(i) asks for one advantage of doing this before the program ends."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the five steps are the algorithm itself, not a list of marks. Look again at your step 1. You wrote open the file but not which mode. If the module is putting characters into a file, which mode should the file be opened in, and why?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Read mode? Because you are reading values out of the stack."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the mix-up to clear up. Which side of the operation is the file on? You read from the stack to get a value, then the file receives that value. What does the file need to be in so it can receive?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Oh, write mode. So open in write mode first. Then check there's a value on the stack before I POP, otherwise it errors if empty."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now put the check and the POP in the right order for the algorithm. You also need the file to store the value after it comes off the stack. Say that step in your own words."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Write the value to the text file. So four steps: open write, check, POP, write."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Four steps gets you part of the way. Think about what happens with the other values still on the stack after one write. How does the module deal with them without repeating code by hand?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It has to repeat. Go back to the check part, not the start, because the file is already open."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the shape the mark scheme rewards. Write it out as five numbered steps yourself, and for part (b)(i) give me one short advantage in your own words."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Advantage: saved so it isn't lost when the program ends and can be restored later. For the steps I have open write mode, check stack, POP, write, then loop back to check. Should step 5 say repeat from step 2?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Yes, that is your call to make from your own draft. Put the five steps in order on paper and compare each line with the mark scheme. You have worked out why the data is saved, which mode the file needs, where the empty-stack check belongs, what comes off the stack, and how the other values are handled. That is syllabus 10.3 Files and 10.4 Introduction to Abstract Data Types. Check your numbered steps against question 3(b) in the mark scheme and keep your own wording."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What should SaveStack() do, and how would you justify each step in the five-step outline?",
+  "what_a_good_answer_includes": [
+   "A reason for saving data before the program ends, such as recovery or data not being lost",
+   "Opening the text file in WRITE mode",
+   "Checking that a value exists on the stack before removing one",
+   "Removing or popping a value from the stack",
+   "Writing that value to the text file",
+   "Looping back to the stack check for the remaining values"
+  ],
+  "mark_scheme_link": "Question 3(b)(i) is one mark for an advantage of saving the data, and 3(b)(ii) uses mark points MP1 to MP5 for the five steps.",
+  "common_mistakes": [
+   "Opening the text file in READ mode because the stack values are being read",
+   "Checking for an empty stack only after a POP has been attempted",
+   "Writing all the values at once instead of writing one value at a time",
+   "Omitting the loop back to the stack check",
+   "Giving a vague advantage such as it makes the program shorter"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_23_q3",
+  "variant": 2
+ }
+}

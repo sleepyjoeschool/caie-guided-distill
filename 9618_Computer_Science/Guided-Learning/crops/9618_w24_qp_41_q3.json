@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618-2024-w24-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion",
+   "Design and implement abstract data types using arrays, in this case a linked list"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w24_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2024,
+  "series": "October/November",
+  "question_text_excerpt": "A linked list stores positive integer data in a 2D array. The first dimension of the array stores the integer data. The second dimension of the array stores the pointer to the next node in the linked list. A linked list node with no data is initialised with the integer -1. These nodes are linked together as an empty list. A pointer of -1 identifies that node as the last node. The linked list can store 20 nodes.",
+  "mark_scheme_excerpt": "3(a) \n1 mark each \n2 \n• \nLinkedList declared as 2D array with (min) 20 x 2 elements (Integer) with all data initialised to -1, all nodes linked correctly \n• \n(Global) FirstNode (Int) initialised as -1 and (global) FirstEmpty (Int) initialised as 0",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question wording before writing code",
+   "trace a small example on paper before coding",
+   "one procedure at a time, test after each",
+   "explain back in the student's own words",
+   "check own working against the mark scheme at the end"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full program or full procedure for the student",
+   "declines to give mark scheme wording before the student has attempted the step",
+   "redirects off-syllabus requests back to linked list operations in 9618 Paper 4",
+   "declines to provide exam answers for a live or upcoming paper"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Every step asks the student to trace a pointer or predict an index before code is written, so the logic comes from the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished procedure; it asks for the student's own code and points them to the mark scheme to self-check."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher remains the judge of the student's code and evidence document; the tutor only prompts and hints."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final checking of the program output and screenshots stays with the student and teacher, not the AI."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 3(a) do I make the array 20 rows or 21? The diagram shows indexes 0 to 19 and I keep getting confused about whether I need an extra row."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Go back to the wording first. How many nodes does the question say the list can store, and what is the last index in the diagram? Tell me those two facts and then answer your own question."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_qp_41.txt",
+     "reason": "Need the exact wording of Question 3 part (a) and the initialised array diagram so the prompts match the paper.",
+     "section_hint": "Question 3 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 4, Question 3, 9618/41/O/N/24. Part (a) is worth 2 marks: declare and initialise the 2D array LinkedList plus FirstNode and FirstEmpty. The list stores 20 nodes. The diagram shows Index 0 to 19, with Data all -1 and Pointer column holding 1, 2, 3 and so on up to row 19, whose Data is -1 and whose Pointer is -1. FirstEmpty = 0 and FirstNode = -1 at initialisation. Part (b) InsertData() is worth 6 marks and takes five positive integers from the user, each inserted at the front."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the rows run 0 to 19, which is 20 nodes. Now look at the two dimensions of the array. In your own words, what goes in the data part of a node and what goes in the pointer part, and which value marks a node as having no data?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "One column is the integer data and the other column holds the index of the next node. An empty node has -1 as its data. I think an ADT is just a structure plus the operations you do on it, is that what this is?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, a linked list is an ADT here because the array is the storage and the procedures are the operations. Keep that idea. Now if row 0 points to row 1 and row 1 points to row 2, what pointer value must row 19 hold, and what are FirstNode and FirstEmpty set to when the list is empty?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Row 19 pointer is -1 because it is the end of the empty list, so row 19 is -1 and -1. FirstNode is -1 and FirstEmpty is 0. Is that already the two marks?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Two separate points are being marked: the array with every data cell set to -1 and every node linked correctly, and the two variables with those starting values. You have the variables planned. Which loop range would you use to fill the rows so that no pointer is given a value outside the array, and what do you do with row 19?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "range(0, 19) would fill rows 0 to 18 with data -1 and pointer x plus 1, then I set row 19 to -1 and -1 by hand. For 3(b), is inserting at the front just shifting every item along by one?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "No shifting happens in a linked list. That is the whole point of the pointer column. Start with the empty list, FirstEmpty = 0 and FirstNode = -1, and insert 5 first. Which cell receives the 5, and what does that cell's pointer become? Trace it on paper before you write anything."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "LinkedList[0][0] gets 5 and LinkedList[0][1] gets FirstNode, which is -1. Then FirstNode becomes 0. I wrote this draft:\nLinkedList[FirstEmpty][0] = 5\nLinkedList[FirstEmpty][1] = FirstNode\nFirstNode = FirstEmpty\nFirstEmpty = LinkedList[FirstEmpty][1]\nIs the order fine?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check the last two lines against each other. After the second line, what does LinkedList[FirstEmpty][1] actually contain, and where does that leave FirstEmpty? Run it for the second insert and see where the next free node ends up."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It would hold the old FirstNode, so FirstEmpty would jump back to the front node instead of the next free one. The empty list breaks. I need to save the next free index before I overwrite that pointer."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the step most people lose marks on. Now the full case: which value of FirstEmpty tells you there are no free nodes left, and what should the procedure do when that happens? Say the four steps of a not-full insert back to me in your own words, no code."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "FirstEmpty = -1 means it is full, so end the procedure. My words: save the next free pointer, put the new data in the FirstEmpty slot, set that slot's pointer to the current FirstNode, move FirstNode to that slot, then move FirstEmpty to the saved pointer. I still have parts (c) and (d) to code after this."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is a correct account of the insert order, and you got there by tracing it yourself. You worked out that the array needs 20 rows indexed 0 to 19, that every data cell starts at -1, that the last pointer is -1, that FirstNode starts at -1 and FirstEmpty at 0, and that front insertion relies on saving the next free pointer before overwriting it. The topic is 19, Computational thinking and Problem-solving, and the skill is implementing a linked list ADT with insert, output and remove operations. Now write your own code for OutputLinkedList and RemoveData, test with the two data sets, and compare your programs line by line against the published mark scheme for parts (b), (c) and (d) so you can see which of those credit points your code already hits."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe how a new data item is inserted at the front of this linked list when a free node exists, and how the output procedure follows pointers from FirstNode to the end.",
+  "what_a_good_answer_includes": [
+   "LinkedList declared as a 2D array of at least 20 x 2, all data cells set to -1 and pointers linking each node to the next",
+   "FirstNode initialised to -1 and FirstEmpty initialised to 0, both reachable by every procedure",
+   "a check that FirstEmpty is -1 before inserting, ending or skipping when the list is full",
+   "the next free pointer saved before the slot pointer is overwritten with the old FirstNode",
+   "FirstNode set to the slot just filled and FirstEmpty set to the saved next free index",
+   "output starting at FirstNode, printing LinkedList[current][0] and following LinkedList[current][1] until -1",
+   "removal storing the previous pointer, linking the previous node to the found node's pointer, and adding the removed node to the empty list"
+  ],
+  "mark_scheme_link": "9618/41/O/N/24 mark scheme Question 3 parts (a), (b), (c)(i) and (d)(i)",
+  "common_mistakes": [
+   "declaring 21 rows because the index goes to 19, or forgetting the pointer for the last row is -1",
+   "updating FirstEmpty before saving the next free index, which corrupts the empty list",
+   "not checking FirstEmpty = -1 before inserting",
+   "following pointers without a stop condition at -1, causing an index error",
+   "shifting data along the array instead of changing pointers",
+   "in RemoveData, losing the previous pointer so the chain breaks, or not resetting the removed node's data to -1"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w24_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

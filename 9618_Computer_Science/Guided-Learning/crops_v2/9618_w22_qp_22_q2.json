@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618_w22_qp_22_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/22\n© UCLES 2022\n[Turn over\n2\n(a) An algorithm will process data from a test taken by a group of students. The algorithm will\nprompt and input the name and test mark for each of the 35 students.\n\nThe algorithm will add the names of all the students with a test mark of less than 20 to an\nexisting text file Support_List.txt, which already contains data from other group tests.\n\n(i) Describe the steps that the algorithm should perform.",
+  "mark_scheme_excerpt": "2(a)(i) \nOne mark per step (or equivalent): \n5 \n1 \nOpen file in APPEND mode (and subsequent Close) \n2 \nPrompt and Input a student name and mark \n3 \nIf mark greater than or equal to 20 jump to step 5 \n4 \nWrite only the name to the file \n5 \nRepeat from Step 2 for 35 times / the number of students \n2(a)(ii) \nData in a file is saved after the computer is switched off / stored \n1",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in one line",
+   "separate the three parts of question 2",
+   "read one arrow of the state-transition diagram at a time",
+   "compare a draft line against the wording in the question",
+   "ask the student to say a step back in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full five step description for the student",
+   "will not fill in the completed table from part (b)",
+   "will not confirm a mark total for the student",
+   "redirects non-syllabus requests back to topic 9 algorithm design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own draft line by line and reads each arrow of the diagram themselves, rather than being handed a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on the student's draft and points to the mark scheme for self marking, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can review this dialogue and replace the questioning sequence with direct instruction where the class needs it."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Responsibility for marking and for the final answer stays with the student and the teacher, not with the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote part (a)(i) as a draft and want you to check it. Mine says: open Support_List.txt in WRITE mode, input name and mark, if mark < 20 write the name, repeat 35 times, close the file. Also I am stuck on the table in part (b)."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We will take the draft first. Read back the line in your draft that uses the file, then tell me which line handles the decision about the mark."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+     "reason": "Need the exact wording of question 2 before giving feedback on the student draft",
+     "section_hint": "Question 2 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2(a)(i) asks for a description of the steps in words, with no pseudocode, and is worth 5 marks. The file Support_List.txt already contains data from other group tests. There are 35 students. Part (b) shows a state-transition diagram with states S1 to S4, inputs Input-A and Input-B, and outputs Output-X and Output-W."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The file already holds names from other group tests. With that in mind, what would your WRITE mode line do to those names that are already in there?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It would replace them, wouldn't it? So my draft wipes the old data. That must be why part (iii) exists. But I still do not get part (ii). An array holds names too, so why is a file better?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Think about the moment the computer is switched off. Where does the content of an array sit then, and where does the content of a file sit?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The array is in memory, so it is gone. The file is still there on disk. Right, that is the one mark for (ii)."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now back to the decision in your draft. The rule is that names of students with a mark of less than 20 go into the file. Say what has to happen to a student with a mark of 20, and then to one with 25."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Nothing happens to either of them, we just move on to the next student. And the whole thing repeats until all 35 have been done."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Now part (b). Each row of that table needs four things: the state you are in, the input, the output, and the next state. Read the arrow that leaves S1 when the input is Input-B and tell me what the diagram shows."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "There is an arrow from S1 labelled Input-B going to S3, and Output-W is written along it. So the row would be S1, Input-B, Output-W, S3."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check that against the row already printed in the table. Is the printed row for S1 using Input-A or Input-B, and what does that tell you about which rows you still need to fill?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The printed one uses Input-A and goes to S2 with Output-X. So I fill the other rows, and for S2 with Input-A the arrow loops back to S2 with no output, so I write none there."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out for yourself that the file has to be opened for appending because the old names must survive, that a file keeps its data after the power goes off while an array does not, that students with a mark of 20 or above are skipped, and that the input and decision steps repeat for all 35 students. You also read the state-transition diagram one arrow at a time, including a transition that produces no output. This sits in topic 9, Algorithm Design and Problem-solving, under computational thinking skills and writing an algorithm as a sequence of defined steps. Compare your draft and your table rows against the mark scheme for question 2 and see which of your own points line up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the row starting at S2 with Input-A, state the output and the next state, then explain in one sentence why part (a)(iii) rules out WRITE mode.",
+  "what_a_good_answer_includes": [
+   "The output column shows that no output is produced on that transition",
+   "The next state is S2, so the machine stays in the same state",
+   "WRITE mode would replace the existing contents of Support_List.txt",
+   "APPEND keeps the names already stored from other group tests"
+  ],
+  "mark_scheme_link": "Part 2(b) one mark per completed row from row 2 to row 5; part 2(a)(iii) one mark for not overwriting existing file data",
+  "common_mistakes": [
+   "Using WRITE mode and so overwriting names already in the file",
+   "Writing pseudocode when part (a)(i) asks for a description in words",
+   "Testing mark <= 20 instead of mark < 20",
+   "Putting the output in the next state column of the table",
+   "Assuming a transition with no output ends the algorithm"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_22_q2",
+  "variant": 2
+ }
+}

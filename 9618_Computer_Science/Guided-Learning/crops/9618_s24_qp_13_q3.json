@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618-2024-mj-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n3\nThe following table shows part of the instruction set for a processor. The processor has two\nregisters: the Accumulator (ACC) and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC\nLDI\n<address>\nIndirect addressing.",
+  "mark_scheme_excerpt": "3(a) \n1 mark for each correct answer: \n4 \n \nProgram \nCode \nACC \nNumber \nContent \nLDM #50 \n1 \n50 \nINC ACC \nSUB #1 \nLDI 51 \n2 \n97 \nADD 52 \nLDR #2 \n3 \n48 \nLDX 50 \nDEC ACC \nLDD 52 \n4 \n44 \nSUB 54 \nINC ACC",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "instruction set table kept open as a reference",
+   "memory map read one address at a time",
+   "one ACC column per instruction rather than one per program",
+   "count of memory reads used to separate direct from indirect addressing",
+   "the ACC reload statement in part (b) underlined before any bit work"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not fill in the whole ACC table for the student",
+   "will not state the final values for programs 3 and 4 or for AND 103",
+   "will not do the bitwise arithmetic in place of the student",
+   "will not confirm an answer without the student tracing it step by step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Every value comes from the student tracing instructions against the printed memory map, so the reasoning stays visible and checkable."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to complete the ACC table and sends the student back to their own working and the mark scheme rather than to a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The scaffold follows the instruction set order and the reload statement exactly as printed, so the teacher can see where each prompt sits in the method being taught."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who writes and checks the values, and the tutor names the syllabus topic rather than presenting itself as the source of truth."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've started 3(a). For program 1 I wrote 51. LDM #50 puts 50 in the accumulator and INC adds 1. Then SUB #1 I wasn't sure what to do with."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I look at your 51, check one thing. In SUB #1, is the 1 a memory address or a value? What does the # sign tell the processor?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Need the exact instruction set table, the memory map for part (a) and the ACC reload statement for part (b) so the prompts match the printed question",
+     "section_hint": "Question 3 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 prints an instruction set table: LDM immediate load to ACC, LDD direct load, LDI indirect load, LDX indexed load, LDR immediate load to IX, ADD, SUB, DEC, INC. # marks a denary value and <address> marks a location. Part (a) memory map: 48 holds 51, 49 holds 6, 50 holds 48, 51 holds 50, 52 holds 49, 53 holds 50, 54 holds 6. ACC starts at 2 and IX starts at 50. Four programs, 4 marks. Part (b) memory map: 100 holds 00001101, 101 holds 10111110, 102 holds 11110011, 103 holds 00110111, 104 holds 00000000. ACC holds 11111111 and the question states it is reloaded before each instruction runs. Three instructions, 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You can see the memory map now. Program 1 has three instructions in the order printed: LDM #50, INC ACC, SUB #1. Write the ACC value after each instruction, one line at a time, and tell me the three numbers you get."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "50, then 51, then 50. So program 1 is 50, not 51. I stopped early and forgot the last instruction."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Order matters and the last instruction counts. Now program 2 opens with LDI 51. LDI reads the address given, then treats what it finds there as a second address. Which address does the final read happen at?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Location 51 holds 50, so the final read is at address 50. Address 50 holds 48. So ACC is 48, then ADD 52 uses what is at 52, which is 49. 48 plus 49 is 97."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Side question. Compare LDD 51 with LDI 51. How many memory reads does each of those two instructions need?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "LDD reads address 51 once and loads 50. LDI reads address 51, finds 50, then reads address 50 and loads 48. So two reads. I always mix those two up when they come together."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "The count of reads is what to lean on when they get mixed up. Now program 3. LDR #2 sets IX to 2, then LDX 50 runs. Which address is actually read, and what is stored there?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Indexed means 50 plus the index register, so 52. Address 52 holds 49. Then DEC ACC takes it to 48. For program 4 I made 44 on my own, from 49 minus the 6 in address 54, then INC."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now part (b). Read the line printed just above the part (b) table about the ACC. When instruction 2 runs, is the ACC still holding the result of instruction 1?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It says 11111111 is reloaded before each instruction. So no. I chained my three answers together, which is why my XOR went wrong. LSL #2 on 11111111 does give 11111100 though."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Agreed on the shift, zeros come in at the right end. So for instruction 2, tell me the two 8-bit values you would XOR, and what XOR does to bits that are the same and bits that are different."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "11111111 and the contents of address 100, which is 00001101. Different bits give 1, same bits give 0. I'll work that one out on paper from a fresh 11111111."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Do the same for AND 103 by yourself, starting again from a fresh 11111111. Then tell me what you would check first in part (b) before you hand it in."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "That I started every instruction from 11111111 and did not carry an answer across. Can I try another trace like this for practice after I finish?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Finish AND 103 on paper from a fresh 11111111 and set out your traced ACC value under each instruction for all four programs. You worked out that instruction order matters and the last line still counts, that LDI needs two memory reads while LDD needs one, that LDX forms the address from the printed address plus the contents of the index register, and that part (b) reloads the ACC so the three instructions are independent. That is topic 4.2 assembly language and 4.3 bit manipulation in 9618. Check each of your written values against the mark scheme for question 3 and match them to your own working, not to anything I said. For the practice trace you asked for, cover your answers, change the IX value or the memory contents, and run the same programs again."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 9618/13/M/J/24 question 3, explain how you would trace LDI 51 and LDX 50 using the printed memory map, and explain how you handled the ACC in part (b).",
+  "what_a_good_answer_includes": [
+   "states that # gives an immediate value while <address> gives a memory location",
+   "traces LDI 51 through two reads: address 51 holds 50, so the data is taken from address 50 which holds 48, then ADD 52 uses the 49 held at 52",
+   "forms the indexed address as 50 plus the IX value 2 to give 52, reads the 49 stored there, then applies DEC",
+   "notes that the ACC is reloaded with 11111111 before each part (b) instruction so the three results are not chained",
+   "applies LSL by shifting left and filling with zeros, XOR by comparing bits, and AND by keeping only bits where the operand has a 1"
+  ],
+  "mark_scheme_link": "Mark scheme 3(a): one mark for each correct ACC content for programs 1 to 4. Mark scheme 3(b): one mark for each correct ACC content for instructions 1 to 3.",
+  "common_mistakes": [
+   "stopping the trace before the final instruction of a program",
+   "treating the value found at the address in LDI or LDX as the data instead of as the next address",
+   "carrying the ACC value from instruction 1 into instruction 2 in part (b) instead of reloading",
+   "shifting the wrong way for LSL or filling the empty end with ones",
+   "leaving the answer in denary where an 8-bit binary result is required"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

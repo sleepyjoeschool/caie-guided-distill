@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618-2022-on-q41-3-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/41/O/N/22\n© UCLES 2022\n3\nA binary tree consists of nodes. Each node has 3 integer values: a left pointer, data and a right\npointer.\n\nThe binary tree is stored using a global 2D array.\n\nThe pseudocode declaration for the array is:\n\nDECLARE ArrayNodes : ARRAY[0:19, 0:2] OF INTEGER\n\nFor example:\n•\nArrayNodes[0, 0] stores the left pointer for the first node.\n•\nArrayNodes[0, 1] stores the data for the first node.",
+  "mark_scheme_excerpt": "3(a) \n1 mark per point: \n3 \n \n• \nDeclaring (global) 2D array ArrayNodes  \n• \nlooping through all 20  3 elements of array  … \n• \n…. storing −1 in each element \n \nExample program code: \n \nJava \n \npublic static Integer[][] ArrayNodes = new \nInteger[20][3]; \nfor(Integer X = 0; X<20; X++){ \n  for(Integer Y = 0; Y<3; Y++){ \n    ArrayNodes[X][Y] = -1 \n}}",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the 2D array table row by row",
+   "trace recursion with a small tree",
+   "compare pseudocode blanks to program code",
+   "check the null pointer condition before a recursive call",
+   "use the post order definition left, right, root"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for the full program code",
+   "asking for the mark scheme answer before trying",
+   "off-topic requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student predicts traversal order and tests recursion steps before writing code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds final code and asks the student to produce and check their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the mark scheme and syllabus outcomes to sequence hints, while the teacher can review the transcript."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for the final code and evidence document; the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have the binary tree question but I do not know where to start with the array part."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start by reading the declaration and the table. What two things does part (a) ask you to do with ArrayNodes?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_41.txt",
+     "reason": "Need the exact wording of question 3 and the binary tree table before guiding the student.",
+     "section_hint": "Question 3 parts (a) to (e), binary tree table and pseudocode function"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary: Question 3 uses a global 2D array ArrayNodes declared as ARRAY[0:19, 0:2] OF INTEGER. Part (a) asks for the declaration and initialising all three integer values to -1 for each node. Part (b) gives six rows of node data, FreeNode = 6 and RootPointer = 0. Part (c) is the incomplete recursive SearchValue function. Part (d) asks for a PostOrder procedure. Part (e) calls SearchValue for 15 and calls PostOrder."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now look at the declaration. Why does the array need two dimensions here?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Because each node has three values, so one dimension is the node and the other is left, data, right?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. In part (b), which row is the root and why does RootPointer start at 0?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Root is index 0 because RootPointer is 0. FreeNode is 6 because rows 0 to 5 are used."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. In part (c), the first blank is after data equals ValueToFind. What should the function return if it found the value, and why is that not -1?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Return Root? But I am not sure because the parameter is Root. The question says return the index if found."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes. Now the comparison. If data at Root is greater than ValueToFind, which pointer should the call follow? Check the table to see where smaller values sit."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Smaller values are on the left, so go left."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now part (d). Post order says left, right, root. For the example tree, what output order do you predict?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Maybe 3 9 25 60 50?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that the array is two dimensional because each node has three fields, that FreeNode starts at 6 because rows 0 to 5 are used, that a match returns the index Root, that smaller values sit to the left, and that post order outputs the root last. This is topic 19, Algorithms and Recursion. Compare your own code with the mark scheme for part 3 and note any differences."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What should SearchValue return when ArrayNodes[Root, 1] equals ValueToFind, and which pointer is followed when the data is greater than ValueToFind?",
+  "what_a_good_answer_includes": [
+   "returns Root, the index of the found value",
+   "checks Root = -1 first and returns -1",
+   "if data is greater than ValueToFind, the recursive call follows the left pointer in column 0",
+   "if data is less than ValueToFind, the recursive call follows the right pointer in column 2"
+  ],
+  "mark_scheme_link": "9618/41/O/N/22 part 3(c) mark scheme",
+  "common_mistakes": [
+   "returning -1 when the value is found",
+   "following the right pointer when the data is greater",
+   "forgetting the null pointer checks",
+   "outputting the root before children in post order"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

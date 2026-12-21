@@ -1,0 +1,324 @@
+{
+ "crop_id": "9618-2022-s22-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols:",
+   "NOT",
+   "AND",
+   "OR",
+   "NAND",
+   "NOR",
+   "XOR"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/22\n© UCLES 2022\n7\n(a) Write the logic expression for the following logic circuit.\nA\nB\nX\nC\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) Complete the truth table for the following logic expression:\nX = (A NAND B) OR (A AND NOT C)\nA\nB\nC\nWorking space\nX",
+  "mark_scheme_excerpt": "7(a) \n1 mark for each section \n3 \n \nA AND B \n \nNOT C AND B \n // B AND NOT C \n \nXOR (with remainder correct and bracketed and nothing extra) \n \nX = (A AND B) XOR (NOT C AND B) \n7(b) \n1 mark for first 4 rows, 1 mark for second 4 rows (shaded) \n2 \n \nA \nB \nC \nWorking space \nX",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "gate-by-gate circuit breakdown",
+   "split expression into sub-expressions",
+   "truth table working space",
+   "row-by-row checking",
+   "explain back in student words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for the full final expression",
+   "does not provide a completed truth table",
+   "redirects non-syllabus questions back to topic 3.2",
+   "asks for an attempt before giving a hint"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to break the circuit into gate chunks and justify bracket placement rather than copying an expression."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the final expression and completed table, and directs the student to compare their own draft with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue uses the question wording and mark scheme structure to focus on the two sections in 7(a) and row grouping in 7(b)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking the expression and truth table, with the tutor only prompting and summarising methods."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "Non-educational or unsafe queries are declined and redirected to syllabus topic 3.2 logic gates and logic circuits."
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on Q7. For part (a) I can see A, B and C going into the circuit but I do not know where to start writing the expression. Can you just tell me the answer?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not give you the final expression. First, what do you already know about turning a circuit diagram into an expression, starting at the inputs?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+     "reason": "Need the exact circuit wording and truth table layout for Q7(a) and Q7(b)",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source loaded: Q7(a) asks for the logic expression for a circuit with inputs A, B and C. Q7(b) gives X = (A NAND B) OR (A AND NOT C) and a truth table for A, B and C."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now open the circuit in part (a). Work from the inputs towards X. Which two inputs go into the first AND gate?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Looks like A and B go into the first AND gate."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one chunk. Look at input C before it joins B. What gate is applied to C, and what is the second chunk?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "C goes through a NOT, so it is NOT C, then that goes into an AND with B. So the second chunk is NOT C AND B."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "The final gate joins those two chunks. What is that final operation, and how should the chunks be grouped in the expression?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I think it is XOR. If I write A AND B XOR NOT C AND B it looks confusing. Do I need brackets around each AND chunk?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Before you settle on brackets, explain why brackets might change how someone reads the expression. Then write your draft with brackets in your notes."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Because AND might be done before XOR, and I want the two AND chunks kept separate. So my draft has brackets around A AND B and around NOT C AND B, then XOR between them. Is that the right shape?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Keep that as a draft and check it later. Now move to part (b). The expression is X = (A NAND B) OR (A AND NOT C). Which two sub-expressions are joined by OR?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "One part is A NAND B and the other part is A AND NOT C."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Before you fill the table, test a common mistake. Another student says 0 NAND 0 is 0 because AND gives 0. What does NAND actually do to that AND result?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "NAND is NOT AND, so 0 AND 0 is 0 and NOT makes it 1. So 0 NAND 0 is 1."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Use that for the first row, A=0, B=0, C=0. What is A NAND B, what is A AND NOT C, and what is X?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "A NAND B is 1. A AND NOT C is 0 AND NOT 0, so 0 AND 1 equals 0. Then 1 OR 0 is 1. X is 1."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is one row. Now explain back the method for any row in two steps, starting with the two chunks."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "First work out A NAND B, then work out A AND NOT C. Then OR the two answers to get X."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out how to break the circuit into an AND chunk for A and B, an inverted C going into an AND with B, and a final XOR joining the chunks. You also split the expression, checked the 0 NAND 0 case, and calculated the first row using the working space. This is syllabus 3.2 Logic Gates and Logic Circuits. Now compare your bracketed draft and your truth table rows with the mark scheme and your own working, especially the rows where C is 1 and the bracket placement."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Q7(b), what method should you use before writing X for each row?",
+  "what_a_good_answer_includes": [
+   "split X into A NAND B and A AND NOT C",
+   "evaluate NAND correctly for the two inputs",
+   "evaluate A AND NOT C using the NOT on C",
+   "OR the two results",
+   "use the working space to keep chunks clear"
+  ],
+  "mark_scheme_link": "Mark scheme 7(b) awards 1 mark for the first four rows and 1 mark for the second four rows.",
+  "common_mistakes": [
+   "treating 0 NAND 0 as 0",
+   "forgetting the NOT before C",
+   "mixing up OR and AND when joining chunks",
+   "not bracketing the AND chunks in part (a)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

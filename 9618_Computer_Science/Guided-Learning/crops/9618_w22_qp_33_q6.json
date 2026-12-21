@@ -1,0 +1,334 @@
+{
+ "crop_id": "9618-2022-on-q36-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "A message is encrypted using a private key and sent to an individual using asymmetric encryption. (a) State what is meant by a private key. [2] (b) Describe the process of asymmetric encryption. [2] (c) Explain how a digital signature is used to verify a message when it is received. [4]",
+  "mark_scheme_excerpt": "6(a) One mark for each correct point (Max 2) • A private key is the unpublished/secret key/never transmitted anywhere. • It has a matching public key • It is used to decrypt data that was encrypted with its matching public key. 6(b) One mark for each correct point (Max 2) • The message to be sent is encrypted using the recipient's public key. // The message to be sent is encrypted using the sender's private key. • The message is decrypted using the recipient's private key.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stem aloud before answering",
+   "separate the two key pair jobs",
+   "sequence the digital signature check step by step",
+   "student writes the answer before checking the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full four-mark answer for the student",
+   "will not state mark allocations as a checklist before the student attempts it",
+   "declines off-topic requests and returns to Topic 17.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests their own key pairing assumption and sequences the verification steps instead of copying an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the final written answer; student drafts and self-checks against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts stay inside syllabus 17.1 and the published mark scheme wording."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student keeps ownership of the written response and decides what to tighten before submission."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "hi, im stuck on question 6 on the nov 2022 paper 33, the asymmetric encryption one. part a asks what a private key is and i cant get two marks out of it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take one part at a time. Before we start guessing, I want to open the actual question and mark scheme so we are working from the real wording. Which part do you want to begin with, (a), (b) or (c)?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+     "reason": "Need the exact question stem and part wording for question 6 on asymmetric encryption",
+     "section_hint": "Question 6, parts (a) to (c), page 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "File opened: 9618_w22_qp_33.txt. Question 6 stem: a message is encrypted using a private key and sent to an individual using asymmetric encryption. Part (a) State what is meant by a private key, 2 marks. Part (b) Describe the process of asymmetric encryption, 2 marks. Part (c) Explain how a digital signature is used to verify a message when it is received, 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "start with a then. i wrote 'a private key is a key that is private to the user' and got nothing for it."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That sentence repeats the word private, so it tells the examiner nothing. Picture the key pair instead. Two keys exist and only one of them stays with its owner for its whole life. Which one never leaves the owner's machine, and why does that matter?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "the private one. its kept secret so nobody else can decrypt messages meant for the owner."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one mark. The mark scheme also looks for a link to the other key in the pair. What does the private key always have a matching version of, and which direction does the decryption work?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "it has a matching public key, and the private key decrypts data that the public key encrypted."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Both marks are there now. Move to part (b), also two marks. Take the stem literally: the sender encrypts with their own private key. If the receiver gets that, which key do they need to read it?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "the receivers private key? i always mix this up. is it the receivers private key or the senders public one."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good that you named the confusion. There are two separate jobs here and each uses a different half of the pair. One job is keeping a message private for one recipient. The other is proving who sent the message. In the stem, the sender encrypts with their own private key. Which job is that?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "proving who sent it. so the receiver uses the senders public key to decrypt it."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "One mark. The mark scheme accepts either pairing as long as the two keys come from the same pair. Now give me the other pairing in a single sentence: a confidential message to one recipient. Which key encrypts it and which key decrypts it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "you encrypt with the recipients public key, then the recipient decrypts it with their own private key."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That completes (b). Now (c) is four marks, so it needs a sequence rather than one fact. The receiver is holding two things, the message and a digital signature. Which one do they act on first, and with whose key?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "decrypt the signature with the senders public key?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Right, and that gives back the digest that was sent. To compare anything you need a second digest. Where does that second one come from?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "the receiver hashes the message they actually received, using the agreed hashing algorithm."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "So now you have two digests side by side. What is the last step, and what does each of the two possible outcomes tell the receiver?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "they compare them. if they match then nothing has changed. if they are different the message was altered on the way."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That is the full chain. Write (c) out in proper sentences on paper without looking at this chat, then put it next to the mark scheme. Which of your sentences would you tighten first?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "ok il do that now. can i have one quick practice version of this before we finish?"
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "You worked out that a private key is kept secret and always has a matching public key, that a key pair can be used either to keep a message for one recipient or to prove who sent it, and that a signature is checked by decrypting it, hashing the received message and comparing the two digests. That is Topic 17.1, Encryption, Encryption Protocols and Digital Certificates. Check your written answer for (c) line by line against the mark scheme and see which points you already have in your own words. For the practice run, use the same sequence but say what the receiver concludes when the two digests do not match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a digital signature is used to verify a message when it is received.",
+  "what_a_good_answer_includes": [
+   "the digital signature is decrypted with the sender's public key to recover the digest that was sent",
+   "the received message is hashed with the agreed hashing algorithm to produce a second digest",
+   "the two digests are compared",
+   "if the digests match the message has not been altered, and if they differ the message has been altered",
+   "the message itself is decrypted with the receiver's private key (accepted mark scheme point for part (c))"
+  ],
+  "mark_scheme_link": "9618/33/O/N/22 Question 6 parts (a), (b), (c) mark scheme, Paper 3",
+  "common_mistakes": [
+   "saying a private key is private to the user instead of secret and never transmitted",
+   "forgetting that the private key has a matching public key",
+   "using the receiver's private key to decrypt a message that was encrypted with the sender's private key",
+   "describing only encryption in part (b) and leaving out decryption",
+   "jumping straight to comparing digests without saying where the second digest comes from",
+   "never stating what each comparison outcome means"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt",
+   "9618 syllabus 17.1 Encryption, Encryption Protocols and Digital Certificates"
+  ],
+  "validation_flags": []
+ }
+}

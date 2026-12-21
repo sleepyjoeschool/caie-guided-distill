@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2022-mj-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n7\nThe following pseudocode represents an algorithm intended to output the last three lines as they\nappear in a text file. Line numbers are provided for reference only.\n\n10  PROCEDURE LastLines(ThisFile : STRING)\n\n11     DECLARE ThisLine : STRING\n\n12     DECLARE Buffer : ARRAY[1:3] OF STRING\n",
+  "mark_scheme_excerpt": "7(a)(i) \nThe lines are output in an incorrect sequence / in the wrong order / not as \n1 \nthere appear in the file \n7(a)(ii) \nDescription of error: (Max 2 marks) \n4 \nIf the final line of the file is not written into array element 3 \n then outputting the elements in the sequence 1 to 3 will give the error.",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the algorithm with a small concrete file",
+   "isolate one loop iteration at a time",
+   "phrase a fault in the student's own words before naming it",
+   "use a count of lines to test a prediction",
+   "offer more than one accepted correction route without stating the full answer"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give a full worked answer or full mark scheme within the dialogue",
+   "declines off-topic requests and redirects to 9618 topic 12.3",
+   "declines to write the student's homework answer for them"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the loop and locates the fault themselves; the tutor only hints at the array shuffle and the MOD wrap."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the final 4-mark description and explanation, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 mark scheme wording on faults and corrections, and the teacher can review the transcript."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student checks their own answer against the published mark scheme at the end; the tutor does not certify marks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've read question 7 twice and I can't see the error. The LineNum reset back to 1 looks fine to me."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Put the reset aside for now. Which three lines is the procedure meant to output? Then trace the loop for a file with four lines and tell me what ends up in Buffer[1], Buffer[2] and Buffer[3]."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact pseudocode of question 7 and the mark splits before giving any hint",
+     "section_hint": "Question 7 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 is on Paper 2 variant 3, May/June 2022. The procedure LastLines opens a file, reads lines in a WHILE NOT EOF loop, stores each line in a three element array Buffer[1:3], increments LineNum, and resets LineNum to 1 when it reaches 4. It then closes the file and outputs Buffer[1] to Buffer[3] with a FOR loop. Part (a)(i) is 1 mark, (a)(ii) is 4 marks, (b) is 1 mark and (c) is 2 marks. Part (c) states that lines 20 to 23 could be replaced by a single statement. The insert for this paper lists the string and character functions only."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Line 1 goes into Buffer[1], line 2 into Buffer[2], line 3 into Buffer[3]. Then LineNum becomes 4, resets to 1, so line 4 goes into Buffer[1]. So the array ends up as line 4, line 2, line 3."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Your trace is right. So which array element is holding the actual last line of the file, and what does the FOR loop at the end print?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The last line is sat in Buffer[1]. The FOR loop prints 1, 2, 3 so it prints line 4 first, then line 2, then line 3."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Say that as one sentence for part (a)(i): how is the output incorrect?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The lines come out in the wrong order, not the order they appear in the file."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now part (a)(ii). Think about the moment a new line is read in. What should happen to Buffer[1] and Buffer[2] so that Buffer[3] always ends up with the newest line?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Maybe copy Buffer[2] into Buffer[1], copy Buffer[3] into Buffer[2], then put the new line in Buffer[3]? And the description is that the new line overwrites Buffer[1] instead of Buffer[3], so the loop prints from the wrong place."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That shuffle route works and the mark scheme accepts more than one answer. Your description is thin though. For a four-line file, which element holds the wrong line and why is it wrong?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Buffer[3] still holds line 3, but the last line is line 4 and it went into Buffer[1]. So element 3 never got it."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Test that with a file of six lines. Trace it and tell me what gets printed, and whether it is correct."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "After line 6 LineNum reaches 4 and resets to 1, so Buffer holds lines 4, 5, 6 and prints them in order. That's correct. So it works when the number of lines is a multiple of three."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That answers part (b). Last one, part (c): lines 20 to 23 become a single statement. What operation would keep LineNum cycling 1, 2, 3 without the IF?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "LineNum <- (LineNum MOD 3) + 1. At 3 it gives 0 + 1 = 1, and at 1 it gives 2."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that the fault is an ordering fault, that the newest line lands in Buffer[1] once the counter wraps, and that the fix is to shuffle the elements so Buffer[3] keeps the last line, plus the multiple of three condition and the MOD statement. This sits under 12.3 Program Testing and Maintenance, exposing and avoiding faults in programs. Check your written answers against the published mark scheme for question 7 and see which points your own wording covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A text file has four lines. Describe the error in the LastLines algorithm and explain one correction that makes the last three lines print in file order.",
+  "what_a_good_answer_includes": [
+   "the output is in an incorrect sequence, not as the lines appear in the file",
+   "the newest line is written to Buffer[1] after the counter wraps, so Buffer[3] no longer holds the last line of the file",
+   "a correction that shuffles the elements, copying Buffer[2] to Buffer[1] and Buffer[3] to Buffer[2], then writing the new line to Buffer[3]",
+   "an alternative correction that stores the index of the last element written and prints from that index with a MOD 3 wrap",
+   "an alternative two-loop solution that counts the lines, closes and reopens the file, discards all but the last three and outputs them",
+   "part (b): output is correct when the number of lines is a multiple of three",
+   "part (c): LineNum <- (LineNum MOD 3) + 1"
+  ],
+  "mark_scheme_link": "9618/23/M/J/22 mark scheme, question 7: (a)(i) 1 mark, (a)(ii) 4 marks, (b) 1 mark, (c) 2 marks",
+  "common_mistakes": [
+   "saying the program crashes or reads past the end of the file instead of describing wrong output order",
+   "describing the overwrite without explaining why element 3 ends up holding the wrong line",
+   "giving a correction that keeps the reset and the FOR loop unchanged",
+   "using MOD in part (c) without assigning the result back to LineNum",
+   "claiming part (b) works for any even number of lines"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

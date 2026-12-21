@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2022-w22-q28-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22\n© UCLES 2022\n[Turn over\n8\nThe following bitmap image has a resolution of 4096 × 4096 pixels and a colour depth of 24 bits\nper pixel.\n\nThe image is displayed on a monitor that has a screen resolution of 1920 × 1080 pixels.\n\n(a) Tick (3) one box in each row to identify the effect of each action on the image file size.\nAction\nIncreases the\nfile size\nDecreases the\nfile size\nNo change to\nthe file size\nChange the colour depth of the\nimage file to 16 bits per pixel.",
+  "mark_scheme_excerpt": "8(a) \n1 mark one or two correct row(s). 2 marks for all three correct rows. \n2 \n \nIncreases \nDecreases \nNo change to \nAction \nthe file size \nthe file size \nthe file size \nChange the colour depth of ",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the action table row by row",
+   "link resolution and colour depth to file size",
+   "decode RLE runs using count plus colour value",
+   "use the phrase all data is required for lossless compression"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not give the full mark scheme answer in one turn",
+   "will not solve all parts at once",
+   "will redirect off-topic requests to the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Prompts the student to test each file size row and justify RLE decoding instead of accepting a finished table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Keeps answer production with the student and asks them to check their own wording against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Uses teacher-style questions grounded in the supplied paper, mark scheme and syllabus outcomes."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer and for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on Q8 part (a). I keep mixing up colour depth and screen resolution. Does changing colour depth to 16 bits make the file bigger or smaller?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+     "reason": "Need the exact Q8 wording and table before guiding the student.",
+     "section_hint": "Question 8 part a, bitmap resolution and colour depth"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Q8 uses a 4096 x 4096 bitmap at 24 bits per pixel, displayed on a 1920 x 1080 monitor. Part (a) asks for the effect of three actions on file size. Part (b) asks for two benefits of a vector graphic. Part (c) asks for RLE table completion and why lossless compression is more appropriate for a text file. Mark scheme gives 2 marks for each of 8(a), 8(b), 8(c)(i) and 8(c)(ii)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with the basics. What two things decide the file size of a bitmap image?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Resolution and colour depth?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. So if colour depth drops from 24 to 16 bits per pixel, what happens to the bits used for each pixel, and then to the file size?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Fewer bits per pixel, so smaller file. Decreases."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now the screen resolution row. Changing the monitor to 1366 × 768: does that alter the pixels stored in the image file, or only how it is displayed?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Only how it is displayed. So no change."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Say why in one sentence. Then the colour change row: black rectangle to red. Do the number of pixels or bits per pixel change?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "No change because it's still the same pixels and same colour depth."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. For part (b), what happens to a bitmap when you enlarge it a lot, and what is one other benefit of a vector graphic?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It gets pixelated. And you can edit individual shapes?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes. Now part (c)(i). In RLE, what does the number before a colour value mean? Then expand 2AB 2FF 11D 167."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It means how many times it repeats. So AB AB FF FF 1D 67?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Good. Decode 232 180 281 the same way. Then for part (c)(ii), why does a text file need lossless compression? Think about what happens if data is lost."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "32 32 80 81 81. And lossless because all data is needed, or the text file gets corrupted and won't make sense."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked through the file size rows, two vector benefits, expanding and compressing RLE runs, and the reason lossless suits text. This is topic 1, Information representation, with multimedia graphics and compression. Check your own working against the mark scheme for 9618/12/O/N/22 Q8, especially the wording of the two-mark explanations."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 9618/12/O/N/22 Q8, how would you explain the file size effects in part (a) and why lossless compression suits a text file in part (c)(ii)?",
+  "what_a_good_answer_includes": [
+   "colour depth reduction decreases file size",
+   "screen resolution change does not change the image file size",
+   "colour change does not change file size",
+   "vector benefits such as scaling without pixelation and editable components",
+   "RLE count before colour value gives the repeat count",
+   "lossless keeps all data so a text file is not corrupted"
+  ],
+  "mark_scheme_link": "8(a), 8(b), 8(c)(i), 8(c)(ii) in 9618/12/O/N/22 mark scheme",
+  "common_mistakes": [
+   "confusing display resolution with stored image resolution",
+   "thinking a colour change changes file size",
+   "reading 11D as eleven D instead of one 1D",
+   "saying lossy is fine for text because small size matters"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2023-mj-q110-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use open, read, write and close operations on text files",
+   "Test for end of file when reading a text file"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "10\n10 The pseudocode algorithm shown copies an active accounts text file ActiveFile.txt to an\narchive accounts text file ArchiveFile.txt, one line at a time. Any blank lines found in the\nactive accounts text file are replaced with the words \"Account not present\" in the archive\naccounts text file.\n\nComplete this file-handling pseudocode.\n\nDECLARE Account : STRING\n ......",
+  "mark_scheme_excerpt": "10 \nOne mark for each correctly completed line (Max 5) \n \nDECLARE Account : STRING \nOPENFILE \"ActiveFile.txt\" FOR READ \nOPENFILE \"ArchiveFile.txt\" FOR WRITE \nWHILE NOT EOF(\"ActiveFile.txt\") \n   READFILE \"ActiveFile.txt\", Account \n   IF Account = \"\" THEN \n      WRITEFILE \"ArchiveFile.txt\", \"Account not present\"",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the given code aloud line by line and name what each line already does",
+   "link each blank to a file-handling operation: open, read, write, close",
+   "use the question wording to decide which file is read and which is written",
+   "separate the two WRITEFILE blanks by asking what value is available in each branch",
+   "check the file open and close pairs at the top and bottom of the program"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to type out the five completed lines as a finished answer",
+   "declines requests outside 9618 file handling and redirects to topic 20.2",
+   "declines to confirm a mark total, points the student to the mark scheme instead"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the completed lines; the student tests each blank against the question wording and the surrounding code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The wrap-up sends the student to the mark scheme to check their own five lines rather than handing over a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 file-handling sequence of open, read, write and close, which the teacher can adjust in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the pseudocode and decides when their working is ready to check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 10, the file copy one. There's a blank line sitting right before OPENFILE \"ArchiveFile.txt\" FOR WRITE and I've got no idea what goes in it. Can you just tell me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+     "reason": "Need the exact wording and the exact blank positions in question 10",
+     "section_hint": "Question 10"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Paper 3, May/June 2023, question 10. Five blanks, 5 marks, one mark per correctly completed line. The algorithm copies ActiveFile.txt to ArchiveFile.txt one line at a time and replaces blank lines with the literal Account not present. Blanks: one line before the archive OPENFILE, the WHILE condition, the two WRITEFILE arguments, and one line after ENDWHILE. The given code already declares Account, opens the archive file for write and closes the archive file."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Five blanks, one mark each. Before we touch any of them, look at what this program has to do with ActiveFile.txt. Does it read from that file, write to it, or both?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Both I think. It reads a line from active and writes a line into archive. That's what the loop is doing."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes. So the blank above the archive OPENFILE is about ActiveFile.txt. What has to happen to a file before a program can read from it, and what would that line look like?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "You open it. For read, since we only take lines out of it. So something like OPENFILE \"ActiveFile.txt\" FOR READ."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the right shape. Now the WHILE line reads WHILE NOT and then a blank. What is that loop meant to keep doing until it stops?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Keep pulling lines until there's nothing left in the file. I know it's something like EOF but I don't really get what EOF is. Is it a variable or a command?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "It is a test, not a variable. It checks whether the program has reached the end of a named file, and because it needs to know which file, the file name goes in brackets. With that in mind, which file name belongs in the brackets here, and what is the loop testing at the start of every pass?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "ActiveFile.txt, because that's the one we're reading. We're testing if we've hit the end of the active file, and NOT means we keep going while we haven't."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good reasoning. Now the two WRITEFILE blanks, one inside the IF and one inside the ELSE. Only one of them takes the literal string. Which branch, and why?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The IF one, because Account = \"\" means a blank line was read, so it writes \"Account not present\". So the ELSE one writes the same literal for a normal account? Or does it write something else?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Check what you still have hold of in the ELSE branch. Account already holds the line that was just read. If that line is a real account, what should be written into the archive file, and how does that differ from the IF branch?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Then it writes Account itself. So ELSE WRITEFILE \"ArchiveFile.txt\", Account. The IF writes the words in quotes, the ELSE writes whatever is in the variable. I've got all five now, but when I looked at the end, CLOSEFILE \"ArchiveFile.txt\" is already there and nothing else."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "So think about the files at that point in the program. Which files were opened, and which ones are still open just before the last CLOSEFILE line? What does that mean for the blank after ENDWHILE?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "ActiveFile.txt was opened for read and never closed. So it needs CLOSEFILE \"ActiveFile.txt\" there, after ENDWHILE."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out all five yourself: the read OPENFILE, the EOF test with the correct file name, the quoted text for blank lines, the variable for real accounts, and the second CLOSEFILE. That is topic 20.2, File Processing and Exception Handling. Now check your five lines against the mark scheme yourself and confirm the order of the two OPENFILE lines and that your CLOSEFILE lines sit after ENDWHILE."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Without copying the mark scheme, describe in order what this program must do from start to finish, and say why each of the five blanks takes the value you gave it.",
+  "what_a_good_answer_includes": [
+   "an OPENFILE on ActiveFile.txt FOR READ placed before the archive OPENFILE FOR WRITE",
+   "the loop condition testing NOT EOF with the file name ActiveFile.txt in brackets",
+   "the IF branch writing the literal string Account not present",
+   "the ELSE branch writing the variable Account",
+   "a CLOSEFILE on ActiveFile.txt after ENDWHILE, alongside closing the archive file",
+   "an explanation that EOF needs the name of the file being read because that is the file being consumed line by line"
+  ],
+  "mark_scheme_link": "9618/31 May/June 2023, question 10: one mark for each correctly completed line, maximum 5.",
+  "common_mistakes": [
+   "putting ArchiveFile.txt inside EOF or leaving the brackets empty",
+   "missing the OPENFILE for read altogether and only opening the archive file",
+   "writing the quoted literal in the ELSE branch instead of the variable",
+   "forgetting to close the active file",
+   "placing CLOSEFILE for the active file before ENDWHILE so the loop reads a closed file"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

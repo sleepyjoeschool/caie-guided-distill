@@ -1,0 +1,348 @@
+{
+ "crop_id": "9618-2024-mj-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Declare a record type and an array of records",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/24\n© UCLES 2024\n[Turn over\n3\nA factory needs a program to help manage its production of items.\n\nData will be stored about each item.\n\nThe data for each item will be held in a record structure of type Component.\n\nThe programmer has started to define the fields that will be needed as shown in the table.\nField\nExample value\nComment\nItem_Num\n123478\na numeric value used as an array index",
+  "mark_scheme_excerpt": "3(a)(i) \nPseudocode: \n4 \n \nTYPE Component \n   DECLARE Item_Num : INTEGER \n   DECLARE Reject   : BOOLEAN \n   DECLARE Stage    : CHAR    \n   DECLARE Limit_1  : REAL \n   DECLARE Limit_2  : REAL \nENDTYPE \n \nMark as follows: \n \n1 \nOne mark for TYPE and ENDTYPE statements \n2 \nOne mark for Item_Num and Reject fields \n3 \nOne mark for Stage field \n4 \nOne mark for Limit fields as REAL",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "field table as a checklist",
+   "insert reference page for string and character types",
+   "worked pattern from earlier array questions",
+   "prompt to explain the declaration back in own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full declaration for the student",
+   "will not give all four marks of part (a)(i) at once",
+   "will not answer non-syllabus requests, redirects to record and array declarations"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student chooses each data type and justifies it against the field comment, rather than copying a finished declaration."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the full pseudocode answer and asks the student to write their own draft and check it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions follow the mark scheme split for 3(a)(i) and 3(a)(ii) so the student works in the order an examiner credits."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the decision maker on field types and array bounds, and is told to verify with the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 3 part (a)(i). It says declare the record structure for type Component. I have the field table but I don't know how to start writing it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+     "reason": "Student needs the exact field list and mark allocation for question 3 before any explanation",
+     "section_hint": "Question 3(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3 has three parts. Part (a)(i) is worth 4 marks and the fields are Item_Num, Reject, Stage, Limit_1 and Limit_2 with their example values and comments in the table. The four marks are split: one for the opening and closing statements of the type, one for the Item_Num and Reject fields, one for the Stage field, one for both Limit fields sharing the correct type. Part (a)(ii) is worth 2 marks for declaring the array. Part (b) is 3 marks, one per benefit."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we write anything, tell me in your own words what a record is and why the question gives the structure a name like Component."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "A record groups different variables together under one name. Component is the name of the whole structure so you can use it again for each item."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That's it. Now recall the 9618 pseudocode you've used before. Which keyword pair opens and closes a user-defined type?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Is it TYPE and ENDTYPE? I'm fairly sure we used those in class."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That's the pair. Now go field by field, not the whole thing. Take Item_Num and Reject first. What type does each need and what in the table tells you that?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Item_Num is 123478 so INTEGER. Reject is TRUE or FALSE so BOOLEAN. Stage is 'B' and I'm not sure if that's CHAR or STRING."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Fair question. Stage holds a single letter. If you declared it as STRING, what could a careless program store in it that CHAR would stop?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "CHAR is just one character, so with STRING someone could put a whole word in. So CHAR fits the comment better."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Last two fields, Limit_1 is 13.5 and Limit_2 is 26.4, both in the range 0 to 100. Which type, and what would go wrong with the other one?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "REAL because of the decimal point. INTEGER would lose the .5 and .4."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now paste your draft of the whole declaration, including the opening and closing keywords, and I'll tell you what the mark scheme would and wouldn't credit."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "TYPE Component\n   DECLARE Item_Num : INTEGER\n   DECLARE Reject : BOOLEAN\n   DECLARE Stage : CHAR\n   DECLARE Limit_1 : REAL\n   DECLARE Limit_2 : REAL\nENDTYPE"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Reads cleanly. Two checks. First, explain back to me what job ENDTYPE is doing and what the examiner would see if it were missing. Second, why does the mark scheme treat the two Limit fields as one mark together rather than two separate ones?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Without ENDTYPE the type never closes, so everything after it is outside the structure and the declaration is invalid. And the Limit fields are one mark because they're the same type, so getting one right shows you know the rule."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Now part (a)(ii). You need a 1D array called Item with 2000 elements, each of type Component. Apart from the name, what two pieces of information must an array declaration carry?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "The size and the type of the elements. I always forget where the bounds go though."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Think back to an array you declared in an earlier question. In 9618 pseudocode the bounds sit inside square brackets straight after the word ARRAY, then OF and the type. Write it out and tell me which lower bound you chose and why."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "DECLARE Item : ARRAY [1:2000] OF Component. I used 1 as the lower bound because the question says 2000 elements and I didn't want to change the index numbering."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That works, and there are other accepted bound styles. Now part (b), three benefits of an array of records. Give me one and link it to a loop rather than 2000 separate variables."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "You can use a FOR loop to go through all the items instead of writing 2000 separate lines of code."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "That's one. Second one: how do you get to just one item's Stage value quickly?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "You use the index, like Item[5].Stage, so you jump straight to that record without keeping track of loads of variable names. And I suppose sorting and searching is easier too."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You've now worked out the record type with its opening and closing keywords, justified each field type from the table, written a 1D array of records with the bounds in brackets, and given three benefits including looping, indexing and easier sorting or searching. The syllabus topic is 10.1 Data Types and Records with 10.2 Arrays. Go and check your written answers against the published mark scheme and see which of the four marks and two marks your own wording earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the pseudocode to declare the record type Component with the five fields from the table, then declare a 1D array Item of 2000 of these records. Then state three benefits of storing the data in an array of records.",
+  "what_a_good_answer_includes": [
+   "TYPE and ENDTYPE wrapping the whole field list",
+   "Item_Num as INTEGER and Reject as BOOLEAN in one declaration block",
+   "Stage as CHAR",
+   "Limit_1 and Limit_2 both as REAL",
+   "DECLARE Item : ARRAY [1:2000] OF Component or an accepted bound style such as [2000] or [0:1999]",
+   "three benefits: iteration with a loop, index access to one record, and simpler code that is easier to sort, search or maintain"
+  ],
+  "mark_scheme_link": "9618/22/M/J/24 mark scheme question 3 parts (a)(i), (a)(ii) and (b)",
+  "common_mistakes": [
+   "writing the type name without TYPE and ENDTYPE",
+   "using STRING for Stage",
+   "using INTEGER for the Limit fields",
+   "declaring five separate types instead of one record with five fields",
+   "leaving the array bounds out or putting them after OF",
+   "giving two benefits that say the same thing in different words"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "Inserts/9618_s24_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

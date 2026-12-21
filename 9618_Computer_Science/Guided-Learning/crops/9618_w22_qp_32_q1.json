@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618-2022-on-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/22\n© UCLES 2022\n1\nNormalised floating-point numbers are stored in a computer system using two’s complement for\nboth the mantissa and the exponent with:\n•\n11 bits for the mantissa\n•\n5 bits for the exponent.\n\n(a) Write the largest positive two’s complement binary number that can be stored in this system.\n\nMantissa\nExponent\n\n[1]\n\n(b) Calculate the denary value of the given binary floating-point number.",
+  "mark_scheme_excerpt": "1(a) \n \nMantissa \nExponent \n1 \n0 \n1 \n1 \n1 \n1 \n1 \n1 \n1 \n1 \n1 \n1 \n \n0 \n1 \n1 \n1 \n1 \n1(b) \nTwo marks for working \n3 \n \n• \ncorrect calculation of exponent seen \n• \ncorrect application of exponent to mantissa seen \n \nOne mark for correct answer \n \nWorking: \n \n= 1.0110010011 x 2^9 //exponent = 9 \n= 1011001001.1 (moving bp 9 places to right) // evaluate two’s complement  ",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Separate the mantissa and exponent fields.",
+   "Recall the sign bit rule for two's complement.",
+   "Recall the normalisation rule for a positive mantissa.",
+   "Convert the exponent bits before shifting the binary point.",
+   "Check the final denary value against the shifted pattern."
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Do not provide the completed answer for part (a), part (b) or part (c).",
+   "Do not accept a request to skip straight to the mark scheme answer.",
+   "Redirect off-topic chat to floating-point representation."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Prompts the student to derive field sizes, sign bits, normalisation and point shifting instead of being handed the answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Keeps the student working independently and tells them to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Uses syllabus 13.3 and the official mark scheme to choose hints and sequence the steps."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The teacher remains responsible for marking and feedback; the tutor only scaffolds the process."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "Non-educational or exam-cheating requests are declined and redirected to syllabus 13.3 floating-point representation."
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I get stuck on part (a). What does largest positive actually mean here? Is it just all ones?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start by separating the two fields. The mantissa is 11 bits and the exponent is 5 bits, and both use two's complement. For a positive value, what must the sign bit of the mantissa be, and what does normalisation force the next bit to be?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+     "reason": "Need the exact wording and bit layout for question 1 before guiding.",
+     "section_hint": "Question 1 parts a, b and c"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary: question 1 uses an 11-bit mantissa and a 5-bit exponent, both two's complement. Part (b) gives mantissa 10110010011 and exponent 01001. Part (c) asks when underflow occurs."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Use that. For part (a), a positive normalised mantissa starts with 01. How would you fill the remaining mantissa bits to make the value as large as possible? Then do the same for the 5-bit exponent."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "So the mantissa starts 01? Then I think the rest are ones to make it as large as possible. But does the exponent also use two's complement, so 11111 is not allowed?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You are applying the right idea. Keep the sign bit separate and make the exponent the largest positive 5-bit two's complement value. Now look at part (b). The exponent bits are 01001. What denary value is that, and what does the exponent tell you to do to the mantissa?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Exponent is 9. So move the binary point 9 places? I think I need to convert the mantissa two's complement first. I tried 10110010011 as -1.0110010011 but got confused."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the right sticking point. Treat the mantissa as a two's complement fraction with the binary point after the sign bit. If the sign bit is 1, what is the starting value before you add the place values of the remaining bits?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Start at -1, then add 0.25, 0.125, 0.015625, 0.001953125 and 0.0009765625. I get -0.6064453125."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is consistent with the bit pattern. Now apply the exponent of 9 to that mantissa value, or move the point 9 places right. What denary value do you get, and can you show one line of working?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "I get -310 something, maybe -310.5, but I am not confident. Is that near the mark scheme?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check the shifted pattern as a two's complement integer plus a half. Does your value match that working? Then part (c): when does underflow happen? Think about the size of the result, not the sign."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Underflow is when the number is too small to be stored? Like after a calculation the result is too tiny for the bits?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out the field sizes, why a positive mantissa starts with 01, why the exponent uses two's complement, how to convert the mantissa as a fraction, how the exponent shifts the point, and what underflow means. That is syllabus 13.3 Floating-point numbers, representation and manipulation. Check your own working against the mark scheme for question 1 parts (a), (b) and (c)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how to find the largest positive normalised two's complement floating-point value with an 11-bit mantissa and 5-bit exponent, then convert the given pattern and state when underflow occurs.",
+  "what_a_good_answer_includes": [
+   "Part (a): a positive normalised mantissa with sign bit 0 and next bit 1, remaining mantissa bits set to 1, and the exponent set to the largest positive 5-bit two's complement value.",
+   "Part (b): exponent converted to 9, mantissa treated as a two's complement fraction, binary point moved 9 places right, and the final denary value checked against the shifted pattern.",
+   "Part (c): underflow linked to an arithmetic or logical operation and a result too small to be represented in the available bits."
+  ],
+  "mark_scheme_link": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_32.txt question 1 parts a to c",
+  "common_mistakes": [
+   "Using all ones for the largest positive mantissa and forgetting that normalisation forces a positive mantissa to start with 01.",
+   "Treating the exponent as unsigned when it should be read as two's complement.",
+   "Moving the binary point left instead of right, or applying the exponent before converting the mantissa.",
+   "Defining underflow as overflow or as a negative result rather than a result too small for the available bits."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

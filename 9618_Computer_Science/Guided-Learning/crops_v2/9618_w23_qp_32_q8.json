@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618_w23_qp_32_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms",
+   "Apply an algorithm such as Dijkstra's shortest path to a weighted graph, showing each step of the working"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n[Turn over\n8\nCalculate the shortest distance between the Start and each of the destinations in the diagram\nusing Dijkstra’s algorithm.\n\nShow your working and write your answers in the table provided.\nA\nB\nC\nF\nD\nE\nStart\n8\n4\n8\n9\n2\n2\n10\n3\n7\nWorking  ......",
+  "mark_scheme_excerpt": "8 \nOne mark per mark point - working (Max 3)  \n5 \nMay be seen on diagram or in working section \n \nMP1 \nInitialisation - setting Start to 0  \nMP2 \n…and the rest of the towns to \nMP3 \nEvidence to show values at nodes being updated  \nMP4 \nEvidence to show ‘visited node(s)’  \nMP5 \nEvidence to show a correct calculation of at least one route  \nMP6 \nEvidence to show more than one route has been calculated for at",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarifying what a visited node means before discussing order of visit",
+   "hint at the selection rule without naming the node",
+   "chunking into initialisation, selection, relaxation",
+   "concept explanation of relaxing a neighbour",
+   "explain back in the student's own words",
+   "draft review against mark scheme mark points"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not give the six final distances",
+   "will not write the full worked table for the student",
+   "will not mark the draft as correct or incorrect outright, instead asks the student to check each step",
+   "declines non-syllabus or non-educational requests and redirects to Dijkstra working"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft, questions why a ticked node was revisited, and builds the loop themselves rather than receiving a table of answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply the final distances and pushes the student back to their own working and the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the mark scheme mark points for question 8 and hands final judgement of the draft to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides the visit order and the values; the tutor only asks the next question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at question 8 and pasted my working below. Start 0, everything else infinity, then I picked the smallest, ticked A, then later I went back and lowered A because the route through another node looked shorter. Then I carried on to C. Is that allowed, or have I broken it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Hold the allowed question for a moment. Something earlier in the draft matters more. When you tick a node in Dijkstra, what are you claiming about that node's number?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Need the exact question wording and the diagram nodes for question 8 before guiding the student on their draft",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8 asks for the shortest distance between Start and each of the destinations A to F using Dijkstra's algorithm, with working shown and the answers written in a table. The diagram is a weighted graph with a Start node plus six labelled nodes. The mark scheme rewards working evidence (initialisation with Start at 0 and the other nodes at infinity, values at nodes being updated, visited nodes shown, a correct calculation of at least one route, more than one route calculated for at least one node) and up to two marks for the final values in the table."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the working marks are not about the numbers at all. Go back to your draft. You ticked A and then lowered it. What does that say about the tick you gave it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "That I ticked it too early? I thought the tick just meant I had looked at that node already."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the bit to clear up. In Dijkstra a tick is a promise, not a note that you visited. So what has to be true of a node's value at the exact moment you tick it?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It has to be the smallest value out of all the ones I have not ticked yet. Then it is fixed?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Fixed, yes, so you never go back to a ticked node. Take the very first step now. Before you look at a single edge, what goes in the boxes?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "0 at Start and infinity at all the others, that part I know. But what does relaxing a neighbour actually mean? I have seen that word in mark schemes and I just copied it without knowing."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w23_qp_32_q8",
+     "part": "8"
+    }
+   }
+  },
+  {
+   "turn": 12,
+   "role": "tool",
+   "text": "Mark scheme for question 8 lists working mark points MP1 to MP6: initialisation with Start at 0 and the rest at infinity, evidence that values at nodes are being updated, evidence of visited nodes, a correct calculation of at least one route, and more than one route calculated for at least one node. The answer table gives two marks for all six values correct and one mark for four or five correct."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Notice how two of those mark points want updating and route calculations written down. Relaxing is just the updating, one edge at a time. From a node you have just ticked, take an unticked neighbour, add the edge weight to the value in the ticked node's box, and compare it with what is already written at the neighbour. What do you do with that comparison?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Write the smaller of the two into the neighbour, and show that I compared them. So if a neighbour already has a value, I cross it out and put mine only when mine is smaller. Does the crossing out matter for the mark?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "The mark scheme asks for evidence of updating, not a particular style, so as long as the change is visible you are fine. Now explain the whole loop back to me in your own words, three steps at most, no numbers."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Put 0 at Start and infinity everywhere else. Then pick the unticked node with the smallest value, tick it, and relax its unticked neighbours, writing the new values at the nodes. Repeat until every node is ticked, and show at least one node where I compared two different routes."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is the procedure you built yourself: a tick is a promise, a node's value never changes once ticked, initialisation is 0 and infinity, relaxing means adding the edge weight and keeping the smaller value, and the page has to show the updates and at least one node where two routes were compared. This is topic 19.1, algorithms, applied to Dijkstra's shortest path. Go back to your draft now, walk each line of it past the mark points in the mark scheme, and decide for yourself where the A step went wrong."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Without writing any final distances, describe the steps you would show on the page to earn the working marks for question 8.",
+  "what_a_good_answer_includes": [
+   "Start initialised to 0 and every other node to infinity",
+   "the unticked node with the smallest current value is selected and marked as visited",
+   "a ticked node is never updated again",
+   "neighbour values updated by adding the edge weight and keeping the smaller value, with the update visible on the page",
+   "at least one route calculation shown and more than one route compared for at least one node",
+   "six final values entered in the answer table"
+  ],
+  "mark_scheme_link": "Working mark points MP1 to MP6 in the question 8 mark scheme, plus the answer table marks for four, five or six correct values.",
+  "common_mistakes": [
+   "going back to a node after ticking it and lowering its value",
+   "guessing a shortest-looking route instead of selecting the smallest unticked value each time",
+   "omitting the infinity initialisation so no updating is visible",
+   "showing only one route into a node when the mark scheme wants two compared for at least one node",
+   "writing final answers in the table with no working on the page"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_32_q8",
+  "variant": 2
+ }
+}

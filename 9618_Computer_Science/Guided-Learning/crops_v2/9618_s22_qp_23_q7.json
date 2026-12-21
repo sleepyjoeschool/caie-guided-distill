@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618_s22_qp_23_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs",
+   "Trace an algorithm against test data to identify incorrect behaviour",
+   "Describe a fault and explain a correction to the algorithm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n7\nThe following pseudocode represents an algorithm intended to output the last three lines as they\nappear in a text file. Line numbers are provided for reference only.",
+  "mark_scheme_excerpt": "7(a)(i) \nThe lines are output in an incorrect sequence / in the wrong order / not as \n1 \nthey appear in the file \n7(a)(ii) \nDescription of error: (Max 2 marks) \n4 \n \n \nIf the final line of the file is not written into array element 3 \n \nthen outputting the elements in the sequence 1 to 3 will give the error.",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace with a small concrete test file of three lines",
+   "trace again with one extra line to expose the wrap",
+   "ask the student to word each part in their own sentence",
+   "test the single statement against a counter value of 3",
+   "use the insert only when a function name is needed"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full corrected algorithm for the student",
+   "will not confirm a finished answer before the student traces it",
+   "will not give the (c) statement outright, only a test value to try",
+   "declines non-syllabus requests and redirects to program testing"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests a crash theory against the line 21 reset, then traces three and four line files before accepting any correction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished answer and tells the student to compare their own wording with the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can replace the hint order or run the trace on paper, since the crop only scaffolds the reasoning steps."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The wrap-up leaves judgement of correctness with the student and the teacher, not with the tutor output."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for 7(a)(ii): the error is that LineNum reaches 4 and Buffer[4] does not exist, so the program crashes. Can you check it before I hand it in?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact pseudocode lines around the array write and the counter reset to test the student's crash claim",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7 says the procedure is intended to output the last three lines as they appear in the file, and that in certain cases a file with at least three lines will give incorrect output. Line 12 declares Buffer as ARRAY[1:3] OF STRING. The WHILE loop reads a line, stores it in Buffer[LineNum], adds 1 to LineNum, and sets LineNum back to 1 when it equals 4. The final FOR loop outputs Buffer[1] to Buffer[3]."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we mark that draft, look at line 21. When LineNum becomes 4, what does the IF do, and does any statement ever write to Buffer[4]?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It resets to 1 before the next read. So Buffer[4] is never used and it does not crash. Then what is actually wrong with it?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Take a file with exactly three lines, A then B then C. Trace the loop and tell me what is in Buffer[1], Buffer[2] and Buffer[3] at the end, and what the FOR loop prints."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Buffer[1] is A, Buffer[2] is B, Buffer[3] is C. LineNum goes to 4, back to 1, then EOF ends the loop. It prints A, B, C, so it works."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That trace is correct, and it matters for part (b). Now add a fourth line D and walk through the pass that reads it. Which element does D go into?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "LineNum is 1 after the reset, so D lands in Buffer[1]. Then it prints D, B, C. The newest line comes out first."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the fault is about order, not a crash. For (a)(i), write one short sentence on how the output can be wrong. Then add one sentence on what you would change so the three newest lines stay in order."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The lines print in the wrong order, not as they appear in the file. And I would move Buffer[2] into Buffer[1], move Buffer[3] into Buffer[2], then put the new line into Buffer[3]."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the shape of one accepted correction, so keep it and check the wording against the mark scheme yourself. Move on to part (b). Think about how many lines fit before LineNum wraps back to 1, then try a file with six lines: which element holds line 6, and what gets printed?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Line 6 goes into Buffer[3] and it prints 4, 5, 6. So the output is right when the file has three, six, nine lines, multiples of three."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. Now part (c). Lines 20 to 23 can become one statement. Describe in your own words what that block does to LineNum on each pass through the loop."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It adds 1, then if it has hit 4 it goes back to 1. So 1 goes to 2, 2 goes to 3, 3 goes to 1."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Which arithmetic operation takes 3 to 1 while still taking 1 to 2, all in one expression? Write the single assignment statement and test it with LineNum = 3."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "LineNum ← (LineNum MOD 3) + 1. With 3 I get 0 + 1 which is 1, and with 1 I get 1 + 1 which is 2."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You replaced a crash theory with an ordering fault, traced a three line file and then a four line file to see the wrap, wrote a correction in your own words, reasoned that the output is correct when the line count is a multiple of three, and built a single MOD statement for the counter. That sits in syllabus 12.3, Program Testing and Maintenance, on exposing and correcting faults. Compare each of your sentences with the mark scheme for question 7 and see where your wording differs from theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Question 7(a)(ii): describe the error in the LastLines algorithm and explain how it can be corrected.",
+  "what_a_good_answer_includes": [
+   "the newest line overwrites Buffer[1] once LineNum wraps back to 1, so the final line is not in Buffer[3]",
+   "outputting elements 1 to 3 in that order then gives the wrong sequence",
+   "a correction that shifts Buffer[2] to Buffer[1] and Buffer[3] to Buffer[2] before writing the new line to Buffer[3]",
+   "or a correction that records the index of the last element written and wraps it using MOD 3",
+   "or a two pass solution that counts the lines, reopens the file and reads down to the last three lines"
+  ],
+  "mark_scheme_link": "7(a)(ii) description of error up to 2 marks, explanation of correction up to 2 marks",
+  "common_mistakes": [
+   "claiming the array index goes out of bounds or the program crashes",
+   "blaming EOF or the OPENFILE and CLOSEFILE lines",
+   "saying the lines are lost rather than stored in the wrong position",
+   "giving a correction that never writes to Buffer[3]",
+   "using MOD without adding 1, so the counter reaches 0"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": [
+   "variant_dialogue",
+   "no_full_answer_in_dialogue",
+   "misconception_out_of_bounds_not_reused"
+  ],
+  "parent_crop_id": "9618_s22_qp_23_q7",
+  "variant": 2
+ }
+}

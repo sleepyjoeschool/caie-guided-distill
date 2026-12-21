@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2023-s23-q15-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.1",
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the purpose of a program development life cycle",
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "Several companies are developing websites to market a new type of games console. The company that is first to create a website that can demonstrate the interactive features of the games console will have an advantage over the others. The requirements for the website are likely to change as more information about the features of the console are made available.",
+  "mark_scheme_excerpt": "5(a)(i) \nReasons include: \n1 \nNo working software until late in the life cycle so slower to market than \ncompetitors // Does not allow the creation of early versions/prototypes \n(which can be updated later) \n2 \nMore difficult/slower to cope with changes to the requirements // \nwebsite slower to be updated to reflect new requirements \n3 \nNeeds high involvement/feedback of the stake holders /customer / client \n \nOne mark per point \n \nMax 2 marks",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the scenario before judging the model",
+   "recall the waterfall stages from prior knowledge",
+   "connect one model characteristic to one scenario fact",
+   "turn a spoken idea into one exam-style sentence",
+   "split the description of testing into who, what, and what happens next"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full answer for the student",
+   "declines to give both reasons and the model name in one turn",
+   "redirects off-topic requests back to topic 12 Software Development",
+   "asks the student to check their own wording against the mark scheme rather than confirming marks"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student is asked to test the claim that waterfall is always suitable and to build the reasons from the scenario wording themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished answer; the student writes the reasons and the description and then checks them against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning stays inside 9618 topic 12 outcomes and the teacher can review or adjust the dialogue for the class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hands each judgement back to the student and does not award marks or confirm a final answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I keep losing marks on 5(a)(i). Waterfall is a proper model, so why is it wrong for this website?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let us look at the scenario before we judge the model. Read the opening paragraph again. What does it say about the requirements, and what is the company competing for?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+     "reason": "Read the exact wording of Question 5 so the questioning comes from the printed scenario and not from memory",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5: several companies are building websites for a new games console; the first company to show the interactive features gains an advantage; the requirements are likely to change as more information about the console becomes available. Part (a)(i) asks for two reasons why a waterfall based life cycle may not be appropriate (2 marks). Part (a)(ii) asks for a more appropriate model (1 mark). Part (b) asks for a final stage of testing before the website is released to all customers, plus a description (1 mark for stage, up to 2 for description)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You have the scenario facts now. Recall the waterfall model. At what point does the customer first get working software, and once a stage is finished, can you go back and change it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Software only comes at the end, after all the stages. And no, you do not go back, you just move to the next stage."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "So predict it. The requirements for the console change halfway through the project. What does waterfall make the company do, and what does that cost them?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "They would have to start again from the design stage, so it takes longer. That is one reason."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That works as reason one in your own words. Now the competition. If the working website only appears at the very end, what can the other companies do while this one is still building? Put that as one sentence for reason two."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Other companies can get theirs out first because this company has nothing to show until the end. For 5(a)(ii) is it RAD?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "RAD is accepted, and iterative would also be accepted there. Now part (b). The website has been running in test mode for several weeks. Which stage of testing is still missing before all customers use it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Beta testing? A small group of users try it out."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Name that as the stage, then describe it. The description carries two marks, so tell me who the testers are, what they check, and what happens to what they report back."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "A small group of potential users check that it works in the real world, then they feed back problems and suggestions, and the company fixes those before release."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You built both reasons from the scenario yourself, named a model that fits changing requirements, and described beta testing in your own words. This sits in 9618 topic 12, Software Development, looking at the program development life cycle and testing. Now go back to the mark scheme for 5(a) and 5(b), compare each of your sentences with the listed points, and see which of yours would pick up a mark and which would not."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why is the waterfall model unsuitable for a website whose requirements keep changing, which model suits this scenario better, and what does the final stage of beta testing involve?",
+  "what_a_good_answer_includes": [
+   "no working software until late in the life cycle, so the site is slower to reach the market than competitors",
+   "no early version or prototype that could be updated later",
+   "more difficult or slower to cope with changes to the requirements, so the site is slower to reflect new requirements",
+   "needs high involvement and feedback from stakeholders, the customer or the client",
+   "names iterative or Rapid Application Development (RAD) for part (a)(ii)",
+   "beta testing as the stage, carried out by a small group of potential users",
+   "users check the site works as required in the real world and identify errors",
+   "users give feedback or suggestions, and the problems identified are addressed before release"
+  ],
+  "mark_scheme_link": "5(a)(i) one mark per valid reason, maximum 2; 5(a)(ii) 1 mark for iterative or RAD; 5(b) 1 mark for the stage name beta testing and up to 2 marks for the description",
+  "common_mistakes": [
+   "describing waterfall stages instead of giving reasons why it does not fit this scenario",
+   "saying waterfall is wrong because it has too many stages, without linking to change or time to market",
+   "naming alpha testing or unit testing instead of beta testing",
+   "calling beta testing testing done by the developers rather than by a small group of potential users",
+   "giving a description with no mention of feedback or of problems being addressed before release"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_w22_qp_12_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of database concepts including normalisation to 3NF and candidate keys",
+   "Write an SQL script to modify data using INSERT INTO",
+   "Show understanding that the DBMS carries out creation and modification of database structure using its Data Definition Language (DDL)"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22\n© UCLES 2022\n[Turn over\n5\nA relational database, GARDEN, has the following tables:\n\nOWNER(OwnerID, FirstName, TelephoneNo, TreeID, TreePosition)\n\nTREE(TreeID, ScientificName, MaxHeight, FastGrowing)\n\n(a) The database is not in Third Normal Form (3NF).\n\n\nExplain how the database can be normalised to 3NF.",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each bullet point (max 3): \n3 \n \nSolution 1: \n• \nremoving the many-to-many relationship between Owner and Tree \n• \n... by removing TreeID and TreePosition from the Owner table \n• \n... and creating a linking table between Owner and Tree \n• \n... that contains OwnerID, TreeID and TreePosition \n• \n... (composite) primary key of the linking table should be OwnerID and \nTreeID // insert a named new primary key in the linking table",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "check data types before quoting SQL values",
+   "rewrite only the VALUES list before writing the full INSERT",
+   "name the table and field involved in a transitive dependency",
+   "test where an attribute belongs by asking what it describes",
+   "compare own attempt with the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full SQL script for the student",
+   "declines to give the complete 3NF answer before the student attempts it",
+   "redirects non-syllabus queries back to Databases"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to check data types and to test where TreePosition belongs before accepting a normalisation route."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the final SQL script or the full 3NF explanation; the student must produce the answer and compare with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The hints follow the question wording and the mark scheme ideas on SQL INSERT and normalisation, while leaving the judgement to the student."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer; the tutor only prompts and checks reasoning."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The tutor keeps the task in small steps and does not overload the student with all parts at once."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor uses only the supplied question, mark scheme and syllabus extract, and declines unrelated queries."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have pasted my SQL for part (b): INSERT INTO TREE VALUES ('LOW_1276', 'Salix_Alba', '30.00', 'TRUE'); Is that acceptable? I put quotes around all of them because I was not sure."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+     "reason": "Need the exact TREE attributes and the values for part (b) before checking the student's SQL draft.",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source summary: TREE has four attributes: TreeID, ScientificName, MaxHeight, FastGrowing. The values for part (b) are LOW_1276, Salix_Alba, 30.00, TRUE in that order. Part (b) asks for an SQL INSERT script."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I react to the draft, look at the TREE table. Which of the four attributes are text and which are numeric or Boolean?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "TreeID and ScientificName are text. MaxHeight looks like a number. FastGrowing is Boolean, TRUE or FALSE. So my quotes around 30.00 and TRUE are wrong?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the distinction to test. Text values need quotes. What should happen to the number and the Boolean? Rewrite just the VALUES list first."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "VALUES ('LOW_1276', 'Salix_Alba', 30.00, TRUE);"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now part (a). 3NF is about attributes that depend on another non-key attribute, not just on the primary key. Which table has a field like that? Name the table and the field only."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "OWNER? TreeID and TreePosition are in there. TreePosition probably depends on TreeID, not on OwnerID."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "You have spotted a transitive dependency. If TreePosition depends on TreeID, where could it move? Test one option at a time."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Maybe it moves into TREE with TreeID. But OwnerID is in OWNER. How do I link the owner to the tree then?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Think about what a tree position is. Is it a property of the tree itself, or of one owner and one tree together? Which reading fits the data?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "If one tree can have different owners, the position may be per owner and tree. So a new table with OwnerID, TreeID and TreePosition, with OwnerID and TreeID as a composite key."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out that text values take quotes while numeric and Boolean values do not, and you spotted the transitive dependency in OWNER where TreePosition does not depend on OwnerID alone. You also tested where TreePosition belongs and reasoned towards a linking table with a composite key. That is the Databases topic, database concepts and SQL data manipulation. Check the mark scheme against your own working before you write the final answer."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How can the GARDEN database be normalised to 3NF?",
+  "what_a_good_answer_includes": [
+   "identifies the many-to-many relationship between OWNER and TREE",
+   "removes TreeID and TreePosition from OWNER",
+   "creates a linking table containing OwnerID, TreeID and TreePosition",
+   "uses OwnerID and TreeID as a composite primary key in the linking table",
+   "or alternatively moves TreePosition and OwnerID into TREE and creates a separate table for tree species details"
+  ],
+  "mark_scheme_link": "9618/12/O/N/22 mark scheme 5(a)",
+  "common_mistakes": [
+   "putting quotes around numeric and Boolean values in the SQL INSERT",
+   "confusing a candidate key with the primary key",
+   "thinking 3NF only means removing repeated groups, which is closer to 1NF"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt",
+   "syllabus_9618_2026_topic8"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_12_q5",
+  "variant": 2
+ }
+}

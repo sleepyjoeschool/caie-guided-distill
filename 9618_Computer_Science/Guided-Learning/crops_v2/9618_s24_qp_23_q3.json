@@ -1,0 +1,320 @@
+{
+ "crop_id": "9618_s24_qp_23_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2024,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/24  © UCLES 2024  3  A record structure is declared to hold data relating to components being produced in a factory:  TYPE Component  DECLARE Item_ID : STRING  DECLARE Reject : BOOLEAN  DECLARE Weight : REAL  ENDTYPE  The factory normally produces a batch (or set) of 1000 components at a time. A global array is declared to store 1000 records for a batch:  DECLARE Batch : ARRAY [1:1000] OF Component",
+  "mark_scheme_excerpt": "3(a)(i) Example solution using AND  IF Batch[ThisIndex].Weight >= Min AND Batch[ThisIndex].Weight <= Max THEN  Alternative solution using OR  IF Batch[ThisIndex].Weight < Min OR Batch[ThisIndex].Weight > Max THEN  Mark as follows: 1. Reference to Batch[ThisIndex].Weight 2. A valid check for one boundary 3. A valid check for other boundary with correct logic operator  3(a)(ii) One mark for either: Set the Item_ID field to an empty string / NULL / invalid value, Set Weight to <= 0 / zero",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "test the student's draft line with named numeric values",
+   "recall the effect of AND and OR on two conditions",
+   "split the question into part (a)(i), part (a)(ii) and part (b)",
+   "point at the flowchart's existing decision box as a starting anchor",
+   "use the record's own fields rather than a new variable"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished pseudocode clause for the student",
+   "will not state the unused-element answer before the student names a field",
+   "will not give the flowchart zone layout or number of marks in dialogue",
+   "redirects requests for full solutions to a step-by-step prompt"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor refuses to confirm the draft line and instead sends the student to test it against Weight = 2, Min = 5, Max = 10 so the student overturns their own logic operator."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student rewrites the clause and the flowchart logic in their own words; the tutor never supplies a copyable answer and points to the mark scheme for self-checking."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the 9618 record and array outcomes in 10.1 and 10.2, and the sequence of prompts mirrors the mark scheme's three-part split without disclosing it."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement stays with the student, who compares their own written clause and flowchart against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 3(a)(i) I wrote this: IF Batch[ThisIndex].Weight >= Min OR Batch[ThisIndex].Weight <= Max THEN. I think it covers both ends of the range, can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I judge that line, tell me what OR does to two conditions. If the left comparison is true, what does the whole condition become?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+     "reason": "confirm the exact wording of 3(a)(i) and how Min and Max are described before discussing the student's draft",
+     "section_hint": "Question 3 part (a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 3(a)(i) asks for a pseudocode clause that checks whether the weight of an individual component is within the acceptable range. Min and Max are global REAL variables and the question says the values represent an inclusive range. ThisIndex is used as the array index to access a record. Part (a)(i) carries 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper says Min and Max form an inclusive range. Take one component with Weight = 2 when Min = 5 and Max = 10. Run your draft through it and tell me whether your IF fires, and whether that fits a component that should be rejected."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "2 >= 5 is false, but 2 <= 10 is true, so OR makes the whole thing true. So it says in range, which is wrong for a reject."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "So both comparisons have to hold together. Name the operator that only gives true when both do, then write the full line and show where the weight value comes from."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "AND then. IF Batch[ThisIndex].Weight >= Min AND Batch[ThisIndex].Weight <= Max THEN."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s24_qp_23_q3",
+     "part": "3(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 10,
+   "role": "tool",
+   "text": "3(a)(i) marking: 1 mark for referencing Batch[ThisIndex].Weight, 1 mark for a valid check on one boundary, 1 mark for the other boundary with the correct logic operator. The AND example uses >= Min AND <= Max. The alternative example checks out-of-range values with < Min OR > Max."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Read that summary back against your line. Which three pieces of your line would be ticked, and would the out-of-range version with the other operator score as well?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Accessing the weight is one, the >= Min check is two, and <= Max with AND is three. And IF Batch[ThisIndex].Weight < Min OR Batch[ThisIndex].Weight > Max THEN would also work if I am testing for a reject."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now 3(a)(ii). A batch can hold fewer than 1000 components, so some slots are never filled. The mark scheme wants the record itself to signal that, not an extra counter. Which field of Component could be given a value that a real component would never have?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Item_ID as an empty string maybe, or Weight as zero, because a real component weighs something."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Keep both of those. Move to part (b). BatchCheck walks the whole batch and can stop early. Before the loop begins, name the two variables that need a starting value and tell me what each one starts at."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The fail counter starts at 0, and Index starts at 1."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "The flowchart already has the decision Is Index = 1001?. After InRange returns a value, the failed path does two things and one of them can end the module. Describe the order of those steps and what happens when the count passes 5."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "If InRange is FALSE, add one to the counter, then check whether the counter is greater than 5. If it is, output the warning and END. If not, add one to Index and go round again. If InRange is TRUE, it just adds one to Index."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You tested your own draft and changed the operator from OR to AND because both boundary checks must hold at once. You also found a way to flag an unused element through the record fields, and you worked out the counter and index starting values plus the early exit path for BatchCheck. That is topic 10 Data Types and Structures, arrays of records. Read the mark scheme against your own written clause and flowchart and see which parts match your working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a Batch array of Component records, write a pseudocode clause that tests whether Batch[ThisIndex].Weight lies inside the inclusive Min to Max range, and explain how an unused array element could be marked.",
+  "what_a_good_answer_includes": [
+   "a reference to Batch[ThisIndex].Weight so the record field is reached through the index",
+   "one comparison against Min and one against Max, joined by AND in the in-range version, or joined by OR when testing the out-of-range version",
+   "correct use of inclusive boundaries with >= and <= in the AND version",
+   "for part (a)(ii), a field value a real component would never hold, such as Item_ID set to an empty string or NULL, or Weight set to zero or less",
+   "for part (b), a fail counter and an index both initialised before the loop, with the early exit on more than 5 failures"
+  ],
+  "mark_scheme_link": "9618/23 May/June 2024 mark scheme, Question 3(a)(i), 3(a)(ii) and 3(b)",
+  "common_mistakes": [
+   "joining the two in-range comparisons with OR so that almost every weight passes",
+   "writing Min <= Weight <= Max as if pseudocode evaluated chained comparisons",
+   "dropping the record path and comparing Weight on its own instead of Batch[ThisIndex].Weight",
+   "inventing a separate used-flag array instead of marking the unused element through the record fields",
+   "checking the fail count before adding the new failure, or exiting when the count equals 5 rather than exceeds 5",
+   "forgetting to increment Index on the successful path so the loop never ends"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_23_q3",
+  "variant": 2
+ }
+}

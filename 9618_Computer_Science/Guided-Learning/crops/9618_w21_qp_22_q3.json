@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618-2021-on-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/21\n© UCLES 2021\n3\nA programmer is writing a program to help manage clubs in a school.\n\nData will be stored about each student in the school and each student may join up to three clubs.\n\nThe data will be held in a record structure of type Student.\n\nThe programmer has started to define the fields that will be needed as shown in the following\ntable.\nField",
+  "mark_scheme_excerpt": "3(a)(i) \nPseudocode: \n \nTYPE Student \n   DECLARE StudentID : STRING \n   DECLARE Email : STRING \n   DECLARE Club_1 : INTEGER \n   DECLARE Club_2 : INTEGER \n   DECLARE Club_3 : INTEGER \nENDTYPE \n \nMark as follows: \n \n• \nOne mark for TYPE and ENDTYPE \n• \nOne mark for StudentID and Email fields as STRING \n• \nOne mark for all Club fields as INTEGER \n2 \n3(a)(ii) \nDECLARE Membership : ARRAY [1:3000] OF Student \n \nOne mark per underlined phrase",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "field table analysis",
+   "record declaration skeleton",
+   "array declaration order",
+   "unused value rule",
+   "procedure step ordering"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asks for the full pseudocode answer",
+   "asks to skip straight to all mark scheme answers",
+   "asks unrelated non-syllabus questions"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to build declarations and procedure steps, then check them against the mark scheme rather than copying an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply complete pseudocode and keeps the work as the student's own draft."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses syllabus 10.1 and 10.2 language and leaves final judgement of the pseudocode to the teacher or student against the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for assembling and checking the final declarations and procedure."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have to do question 3 and I do not know where to start for part (a)(i). Can you just give me the pseudocode?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not write it for you. First tell me what a record is for, in your own words. What does one Student record need to hold?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+     "reason": "Need the exact field table and wording for question 3 before guiding part (a).",
+     "section_hint": "Question 3, part (a)(i) and the Student field table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 concerns a school club program. The Student record has fields StudentID, Email, Club_1, Club_2 and Club_3. StudentID has a typical value \"CF1234\" and is unique. Email contains letters, numbers and symbols. Club fields have values in the range 1 to 99. Part (a)(i) asks for pseudocode to declare the record structure for type Student [3]."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The record needs to group those fields. Look at the table. Which fields hold text, and which hold whole numbers?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "StudentID and Email look like text. Club fields are numbers. I do not know the pseudocode keywords for those."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "In 9618 pseudocode, a record type starts with TYPE and ends with ENDTYPE. Inside, each field gets a DECLARE line and a data type. Which data type keyword fits StudentID and Email? Which fits Club_1?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "STRING for StudentID and Email, INTEGER for Club_1? I think the other club fields are INTEGER too."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now build the skeleton for (a)(i). Start with TYPE Student, then one DECLARE line for each field using the table's exact names, then ENDTYPE. Write a rough draft, not polished."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "TYPE Student\nDECLARE StudentID : STRING\nDECLARE Email : STRING\nDECLARE Club_1 : INTEGER\nDECLARE Club_2 : INTEGER\nDECLARE Club_3 : INTEGER\nENDTYPE"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Your draft has the right field names and types. Check it against the mark scheme checks: TYPE with ENDTYPE, StudentID and Email as STRING, all three club fields as INTEGER. For (a)(ii), the array has 3000 elements and each element is a Student. What part of the declaration tells pseudocode the element type?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The OF Student part? And the range is [1:3000]. I am not sure about the word before ARRAY."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have the range and the element type. A declaration usually names the identifier first, then ARRAY, then the range, then OF and the type. Try to assemble it, then tell me how you would mark an unused array element if a real StudentID is like \"CF1234\"."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Maybe an empty string in StudentID, or a club value like 0. For (a)(iv) is it just any number outside 1 to 99? And for GetIDs I would set Count to 0 before the loop."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out the record structure, the array range and element type, the idea of an unused value outside the normal range, and the need to initialise Count before looping. This is syllabus 10.1 Data Types and Records and 10.2 Arrays. Check your own pseudocode against the mark scheme, part by part, and adjust the wording where needed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For part (a)(i), what must a correct Student record declaration include, and why are Club_1 to Club_3 declared as INTEGER?",
+  "what_a_good_answer_includes": [
+   "TYPE Student and ENDTYPE around the field declarations",
+   "StudentID and Email declared as STRING",
+   "Club_1, Club_2 and Club_3 declared as INTEGER",
+   "field names matching the table",
+   "part (a)(ii) uses an array of Student with range 1 to 3000"
+  ],
+  "mark_scheme_link": "3(a)(i) checks TYPE and ENDTYPE, StudentID and Email as STRING, all Club fields as INTEGER; 3(a)(ii) checks the Membership array declaration; 3(b) checks Count, input, loop, comparisons, output and final count.",
+  "common_mistakes": [
+   "Missing TYPE or ENDTYPE",
+   "Using STRING for club fields",
+   "Using a 0-based array or the wrong upper bound",
+   "Forgetting to initialise Count before the loop",
+   "Comparing only Club_1 in part (b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

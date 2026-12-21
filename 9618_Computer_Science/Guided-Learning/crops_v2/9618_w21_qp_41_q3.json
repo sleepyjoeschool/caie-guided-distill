@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_w21_qp_41_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion",
+   "Design, program and evaluate a solution to a problem using appropriate data structures"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/41/O/N/21\n© UCLES 2021\n3\nAn ordered binary tree stores integer data in ascending numerical order.\n\n\nThe data for the binary tree is stored in a 2D array with the following structure:\nLeftPointer\nData\nRightPointer\nIndex\n[0]\n[1]\n[2]\n[0]\n1\n10\n2\n[1]\n-1\n5\n-1\n[2]\n-1\n16\n-1\n\nEach row in the table represents one node on the tree.\n\nThe number -1 represents a null pointer.",
+  "mark_scheme_excerpt": "3(a) \n1 mark per bullet point \n• \nDeclaring array named ArrayNodes of type integer  \n• \n…with 20 by 3 elements \n• \nRootPointer declared as integer and assigned -1 \n• \nFreeNode declared as integer and assigned 0 \n \nExample program code: \n \nPython \nArrayNodes=[[0 for X in range(3)] for Y in range(20)] \nRootPointer = -1 \nFreeNode = 0",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the pseudocode blanks in order, one at a time",
+   "trace a pointer change on the sample node table",
+   "ask the student to say what a line does before saying what it should be",
+   "link each blank to the array column it belongs to"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a complete AddNode procedure for the student to copy",
+   "will not confirm a total mark for the student's draft",
+   "declines non-computer-science requests and returns to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads the pseudocode and decides which index belongs in each pointer instead of being handed the finished procedure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor questions the student's own pasted draft and never produces code that could be pasted into the evidence document."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the Cambridge pseudocode structure and the published mark scheme bullets for question 3(b)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the code; the tutor only asks them to justify each line before they save it."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The draft is treated as work in progress, so a low self-marked score is not framed as failure."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the code the student chose to paste is discussed; no personal or school data is requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my code for 3(b). I marked it myself and only got 4 out of 8, so something is wrong. def AddNode(ArrayNodes, RootPointer, FreeNode): NodeData = int(input(\"Enter the data\")) if FreeNode <= 19: ArrayNodes[FreeNode][0] = -1 ArrayNodes[FreeNode][1] = NodeData ArrayNodes[FreeNode][2] = -1 if RootPointer == 0: RootPointer = 0 else: Placed = False CurrentNode = RootPointer while Placed == False: if NodeData < ArrayNodes[CurrentNode][1]: if ArrayNodes[CurrentNode][0] == -1: ArrayNodes[CurrentNode][0] = CurrentNode Placed = True ... FreeNode = FreeNode"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Right, I have your draft. The three lines that set up a new node look fine, so start there and we will work forward. The pseudocode has six blanks and you have filled some of them. Tell me which blank the line ArrayNodes[FreeNode][1] = NodeData fills, and what job that line does in the tree."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+     "reason": "The student pasted a draft of part 3(b) and I need the exact pseudocode blank positions to question it in order",
+     "section_hint": "Question 3(b) AddNode pseudocode with six blanks"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(b) text found. AddNode takes ArrayNodes, RootPointer and FreeNode as parameters, outputs a prompt, inputs NodeData, and checks FreeNode <= 19 before adding. Six blanks sit in this order: the data column of the new node, the comparison value in the empty tree test on RootPointer, the assignment to the left pointer of CurrentNode, the reassignment of CurrentNode when it follows a left pointer, the value assigned to Placed, and the new value of FreeNode. The ELSE branch prints the tree is full message."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the middle column is the first blank and you had that one. Move to the second blank: IF RootPointer = …… THEN RootPointer ← 0. Your draft compares RootPointer with 0. Look back at part (a) and tell me what RootPointer is set to when the tree is empty."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It starts at -1, so the test should be -1. I wrote 0 by mistake."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Change that line and keep going. Now look at the pointer-following block and at your line ArrayNodes[CurrentNode][0] = CurrentNode. Describe what that line actually does to the tree, using the first node you added as an example."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It sets the left pointer of the current node to the current node itself. So it points at itself, which I suppose means the new node never gets attached."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the problem the marker would spot: the new node is never linked in. Which index should the left pointer hold instead? Think about what the three setup lines just did and where the data was written."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "FreeNode. The data went into ArrayNodes[FreeNode], so the pointer has to hold FreeNode so the tree can find it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. The same idea applies to the ELSE branch for the right side: the pointer is set to FreeNode first, then Placed ← … What value must Placed take so the WHILE loop stops after a node is attached?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "TRUE. Otherwise it keeps looping and it never finishes."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "One blank left: FreeNode ← …… + 1. Do not just say what to type. Explain what that line protects the array from on the next call to AddNode."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It moves the free pointer on to the next empty row, so the next node goes in a new slot instead of overwriting the one I just added."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That closes the procedure. You worked out that the data goes in the middle column of the new row, that the empty tree test compares RootPointer with -1, that a pointer must store FreeNode because that is the index of the new node rather than the current node, that Placed is set to TRUE to leave the loop, and that FreeNode must be moved on so the next node gets a fresh row. This sits under topic 19, computational thinking and problem solving, and your part (e) recursion builds on the same pointer chasing. Go through your saved code line by line against the mark scheme for 3(b) and decide for yourself where the other four marks come from."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the AddNode procedure, explain what value must be stored in ArrayNodes[CurrentNode, 0] when the left pointer is null, and why that value is not CurrentNode.",
+  "what_a_good_answer_includes": [
+   "the left pointer must store FreeNode, the index of the row that was just filled with NodeData",
+   "storing CurrentNode would make a node point at itself and the new node would be unreachable",
+   "null pointers in this question are represented by -1",
+   "FreeNode must be incremented after the node is attached so the next call uses a new row"
+  ],
+  "mark_scheme_link": "3(b): one mark per completed statement to a maximum of six, plus marks for a procedure declaration with by-reference parameters or returned amended values and for the remainder matching the pseudocode",
+  "common_mistakes": [
+   "testing RootPointer against 0 instead of -1 for an empty tree",
+   "assigning CurrentNode to the pointer instead of FreeNode",
+   "forgetting to set Placed to TRUE in the right-pointer branch",
+   "leaving FreeNode unchanged so the next node overwrites the previous one",
+   "not passing the array and pointers by reference, so the caller never sees the changes"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_41.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_41_q3",
+  "variant": 2
+ }
+}

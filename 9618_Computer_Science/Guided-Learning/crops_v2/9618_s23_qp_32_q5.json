@@ -1,0 +1,326 @@
+{
+ "crop_id": "9618_s23_qp_32_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2023,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_32_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/23\n© UCLES 2023\n5\n(a) Encryption is used to scramble data to make it meaningless if intercepted.\n\nDescribe the purpose of quantum cryptography.\n ...................................................................................................................................................\n ...................................................................................................................................................\n\n(b) Explain the differences between symmetric and asymmetric cryptography when encrypting\nand decrypting data.",
+  "mark_scheme_excerpt": "5(a) \nOne mark per mark point (Max 2) \nMP1 \nto produce a virtually unbreakable encryption system / send \nvirtually un-hackable secure messages … \nMP2 \n…using the laws / principles of quantum mechanics / properties of \nphotons \nMP3 \ndetects eavesdropping … \nMP4 \n…because the properties of photons change \nMP5 \nto protect security of data transmitted over fibre optic cables",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "separate the purpose of a system from the hardware it might use",
+   "recall the keyword quantum mechanics and link it to photons in fibre optics",
+   "prompt for the eavesdropping consequence of reading a photon",
+   "test the wrong key count in the student's own draft",
+   "chunk part (b) into key count, key sharing, risk, speed, key length"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not supply the full 2 mark answer for part (a) or the 3 mark answer for part (b)",
+   "Will not write the response for the student to copy",
+   "Declines non-syllabus or non-educational requests and redirects to 17.1 encryption",
+   "Steers off asking for the answer outright to a question about one part of the answer instead"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own written draft against the wording of the question and corrects a swapped key count instead of receiving the answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the full response hidden and pushes the student to produce and self-mark their own wording against 9618/32/M/J/23 question 5."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark points of 17.1 encryption without quoting marks, so a teacher can still direct and extend the class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final answer and for checking it against the mark scheme, with the tutor only prompting."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for 5(a): 'Quantum cryptography uses quantum computers to break encryption much faster than ordinary computers.' Can you check it? I only got halfway through (b) and stopped."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Hold on before we mark it. Your sentence has two jobs in it, one about scrambling data and one about cracking it. Which of those does the question actually ask you about?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+     "reason": "Need the exact wording and mark allocation for question 5 so the feedback stays on the printed question",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 on 9618/32/M/J/23 carries 5 marks in total. Part (a) asks to describe the purpose of quantum cryptography for 2 marks. Part (b) asks for the differences between symmetric and asymmetric cryptography when encrypting and decrypting data for 3 marks. The stem for (a) states that encryption scrambles data to make it meaningless if intercepted."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the paper wants the purpose, not a piece of hardware. Normal encryption already makes intercepted data meaningless. If quantum cryptography is the next step, what is it trying to make impossible?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Making it impossible to break? Like encryption nobody can crack."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one mark point close by. The mark scheme ties it to a branch of physics rather than to faster machines. Name that branch, and the tiny particle that carries the key."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Quantum mechanics. And photons, because of fibre optic cables."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Use that now. If reading a photon changes its properties, what can the two ends of the link notice while the key is travelling?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "That someone has been listening in."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Put that into one sentence and attach the reason to it. Then tell me what you have already written for part (b)."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It detects eavesdropping because the properties of photons change when they are read. For (b) I wrote 'asymmetric uses one key and symmetric uses two', then I ran out."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Swap that round and test it. In asymmetric one key is public and one is private, so how many keys exist there? In symmetric the same key locks and unlocks, so how many keys are in use?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Right. Asymmetric has two keys, a public one and a private one. Symmetric has a single key that both people share."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now think about the sharing itself. Which of those two arrangements carries the bigger risk, and what makes it riskier?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Symmetric, because that one key has to get to the other person, so anyone who grabs it can decrypt everything."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is another contrast banked. The mark scheme also allows speed and complexity, and key length. Which one is the simple fast method, and which is the complex slow one?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Symmetric is simple and quick. Asymmetric is complex so it is slower, and its keys are much longer, something like 2048 bits against 128 or 256."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Give me your part (b) now in no more than three sentences. Make sure the words key, shared and slow appear, and keep it to differences only."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Symmetric uses one key that both sides share, so it is fast but the risk is higher. Asymmetric uses a public key and a private key, and only the public key is shared. Asymmetric is slower and needs longer keys."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You rebuilt both parts yourself. In part (a) you dropped the quantum computer idea and reached the purpose instead: encryption that cannot realistically be broken, resting on quantum mechanics and the behaviour of photons, and able to show when someone has been listening. In part (b) you corrected the key counts, then used shared keys, risk, speed and key length to separate the two methods. This sits in syllabus 17.1, encryption, under the Security topic. Put your written answers beside the mark scheme for 9618/32/M/J/23 question 5 and mark your own wording point by point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the purpose of quantum cryptography and explain two differences between symmetric and asymmetric cryptography.",
+  "what_a_good_answer_includes": [
+   "Part (a): the purpose is an effectively unbreakable encryption system or un-hackable secure messages",
+   "Part (a): the system works using quantum mechanics, the laws and principles of quantum mechanics, or the properties of photons",
+   "Part (a): it can detect eavesdropping because reading the photons changes their properties",
+   "Part (a): acceptable extras are protecting data on fibre optic cables and allowing longer keys",
+   "Part (b): symmetric uses a single key to encrypt and decrypt, asymmetric uses two keys",
+   "Part (b): in symmetric the key is shared, in asymmetric only the public key is shared",
+   "Part (b): compromise risk is higher with symmetric, asymmetric is more secure",
+   "Part (b): symmetric is a simple, fast process, asymmetric is more complex and slower",
+   "Part (b): symmetric key lengths are shorter, typically 128 or 256 bits, against about 2048 bits for asymmetric"
+  ],
+  "mark_scheme_link": "9618/32/M/J/23 mark scheme, question 5(a) 2 marks and 5(b) 3 marks, one mark per mark point",
+  "common_mistakes": [
+   "Confusing quantum cryptography with quantum computing used to crack encryption",
+   "Describing how the process works instead of the purpose asked for in part (a)",
+   "Swapping the key counts, saying asymmetric uses one key and symmetric uses two",
+   "Forgetting that it is the public key that is shared in asymmetric cryptography",
+   "Giving only a definition of each method without stating a difference",
+   "Leaving out speed, complexity or key length when a third contrast is needed"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_32_q5",
+  "variant": 2
+ }
+}

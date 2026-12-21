@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618_w21_qp_21_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Use pseudocode to write a count-controlled loop",
+   "Define and use a procedure or function with parameters and a return value"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "The following data items will be recorded each time a student successfully logs on to the school network: Student ID \"CJL404\", Host ID \"Lib01\", Time and date \"08:30, June 01, 2021\". The Student ID is six characters long. The other two data items are of variable length. A single string will be formed by concatenating the three data items. A separator character will need to be inserted between items two and three. A programmer decides to store the concatenated strings in a 1D array LogArray that contains 2000 elements. Unused array elements will contain an empty",
+  "mark_scheme_excerpt": "5(a) One mark for the character and one for the corresponding reason. Character: Any except alphabetic, numeric, ',' ':' or space. Reason: character doesn't occur in data to be recorded 5(b) Design 5(c) FUNCTION LogEvents(StudentID : STRING) RETURNS INTEGER DECLARE FileData : STRING DECLARE Index, Count : INTEGER CONSTANT LogFile = \"LogFile\" Count <- 0 OPENFILE LogFile FOR APPEND FOR Index <- 1 TO 2000 FileData <- LogArray[Index] IF LEFT(FileData, 6) = StudentID THEN WRITEFILE (LogFile, FileData)",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "paste your draft so we can read it line by line",
+   "name the part of the string you are testing before you write the test",
+   "trace the file mode before you change it",
+   "use the insert function list rather than guessing a function name",
+   "check each bullet of the question against your code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the complete seven mark function",
+   "will not hand over the separator character for (a) without the student naming the data it sits between",
+   "will not give a list of the mark scheme bullets as an answer",
+   "declines requests that are not about this question or the Programming topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads their own draft against each bullet of the question instead of receiving a finished function."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is treated as the student's own work to be repaired, and the final check is done against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor hints follow the mark scheme order and the insert function list, keeping the questioning inside 9618 conventions."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the pseudocode; the tutor only points at where to look."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "i've done parts (a) and (b) but 5(c) keeps going wrong. here is my function, can you check it?\nFUNCTION LogEvents(ID : STRING) RETURNS INTEGER\nDECLARE Count : INTEGER\nCount <- 0\nOPENFILE LogFile FOR READ\nFOR i <- 1 TO 2000\n  IF LogArray[i] = ID THEN\n    WRITEFILE(LogFile, LogArray[i])\n    Count <- Count + 1\n  ENDIF\nNEXT i\nRETURN Count\nENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_w21_in_21.txt",
+     "reason": "Check which string functions the insert allows so the student can take part of a string",
+     "section_hint": "STRING Functions, page 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Insert 9618/21/O/N/21 page 2 lists these STRING functions: LEFT(ThisString, x) returns the leftmost x characters, RIGHT returns the rightmost x characters, MID returns y characters starting at position x, LENGTH returns the number of characters in a string, and TO_UPPER and TO_LOWER convert case. The example given is LEFT(\"ABCDEFGH\", 3) returns \"ABC\"."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Take the draft one line at a time. Read your IF line back to me: for a used element, what is actually sitting inside LogArray[i]?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "the whole log entry. student id, host id, time and date all joined up. so it can never equal ID on its own."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Correct, the full concatenated string is in there. So which slice of that string holds the Student ID, and does the question fix how long that slice is?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "six characters, the first six. but i don't know what to write to get them out."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "The insert is the only function list you get in the exam. Which of those functions hands back the first x characters of a string?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "LEFT. so it would be LEFT(LogArray[i], 6) = ID instead of comparing the whole thing."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Put that in place of your comparison. Then trace your file line: what happens when WRITEFILE runs on a file that was opened FOR READ?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "it would fail. or write nothing at all. so it has to be APPEND if i'm adding lines."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "APPEND it is. Now look at the end of your function, after the loop and before the return. What is missing there to do with the file?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "CLOSEFILE. does it go before the RETURN or after?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Before the return, once the loop has finished. Now go back to the three bullets in the question about what happens inside the IF. You have the write and the count. What is the third action, and why do you think they ask for it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "assign an empty string to the array element. i think so the entry can't be written twice, and so the slot is free again. my Count is declared at the top and set to 0 before the loop, that bit looks fine."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that the test needs to look only at the first six characters with LEFT, that the file needs APPEND and a CLOSE before the return, and that the element gets cleared after writing. Your draft already had the loop over 2000 elements, the write, the counter and the return in a sensible order. Write the whole function out in exam pseudocode style and check it yourself against the 5(c) mark scheme, line by line. This is 9618 Programming, structured programming with file processing and a 1D array."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part 5(c), what exactly does the function compare against the Student ID parameter, and why must the file be opened in append mode?",
+  "what_a_good_answer_includes": [
+   "a function heading with the Student ID parameter and an INTEGER return type",
+   "Count declared and set to 0 before the loop",
+   "the file opened for append and closed before the return",
+   "a count-controlled loop over all 2000 elements",
+   "the first six characters extracted from each array element with LEFT",
+   "that extracted value compared with the parameter",
+   "inside the match, writing the whole element, incrementing Count and setting the element to an empty string",
+   "returning Count"
+  ],
+  "mark_scheme_link": "9618_w21_ms_21, question 5(c), 7 marks, one mark per numbered bullet",
+  "common_mistakes": [
+   "comparing the full concatenated string with the Student ID",
+   "opening the file for read instead of append",
+   "forgetting CLOSEFILE before returning",
+   "never clearing the array element after it is written",
+   "stopping the loop at the first empty string instead of running all 2000 iterations",
+   "returning Count without declaring or initialising it"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "parent_crop_id": "9618_w21_qp_21_q5",
+  "variant": 2,
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

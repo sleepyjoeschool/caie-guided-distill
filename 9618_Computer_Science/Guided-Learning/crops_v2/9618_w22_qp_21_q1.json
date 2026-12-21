@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_w22_qp_21_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/22\n© UCLES 2022\n1\n(a) An algorithm includes a number of complex calculations. A programmer is writing a program\nto implement the algorithm and decides to use library routines to provide part of the solution.\n\nState three possible benefits of using library routines in the development of the program.\n1  ................................................................................................................................................\n\n ...................................................................................................................................................\n2  ................................................................................................................................................\n\n ...................................................................................................................................................\n3  ................................................................................................................................................\n ...................................................................................................................................................",
+  "mark_scheme_excerpt": "1(a)\nOne mark per point:\n3\n\n1\nThey are tried and tested so free from errors\n2\nThey perform a function that you may not be able to program yourself\n(for example encryption)\n3\nThey are readily available / speed up development time\n1(b)(i)\nOne mark per point:\n3\n\n1\nAlgorithm to process / search / organise the data is easier to implement\n// Values may be accessed via a loop-controlled variable / iterated\nthrough using index\n2\nMakes the program easier to design / code / test / understand\n3\nMultiple instances referenced via a single identifier / so fewer identifiers\nneeded // Easier to amend the program when the number of students\nincreases\n1(b)(ii)\nOne mark per point:\n2\n\n1\nPurpose: It identifies / references an individual array element // provides the\nindex to the array\n\nData type: Integer",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "fetch the insert function definitions before checking the row",
+   "ask for the type of the value inside the brackets",
+   "compare the row with the function signature",
+   "state the error in exam wording",
+   "track the return type of STR_TO_NUM"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Do not give the completed part (c) table",
+   "Do not confirm every row at once",
+   "Redirect requests for a full answer to the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare each pseudocode row with the insert definition rather than accept a recalled answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final part (c) corrections for the student and directs them to check their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Short prompts focus on parameter types, string operators and return types, matching the syllabus wording used in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for deciding each row and for checking the mark scheme after the dialogue."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (c). For Status ← IS_NUM(-23.4) I put NO ERROR because -23.4 is a number. Is that okay?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we trust that, let's check the insert rather than memory. I'll fetch the function list. While it loads, tell me what sits inside the brackets in your line."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_w22_in_21.txt",
+     "reason": "Check the parameter type IS_NUM expects and the STR_TO_NUM definition for part (c)",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "The insert's String and Character Functions section says: IS_NUM(ThisString : <datatype>) RETURNS BOOLEAN. The note says <datatype> may be CHAR or STRING. It returns TRUE if ThisString represents a valid numeric value. STR_TO_NUM takes CHAR or STRING and returns a numeric representation. A function call errors if the parameter type is wrong."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Compare your brackets with that. What type is -23.4, and what type does IS_NUM ask for?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "-23.4 is a real. So IS_NUM wants a string, not a real. My NO ERROR is wrong."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right, but the exam wants the error stated. Put your correction into one short sentence that names the parameter type."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The parameter should be a string or char, not a real number. So maybe IS_NUM(\"-23.4\") would work."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That fixes row two. Now row four, Y ← STR_TO_NUM(\"37\" + \"5\"). What does your pseudocode do with + when both operands are strings?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I thought + joined strings, so \"37\" + \"5\" makes \"375\", then STR_TO_NUM turns it into 375. So I put NO ERROR."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Look at the string operator list in 9618 pseudocode. Which symbol is for joining strings, and what is + meant for?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Joining is & maybe. So + is wrong there. The row should say wrong operator, or the parameter is not a string."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Keep that wording. Now row one, IF EMPTY ← \"\" THEN. Is ← doing a comparison there, or something else?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It's an assignment arrow. In an IF condition it should be =."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Last row, X ← STR_TO_NUM(\"37\") + 5. Use the return type of STR_TO_NUM to predict if that one is fine."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "STR_TO_NUM gives a number, 37. Then 37 + 5 is number arithmetic. So NO ERROR."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "We stop there. You checked your own part (c) draft and corrected the IS_NUM parameter, the string joining row and the IF comparison, then predicted the last row by tracking the return type. This is 11.1 Programming Basics and the built-in functions listed in the insert. Compare each of your four rows with the mark scheme now and see which wording matches yours."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (c), why is Status ← IS_NUM(-23.4) an error?",
+  "what_a_good_answer_includes": [
+   "-23.4 is a real number",
+   "IS_NUM expects a string or char parameter",
+   "the function checks whether a string represents a valid numeric value",
+   "the error is that the parameter should be a string or char, not a real"
+  ],
+  "mark_scheme_link": "1(c) row 2: Parameter should be a string (or char) // should not be a real",
+  "common_mistakes": [
+   "Treating IS_NUM as a check on a numeric value rather than on a string",
+   "Saying the value is invalid because it is negative",
+   "Confusing + with the string joining operator &",
+   "Thinking ← is a comparison in an IF condition"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_in_21.txt"
+  ],
+  "validation_flags": [
+   "variant_mode"
+  ],
+  "parent_crop_id": "9618_w22_qp_21_q1",
+  "variant": 2
+ }
+}

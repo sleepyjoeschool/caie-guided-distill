@@ -1,0 +1,324 @@
+{
+ "crop_id": "9618_s23_qp_22_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.4",
+   "10.2",
+   "10.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an ADT is a collection of data and a set of operations on those data",
+   "Use the technical terms associated with arrays",
+   "Show understanding of why files are needed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n3\nA program stores data in a text file. When data is read from the file, it is placed in a queue.\n\n(a) The diagram below represents an Abstract Data Type (ADT) implementation of the queue.\nEach data item is stored in a separate location in the data structure. During initial design, the\nqueue is limited to holding a maximum of 10 data items.\n\nThe operation of this queue may be summarised as follows:\n• The Front of Queue Pointer points to the next data item to be removed.",
+  "mark_scheme_excerpt": "3(a)(i) \nOne mark per point: \n \n1 Check that the queue is not full \n2 \nEoQ pointer will move to point to location 9 \n3 \nData item Orange will be stored in location referenced by EoQ pointer \n4 \nEoQ pointer will move to point to location 0 \n5 \nData item Yellow will be stored in location referenced by EoQ pointer \n \nNote: max 4 marks \n3(a)(ii) \n7 \n1 \n5 \n3(b) \nOne mark per bullet:",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the pointer bullets before touching the numbers",
+   "mark where each pointer sits on the diagram",
+   "count with a finger around the ring",
+   "name the stopping conditions before drafting lines",
+   "explain back in one sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the (a)(ii) value until the student has counted from the diagram",
+   "will not write the FileToQueue algorithm for the student",
+   "will not mark a full answer as correct or complete",
+   "declines non-syllabus requests and returns to Topic 10"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own 10-item answer against the pointer positions instead of accepting it"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks understanding and never supplies finished exam wording for the student to copy"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question prompts and hint order follow the teacher's plan, with the mark scheme held back until the wrap-up"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the one who produces and judges the answer, and is told to check their working against the published mark scheme"
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns stay short and a wrong answer is treated as a normal starting point, not a failure"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 3(a)(ii) and wrote 10, because all the locations have been used at least once. Can you check it for me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I check anything, tell me what the Front of Queue pointer and the End of Queue pointer are each pointing at in the second diagram. Then say whether every location having been used at some point means it still holds data now."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+     "reason": "Need the exact wording of question 3 and the pointer bullets so the hints stay grounded",
+     "section_hint": "Question 3, parts (a)(i), (a)(ii) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3: a text file is read and its data placed in a queue. Part (a) shows an ADT queue limited to 10 locations, circular, where the Front of Queue pointer points to the next item to be removed and the End of Queue pointer points to the last item added. (a)(i) asks how Orange and Yellow are added. (a)(ii) shows a later state where all locations have been used at least once and asks for the number of data items. Part (b) says AddToQueue() takes a string and returns TRUE on success, and asks for the algorithm of FileToQueue() without pseudocode."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the phrase you leaned on is about the past. What in that diagram tells you which locations hold data right now?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The pointers do. So it's only some of the locations, not all of them."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Put your finger on the Front pointer, move forward around the ring and stop on the End pointer. Tell me the number you reach and whether you counted both of those end locations."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "I get 7. I counted the front one and the end one as well."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Say back to me in one sentence why 10 was wrong. Then look at (a)(i): what must the program check before Orange is stored at all?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Because used once doesn't mean it's still in there. It has to check the queue isn't full first."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes. The End pointer in the first diagram sits on location 8. Where does Orange go, and what happens to that pointer afterwards?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Orange goes into location 9, then the pointer moves on to 0."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That move to 0 is the circular part. Carry the same steps on for Yellow and tell me the location it lands in and where the pointer ends up."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Yellow goes in location 0 and the pointer moves to 1."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Leave (a) there and look at part (b). Name the two things that can end FileToQueue()."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "End of file, or the queue getting full so AddToQueue returns FALSE."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "And each time round the loop, what is read and what is handed to AddToQueue()? Which file mode do you open?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Read a line from the file, pass that line in as the string, and open the file in read mode."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You corrected your own (a)(ii) answer once you saw that a location used at some point is not the same as a location in use now. You then worked out the not-full check, both pointer moves and the wrap from 9 back to 0 for Orange and Yellow, and you named the file mode, the line read and the two stopping conditions for FileToQueue(). This sits in Topic 10, Data Types and Structures, under the introduction to abstract data types and a circular queue. Now put your written answers next to the published mark scheme for 3(a)(i), 3(a)(ii) and 3(b) and see which of those steps your own wording actually covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How is an item added to a circular queue, and when does FileToQueue() stop reading?",
+  "what_a_good_answer_includes": [
+   "a check that the queue is not full before adding",
+   "the item stored in the location referenced by the End of Queue pointer",
+   "the End of Queue pointer moved on, including wrapping from the last location back to location 0",
+   "the number of items found by counting from the Front pointer round to the End pointer, giving 7",
+   "file opened in read mode and a line read in a loop",
+   "the line passed as the parameter to AddToQueue()",
+   "loop ending at end of file or when AddToQueue() returns FALSE"
+  ],
+  "mark_scheme_link": "3(a)(i) four marks from the five listed points, 3(a)(ii) one mark for 7, 3(b) five marks for the file and loop bullet points",
+  "common_mistakes": [
+   "treating every location having been used at least once as a full queue",
+   "counting 10 because the structure has 10 locations",
+   "forgetting the not-full check before an item is added",
+   "not moving the End of Queue pointer after storing, or not wrapping it to location 0",
+   "opening the file in write or append mode",
+   "looping without testing the return value from AddToQueue() so the procedure never stops on a full queue"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s23_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_22_q3",
+  "variant": 2
+ }
+}

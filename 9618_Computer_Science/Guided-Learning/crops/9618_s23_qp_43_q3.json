@@ -1,0 +1,333 @@
+{
+ "crop_id": "9618-2023-mj-q43-q3-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling when a file operation fails",
+   "Implement a stack using a 1D array and a top pointer"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_43_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_43.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/43/M/J/23\n© UCLES 2023\n3\nA program implements two stacks using 1D arrays. One stack stores the names of colours. One\nstack stores the names of animals.\n\n(a) The program contains the following global arrays and variables:\n•\n1D array Animal to store the names of up to 20 animals.\n•\n1D array Colour to store the names of up to 10 colours.\n•\nAnimalTopPointer to point to the next free space in the array Animal, initialised to 0.\n•\nColourTopPointer to point to the next free space in the array Colour, initialised to 0.",
+  "mark_scheme_excerpt": "3(a) \nFunction header (and close where appropriate) with parameter, checking if full (AnimalTopPointer = 20) and returning false \nIf not full, inserting parameter value into AnimalTopPointer \nAnimal[AnimalTopPointer] = DataToPush; \n...incrementing pointer and returning true \nAnimalTopPointer = AnimalTopPointer + 1 \nExample program code: \n1 mark each",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "split each part into declare, push, pop, read file, output",
+   "anchor the top pointer meaning before any code is written",
+   "prompt for the check that happens first in the pseudocode",
+   "remind them the mark scheme rewards each separate action, not one big block"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to print full model code for all parts at once",
+   "declines to give the mark allocation breakdown during dialogue",
+   "redirects off-topic chat back to stacks or file processing",
+   "asks the student to attempt the line before confirming it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify the top pointer meaning and the order of actions in a push before any code is accepted."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies full working code for all parts, so the submitted evidence document stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue follows the mark scheme structure for Question 3 and leaves final judgement of the code to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the program and decides when to ask the teacher to review it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 3, the two stacks one. Part (a) says declare the global arrays and variables. Do I just write the array declarations and move on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read part (a) closely and count what it actually asks you to declare. How many items can each array hold, and what value should each of the two pointers start at?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_43.txt",
+     "reason": "Confirm the exact wording of part (a) and the array sizes and starting pointer values",
+     "section_hint": "Question 3 part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 3(a) asks for four global declarations: 1D array Animal holding up to 20 animal names, 1D array Colour holding up to 10 colour names, AnimalTopPointer initialised to 0, ColourTopPointer initialised to 0. The part is worth 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So there are four things, not two. In the language you are using, how do you declare an array with a fixed number of slots, and what value goes into each pointer?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I'm using Python. I'd write Animal = [] but that has no size. Then the pointers as 0."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "An empty list has no fixed size, so Animal[5] would fail straight away. What Python construct gives you 20 slots you can index from 0? Write just the Animal line and show me."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Animal = [''] for i in range(20)? Colour = [''] for i in range(10)? Then AnimalTopPointer = 0 and ColourTopPointer = 0 at the top."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is a workable shape. These four have to be global because the functions change them. Which keyword goes inside PushAnimal so it changes the real pointer and not a local copy?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "global AnimalTopPointer. And the actual declarations sit at the top of the program, outside any function."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Now part (b)(i). The pseudocode checks AnimalTopPointer = 20 before it stores anything. Before a push, what is the pointer pointing at, and which index does the first animal land in?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It points at the next free space. So the first animal goes into Animal[0] and then the pointer becomes 1."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That fits. When there is space, PushAnimal does three things. Name them in order before you write any code."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Store the value at the pointer, add one to the pointer, return true. And if it is full, return false straight away."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now the pop side. PopAnimal reads Animal[AnimalTopPointer - 1] but push used the plain pointer. Why the minus one?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Because after a push the pointer is one past the last item, so the top item is one below it. Then you take one off the pointer."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Right. In part (b)(iii) ReadData has to open AnimalData.txt, loop to the end of the file, call PushAnimal on each line, close the file, and handle a missing file. Which of those do students usually leave out, and why?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Closing the file I think. Can you give me a quick check question on the exception handling before I write ReadData?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Here it is. If AnimalData.txt does not exist, what happens to the rest of ReadData when you do not catch anything, and how does a try block change that?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "It would crash with an error and stop. So I put the open and the reading inside a try, then catch and print something like 'No file found'."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Where exactly does the try have to start, before the open call or after it?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Before the open, because the open is the thing that fails."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You have worked out the four global declarations and why they must be global, the three actions of a push, why a pop reads the index one below the pointer, and where exception handling belongs in ReadData. That is topic 20.2, File Processing and Exception Handling, with a stack built on a 1D array. Write the remaining parts yourself, then check each line against the mark scheme for Question 3."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the top pointer of a stack built on a 1D array is checked against 20 in PushAnimal but read as Animal[AnimalTopPointer - 1] in PopAnimal.",
+  "what_a_good_answer_includes": [
+   "The pointer holds the index of the next free slot, so the first item goes into index 0",
+   "A full stack means the pointer has reached the array limit, which for Animal is 20",
+   "Push stores at the pointer, then increments it and returns true",
+   "The last item added sits at one less than the current pointer, so pop reads that index, then decrements the pointer",
+   "Pop returns an empty string when the pointer is 0, that is when the stack is empty"
+  ],
+  "mark_scheme_link": "Question 3(b)(i) and 3(b)(ii): function header and full check, store and increment and return true, empty check and return empty string, read the item at pointer minus 1 and decrement",
+  "common_mistakes": [
+   "Storing the item after incrementing the pointer instead of before",
+   "Comparing the pointer with 21 instead of 20, or with 19 by treating the check as an index",
+   "Forgetting to return false or an empty string on the full and empty branches",
+   "Missing the global declaration so the pointer stays at 0",
+   "Opening the file outside the try block so the exception cannot be caught",
+   "Not closing the file after the loop, or not calling PushAnimal for every line read"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_ms_43.txt"
+  ],
+  "validation_flags": []
+ }
+}

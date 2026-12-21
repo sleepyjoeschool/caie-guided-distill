@@ -1,0 +1,337 @@
+{
+ "crop_id": "9618_s24_qp_12_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in at most two database tables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q4",
+  "source_file": "9618_s24_qp_12.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "An assessment board wants to store the marks students achieved in exams in a database named RECORDS. Part of the database design includes these two tables: EXAM(ExamID, Subject, Level, TotalMarks) EXAM_QUESTION(ExamQuestionID, ExamID, QuestionNumber, Question, MaxMark) (a) Identify the relationship between EXAM and EXAM_QUESTION. [1] (b) Sample data for the table EXAM is shown ... Write a Structured Query Language (SQL) script to define the table EXAM. [3]",
+  "mark_scheme_excerpt": "4(a) 1 mark for: 1-to-many. 4(b) 1 mark each: Creating table EXAM with opening and closing brackets; All fields with appropriate data types and commas at end of lines; ExamID as primary key. Example: CREATE TABLE EXAM( ExamID varchar NOT NULL, Subject varchar, Level int, TotalMarks int, PRIMARY KEY(ExamID) );",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the table definitions before answering",
+   "one part of the question at a time",
+   "link each SQL keyword to what it does in the DBMS",
+   "check the student's draft line by line against the table design",
+   "test the design with the sample ExamID data"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete CREATE TABLE or ALTER TABLE script as the final answer",
+   "will not list the full set of tables for part (d)",
+   "will not confirm an answer without asking the student to justify it first",
+   "declines non-syllabus questions and redirects to topic 8"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own CREATE TABLE draft against the sample ExamID data and decides the data type, rather than receiving the finished script."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the complete SQL for 4(b) or 4(c) or the full table list for 4(d), so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are sequenced towards the mark scheme points for primary key, commas, ALTER and REFERENCES, keeping the teacher in control of the pace."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their working against the mark scheme themselves at the end, so the teacher remains accountable for final marking."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here's my draft for 4(b): CREATE TABLE EXAM( ExamID int, Subject varchar, Level int, TotalMarks int ); I think it's finished but the types might be wrong."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we touch types, look at the two table definitions at the top of the question. Which field in EXAM makes each row a different exam? Just name the field for me."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Need the exact wording of question 4 and the sample EXAM data so I can prompt on data types and the primary key without inventing details",
+     "section_hint": "Question 4 parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 asks for the relationship between EXAM and EXAM_QUESTION, a SQL script to define the table EXAM using the sample data shown (ExamID values such as 00956124, Subject as text, Level as 2 or 3, TotalMarks from 70 to 150), an SQL script to link the missing foreign key on EXAM_QUESTION, and a description of the extra tables needed for students and for the marks scored per question, with an explanation of how all the tables link."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now look at those ExamID values in the sample data. What do they all begin with, and what would an integer field do to those leading digits?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "They all begin with 00. So int would make it 956124 and the zeros vanish? That means varchar for ExamID."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Back to your draft then. What is missing from it that tells the DBMS which field is the primary key?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "I didn't put one at all. Is it PRIMARY KEY(ExamID)? And does that go after the closing bracket or somewhere else?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Your field list lives inside the brackets. To stay part of that list, where must the primary key line sit? While you are there, check each field line ends with a comma, because the mark scheme counts that separately from the primary key."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Inside, before the closing bracket. I'll fix the commas too. For 4(c), EXAM_QUESTION is already created. Can you actually change a table once it exists?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Dropping it and writing it again would throw the data away, so that is not the answer. There is a DDL keyword for changing an existing table and it starts with ALTER. Write me the opening line of that script, ALTER TABLE followed by which table name?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "ALTER TABLE EXAM_QUESTION. Then ADD FOREIGN KEY (ExamID). But that doesn't say what it links to, so it can't be complete."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You spotted the gap yourself. Which keyword tells the DBMS the parent table and the parent column? Give me the end of the statement only."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "REFERENCES EXAM(ExamID); So 4(c) is ALTER TABLE EXAM_QUESTION ADD FOREIGN KEY (ExamID) REFERENCES EXAM(ExamID). Now 4(d) is five marks and I'm stuck."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Forget counting tables for now. Start with the people. What single piece of data would identify a student in this database?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "StudentID. But why not just add StudentID to EXAM? Then I don't need to describe another table at all."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Test that idea on the sample data. Exam 00956124 is Computer Science level 2. How many students might sit that exam, and what would your one EXAM row look like if StudentID sat inside it?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Loads of students could sit it, so that row would have to repeat for each one. That breaks it. So something has to go in between."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "So the link between STUDENT and EXAM needs its own table. Which two foreign keys would it hold, and what would you use as its primary key?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "StudentID and ExamID. The primary key could be those two together, or a new one like EntryID."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Either works if you say which you chose. Now the last piece: the mark each student got on each question of each exam. What would that table hold apart from the keys?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "ExamQuestionID and the mark for that question. And it has to tie back to the student as well as the question."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You have worked out why ExamID must be text, that EXAM needs a primary key line inside the brackets with commas on the field lines, that an existing table is changed with ALTER TABLE and the parent is named with REFERENCES EXAM(ExamID), and that student and exam data need a linking table rather than a field inside EXAM. That is all syllabus topic 8, database concepts with DDL and DML. Now compare your own written answers for each part against the mark scheme and see which of the mark points you actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For part (d), describe the additional tables needed so the database can store students, the exams they take, and the mark scored on each question of each exam, and explain how all the tables link.",
+  "what_a_good_answer_includes": [
+   "A STUDENT table identified with a suitable primary key such as StudentID",
+   "A linking table between STUDENT and EXAM with a suitable primary key and an appropriate name",
+   "That linking table containing StudentID as a foreign key to join with STUDENT",
+   "That linking table containing ExamID as a foreign key to join with EXAM",
+   "A second linking table between STUDENT and EXAM_QUESTION with a suitable primary key and appropriate name",
+   "That second linking table containing ExamQuestionID as a foreign key and storing the mark awarded for that question"
+  ],
+  "mark_scheme_link": "Part (d) is marked 1 mark each to a maximum of 5, for identifying the STUDENT table with a primary key, a STUDENT to EXAM linking table with primary key and name, the StudentID foreign key, the ExamID foreign key, and a STUDENT to EXAM_QUESTION linking table holding ExamQuestionID and the mark.",
+  "common_mistakes": [
+   "Treating the relationship between EXAM and EXAM_QUESTION as many to many or one to one instead of one to many",
+   "Declaring ExamID as an integer and losing the leading zeros in values such as 00956124",
+   "Omitting the PRIMARY KEY clause or placing it outside the closing bracket",
+   "Missing commas at the end of the field definition lines",
+   "Trying to update an existing table with CREATE TABLE instead of ALTER TABLE",
+   "Forgetting the REFERENCES clause when adding the foreign key",
+   "Putting StudentID inside the EXAM table instead of creating a linking table"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_12_q4",
+  "variant": 2
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "crop_id": "9618-2023-on-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 5,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "5.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for assembler software for the translation of an assembly language program",
+   "Show understanding of the need for a compiler for the translation of a high-level language program",
+   "Show understanding of the need for an interpreter for translation and execution of a high-level language program"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n[Turn over\n6\nA programmer uses both a compiler and an interpreter to translate a program written in a high-level\nlanguage.\n\n(a) Describe the advantages of using the interpreter compared to the compiler to translate the\nprogram.",
+  "mark_scheme_excerpt": "6(a) \n1 mark for each bullet point (max 4) \n4 \n \n• \neasier to debug the program  \n• \n… because it translates line-by-line and stops when an error is found \nwhereas the compiler translates all the program at the same time \n• \n… only reporting one error at a time  \n• \n… which allows the error to be corrected in real time \nwhereas the program would need to be corrected and recompiled \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "One sub-part at a time: (a), then (b), then (c)(i), then (c)(ii)",
+   "Recall the compiler and interpreter definitions before comparing them",
+   "Pair each advantage with a 'whereas' comparison, as the mark scheme expects",
+   "Prompt with a scenario (error on line 20, half-written program) rather than a rule",
+   "Offer concept hints only, never the finished bullet list"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full four-mark answer for part (a)",
+   "Will not list all mark scheme bullet points at once",
+   "Declines non-syllabus or non-educational requests and redirects to 5.2 Language Translators"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must compare interpreter and compiler behaviour themselves; the tutor only supplies contrast prompts and tests the 'compiler crashes at the end' misconception."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final turn sends the student to the mark scheme to check their own wording instead of copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Turns follow the 9618 mark scheme pairing (point plus contrast) and keep the IDE sub-parts separate from the language translator sub-parts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer; the tutor stops at hints and never assembles the four-mark response."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 6. Part (a) wants advantages of using an interpreter instead of a compiler, four marks. I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start from what you already know. In one short line each, what does a compiler do to a high-level language program, and what does an interpreter do?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+     "reason": "Need the exact printed wording of question 6 parts (a) to (c)(ii) before prompting the student",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6, 9618/11/O/N/23. Part (a) is a 4 mark describe task comparing an interpreter with a compiler. Part (b) is a 1 mark state task on why some high-level languages are partially compiled and partially interpreted. Part (c)(i) is a 2 mark identify task on features supporting visual presentation of code in an IDE. Part (c)(ii) is a 2 mark identify task on IDE debugging features. The mark scheme for (a) rewards points that come with a comparison, so each advantage usually needs a 'whereas' about the compiler."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now back to my question. Compiler in one line, interpreter in one line."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A compiler translates the whole program into machine code first, then it runs. An interpreter translates and runs it line by line."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. So imagine the program has an error on line 20. What does the interpreter do when it reaches that line, and what does the compiler do? Compare the two."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The interpreter stops on line 20 and shows the error. The compiler translates everything first, so does it just crash right at the end?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Careful, that's a common slip. A compiler reports the errors it finds once the whole translation pass is done, then you fix the source and compile again. So what does the interpreter give the programmer that the compiler does not?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "You see the error straight away, fix it and carry on from the same point. So it's easier to debug."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That's one mark line, and you already have the 'whereas' for it. Now think of a program that is only half written. Could an interpreter run the part that is finished? What about the compiler?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The interpreter could run the finished part. The compiler wouldn't, because it needs the whole program before it can translate it."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is a second. Now to part (b), one reason for mixing the two. A partially compiled file is handed to two different machines. What does the interpreted half do for it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It interprets while it runs, so it works on different platforms without being recompiled."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Keep that, it's your one mark for (b). Now part (c)(i) asks for features that support the visual presentation of code. What does visual presentation mean here?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "How the code looks on the screen, I think. Like indentation?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Yes. Name one IDE feature that only changes how the code looks, not what it does."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Auto indentation. Is prettyprint the same thing though?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Fair question, so here is a hint only: prettyprint is the editor tidying the layout of the code as it displays it. What else does your IDE do to hide or fold sections so the page is easier to read?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "You can collapse code blocks. So prettyprint and expand or collapse code blocks for (c)(i)."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That's (c)(i) done. Now (c)(ii), debugging. What is the act called when you pause a running program at a line you choose so you can inspect the values?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "A breakpoint. And single stepping is running one line at a time to watch what happens."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "That gives you your two for (c)(ii). Before we stop, explain back to me in two sentences why an interpreter suits testing a program while a compiler suits a finished one."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "An interpreter runs line by line, so you can test a part program and see errors immediately. A compiler needs the whole program and produces machine code, so it makes sense once the code is finished and working."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "That is the comparison you built yourself: line by line versus whole program, errors as they happen versus after a full pass, part program versus complete program, and platform independence from the interpreted half. This sits in topic 5.2 Language Translators, with the IDE parts linking to the development environment material. Open the mark scheme for 9618/11/O/N/23 question 6 and check each of your points against the bullets, especially whether you gave the 'whereas' for every advantage in part (a)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why is an interpreter usually better than a compiler for testing a program that is still being written, and why might a language be partly compiled and partly interpreted?",
+  "what_a_good_answer_includes": [
+   "Interpreter translates and executes line by line, so it stops at the error and reports one error at a time",
+   "The error can be corrected in real time and the program restarted at the same point, whereas a compiler needs a full translate pass, a fix, then a recompile and rerun",
+   "The effect of changes is seen immediately with an interpreter",
+   "A partially completed program can be translated and tested on its own, which a compiler cannot do",
+   "For part (b): a partially compiled program runs on different platforms because it is interpreted when run, or machine code is generated at run time so it is optimised for the CPU, or source code does not need recompiling",
+   "For part (c)(i): prettyprint, expand or collapse code blocks, auto indentation or formatting",
+   "For part (c)(ii): single stepping, breakpoints, report window, variable expressions"
+  ],
+  "mark_scheme_link": "9618/11/O/N/23 question 6, parts (a) 4 marks, (b) 1 mark, (c)(i) 2 marks, (c)(ii) 2 marks, 1 mark per valid bullet point",
+  "common_mistakes": [
+   "Giving a feature of an interpreter without the comparison to the compiler, which loses the second half of the mark",
+   "Saying a compiler 'stops at the error' or 'crashes at the end', rather than reporting errors after a full translation pass",
+   "Confusing debugging features in (c)(ii) with visual presentation features in (c)(i)",
+   "Describing an IDE feature at length when the question only asks to identify it",
+   "Giving more than the required number of answers in (c) and running out of time"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

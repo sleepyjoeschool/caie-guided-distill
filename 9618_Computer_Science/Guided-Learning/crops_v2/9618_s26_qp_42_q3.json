@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618_s26_qp_42_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Apply pointer-based operations to a linked list stored in a 2D array"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_42_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_42.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/42/M/J/26\n© Cambridge University Press & Assessment 2026\n3\nA 2D array is used to store the linked list, LinkedList. The linked list stores a maximum of\neight data items. Each data item is an integer.\n\nThe array elements not currently used in the linked list are stored as the empty list.\n\nLinkedList has two pointers:\n•\nStartLinkedList stores a pointer to the first node in the linked list",
+  "mark_scheme_excerpt": "3(a) \n1 mark each \n5  \n• \nLinkedList 2D array with 8  2 elements (integer global) \n• \nStartLinkedList (int) initialised with 2 \n• \nStartEmptyList (int) initialised with 7 \n• \nLinkedList initialised with correct data … \n• \n… in correct indices",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify which part of AddItem is stuck",
+   "trace the empty list pointer chain",
+   "save the next empty pointer before overwriting it",
+   "walk the linked list from StartLinkedList to the last node",
+   "check the order of pointer updates"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "decline requests for full program code",
+   "decline requests to complete the whole question at once",
+   "redirect off-topic queries to the linked list algorithm"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to inspect their own AddItem draft and decide which pointer update breaks the empty list, rather than supplying corrected code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Student is told to check their own finished code against the 3(c)(i) mark scheme and not paste a complete answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the mark scheme sequence to hint at the full-list branch, the saved empty pointer, the walk to the last node, and the pointer updates."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on code correctness stays with the student and teacher; the tutor only prompts and questions."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have done parts (a) and (b) okay but I am stuck on (c)(i). My AddItem draft stores Item at LinkedList[StartEmptyList][0], sets LinkedList[StartEmptyList][1] to -1, then sets StartEmptyList to -1. The linked list prints but the empty list after that looks wrong. Can you check my draft?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can check the draft. First, tell me which job in AddItem you think your draft has not done: finding the last node, or keeping the rest of the empty list."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_42.txt",
+     "reason": "Need the exact wording of AddItem in question 3(c)(i) before giving feedback on the student's draft.",
+     "section_hint": "Question 3(c)(i) AddItem"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(c)(i) text says AddItem takes an integer parameter, inserts the parameter in the space identified by StartEmptyList, updates the appropriate pointer(s), and outputs \"List is full\" if there is no space. The linked list stores a maximum of eight data items; -1 in data or pointer marks no data or end of list."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The question says AddItem must use StartEmptyList to find space and update the appropriate pointers. Your draft uses StartEmptyList once to store the item. What does StartEmptyList point to before AddItem runs, and what does it need to point to after the new node leaves the empty list?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Before, it points to the first free node, 7. After, it should point to the next free node, which is 4."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. In your draft you set StartEmptyList to -1. If you do that, what happens to the free nodes at indices 4 and 6?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "They are still in the array but the empty list cannot reach them, so they are lost."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right, the empty list chain would be broken. Which value in LinkedList[7] do you need to save before you overwrite it with the new item's pointer?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The pointer at [7][1], which is 4."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now for linking the new node at the end of the linked list. Why can you not just set StartLinkedList to 7?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Because new nodes go at the end, not the start. StartLinkedList must stay at 2."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "So you need to walk from StartLinkedList to the last node. What condition tells you that a node is the last node in the linked list?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "When its pointer is -1. In the current list that is index 3, data 6651."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Then what must you change at index 3, and what must StartEmptyList become?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Change LinkedList[3][1] from -1 to 7. Then StartEmptyList becomes 4."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have worked out why StartEmptyList must move to 4, why the old pointer at index 7 must be saved before overwriting, the walk from StartLinkedList to the last node, and the two pointer changes. The full-list check is the other branch to review. That is the AddItem algorithm for a linked list stored in a 2D array, under syllabus topic 19.1 Algorithms. Check your finished code against the 3(c)(i) mark scheme line by line, especially the order of the empty list update."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In AddItem(), why must the pointer at the old StartEmptyList index be saved before it is overwritten?",
+  "what_a_good_answer_includes": [
+   "procedure header with one integer parameter",
+   "check StartEmptyList != -1 and output \"List is full\" when it is -1",
+   "store the item at LinkedList[StartEmptyList][0] and set its pointer to -1",
+   "save the next empty pointer before overwriting it",
+   "walk from StartLinkedList until a node pointer is -1",
+   "set the last node pointer to the old StartEmptyList",
+   "update StartEmptyList to the saved next empty pointer"
+  ],
+  "mark_scheme_link": "3(c)(i) mark scheme: parameter header, full-list check, store at StartEmptyList index, set pointer -1, traverse from StartLinkedList to last node, change last pointer, update StartEmptyList.",
+  "common_mistakes": [
+   "setting StartEmptyList to -1 instead of moving it to the next empty node",
+   "not saving the next empty pointer before overwriting LinkedList[StartEmptyList][1]",
+   "starting the walk from StartEmptyList instead of StartLinkedList",
+   "updating StartEmptyList before changing the last node pointer",
+   "not checking for a full list"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_ms_42.txt"
+  ],
+  "validation_flags": [
+   "variant_2"
+  ],
+  "parent_crop_id": "9618_s26_qp_42_q3",
+  "variant": 2
+ }
+}

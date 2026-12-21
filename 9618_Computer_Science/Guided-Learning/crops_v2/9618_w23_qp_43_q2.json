@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_w23_qp_43_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling when reading from a text file",
+   "Implement a linear queue ADT using a global 1D array and head and tail pointers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_43_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/43/O/N/23\n© UCLES 2023\n2\nA linear queue is implemented using the 1D array, Queue. The index of the first element in the\narray is 0.\n\n(a) (i) Write program code to declare:",
+  "mark_scheme_excerpt": "2(a)(i)\nOne mark each\n2\n•\n(Global) array with identifier Queue with (minimum) 50 elements (of type string)\n•\nTailPointer (integer) initialised to 0, HeadPointer (integer) initialised to -1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to walk through the pointer values at initialisation before judging the code",
+   "ask the student to name each step the mark scheme rewards for a file read procedure",
+   "separate the empty check from the value returned so the two problems are handled one at a time",
+   "prompt the student to trace what happens when the text file is missing",
+   "always route the student back to their own code and to the mark scheme wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to paste a full working Dequeue, ReadData or TotalData solution",
+   "declines to give the marks per bullet point during the dialogue",
+   "declines non-syllabus requests and redirects to topic 20 file processing and exception handling",
+   "declines to write the student's evidence document for them"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the corrected function. The student traces pointer values, tests their own empty check against the initialisation, and decides where the return belongs."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The code pasted into the evidence document must be the student's own work. The tutor questions and hints only, and tells the student to verify against the mark scheme rather than copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher sets the pace, decides when to move from 2(a)(iii) to 2(b), and can switch the same crop to direct mode for planning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the program and of the final judgement about whether their code meets each mark scheme bullet."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "here is my Dequeue for 2(a)(iii), can you check it before I paste it in?\n\ndef Dequeue():\n    if HeadPointer == 0:\n        print(\"Queue empty\")\n        return \"Empty\"\n    else:\n        HeadPointer = HeadPointer + 1\n        return Queue[HeadPointer]"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we touch the code, describe the queue the moment the program starts. HeadPointer is -1 and TailPointer is 0. What does that -1 tell you about how many items are in the queue?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+     "reason": "Confirm the exact wording of 2(a)(iii) so the empty-queue condition and the returned value are checked against the question, not against memory",
+     "section_hint": "2(a)(iii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2(a)(iii): Dequeue() is a function with no parameters. If the queue is empty it outputs a suitable message and returns the string \"Empty\". If the queue is not empty it returns the first element in the queue and updates the relevant pointer. The mark scheme checks the function header and its ending, the test for empty, the message plus the \"Empty\" return, the increment of the head pointer, and the value returned."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "so -1 means the queue has never had anything in it. my test HeadPointer == 0 is wrong then, because 0 is a real slot once the first Enqueue has run"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, so -1 is one half of the test. Empty also happens later, after items have been removed and head catches up with tail. What second comparison covers that case? Then look at your return line: when you move the pointer first, which slot are you actually handing back?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "HeadPointer == TailPointer as well, joined with or. and the return is off by one because I already incremented, so it should read the slot before the new HeadPointer"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now say what your else branch must leave alone. Does Dequeue ever need to change TailPointer? Once you have answered that, move to 2(b): which loop reads the file until there is nothing left?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "question first, what is try and except actually doing in ReadData? why can't I just open the file and read it like a normal loop?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Picture the program on a machine where QueueData.txt is missing. Trace what happens to your code at the moment of the open with no exception handling in place. Then tell me which part of the mark scheme is looking for a message about that situation."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "it would just fall over and stop. so the open goes inside try, and if the file is not found the except runs and prints the message. then I close the file after the loop"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Before you write it, list the separate steps you think 2(b) rewards: the header, the file handling, the loop, the reading, the call into the queue, the exception block. Say the list back to me in your own words and tell me where the close belongs."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "a procedure with no parameters, open the file, loop until end of file, read each line, pass it to Enqueue, close the file, and wrap it in exception handling. can you give me two short practice tasks on this before I code 2(c)(iii)?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "In this session you found your own bug: the test HeadPointer == 0 had to become the two pointer comparisons, and the returned slot had to be the one before the incremented HeadPointer. You also reasoned out that the file open belongs inside an exception block and that closing the file is a step in its own right. For practice, write the empty check and the return line on paper tomorrow before you type anything. This sits in topic 20, file processing and exception handling, with a linear queue underneath it. Compare your Dequeue and ReadData against the mark scheme bullet by bullet yourself, and note which bullets your wording already matches."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In Dequeue(), why must the empty test use both HeadPointer == -1 and HeadPointer == TailPointer, and why is the value returned taken from the slot before the incremented head pointer?",
+  "what_a_good_answer_includes": [
+   "HeadPointer is -1 only before the first item is ever queued",
+   "head equals tail also when every queued item has been removed",
+   "the head pointer moves forward after the value is identified, so the returned index is the old head position",
+   "the function outputs a message and returns the string \"Empty\" in the empty case",
+   "TailPointer is unchanged by Dequeue"
+  ],
+  "mark_scheme_link": "2(a)(iii) bullets for the function header, the empty check, the message with \"Empty\", incrementing the head pointer, and returning the next value",
+  "common_mistakes": [
+   "testing HeadPointer == 0 instead of -1 and ignoring the head equals tail case",
+   "incrementing the head pointer and then returning Queue[HeadPointer], which loses the first element",
+   "updating TailPointer inside Dequeue",
+   "importing and using Enqueue logic inside Dequeue",
+   "forgetting the \"Empty\" string return when the queue is empty",
+   "opening the text file without any exception handling in 2(b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w23_ms_43.txt"
+  ],
+  "validation_flags": [
+   "variant_mode"
+  ],
+  "parent_crop_id": "9618_w23_qp_43_q2",
+  "variant": 2
+ }
+}

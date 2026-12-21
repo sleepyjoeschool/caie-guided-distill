@@ -1,0 +1,299 @@
+{
+ "crop_id": "9618_w21_qp_13_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how sound is represented and encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/21\n© UCLES 2021\n7\nBobby is recording a sound file for his school project.\n\n(a) He repeats the recording of the sound several times, with a different sample rate each time.\n\n\n(i) Describe the reasons why the sound is closer to the original when a higher sample rate\nis used.\n ........................................................................................................................................... [2]\n\n\n(ii) Describe the reasons why the sound file size increases when a higher sample rate\nis used.",
+  "mark_scheme_excerpt": "7(a)(i) \n1 mark per bullet point \n \n• \nSmaller time gaps between the samples \n• \nMakes the digital sound wave more accurate \n• \nSmaller quantisation errors \n2 \n7(a)(ii) \n1 mark per bullet point \n \n• \nMore samples/data are taken/recorded \n… so more bits are stored altogether \n• \n7(b)(i) \n1 mark per bullet point \n2 \n \n• \nReduces the file size       \n• \nFaster to transmit/download  \n• \nOriginal file is too large",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to read their own draft back and test each claim",
+   "compare lossless against lossy with one concrete consequence",
+   "prompt for a real example from Bobby's recording",
+   "ask for a full sentence the marker could follow"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 2 mark answer for 7(b)(ii)",
+   "will not state the mark allocation while the student is still working",
+   "declines non-syllabus requests and returns to sound encoding or compression"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft claim about deleting quiet parts and rejects it themselves before any model answer appears."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a finished 2 mark response, so work handed in stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question wording and hints follow the 9618 mark scheme bullets, leaving judgement about the final answer with the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides what to write and checks it against the mark scheme at the end."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I already wrote (b)(ii). Mine says: lossless compression deletes the quiet bits of the sound that people cannot hear, so the quality stays exactly the same. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we check the wording, test the word lossless itself. When Bobby's file arrives and is decompressed, what has to be true about it compared with what he recorded?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt",
+     "reason": "check the mark scheme wording for question 7(b) on lossless compression before responding to the student draft",
+     "section_hint": "7(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme 7(b)(ii) awards 1 mark per bullet point, maximum 2. Bullets listed: reduce amplitude to only the range used, with limited amplitudes meaning fewer bits per sample; run-length encoding, where consecutive identical sounds store the binary value and the number of repeats; record the changes instead of the actual sounds. 7(b)(i) awards 1 mark per bullet for reduced file size, faster to transmit or download, and an original file too large for email storage or attachment."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You wrote that the quiet parts get deleted. If those samples are gone from the file, can the original recording be built back exactly at the other end?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "No, they would be missing forever. So deleting things is the other type of compression, not this one."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the lossy side of the topic. For lossless, every sample still has to survive in some form. Bobby holds one long note for a few seconds. What would you expect the sample values to look like across that stretch?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "They would probably stay the same for a while. The same value written over and over."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Stick with that. If the same sample value appears twenty times in a row, what two pieces of information could the file store instead of twenty separate copies?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The value once, plus a number saying it happens twenty times. Is that run length encoding?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the name of it. There is a second route in the mark scheme that has nothing to do with repeats, and it is about amplitude. If Bobby's recording only ever uses the quiet end of the possible range, what could be trimmed, and what does that do to the bits needed for each sample?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Trim it to just the amplitudes he actually uses? Then each sample needs fewer bits."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now put that into a full sentence a marker could follow. Then tell me one reason Bobby compresses the file before he emails it."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Storing only the amplitude range used means fewer bits per sample, I think. And he compresses because the file might be too big for the email."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That reason is in the mark scheme. There is one more about what happens to the file once it leaves. What does a smaller sound file do for sending and receiving it?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It travels faster. Upload and download take less time."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You did the thinking here yourself. You rejected your own draft because deleting quiet samples cannot be undone, so it is lossy, not lossless. You worked out that repeated sample values can be stored as one value plus a count, which is run length encoding. You also worked out that trimming the amplitude range to the part actually used means fewer bits per sample. On (b)(i) you reached the smaller file size, the email attachment limit and faster transfer. This sits in syllabus 1.3 Compression with the sound encoding in 1.2. Write your final two lines for (b)(ii) and check them against the mark scheme yourself, bullet by bullet."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how lossless compression can reduce the size of a sound file (2 marks).",
+  "what_a_good_answer_includes": [
+   "reducing the amplitude range to only the values used, so fewer bits are stored per sample",
+   "run length encoding, where consecutive identical sounds store the value and the number of repeats",
+   "recording the changes between samples instead of every individual sample",
+   "any two valid points from these, each worth one mark"
+  ],
+  "mark_scheme_link": "7(b)(ii), 1 mark per bullet point to a maximum of 2",
+  "common_mistakes": [
+   "calling deletion of inaudible parts lossless, which is lossy compression",
+   "writing only that the file gets smaller without saying how",
+   "confusing compression with lowering the sample rate or the bit depth",
+   "explaining run length encoding without mentioning the repeat count"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_13_q7",
+  "variant": 2
+ }
+}

@@ -1,0 +1,348 @@
+{
+ "crop_id": "9618-2022-on-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 6,
+  "topic_name": "Security, privacy and data integrity",
+  "syllabus_sections": [
+   "6.1",
+   "6.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain the difference between the terms security, privacy and integrity of data",
+   "Describe how data validation and data verification help protect the integrity of data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22\n© UCLES 2022\n4\n(a) State the difference between data verification and data validation.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) A checksum can be used to detect errors during data transmission.\n\n\nDescribe how a checksum is used.\n",
+  "mark_scheme_excerpt": "4(a) \ndata verification is checking if input data is the same as the original whereas \n1 \ndata validation is checking that the data is reasonable / sensible \n4(b) \n1 mark for each bullet point (max 3): \n3 \n• checksum value is calculated from the data before transmission // \ncorrect description of a checksum algorithm \n• ... this calculated value is transmitted with the data \n• receiving computer recalculates the checksum from the received data \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restating the task in the student's own words",
+   "everyday example before the technical term",
+   "splitting each part into the number of marks available",
+   "ordering the checksum steps as a sequence",
+   "asking for a description rather than just a method name"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full answer or a model paragraph for the student",
+   "declines to give the mark scheme wording before the student has attempted the part",
+   "declines non-syllabus or non-educational requests and redirects to topic 6.2 data integrity"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the finished sentences for parts (a) to (c); it asks the student to build the contrast, the checksum sequence and the validation descriptions from prompts."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes their own answer and is told to check it against the mark scheme rather than copy tutor wording."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue is tied to syllabus 6.2 and the published mark allocations so the teacher can see exactly which skills were scaffolded and where the student stalled."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answer; the tutor keeps the final judgement and verification step with the student and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm doing question 4 and I can't get part (a). Verification and validation sound like the same thing to me."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "They get mixed up a lot. Part (a) is only one mark, so it wants one clean contrast, not two long definitions. Before we open the paper, picture a sign up form where you type your password twice. What is the system comparing?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+     "reason": "Need the exact wording and mark allocation for question 4 parts a to c",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 1, 9618/12/O/N/22, question 4. Part (a), 1 mark, state the difference between data verification and data validation. Part (b), 3 marks, describe how a checksum is used. Part (c), 2 marks, describe two other validation methods for non-numeric data, given that a presence check is one method."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So part (a) buys you one mark for a contrast. Back to the password box. What is the computer comparing, and what does it do with the result?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It compares the two typed passwords. If they're different it shows an error."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That comparing against something you already hold is the core of verification. Now the other term. A form asks for your age and you type 300. What kind of check throws that out, and why?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A range check? Because 300 is not a sensible age."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Exactly, and sensible is the word the mark scheme uses. So verification matches an original and validation judges reasonableness. Put both into one sentence now, starting with data verification."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Data verification is checking the input data is the same as the original and data validation is checking the data is reasonable or sensible."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the contrast the mark needs. Leave it there. Part (b) now. Before any transmission happens, where does the checksum number come from?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Someone calculates it from the data first?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_12_q4",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 14,
+   "role": "tool",
+   "text": "Part (b) is 3 marks, one for each valid point, maximum three. Credited points: a checksum value calculated from the data before transmission or a correct description of a checksum algorithm; the calculated value transmitted with the data; the receiving computer recalculating the checksum from the received data; a match meaning no error, a mismatch meaning an error occurred."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Three marks means three separate steps, so one sentence will not do. Give me the journey in order. Sender first, then the receiver, then what the comparison tells you."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The checksum is calculated from the data before it's sent, it's sent with the data, and the receiver recalculates it from the data they got. If it's the same there's no error."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have the match case. The mark scheme also credits the other case. What does a mismatch tell the receiver?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "That an error happened on the way?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Good, add that and part (b) is covered. Part (c) next. It says a presence check is one method. What does a presence check actually confirm?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "That the field isn't empty when it's submitted."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Right. So you need two other checks, and they have to suit text rather than numbers. Think about what characters are allowed in, and about how many characters there are. Can you name those two?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Format check and length check. We did them in class."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Names alone will not get far. Say what each one tests. What would a format check reject if the field is a date?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "A format check makes sure it's in the right pattern like dd/mm/yyyy, and a length check makes sure there are the right number of characters."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "You have worked through all three parts yourself. You separated verification, which compares input against an original, from validation, which judges whether data is reasonable. You built the checksum sequence from calculation at the sender through to the comparison at the receiver, including both the match and mismatch outcomes. You then described format and length checks as validation for non-numeric data, with what each one actually tests. This sits in syllabus 6.2, data integrity, where validation and verification help protect the integrity of data. Take your written answers and check them line by line against the mark scheme for question 4, and note which of your points match the wording there."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State the difference between data verification and data validation, describe how a checksum is used to detect errors during transmission, and describe two validation methods other than a presence check that suit non-numeric data.",
+  "what_a_good_answer_includes": [
+   "verification compares the input data with the original data",
+   "validation checks that the data is reasonable or sensible",
+   "a checksum is calculated from the data before transmission",
+   "the checksum is transmitted with the data",
+   "the receiver recalculates the checksum from the received data",
+   "a match means no error occurred and a mismatch means an error occurred",
+   "two validation methods such as format check and length check, each described rather than just named"
+  ],
+  "mark_scheme_link": "Question 4: (a) 1 mark, (b) 3 marks one per point, (c) 2 marks one per described method",
+  "common_mistakes": [
+   "treating verification and validation as the same process",
+   "giving only the word format or length without saying what it checks",
+   "describing the checksum as a value added by the receiver instead of calculated at the sender",
+   "stopping the checksum answer at the point the value is sent and leaving out the recalculation and comparison",
+   "offering a range check or presence check for part (c) when the question asks for methods other than a presence check and suited to non-numeric data"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

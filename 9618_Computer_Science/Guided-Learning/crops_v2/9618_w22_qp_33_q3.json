@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618_w22_qp_33_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "Define and use enumerated, pointer and composite data types in pseudocode"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/33/O/N/22\n© UCLES 2022\n3\n(a) State what is meant by the term enumerated data type.\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) State what is meant by the term pointer data type.\n ...................................................................................................................................................\n ............................................................................................................................................. [1]",
+  "mark_scheme_excerpt": "3(a) \nA (user-defined non-composite) data type with an ordered list of possible values. \n1 \n3(b) \nA user-defined non-composite data type used to reference a memory location. \n1 \n3(c) \nMarks as shown in the square brackets: \n2 \n \nTYPE Quarter1 = (January, February, March) \n \nTYPE Quarter1 = [1] \n(January, February, March) [1] \nDECLARE Pet1 : Pet",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall what DECLARE and TYPE each do",
+   "compare a type definition with a variable declaration",
+   "use the data type of each field to decide the quote style",
+   "ask the student to rewrite only the faulty lines"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer for parts (c) and (d)",
+   "will not give marks before the student has checked the mark scheme",
+   "will not guess the question wording without fetching the source file"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each draft line against the meaning of TYPE and DECLARE instead of accepting a corrected answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to check their own pseudocode against the published mark scheme rather than receive the finished response."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme split for 3(c) and 3(d)(ii) to decide which part of the draft to question next."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final lines they submit and for verifying them against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have tried parts (c) and (d) of question 3 and want you to check my draft. My first line is DECLARE Quarter1 : (January, February, March) and then I set the pet details using single quotes like Pet1.PetName <- 'Tibbles'. Is this close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+     "reason": "Need the exact wording of question 3 parts (c) and (d) before giving feedback on the student's draft.",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 3(c) asks for the pseudocode statement to define data type Quarter1 to hold the names of the first three months. 3(d)(i) asks for the statement to set up a variable for one record of composite type Pet. 3(d)(ii) asks for pseudocode to store five given pet details in that variable. The mark scheme for 3(c) gives one mark for 'TYPE Quarter1 =' and one mark for the ordered list '(January, February, March)'. 3(d)(i) is DECLARE Pet1 : Pet. 3(d)(ii) awards one mark each for correct string assignments, the char assignment and the integer assignment."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Thanks for the draft. Let us start with your first line. In pseudocode, which keyword begins a statement that creates a new data type rather than a variable? Have a look back at the term user-defined data type."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Is it TYPE? I used DECLARE because I thought that was the keyword for defining things."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Test that idea. What does DECLARE do when you write DECLARE Pet1 : Pet, and what is TYPE doing in a line like TYPE Quarter1 = ...? Tell me the difference in one sentence."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "DECLARE makes a variable that already has a type. TYPE makes the type itself. So my Quarter1 line should start with TYPE."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now write the whole line. Keep the three months in order and separated properly. One question first: should the month names be inside quote marks, or are they identifiers in the list?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I was going to put quotes around them because they are words. But if they are identifiers, no quotes. TYPE Quarter1 = (January, February, March)"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Check that line against the mark scheme yourself in a moment. Move to part (d)(i). You need a variable of composite type Pet. Which keyword declares a variable, and what goes after the colon?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "DECLARE Pet1 : Pet. I had that right."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now your assignment lines. You used single quotes for both PetName and PetGender. Which of those fields is a Char and which is a String? That tells you which quote style belongs where."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "PetGender is Char, so one character and single quotes. PetName is String, so it should have double quotes. I wrote Pet1.PetName <- 'Tibbles', that is wrong."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Rewrite just those two lines so the String field uses double quotes and the Char field uses single quotes. Leave the integer line as it is."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Pet1.PetName <- \"Tibbles\" and Pet1.PetGender <- 'M'."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that a type definition starts with TYPE and holds an ordered list of identifiers, that a variable is declared with DECLARE name : type, and that a String value takes double quotes while a single Char value takes single quotes. You also kept the integer 8 without quotes. That is syllabus topic 13.1, User-defined data types, covering enumerated, pointer and composite types. Check your final lines against the mark scheme for question 3 line by line and see which marks your own working earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Define the enumerated data type Quarter1 to hold the first three months of the year, declare one record variable of composite type Pet, and assign the given pet details to its five fields.",
+  "what_a_good_answer_includes": [
+   "TYPE Quarter1 = (January, February, March)",
+   "DECLARE Pet1 : Pet",
+   "String fields assigned with double quotes, for example \"Tibbles\", \"Cat\" and \"Jasmine Smith\"",
+   "Char field assigned with single quotes, for example 'M'",
+   "Integer field assigned without quotes, for example 8"
+  ],
+  "mark_scheme_link": "9618_w22_ms_33 question 3 parts (c), (d)(i) and (d)(ii)",
+  "common_mistakes": [
+   "Using DECLARE instead of TYPE for the type definition",
+   "Putting the enumerated month names inside quotes",
+   "Using single quotes for String values",
+   "Using double quotes for the Char value",
+   "Losing the comma separated order of the three months"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_33_q3",
+  "variant": 2
+ }
+}

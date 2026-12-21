@@ -1,0 +1,314 @@
+{
+ "crop_id": "9618_s24_qp_13_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n[Turn over\n2\nA photograph is stored as a bitmap image.\n\n(a) The photograph has a resolution of 4000 pixels wide by 3000 pixels high. The bit depth is\n4 bytes.\n\n\nCalculate an estimate for the file size of the photograph in megabytes.\n\n\nShow your working.",
+  "mark_scheme_excerpt": "2(a) \n1 mark for working: \n2 \n \n4000 * 3000 * 4 \n \n1 mark for correct answer: \n \n48MB \n2(b)(i) \n1 mark each to max 3: \n3 \n \nThe file takes less storage space on the web server than if lossless \ncompression was used",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the term before explaining it",
+   "concrete example of a plain sky to make a run visible",
+   "separate the count from the colour value",
+   "write the exam sentence only after the two parts are named",
+   "link back to part (a) terms for part (c)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 2(b)(ii) answer for the student",
+   "will not state the two marks of 2(b)(ii) as a finished model answer",
+   "will not confirm or deny a guessed final answer without the student showing reasoning",
+   "declines non-syllabus requests and returns to compression or bitmap encoding"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own claim that RLE throws pixels away by reasoning from the blue sky example before any wording is confirmed."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a model 2(b)(ii) sentence to copy; the student drafts it and checks it against the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the guidance inside the 9618 compression outcome and leaves the judgement of the draft to the teacher and mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the one who decides the final answer, with the tutor only prompting the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've finished part (a) and part (b)(i). Part (b)(ii) on run-length encoding is the one I can't do. Is RLE the lossy type that throws pixels away?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the name itself. What do the three letters R L E stand for, and what does that word suggest it does to the data? Also, from part (b)(i), which kind of compression keeps every original pixel?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Run length encoding. So it encodes runs of something. And lossless keeps everything, lossy is the one that loses data."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Need the exact wording of part (b)(ii) and part (c) so the prompts stay on the question",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 2 wording: (a) bitmap photo 4000 wide by 3000 high, bit depth 4 bytes, estimate file size in megabytes, show working [2]. (b)(i) give three benefits of lossy instead of lossless compression [3]. (b)(ii) explain how run-length encoding will compress the photograph [2]. (c) identify two elements of a bitmap image that can be changed to reduce its file size [2]."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So if the encoding keeps every pixel's data, is RLE lossy or lossless? Give me the type and one sentence of why."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Lossless then, because nothing gets removed. But that doesn't explain how the file actually gets smaller."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the right thing to be stuck on. Picture a photo of a plain blue sky, one long row of the same blue. If you were writing that row down by hand, what would you write instead of the word blue four hundred times? Keep it to a few words."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "blue 400 times? Or 400 blue maybe."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the shape of it. Now in the file itself, what two pieces of information does RLE need for each of those runs? One is the count. What is the other one, and why would the count alone not be enough?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The colour. Otherwise the computer knows there are 400 of something but not what the something is."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s24_qp_13_q2",
+     "part": "b(ii)"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Mark scheme 2(b)(ii), two marks: identifies consecutive repeating pixels of the same colour; stores the colour or pattern and the number of times it repeats."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Write it now as one exam sentence worth two marks, without notes. Then tell me why RLE would save very little on a photo of a busy street rather than a plain sky."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "RLE finds pixels next to each other that are the same colour and stores the colour and how many times it repeats. On a busy street the colours keep changing so there are hardly any runs, so the file barely shrinks."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Good. Last small step: part (c) wants two elements of a bitmap image you could change to shrink the file. Both of them have already appeared in part (a). Name them."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Resolution and bit depth? The 4000 by 3000 and the 4 bytes."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That closes the question. You sorted out for yourself that run-length encoding is lossless because nothing is discarded, that it works on consecutive pixels of the same colour, and that it stores the colour together with the repeat count, and you spotted that busy images give it little to work with. You also linked the two shrinkable image elements back to resolution and bit depth. This sits in topic 1, Information representation, under multimedia graphics and compression. Check your written sentences for part (b)(ii) and part (c) against the mark scheme and see which points you actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A photograph of a plain blue sky is stored as a bitmap. Explain how run-length encoding would compress it, and say why the same method saves little on a photo of a crowd.",
+  "what_a_good_answer_includes": [
+   "States that RLE is lossless",
+   "Identifies consecutive pixels of the same colour as the runs it looks for",
+   "States that the colour or pattern and the number of repeats are stored",
+   "Recognises that few repeating runs means little saving",
+   "Uses bitmap vocabulary such as pixels and colour, not vague wording"
+  ],
+  "mark_scheme_link": "2(b)(ii) has two marking points: consecutive repeating pixels of the same colour, and storing the colour or pattern with the number of repeats.",
+  "common_mistakes": [
+   "Saying RLE is lossy or that it deletes pixels",
+   "Storing only the count and leaving out the colour value",
+   "Thinking RLE works on bytes of sound rather than on runs of identical pixels",
+   "Confusing the repeat count with the file size calculation in part (a)",
+   "Writing a general compression description that never mentions pixels"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_13_q2",
+  "variant": 2
+ }
+}

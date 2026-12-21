@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618_s21_qp_32_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Represent and manipulate floating-point numbers using a given mantissa and exponent width"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/21  © UCLES 2021 1 Real numbers are stored in a computer system using floating-point representation with: 10 bits for the mantissa 6 bits for the exponent Two's complement form for both the mantissa and the exponent. (a) Calculate the normalised floating-point representation of -7.25 in this system. Show your working. [3] (b) Calculate the denary value of the given binary floating-point number. Show your working. [3]",
+  "mark_scheme_excerpt": "1(a) Working: one mark for calculation of the mantissa and one mark for calculation or use of the exponent. Exponent: one from 0.11101 x 2^3 // appropriate shifting of binary point for +7.25. Mantissa: one from 111.01 (conversion to binary +7.25 - 10 bits), 0111010000 (mantissa 10 bits for +7.25), 1000101111 (one's complement mantissa for -7.25), 1000110000 (two's complement mantissa for -7.25).",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to read the bit widths straight from the question stem",
+   "take the exponent field first so the point shift is settled",
+   "name the two stages of two's complement without giving the final bit pattern",
+   "ask the student to check the leading bits of their own pattern",
+   "ask the student to restate the overflow reason in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the finished mantissa and exponent pair as a model answer",
+   "will not tell the student the marks they would earn",
+   "will not answer questions outside the 9618 topic in this crop",
+   "will not confirm a draft as fully correct, only ask the student to test it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student keeps ownership of the conversion, the shift and the complement, and tests each bit against the normalisation rule instead of copying an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks a student draft and points at the step that is missing, but does not produce a finished answer for submission."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme order for question 1, exponent working first, then mantissa working, then the overflow reason."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is directed to compare their own working with the published mark scheme, so the final judgement stays with the learner and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 1(a) and wrote mantissa 1000101111 with exponent 000011. Can you check it for me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+     "reason": "Confirm the bit widths and the number form used in question 1 before checking the student draft",
+     "section_hint": "question 1(a)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 stem: 10 bits for the mantissa, 6 bits for the exponent, two's complement for both. Part (a) asks for the normalised representation of -7.25. Parts (b) and (c) work with a given floating-point number, (d)(i) asks why 513 cannot be stored accurately, (d)(ii) asks for an alteration using the same total number of bits."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "You have the field widths right, 10 and 6, and both use two's complement. Start with your exponent. 000011 as a 6-bit two's complement number is what value, and what does that say about where the binary point moved?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It is 3. 7.25 is 111.01 in binary, so the point moves three places left to give 0.11101."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the exponent half of your draft holds up. Now the mantissa. Take me through what you did to 0.11101, one step at a time."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I put 0.11101 into 10 bits as 0111010000, then I flipped every bit to make it negative. Was that enough?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Flipping is only the first stage. In two's complement there is a second stage after the flip. What is it, and which end of the pattern does it touch?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Add 1 to the least significant bit, so the rightmost bit? I always forget that part."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Do that on your flipped 10-bit pattern now, then look at the two leftmost bits. What pattern do you end up with, and what do those two bits tell you?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I get 1000110000. The left two bits are 10, so it is normalised. My old pattern started 10 as well, that is why I thought it was right."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That settles 1(a). Move to 1(d)(i). 513 is 1000000001 in binary, so it needs 11 bits. The mantissa here has 10 bits and must be normalised, meaning it starts 0.1. What goes wrong when you try to fit 513 in?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "When I normalise it I get 0.1000000001 and that is 11 bits with the leading 0. So it will not fit the 10-bit mantissa, a bit gets lost and it overflows."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the reason for (d)(i). For (d)(ii) the total stays at 16 bits. Which field would you make longer, which one shorter, and why does that let 513 through?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Give the mantissa 11 bits and the exponent 5. Then the 10 bits after the point fit and the number keeps its exact value."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You found the step your draft was missing, the plus one after the flip, and confirmed the leading bits of your own pattern. You read the exponent as a two's complement value, explained the 513 problem as too many mantissa bits causing overflow, and worked out the 11 and 5 split. That is section 13.3, floating-point numbers, representation and manipulation. Parts (b) and (c) are still untouched, so build them with the same habit, exponent field first, then mantissa, then the answer, and compare your own working with the published mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A system stores real numbers with a 10-bit mantissa and a 6-bit exponent, both in two's complement. Explain why 513 cannot be stored accurately as a normalised floating-point number in this system.",
+  "what_a_good_answer_includes": [
+   "513 needs 11 bits to store accurately, which is more than the 10 mantissa bits available",
+   "normalising 513 gives 0.1000000001, which does not fit in 10 mantissa bits",
+   "the result is overflow, so the value cannot be held exactly",
+   "reference to the largest positive number this system can store"
+  ],
+  "mark_scheme_link": "1(d)(i) marking points: requires 11 bits or more than 10 bits, 513 in binary 1000000001 with normalised form 0.1000000001, results in overflow.",
+  "common_mistakes": [
+   "stopping at the one's complement pattern and forgetting to add 1",
+   "treating the 6-bit exponent as unsigned so the point shifts the wrong way",
+   "moving the binary point without adjusting the exponent by the same number of places",
+   "describing the 513 problem as rounding when the mark scheme wants overflow and bit width"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_32_q1",
+  "variant": 2
+ }
+}

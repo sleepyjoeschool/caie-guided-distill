@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618_s21_qp_21_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/21\n© UCLES 2021\n5\nA global 2D array Result of type INTEGER is used to store a list of exam candidate numbers\ntogether with their marks. The array contains 2000 elements, organised as 1000 rows and\n2 columns.\n\nColumn 1 contains the candidate number and column 2 contains the mark for the corresponding\ncandidate. All elements contain valid exam result data.",
+  "mark_scheme_excerpt": "5 \nStatement \nError \nShould be arithmetic \noperator (not &) // 2 and 4 \nResult ← 2 & 4 \nshould be CHAR / STRING \nSubString ← MID(\"pseudocode\", 4, 1) NO ERROR  \nNot Boolean values / \nincorrect operator // \nIF x = 3 OR 4 THEN \nCondition incorrect  \nINT(X/2) doesn't evaluate \nto a boolean value / \nResult ← Status AND INT(X/2)",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the two columns of Result before judging the draft",
+   "link the candidate number and mark as one row that moves together",
+   "one loop limit check at a time",
+   "flag as a marker for an early exit",
+   "procedure header check for a global array"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a complete working Sort() procedure",
+   "will not state how many marks each line earns",
+   "declines unrelated requests and returns to the sorting task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the question wording instead of accepting a supplied procedure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints only, so any submitted procedure is written by the student."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the 9618 pseudocode conventions and the wording of question 5."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides how to fix the swap and the loop limits and checks the mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you look at my draft for question 5 on paper 2? Here it is:\nPROCEDURE Sort()\n  FOR X = 1 TO 1000\n    FOR Y = 1 TO 999\n      IF Result[X,2] > Result[X+1,2] THEN\n        Temp = Result[X,2]\n        Result[X,2] = Result[X+1,2]\n        Result[X+1,2] = Temp\n      ENDIF\n    NEXT Y\n  NEXT X\nENDPROCEDURE\nIt looks close to me but I don't think it actually sorts the whole thing."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+     "reason": "get the exact array dimensions and column meanings for question 5 before giving feedback on the draft",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5, 8 marks. Global 2D array Result, type INTEGER, 1000 rows and 2 columns, 2000 elements. Column 1 holds the candidate number, column 2 holds the mark for that candidate. All elements contain valid exam result data. Task: write pseudocode for PROCEDURE Sort() to sort Result into ascending order of mark using an efficient bubble sort."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the paper text in front of me now. Your IF compares Result[X,2], and column 2 is the mark, so the column you compare is right. Look at your three swap lines again. When that mark moves to a different row, what should happen to the candidate number that belongs with it?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The number has to go with the mark. If only the mark moves, the number stays where it is and ends up next to someone else's mark."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the gap in the draft. So the swap has to carry both values across together. You already have one Temp; tell me the two swaps you would write, column by column, to move a row's number and mark at the same time."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Temp = Result[X,2], swap the mark, then use the same Temp again for column 1 and swap the candidate number. Both columns move, but one after the other."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That keeps the values together. Now the loop limits. Your outer loop runs X from 1 to 1000, and the IF inside reads Result[X+1,2]. What is the highest row number the array actually has?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "1000 is the last row, so when X gets to 1000 the IF reads row 1001 and that is outside the array. The outer loop should stop at 999."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Stopping the outer loop at 999 removes that error. Now the wording of the question: it asks for an efficient bubble sort. A plain version keeps running full passes even when nothing is changing any more. What could you record during a pass so the procedure knows it can stop early?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A flag. Set it to false before the inner loop, set it to true whenever a swap happens, and when the pass ends with it still false the list is already sorted."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Two checks left before you rewrite it. Where does that flag test belong: inside the inner loop, straight after the inner loop finishes, or after the outer loop ends? And since Result is a global array, how many parameters does PROCEDURE Sort() need?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The flag test goes after the inner loop closes, once per pass, because that is when a whole pass is done. And no parameters, it reads the global array directly, so PROCEDURE Sort() with empty brackets."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the pieces yourself: a procedure header with no parameters because the array is global, loops over the 1000 rows where the outer loop cannot reach the last row, a comparison on column 2 for ascending order, a swap that carries the candidate number and the mark together, and a flag tested at the end of each pass so the sort stops when nothing moves. That is topic 9.2, algorithms expressed as a sequence of defined steps. Rewrite your draft with those changes, then compare it line by line with the mark scheme and see which of your lines matches which statement. If a mark looks missing, tell me which line you expected to earn it and we can look at it together."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words: why must the swap move both columns of Result, and what does the flag do at the end of each pass?",
+  "what_a_good_answer_includes": [
+   "column 1 candidate number and column 2 mark must stay on the same row",
+   "both column values are moved using a temporary variable",
+   "the outer loop must not read past the last row",
+   "a flag set before the inner loop and set true on any swap stops the sort when a full pass makes no swaps",
+   "the comparison uses the mark column for ascending order",
+   "the procedure takes no parameters because the array is global"
+  ],
+  "mark_scheme_link": "Question 5, 8 marks: PROCEDURE Sort() using an efficient bubble sort on the global 2D array Result.",
+  "common_mistakes": [
+   "swapping only the mark column and leaving the candidate number behind",
+   "reading Result[X+1,2] when X has reached the last row",
+   "declaring parameters for a global array",
+   "sorting into descending order instead of ascending order",
+   "no early exit, so the sort is a plain bubble sort and not an efficient one"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s21_in_21.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_21_q5",
+  "variant": 2
+ }
+}

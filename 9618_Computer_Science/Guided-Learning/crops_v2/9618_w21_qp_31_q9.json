@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618_w21_qp_31_q9-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 18,
+  "topic_name": "Artificial Intelligence (AI)",
+  "syllabus_sections": [
+   "18.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how graphs can be used to aid Artificial Intelligence (AI)",
+   "Apply the A* algorithm to a graph to find the shortest path, using g, h and f values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_31_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9 (a) The diagram shown represents an artificial neural network. Input Layer Hidden Layer 1 Hidden Layer 2 Hidden Layer 3 Output Layer (i) State the reason for having multiple hidden layers in an artificial neural network. [1] (ii) Explain how artificial neural networks enable machine learning. [4] (b) Find the shortest path between the Home and School nodes using the A* algorithm. Show your working in the table provided.",
+  "mark_scheme_excerpt": "9(a)(i) One mark for correct statement (Max 1) • Enables deep learning to take place • Where the problem you are trying to solve has a higher level of complexity it requires more layers to solve 9(a)(ii) One mark for each correct marking point (Max 4) • Artificial neural networks are intended to replicate the way human brains work",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the given table rows before changing anything",
+   "separate g, h and f in writing",
+   "name the node with the lowest total each time",
+   "recompute the goal route from a second path"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not complete the whole A* table for the student",
+   "will not state the final path and its total together",
+   "will not supply 9(a)(ii) full model paragraphs",
+   "declines non-syllabus requests and returns to the graph question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student checks the stop condition against the totals already in the table instead of accepting the first goal row."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the finished table or path; student's own working is the artefact that gets checked against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor scaffolds the A* method step by step, leaving sequencing and exam marking judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains answerable for each row entered, each reappearance of a node and the final route chosen."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I finished 9(b). My path is Home, A, E, School and the total is 12. My f column looked fine to me. Can you check the path?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+     "reason": "Need the graph edges and heuristic values for part 9(b) so the student's route can be checked against the printed figure",
+     "section_hint": "Question 9(b), graph and cost table"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 9(b) graph edges and costs: Home to A = 1, Home to B = 5, Home to C = 4, A to B = 3, A to E = 6, E to F = 1, E to School = 5, F to School = 3. Heuristics: Home 14, A 10, B 7, C 9, E 3, F 3, School 0. Rows 1 and 2 (Home then A) are printed in the table already."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your g and h values are not the thing I want to test first. Read row 2 again. A has g of 1 and h of 10. What does the total column add, and which node did you expand after A?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Smallest total first. A is 11, then E came out at 10 so I expanded E, and School appeared at 12 so I stopped. Also, what actually is a heuristic? Is it just a guess?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "In this table h is an estimate of the cost still left to reach School, given to you before you search. g is the real cost you have already paid from Home. Which of those two stays fixed for a node and which one changes with the route you take?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "h stays fixed, it is printed on the graph. g changes because it depends on how I got there. f is just adding them."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now E put two things into your list, F with a total of 11 and School with a total of 12. Which of those two should come off the list next, and what does that say about where you stopped?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "F comes next because 11 is lower than 12. So I stopped one step too early?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Don't take my word for it, test it. Expand F. Work out its g, its h and its total, then tell me what route to School it produces."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "F has g = 8 because 7 plus 1, h = 3, total 11. From F to School is 3, so School gets g = 11, h = 0, total 11. The route is Home, A, E, F, School."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w21_qp_31_q9",
+     "part": "9(b)"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Part 9(b) is worth 5 marks. Four marks come from correct row calculations: rows produced from Home, rows produced from A, rows produced from E, and a second School row. One mark comes from the final path. The final path must be justified by the totals, not by the order the nodes appeared."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Notice something in your table that might look like a mistake. B is entered once with g = 5 and later with g = 4. Why would A* put the same node in twice with a smaller g?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Because going Home, A, B is cheaper than going straight Home to B. So the second try beats the first one. I didn't know you were allowed to overwrite a node."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Say it back to me in one sentence. Why does the route through F win, using the words cost, heuristic and total?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Because the real cost plus the heuristic estimate is smaller through F. School through E gave 12, and through F gives 11, so 11 is the shortest."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You have done the work yourself here. You explained what g, h and f each mean, you found that stopping when the goal first appears is too early, you expanded F and got a lower total, and you saw why a node can be re-entered with a smaller g. This sits in topic 18.1, Artificial Intelligence, on A* search and the use of graphs. Now put your own table rows and your own final path next to the mark scheme and mark each line against it yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A* has just added the goal node to the list with a total of 12. Explain why the algorithm should not stop at this point.",
+  "what_a_good_answer_includes": [
+   "f is the sum of the real cost g and the heuristic h",
+   "the node with the lowest f is expanded next, and F has f = 11",
+   "expanding F creates a second route to School with g = 11 and f = 11",
+   "the goal is only final when it is the lowest total left on the list",
+   "the resulting path is Home, A, E, F, School",
+   "a node re-entered with a smaller g replaces its earlier row"
+  ],
+  "mark_scheme_link": "9(b) one mark per correct row calculation up to four, one mark for the correct final path",
+  "common_mistakes": [
+   "stopping as soon as School first appears in the table",
+   "using only h to choose the next node",
+   "throwing away the first B row instead of keeping the cheaper g",
+   "adding g and h incorrectly across two hops",
+   "giving the path without any supporting table rows"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_31_q9",
+  "variant": 2
+ }
+}

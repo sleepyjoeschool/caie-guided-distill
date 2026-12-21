@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2024-mj-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Explain the use of IP addresses in the transmission of data over the internet",
+   "Show understanding of how data is transmitted across networks including the internet"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/24\n© UCLES 2024\n[Turn over\n3\nAn assessment board scans exam papers and stores the digitised papers on a server. Exam\nmarkers download the digitised papers to mark. The exam markers then upload the mark for each\npaper.\n\n(a) The assessment board needs to make sure the data stored on the server is secure.\n\n\n(i) Authentication methods can help to protect the server against hackers.",
+  "mark_scheme_excerpt": "3(a)(i) \n1 mark for security measure \n3 \n1 mark each to max 2 for how the chosen measure works: \n \n \nFirewall \n \nChecks incoming connections  \n \n... against criteria \n \nBlocks data from entering specific ports \n \nBlocks data that does not meet whitelist that meets blacklist",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the question stem in the student's own words",
+   "split the mark allocation into name plus description",
+   "recall networking hardware already known",
+   "prompt for what a device checks against and what it blocks",
+   "test the claim that the PSTN is no longer relevant",
+   "ask for the description to be said back as full sentences"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "request for the complete written answer before any attempt",
+   "off-topic or non-syllabus questions",
+   "request to skip straight to the mark scheme wording"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the written answer and makes the student build the name plus description for each security measure and decide which thin-client characteristics apply here."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts responses in their own words and is told to compare them with the published mark scheme rather than copy it."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue follows the 9618 mark allocation for question 3 so the teacher keeps control of what is confirmed and what is left open."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answers, and the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 3(a)(i) I keep writing usernames and passwords, but the question says authentication is already covered. What counts as another security measure?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the stem of 3(a)(i) once more and tell me which measure it has already used up. Then we will look at what sits between the internet and the server."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Need the exact wording and mark allocation for question 3 parts a to c",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Loaded 9618_s24_qp_12.txt, question 3. Stem: an assessment board scans exam papers and stores the digitised papers on a server; exam markers download the papers and upload marks. (a)(i) states that authentication methods help protect the server against hackers, then asks for one other security measure plus a description, 3 marks. (a)(ii) asks for one measure that protects data in transit plus a description, 3 marks. (b) is a table for two thin-client characteristics and how each is used in the marking software, 4 marks. (c)(i) routers, 2 marks. (c)(ii) PSTN, 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "That part is worth 3 marks: one for the name and two for the description. So which device or software stands in front of a server and filters what arrives from the network?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A firewall? Our teacher said it blocks stuff."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the naming mark. Now the description. A firewall checks incoming connections against something, then acts on the ones that fail. Be specific about what it checks against and what happens to data that fails the check."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It checks incoming connections against a set of criteria, then blocks data that does not meet the criteria from entering certain ports."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That covers the two description marks. Part (a)(ii) is about the data once it has left the server. What can happen to it while it is being transmitted, and what does encryption do about it?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Someone could intercept it. Encryption scrambles it so they can't understand it, and they'd need the key to decode it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Part (b) has a table for two thin-client characteristics. A student once put \"has a fast processor\" in that table. Would that fit a thin client, and what would you write instead for markers who download papers?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "No, a thin client has few local resources. Maybe data is not stored on the client, because the exam papers stay on the server."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is one characteristic and its use. Now (c)(i). When a packet arrives at a router, what two jobs does the router do with it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It reads the destination IP address, then forwards the packet towards the destination using the routing table."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. For (c)(ii) a student told me the PSTN is just old phone lines and does nothing for internet data now. From what you know, what might the PSTN still do to data that passes through it?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Maybe it has to convert the digital data into an analogue signal for some of the lines, and the data goes through switching centres."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out that (a)(i) needs a named measure plus how it filters incoming connections, that (a)(ii) turns on the data being unreadable if intercepted and needing a key, that a thin-client characteristic has to be tied to the marking software in this scenario, that routers forward packets using the destination IP address and a routing table, and that the PSTN may force the signal into another form and pass data through switching centres. This sits under topic 2, Communication, section 2.1 Networks including the internet. Check your written answers against the mark scheme for question 3 and note which wording you missed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Identify one security measure, other than authentication, that protects a server, and describe how it works (3 marks).",
+  "what_a_good_answer_includes": [
+   "a named measure such as a firewall or a proxy server",
+   "a statement that incoming connections or requests are checked against criteria, a whitelist or a blacklist",
+   "a statement that data failing the check is blocked, including blocking specific ports or preventing direct access to the server"
+  ],
+  "mark_scheme_link": "3(a)(i): 1 mark for the named measure, up to 2 marks for how the chosen measure works",
+  "common_mistakes": [
+   "naming authentication again, such as usernames and passwords",
+   "naming the measure but describing it only as stopping hackers with no mechanism",
+   "placing encryption in (a)(i) when it belongs to data in transit in (a)(ii)",
+   "describing a proxy server only as a server without saying it intercepts and forwards requests"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

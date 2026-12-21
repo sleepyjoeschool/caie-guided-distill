@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_s23_qp_32_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use a user-defined composite data type within a random file handling algorithm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_32_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "6\n(a) Write pseudocode statements to declare the composite data type, TAppointments, to hold\ndata about patients for a dental clinic. It will include for each patient:\n• name (first name and last name)\n• date of birth\n• telephone number\n• date of last appointment\n• date of next appointment\n• all treatments are complete (yes or no).",
+  "mark_scheme_excerpt": "6(a) \nOne mark for TYPE TAppointments and ENDTYPE correct \nOne mark for every two correct declarations (Max 3) \n \nExample answer \nTYPE TAppointments \n    DECLARE Name : STRING \n    DECLARE DateOfBirth : DATE \n    DECLARE Telephone : STRING",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reads the paper skeleton back before commenting on the draft",
+   "names the five completion points as separate small steps",
+   "asks the student to predict what a line does before judging it",
+   "links the OPENFILE mode to the later SEEK statement",
+   "separates the read step from the output step",
+   "leaves the loop end condition for the student to decide"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not supply the completed algorithm when asked directly",
+   "will not confirm a full draft as correct, only one line at a time",
+   "will not give the mark allocation for individual lines",
+   "redirects off-syllabus requests back to random file access"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own pasted draft line by line and predicts what SEEK does before any judgement is given."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No completed algorithm is produced, so the submitted pseudocode stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning on the mark scheme ideas for question 6(b) and leaves the final judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides and writes each line, and is told to check their work against the mark scheme themselves."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Feedback is split into single lines so a wrong draft does not feel like a total failure."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the paper skeleton and syllabus outcome are pulled; personal or off-topic content is declined."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 6(b) but only part of it. I wrote OPENFILE DentalFile FOR READ, then REPEAT, SEEK DentalFile, Count, OUTPUT DentalRecord[Count], Count <- Count + 1, UNTIL EOF(DentalFile), CLOSEFILE DentalFile. I left the blank after SEEK empty because SEEK already moves to the record. Is my draft close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on any of it, tell me which of the five blank lines in the skeleton you trusted least, and say in one sentence what you think the SEEK line does on its own."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+     "reason": "Need the exact 6(b) skeleton with its five completion points so feedback matches the printed paper",
+     "section_hint": "Question 6(b) file handling pseudocode"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6(b) prints a skeleton with five places to complete: the OPENFILE line, one line before REPEAT, one line after SEEK, the UNTIL line, and the CLOSEFILE line. The mark scheme gives one mark per correctly completed line, maximum 5. Declarations already given: DentalRecord is ARRAY[1:250] OF TAppointments, DentalFile is a STRING set to \"DentalFile.dat\", Count is an INTEGER. The loop runs from SEEK to UNTIL, with OUTPUT inside it."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So five blanks, not one. Your draft fills four of them and I am not telling you which are right yet. Start with OPENFILE. You wrote FOR READ, yet the very next thing the loop does is jump to a record number. What does a READ mode assume about the order you go through a file?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "READ means you go through it from the start in order? So jumping straight to record 40 would not work. But SEEK is just moving a pointer, so does that matter?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the line I want to test. If SEEK only moves a pointer, what is sitting in DentalRecord[Count] at the moment the OUTPUT line runs in your draft?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Nothing, I guess. It would print an empty record. So SEEK moves the pointer but does not read anything into the array? Then I am missing a statement."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Which is what I was hoping to hear. Name the keyword from your file-processing notes that reads a record from a random file into a variable, and tell me where Count should get its first value before REPEAT starts."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "GETRECORD? And Count should be set to 1 before REPEAT because the array starts at 1. Do I write GETRECORD DentalFile, DentalRecord[Count] or the other way round?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Your own question already has the order right. Now rewrite the first three completed lines for me: the OPENFILE line with the mode that suits SEEK, the Count line, and the GETRECORD line. Leave the UNTIL condition aside for the next step."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "OK: OPENFILE DentalFile FOR RANDOM, then Count <- 1, then GETRECORD DentalFile, DentalRecord[Count]. The last two still feel unfinished."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Then finish them. What fact about the file tells the loop there is nothing left to read, and what has to happen to the file once the loop has ended?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "UNTIL EOF(DentalFile), and CLOSEFILE DentalFile after the loop. So is the whole of 6(b) covered now? I still want to know what would go wrong if I left it as FOR READ and kept SEEK."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You can check that yourself by running your two versions against the same file and saying which one fails first. What you worked out today: a random file is opened FOR RANDOM because SEEK jumps, Count starts at 1 to match ARRAY[1:250], a read statement has to sit between SEEK and OUTPUT or the array element is empty, and the loop ends on EOF with the file closed afterwards. That is topic 20.2, File Processing with random file access. Check your five lines against the mark scheme yourself, line by line, and keep the one you are unsure about for class."
+  }
+ ],
+ "knowledge_check": {
+  "question": "If DentalRecord were declared ARRAY[0:249] OF TAppointments instead, which of your completed lines would change and why?",
+  "what_a_good_answer_includes": [
+   "Count is initialised to 0 instead of 1 so it matches the lower bound of the array",
+   "The SEEK line still uses Count, so the first pass seeks to record 0",
+   "OPENFILE is still FOR RANDOM because SEEK is still being used",
+   "The loop still terminates on EOF(DentalFile) and CLOSEFILE still comes after the loop"
+  ],
+  "mark_scheme_link": "Question 6(b): one mark for each correctly completed line out of the five, maximum 5, covering OPENFILE mode, Count initialisation, the record read, the UNTIL condition and CLOSEFILE.",
+  "common_mistakes": [
+   "Leaving out the read statement and expecting SEEK to load the record",
+   "Opening FOR READ or FOR WRITE while using SEEK",
+   "Not initialising Count before REPEAT, or starting Count at 0 when the array starts at 1",
+   "Reversing the arguments in the read statement",
+   "Putting CLOSEFILE inside the loop or leaving it out",
+   "Testing EOF before the first record has been read"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "parent_crop_id": "9618_s23_qp_32_q6",
+  "variant": 2,
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

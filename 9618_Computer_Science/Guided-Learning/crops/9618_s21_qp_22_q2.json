@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618-2021-mj-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "(a) Examine the following state-transition diagram.\nS1\nLow level detected | Activate pump\nNormal level detected | Deactivate pump\nNormal level detected\nX\nLow level detected\nS2\nS3\n\n(i) Complete the table with reference to the diagram.\nAnswer\nThe number of transitions that result in a different state\nThe number of transitions with associated outputs\nThe label that should replace 'X'\nThe final or halting state\n[4]\n\n(ii) The current state is S1. The following inputs occur.\n1. Low level detected\n2. Low level detected\n3. Low level detected\n4. Low level detected\nGive the number of outputs and the current state.",
+  "mark_scheme_excerpt": "2(a)(i)\nThe number of transitions that result in a different state\n3\nThe number of transitions with associated outputs\n2\nThe label that should replace 'X'\nStart\nThe final or halting state\nS3\n\nOne mark per row\n2(a)(ii)\nNumber of outputs: 1\nCurrent state: S2\n2(b)(i)\nAnswers include: User ID / Username, Book ID, Date of loan / return date\nOne mark for 1 correct, two marks for all 3 correct",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the diagram labels aloud before counting",
+   "split the table into four single rows",
+   "step through inputs one at a time",
+   "sort loan data into who, what and when"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the completed table or traced state",
+   "declines to write full answers for part (b)",
+   "declines non-syllabus or off-topic requests and redirects to topic 9"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student counts and traces the diagram themselves; the tutor only asks what to check next."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the completed table, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme rows and leaves judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides and writes each answer, and is told to check the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have question 2 in front of me. Is a state transition diagram just a flowchart?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+     "reason": "Need the exact wording and labels of question 2 before asking anything",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Read 9618_s21_qp_22.txt, Question 2. Part (a) shows a state transition diagram with labelled states S1, S2, S3 and one placeholder X. Part (a)(i) is a four row table worth 4 marks, one mark per row. Part (a)(ii) lists four inputs of Low level detected starting from S1 and asks for the number of outputs and the current state, worth 2 marks. Part (b) is a library book loan system: (b)(i) three items of data per loan for 2 marks, (b)(ii) one item the system needs but not per loan for 1 mark, (b)(iii) two operations other than listing overdue books for 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "It looks like one, but it is not the same thing. Here each labelled state is a condition the system can sit in, and every arrow is a transition that happens when an input arrives. Before we count anything, tell me two things from the diagram: how many states are labelled, and how many arrows leave S1."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I can see S1, S2 and S3, and there is an X where a state label should be. Only one arrow leaves S1 and it points to S2."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Fine. Now read the words along each arrow. Some arrows have an output after the vertical bar, the way the pump one does. Go arrow by arrow and say which ones carry an output and which ones only carry an input."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I think only the two arrows with the pump words carry an output. The others just say normal level detected or low level detected."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Hold on and check that instead of trusting the first look. The first row of the table wants the number of transitions that result in a different state. What would a transition that does not result in a different state look like?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Would that be an arrow that ends up back in the state it came from? Like the ones that stay around S2?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the idea. Find the arrows where the start state and end state are the same, leave them out, then count the rest. Tell me which arrows you are including and which you are dropping. Then look at X, which has no arrow pointing into it at all, and tell me what that means."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "If I drop the ones that go back to the same state I count 3. And X has nothing coming in, so it must be where the system starts before any input is read."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Say that as the label you would write in the table. Then find the state with no arrows leaving it, and explain why that one is the halting state. Once that is settled, start part (a)(ii): begin in S1, take the first low level detected input, and tell me the state you land in and whether an output fires."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The label is Start. S3 is the halting state because nothing leaves it. For part (ii) I traced it and got 1 output and the current state is S2."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Write your trace as four short steps, one input per step, and mark on each step whether an output fires. Then look at part (b). A loan record needs data for three separate things: who borrowed it, what was borrowed, and when it happened. Give me one item of data for each of those three groups."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "My steps: S1 goes to S2 with activate pump, then the next three low level inputs keep me in S2 with no output. For part (b) I would put user ID, book ID and the date of the loan."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that a state transition diagram is not a flowchart, that a transition ending in the same state it started in does not count as a change of state, that X is the start label because nothing points into it, and that S3 is the halting state because nothing leaves it. You traced four inputs one at a time and noted where an output fired, and you split loan data into who, what and when. That is computational thinking and data abstraction, syllabus section 9.1. Now check the mark scheme against your own working line by line, and use the same who, what and when split to try parts (b)(ii) and (b)(iii), which you have not attempted yet."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Name the halting state in the diagram and explain how the three items of data for a loan record differ in purpose.",
+  "what_a_good_answer_includes": [
+   "The halting state is S3 because no transition leaves it",
+   "A completed table row showing Start for X",
+   "A trace from S1 over four low level detected inputs giving one output and current state S2",
+   "Loan data covering the borrower (user ID or username)",
+   "Loan data covering the item (book ID)",
+   "Loan data covering timing (date of loan or return date)",
+   "A data example needed by the system but not per loan, such as a user address or book title",
+   "Two operations other than listing overdue books, such as create loan, return book, or view loan history"
+  ],
+  "mark_scheme_link": "2(a)(i) one mark per row; 2(a)(ii) 1 mark for number of outputs and 1 for current state; 2(b)(i) 2 marks for three correct items; 2(b)(ii) 1 mark; 2(b)(iii) 1 mark per operation, maximum 2",
+  "common_mistakes": [
+   "Counting every arrow including the ones that loop back to the same state",
+   "Writing a state name such as S1 or S2 in place of the X label",
+   "Reading an output onto an arrow that only carries an input",
+   "Losing track after repeated identical inputs and giving a different current state",
+   "Naming a book title or author as per loan data when the loan record only needs an identifier",
+   "Repeating the overdue list operation instead of naming two other operations"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "Syllabus 9618 topic 9 Algorithm Design and Problem-solving",
+   "Inserts/9618_s21_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

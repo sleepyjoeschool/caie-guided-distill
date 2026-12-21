@@ -1,0 +1,314 @@
+{
+ "crop_id": "9618-2023-mj-q18-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a pre-condition loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/23\n© UCLES 2023\n8\nA computer shop assembles computers using items bought from several suppliers. A text file\nStock.txt contains information about each item.\n\nInformation for each item is stored as a single line in the Stock.txt file in the format:\n\n\n<ItemNum><SupplierCode><Description>\n\nItem information is as follows:\nFormat\nComment\nItemNum\n4 numeric characters\nunique for each item in the range\n\"0001\" to \"5999\" inclusive.",
+  "mark_scheme_excerpt": "8(a) \n   DECLARE Index : INTEGER \n   DECLARE ThisChar : CHAR \n \n   IF LENGTH(ThisString) <> 5 THEN \n      RETURN FALSE        // invalid SupplierCode length \n   ENDIF \n \n   IF SuppExists(ThisString) THEN \n      RETURN FALSE        // SupplierCode already exists \n   ENDIF",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the module table aloud and restate the return conditions",
+   "Order the checks before writing any code",
+   "Name the insert function needed for each check",
+   "Draft line by line, then review against the module description",
+   "One hint per turn, student writes the next line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete pseudocode for IsNewSupp() or CheckNewItem()",
+   "Will not give mark totals or a mark-by-mark breakdown before the student has drafted",
+   "Will not accept a draft without asking the student to find the missing line themselves",
+   "Declines off-topic requests and redirects to the structured programming task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished function and makes the student justify the order of the length check and the SuppExists call before coding."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft feedback points at the missing return and the wrapper rather than handing over a submission-ready answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts follow the mark scheme order of checks and stay inside the insert function list, so the teacher owns the final judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student checks their own draft against the mark scheme at the end; the tutor does not certify it as correct."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 8(a) I have to write pseudocode for IsNewSupp(). Do I need to open Stock.txt in this part?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Look at the module table first. It says IsNewSupp is called with a supplier code and returns TRUE or FALSE. What has to be true about that code for the module to return TRUE?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+     "reason": "confirm the exact wording of the IsNewSupp module and the note about SuppExists",
+     "section_hint": "Question 8(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8(a): write pseudocode for module IsNewSupp(), called with a string representing a new supplier code. It returns TRUE if the string contains only alphabetic characters, upper or lower case, and the supplier code is not already in use; otherwise FALSE. Module SuppExists() is already written and must be used, and it generates a run-time error if the given parameter is not 5 characters in length. The insert lists LENGTH, MID, LEFT, RIGHT, TO_LOWER, TO_UPPER and IS_NUM. Part (a) does not ask you to read the file."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So TRUE when the code is all letters and not already used. And I must not break SuppExists."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That note about SuppExists is a warning. If the code passed in is only 3 characters, what happens when you pass it to SuppExists, and what must your module do before that call?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It would error. So I check the length first and return FALSE before I ever call it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Which function gives you the length, and what comparison would you write? After that you still have the alphabetic test to handle, so tell me what a loop would need to look at."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "LENGTH(ThisString) not equal to 5 then return FALSE. For the letters I am stuck. Do I use MID to get one character?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "MID gives you a piece of the string. Which three arguments does it need, and what length should the piece be here? The insert also has a function that lets you test one range of letters instead of both cases."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "MID(ThisString, Index, 1). And TO_LOWER means I only check 'a' to 'z'."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the loop body sorted. Now put it together, wrap it as a function with a proper heading and ending, and paste your draft here. I will then ask you which line usually loses marks."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "FUNCTION IsNewSupp(ThisString : STRING) RETURNS BOOLEAN\n  DECLARE Index : INTEGER\n  DECLARE ThisChar : CHAR\n  IF LENGTH(ThisString) <> 5 THEN\n    RETURN FALSE\n  ENDIF\n  IF SuppExists(ThisString) THEN\n    RETURN FALSE\n  ENDIF\n  FOR Index <- 1 TO 5\n    ThisChar <- TO_LOWER(MID(ThisString, Index, 1))\n    IF ThisChar < 'a' OR ThisChar > 'z' THEN\n      RETURN FALSE\n    ENDIF\n  NEXT Index\nENDFUNCTION"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Your order of checks is right and the loop is close. Read the last line before ENDFUNCTION again. The heading promises the caller a specific type of value, so what has your function not yet done when every check passes?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "I never returned TRUE at the end, so a valid code would come back as nothing."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Add that and part (a) is yours to check. Part (b) asks for efficient pseudocode. The file is in ascending order of ItemNum, so predict the point at which CheckNewItem no longer needs to keep reading."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It can stop once the item number I read is past the one I am looking for, because the rest are bigger."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out the order of checks in IsNewSupp yourself: length first, then SuppExists, then a loop over each character, with MID to extract one character and TO_LOWER so a single comparison covers both cases, and a final Boolean return inside a function wrapper. You also predicted why an ordered file allows an early stop instead of a full read. This is topic 11.3 Structured Programming, defining and using modules, with 11.1 and 11.2 pseudocode constructs underneath it. Take your draft and compare it to the mark scheme for 8(a) and 8(b), line by line, and decide where you would gain or drop a point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write efficient pseudocode for module CheckNewItem(NewLine : STRING) that returns TRUE if the ItemNum in NewLine is not already in Stock.txt, otherwise FALSE. Then explain in one or two sentences why the module does not need to read the whole file.",
+  "what_a_good_answer_includes": [
+   "A function heading and ending returning BOOLEAN",
+   "Open Stock.txt in read mode and close it afterwards",
+   "Extract NewItemNum from the parameter using LEFT(NewLine, 4)",
+   "A conditional loop that continues while not EOF, while not found, and while ThisItemNum < NewItemNum",
+   "Read a line and extract ThisItemNum inside the loop",
+   "Set a flag or terminate when ThisItemNum equals NewItemNum",
+   "Return the Boolean after the loop",
+   "Explanation that iteration stops once the line read is greater than the value being searched for, because the file is in ascending ItemNum order"
+  ],
+  "mark_scheme_link": "9618/21/M/J/23 mark scheme Question 8(b), with 8(a) marking points on length check, SuppExists call, loop, character extraction, alphabetic test, case handling and Boolean return",
+  "common_mistakes": [
+   "Reading the whole file to EOF instead of stopping early",
+   "Comparing the whole line with the new item number instead of LEFT(ThisLine, 4)",
+   "Calling SuppExists with a string that is not 5 characters long",
+   "Testing for letters without handling upper and lower case",
+   "Forgetting the RETURN TRUE at the end of the function",
+   "Missing or incorrect function heading and ENDFUNCTION"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s23_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

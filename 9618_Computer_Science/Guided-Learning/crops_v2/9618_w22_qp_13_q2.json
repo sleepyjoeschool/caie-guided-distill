@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618_w22_qp_13_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation or modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) stored in at most two database tables, including SELECT, FROM, WHERE, COUNT"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n2\nThe relational database ASTRONOMY is used to store data about telescopes, the companies that\nown the telescopes and the photographs taken by the telescopes.\n\nThe database has these three tables:\n\nCOMPANY(TelephoneNumber, CompanyID, CompanyName)\n\nPHOTOGRAPH(PhotoID, TelescopeID, DateTaken, TimeTaken, Elevation)\n\nTELESCOPE(TelescopeID, CompanyID, SerialNumber)",
+  "mark_scheme_excerpt": "2(a) \n1 mark for each correct answer. \n3 \n \nItem \nAnswer \nCompanyID \na suitable field for the primary key in COMPANY  \nSerialNumber // \na candidate key in TELESCOPE  \nTelescopeID \nthe degree of relationship between TELESCOPE \n1:M / 1 to many \nand PHOTOGRAPH  \n2(b) \nLogical schema \n1 \n2(c) \n1 mark for each correctly completed missing part: \n4 \n \nSELECT COUNT (TelescopeID) \nFROM TELESCOPE \nWHERE CompanyID LIKE 'HW%'; \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the SQL skeleton one clause at a time",
+   "test a rule with two simple sample values",
+   "use the table fields to decide which column to count",
+   "ask for a single corrected line before a full script",
+   "link the keyword to whether rows or structure are being changed"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot give you the full SQL script; I will guide one clause at a time",
+   "I will not mark your work for you; check each clause against the question wording",
+   "I cannot answer questions outside the 9618 Databases topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests = against LIKE using two sample CompanyID values and decides which matches the question wording, rather than copying a finished SQL script."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full SQL answer and asks the student to correct one line at a time for their own submission."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme shape and syllabus 8.3 SQL outcomes to choose the next prompt and to avoid giving away the completed script."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final SQL and is told to compare their own working with the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've pasted my answer for 2(c). SELECT COUNT(*) FROM TELESCOPE WHERE CompanyID = 'HW%'; I think it counts the telescopes for companies starting HW. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I check it, read the question line under 2(c). What exactly is it asking you to return, and which table holds that data?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "It wants the total number of telescopes owned by the company whose ID begins with HW. The data is in TELESCOPE."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Confirm the exact wording of 2(c) and the columns in TELESCOPE before giving feedback",
+     "section_hint": "Question 2(c)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Source confirms 2(c) asks for the total number of telescopes owned by the company whose ID begins with HW. The TELESCOPE table has TelescopeID and CompanyID. The SQL skeleton is SELECT blank (blank), FROM TELESCOPE, WHERE blank LIKE blank. Part (d) asks to add one field to PHOTOGRAPH for resolution, for example 1920 x 1068."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Look at your WHERE line. You wrote = 'HW%'. What job does the % do inside a quoted string, and which operator is built to use it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I thought % was just a wildcard. Is = not allowed to use it? I used = because it looked simpler than LIKE."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Test it on two CompanyID values: 'HW' and 'HW12'. With = 'HW%', which of those matches? With LIKE 'HW%', which matches?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "= 'HW%' would only match the exact text HW% which isn't a real ID. LIKE 'HW%' matches HW and HW12 because both start with HW. So I should use LIKE."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That fixes the WHERE clause. Now the COUNT part. The mark scheme shape puts a column inside COUNT. Which column in TELESCOPE is unique to each telescope?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "TelescopeID is unique. So COUNT(TelescopeID) instead of COUNT(*)."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Write just the corrected SELECT line, not the whole script. Then tell me which SQL keyword changes a table structure rather than changing rows."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "SELECT COUNT(TelescopeID). For structure I think ALTER TABLE."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. For part (d), which table needs the new resolution field, and will you store 1920 x 1068 as a number you calculate with or as text?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It goes in PHOTOGRAPH. It has an x in it, so TEXT makes sense. Maybe VARCHAR(11)."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You corrected your own SQL draft by testing = against LIKE and by naming the telescope column inside COUNT. You also chose the table and a text type for the new resolution field. This is topic 8 Databases, sections 8.1 to 8.3. Check your final SQL and your part (d) line against the published mark scheme, clause by clause, before you submit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 2(c), explain why the WHERE clause needs LIKE and why COUNT names TelescopeID rather than using * without a column.",
+  "what_a_good_answer_includes": [
+   "LIKE uses % as a wildcard so CompanyID values beginning with HW are matched",
+   "= compares the exact value and does not treat % as a wildcard in the same way",
+   "COUNT(TelescopeID) counts the telescope rows and matches the mark scheme shape",
+   "The completed query is SELECT COUNT(TelescopeID) FROM TELESCOPE WHERE CompanyID LIKE 'HW%';",
+   "For 2(d), ALTER TABLE PHOTOGRAPH then ADD Resolution TEXT or VARCHAR(11)"
+  ],
+  "mark_scheme_link": "2(c) 4 marks, one for each correctly completed missing part. 2(d) 2 marks for ALTER TABLE PHOTOGRAPH and ADD Resolution TEXT or VARCHAR(11).",
+  "common_mistakes": [
+   "Using = with 'HW%' instead of LIKE",
+   "Forgetting the quotes around 'HW%'",
+   "Counting CompanyID or using COUNT(*) when the mark scheme expects a named telescope column",
+   "Using UPDATE instead of ALTER TABLE for part (d)",
+   "Storing a resolution such as 1920 x 1068 as an integer"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_13_q2",
+  "variant": 2
+ }
+}

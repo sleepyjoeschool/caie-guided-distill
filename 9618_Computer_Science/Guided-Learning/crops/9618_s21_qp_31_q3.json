@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618-2021-s21-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.1",
+   "16.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "16.1 Show understanding of how an OS can maximise the use of resources",
+   "16.2 Show understanding of how an interpreter can execute programs without producing a translated version"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_31_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+  "question_number": 3,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/21\n© UCLES 2021\n[Turn over\n3\n(a) Draw one line to connect each Operating System (OS) term to the most appropriate\ndescription about it.\n\n\nOS term\nDescription\nUsing secondary storage to simulate\nadditional main memory\nManaging the processes running on\nthe CPU\nManaging the execution of many programs\nthat appear to run at the same time\nLocating non-contiguous blocks of data and\nrelocating them",
+  "mark_scheme_excerpt": "3(a) \nOne mark for each correct line from Operating System Term to Description \n5 \n \nManaging the execution of many programs \nthat appear to run at the same time \n3(b) \nOne mark for each correct statement (Max 4) \n4 \n \n• \nAn interpreter examines source code one statement at a time  \n• \nCheck each statement for errors  \n• \n…If no error is found the statement is executed",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "count the items on the page before matching anything",
+   "start from the term the student already knows",
+   "compare two similar terms side by side instead of defining them",
+   "ask the student to say a description in their own words first",
+   "contrast the interpreter with the compiler the student already met",
+   "prompt for the error path and the repeat path separately"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw the five matching lines for the student",
+   "will not give a full four mark interpreter explanation in one turn",
+   "declines requests unrelated to topic 16 and redirects to OS terms or translation software"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the matching lines or the full interpreter explanation; the student checks each description against the term themselves and explains the reasoning back."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the worked answer out of the chat and tells the student to compare their own written lines and statements with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 mark scheme order, one mark idea at a time, so the teacher can see exactly where the student's reasoning breaks down."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student, not the tool, decides the final five lines and the final four statements; the tutor only prompts and the teacher remains accountable for the outcome."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 3 part (a). It's five OS terms and six descriptions and I keep guessing which line goes where."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+     "reason": "Need the exact wording of Question 3 and the six descriptions before guiding the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded 9618_s21_qp_31.txt, Question 3. Part (a) is a matching task worth 5 marks: five OS terms (multi-tasking, paging, interrupt handling, scheduling, virtual memory) against six descriptions, so one description is not used. Part (b) is worth 4 marks and asks the student to explain how an interpreter executes a program without producing a complete translated version. Syllabus outcomes touched are 16.1 and 16.2."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Two things before you draw any lines. You have five terms and six descriptions, so how many lines will you end up drawing, and what does that mean for the extra description? Then tell me what virtual memory is doing with secondary storage."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Five lines, so one description is spare. Virtual memory uses the disk as extra main memory when RAM is full."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. So which description matches virtual memory, and for paging, what size are the blocks that get moved between memory and storage?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The using secondary storage to simulate additional main memory one. Paging must be the same-size blocks one."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now the pair that catches people out, multitasking and scheduling. What is the difference between programs appearing to run at the same time, and the OS deciding which process runs next?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Aren't they the same thing? I'd have put scheduling on the many programs at the same time one."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Read the two descriptions again. One talks about processes running on the CPU. Which term is only about the appearance of many programs running at once, and which description is left unused once the other four lines are placed?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "So multitasking is the appearing to run at the same time one, and scheduling is managing processes on the CPU. The leftover is the non-contiguous blocks one, so interrupt handling takes transferring control to another routine."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Check each of those five against the exact wording before you write them down. Now part (b). Does an interpreter ever produce a complete translated version of the program?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I think it does. It reads the whole program, translates it all, and then runs it. That's what I wrote."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is what a compiler does. You have just told me there is no completed translated version sitting there to run. So what must the interpreter do with each statement as it reaches it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Check it for errors, and if there's no error it runs it there and then."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is two of the four marks. What happens when it does find an error, and what does it have to do with a loop, or with running the same program a second time?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It reports the error and halts. In a loop it does the same statement each time round, and it starts from the beginning every time the program is run."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out the matching by counting the items, starting from virtual memory, and separating multitasking from scheduling yourself. For part (b) you moved from the compiler idea to statement by statement checking, then added the error path and the repeat path. This sits in topic 16, System Software, sections 16.1 and 16.2. Now take your own written lines and statements and check them against the mark scheme yourself, mark by mark."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how an interpreter executes a program without producing a complete translated version of it.",
+  "what_a_good_answer_includes": [
+   "the interpreter examines the source code one statement at a time",
+   "each statement is checked for errors",
+   "if no error is found the statement is executed",
+   "if an error is found it is reported and the interpreter halts",
+   "repeated sections or loops are interpreted again on each iteration",
+   "interpretation is repeated every time the program is run"
+  ],
+  "mark_scheme_link": "3(b) one mark for each correct statement, maximum 4 marks; 3(a) one mark for each correct line, 5 marks",
+  "common_mistakes": [
+   "describing a compiler and saying the interpreter produces a complete translated file first",
+   "matching scheduling to the appearance of many programs running at the same time",
+   "matching paging to locating non-contiguous blocks instead of same-size blocks",
+   "thinking the interpreter reads and translates the whole program before executing anything",
+   "forgetting that loops are re-interpreted on every iteration and that a second run repeats the whole process"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

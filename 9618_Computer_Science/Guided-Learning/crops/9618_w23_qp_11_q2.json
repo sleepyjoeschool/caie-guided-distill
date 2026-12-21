@@ -1,0 +1,348 @@
+{
+ "crop_id": "9618-2023-on-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Explain the use of IP addresses in the transmission of data over the internet",
+   "Show understanding of the difference between a public IP address and a private IP address"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n2\nA school has a Local Area Network (LAN).\n\n(a) The LAN connects to the internet using a router.\n\n\nDescribe the function of a router in a network.\n\n\n(b) Complete the following table by writing the purpose of each of these other hardware devices\nused to support the LAN.",
+  "mark_scheme_excerpt": "2(a) \n1 mark for each bullet point (max 3) \n3 \n \n• \nReceives packets from internet / external network \n• \nImplements a firewall \n• \nAnalyses the destination IP address of each packet \n• \nForwards the packet towards its destination // send packets onto local \nnetwork or external network \n• \n...using the routing table \n• \nMaintains / updates the routing  \n• \nAllocates private IP addresses  \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify which device does which job in the school LAN",
+   "split question 2 into parts a, b, c and d and take them one at a time",
+   "prompt for the destination address idea before naming it",
+   "one hint per device in the part (b) table",
+   "ask for the expansion after the advantage in part (d)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 3 mark answer for part (a)",
+   "will not fill in the part (b) table for the student",
+   "will not list the two cloud drawbacks outright",
+   "declines off-topic requests and returns to networking devices"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor pushes the student to test the router and WAP mix-up and to justify each device purpose before writing it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies finished sentences and sends the student to the published mark scheme to mark their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the published marking points for parts (a) to (d) and leaves the final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for writing and checking the answers; the tutor only asks questions and gives hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 2 part (a) says describe the function of a router. I thought the router is the box that gives us the Wi-Fi at home, so is that the answer?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Careful, that is a mix-up worth fixing before you write anything. Two different boxes do two different jobs in a school LAN. Which device in a room actually sends out the radio signal that a phone or laptop picks up, and what job is left for the router if that device is doing the Wi-Fi?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+     "reason": "Need the exact wording of question 2 parts a to d before guiding on any part",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2 in 9618/11 October/November 2023 has four parts. Part (a): describe the function of a router in a network, 3 marks. Part (b): complete a table giving the purpose of a switch, a wireless access point and a bridge, 3 marks. Part (c): identify two drawbacks of students storing files on the public cloud, 2 marks. Part (d): explain one advantage of a star topology instead of a bus topology for a new classroom with 20 computers and a switch, 2 marks. The router in part (a) is the device that connects the school LAN to the internet."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now you can see the shape of the whole question. Back to part (a): a packet arrives from the internet at the router. What does the router have to look at on that packet before it can pass it on?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The address of the computer it is going to?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, the address of the destination machine is the key idea. Which address is that, the one that identifies a device on the school network? And once the router knows it, what does it keep and use to decide which way to send the packet?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Its IP address. And it has some kind of table of routes so it sends it the best way."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good, keep the words routing table in your answer. There are two more router jobs the mark scheme allows and both sit at the edge of a school network. One is about security and one is about many devices sharing a single public address. Say what you think those two are."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A firewall, so it blocks bad traffic. And NAT, so the whole school shares one public IP. Can we do part (b) now? I never know what to write for a switch."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Write part (a) out in full sentences first, then we move on. For part (b), start with the switch: what is its job inside the classroom LAN?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Connects all the computers together so they can talk to each other? Also what is the difference between a switch and a bridge, they sound like the same thing."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w23_qp_11_q2",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 14,
+   "role": "tool",
+   "text": "Part (b) gives 1 mark per device. Switch: allow two or more devices to communicate, connect individual devices, or receive transmissions and forward them to their destination. Wireless access point: allow devices to connect using radio signals or Wi-Fi, or allow wireless devices to connect to a wired network. Bridge: connect two LANs or segments that use the same protocol, or transmit data between two networks with the same protocol."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Your switch idea is close enough for the mark. The bridge is the odd one out. Look at its marking point: which word there tells you it works between networks rather than inside one? Then write the WAP and the bridge purposes in your own words, one sentence each."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Bridge joins two LANs that use the same protocol. WAP lets wireless devices connect to the wired network using radio signals."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That wording should score. Now part (c): two drawbacks of students saving school files on a public cloud. Give me your first one and the reason behind it."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "If the internet is down they cannot get their files. And maybe the free storage runs out so they have to pay for more."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Both count. There is a third angle that is about who is responsible for the files rather than about access. If the files sit on someone else's servers, who controls the backups and the security? Then part (d): the new room has 20 computers and a switch, so why is a star topology better than a bus here?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Because with a bus, one broken cable stops everything working. And in a star each computer has its own cable to the switch."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Part (d) needs the expansion, so tie the fault idea to the classroom itself and then give one more advantage with its reason. Keep it to two sentences."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Fewer collisions because each computer only talks to the switch, so it is faster. Adding a new computer is easy because you just plug it into the switch. Can we do a quick quiz on this?"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Two items only. One: in one sentence, say what a bridge connects and the condition it needs. Two: give one drawback of public cloud storage that is about control rather than access. Answer both in your own words."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "A bridge connects two LANs that use the same protocol. And students depend on the provider for the backups and the security of their work."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "You have now worked out all four parts yourself: the router receiving packets, reading the destination IP address, using the routing table, acting as a firewall and using NAT, then the purposes of the switch, the WAP and the bridge, the cloud drawbacks and the star against bus reasons. This all sits in syllabus 2.1, networks including the internet, under networking hardware. Open the mark scheme for 9618/11 October/November 2023 question 2 and check each of your own sentences against it, paying attention to where the expansion marks sit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A school LAN uses a router, a switch, a wireless access point and a bridge. Describe the function of the router and give the purpose of the switch and of the wireless access point.",
+  "what_a_good_answer_includes": [
+   "router receives packets from the internet or an external network",
+   "router analyses the destination IP address of each packet",
+   "router forwards the packet using the routing table, or finds the most efficient route",
+   "router can implement a firewall and can allocate private IP addresses or use NAT",
+   "switch connects devices and forwards transmissions to their destination",
+   "wireless access point allows devices to connect using radio or Wi-Fi signals, or links wireless devices to a wired network"
+  ],
+  "mark_scheme_link": "9618/11/O/N/23 mark scheme, question 2 parts (a) and (b)",
+  "common_mistakes": [
+   "saying the router gives out the Wi-Fi signal, which is the job of the wireless access point",
+   "describing what a router is instead of what it does",
+   "forgetting the routing table or the destination IP address in part (a)",
+   "leaving out the same protocol condition for a bridge",
+   "giving a star topology advantage in part (d) without the matching expansion"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

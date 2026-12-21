@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2023-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of how data for a vector graphic are stored as a drawing list",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_11_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/23\n© UCLES 2023\n1\nImages are being created to advertise holidays.\n\nSome of the images are bitmap images and some are vector graphics.\n\n(a) Complete the table by defining the image terms.\nTerm\nDefinition\nDrawing list\n...................................................................................................................\n...................................................................................................................\n...................................................................................................................\nPixel",
+  "mark_scheme_excerpt": "1(a) \n1 mark for each correct definition \n3 \n \nTerm \nDefinition \nDrawing list \nAll the drawing objects in an image // a list \nthat stores the commands required to draw \neach object \nPixel \nThe smallest part of the image // one square \n/ dot of one colour \nColour depth \nThe number of bits per pixel // determines \nthe number of colours that can be \nrepresented in the image \n\n2 \n1(b)(i) \n1 mark each \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "recall bitmap versus vector before defining terms",
+   "one definition at a time",
+   "ask the student to paste a draft before feedback",
+   "use a concrete case such as a 1 bit colour depth to test the idea"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write the final definitions for the student",
+   "does not give the file size answer outright",
+   "declines non-syllabus or out of scope requests and redirects to topic 1",
+   "does not reveal mark allocations part by part during the dialogue"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test their own draft and spot that a drawing list is not a list of pixels."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes the definitions themselves and is told to check their work against the mark scheme rather than copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside syllabus 1.2 and 1.3 and the tutor prompts only towards mark scheme ideas that the class teacher can review."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the definitions, the working and the final write up, and the tutor never supplies the finished answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "we did this question in class and i dont get what a drawing list is. is it even in the exam"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+     "reason": "Need the exact wording of question 1 parts a to c before prompting the student",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 of 9618/11/M/J/23 has four parts. Part (a) is a 3 mark table asking for definitions of drawing list, pixel and colour depth. Part (b)(i) asks for two other items that could be in a bitmap file header, 2 marks. Part (b)(ii) is a file size calculation from a bit depth and an image resolution, 2 marks. Part (c)(i) asks why compressing the photographs benefits customers, 3 marks. Part (c)(ii) asks why run-length encoding may not reduce file size, 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "It is examinable and it is part (a), a three mark table. Before we define anything, what do you already know about how a bitmap image is stored compared with a vector graphic?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "bitmap is made of pixels and vector is made of shapes i think. but i dont know how the shapes actually get stored"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have the first half right. Stay with the vector graphic: the computer has to redraw the same shape on a bigger screen, so what does it need saved in the file about that shape?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "the instructions for drawing it? like draw a circle here with this radius"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is close to the mark scheme idea. Write one sentence for drawing list in your own words and paste it here before you carry on."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Drawing list: a list of all the pixels used to draw the image"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Look at your sentence again. Which of the three terms in the table is the one that deals with pixels: drawing list, pixel, or colour depth? Say why."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "oh its pixel and colour depth. the drawing list is the commands and objects not the pixels. also i keep mixing colour depth up with resolution, what is the difference"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You found the slip yourself, so change that word. Next, two quick prompts. If a pixel has a colour depth of 1 bit, how many different colours could it be? And what does image resolution count?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "1 bit would be 2 colours. and resolution is how many pixels wide and how many high"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Both right. Now write all three definitions, one line each, in your own words and paste them."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Drawing list: the list of the objects and the commands needed to draw them. Pixel: the smallest dot of one colour in the image. Colour depth: the bits per pixel, so it sets how many colours can be shown. can i try one of the calculation questions now"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Try part (b)(ii). The paper gives a bit depth of 8 and an image resolution of 1500 pixels wide by 3000 pixels high. Before you multiply anything, tell me two things: what unit must the answer be in, and what is that 8 counting for each pixel?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "megabytes, so i divide by 1000 and then by 1000 again at the end. and 8 is bits per pixel. so 1500 x 3000 x 8 = 36 000 000 then / 1000 / 1000 = 36"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that a drawing list holds the drawing objects and the commands to draw them, not the pixels, that a pixel is the smallest single coloured dot, and that colour depth is the bits per pixel which sets the number of colours. You also built the file size from width times height times bit depth and converted to megabytes. This sits in topic 1, Information representation, sections 1.2 Multimedia Graphics and 1.3 Compression. Now check your own definitions and working against the mark scheme for question 1 before you write them up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Define the terms drawing list, pixel and colour depth as used for images.",
+  "what_a_good_answer_includes": [
+   "drawing list described as all the drawing objects in an image, or a list of the commands needed to draw each object",
+   "pixel described as the smallest part of the image, or a single square or dot of one colour",
+   "colour depth described as the number of bits per pixel, or the thing that determines how many colours can be represented"
+  ],
+  "mark_scheme_link": "9618/11/M/J/23 question 1(a): one mark for each correct definition, three marks available",
+  "common_mistakes": [
+   "describing a drawing list as a list of pixels or as the pixel data of the image",
+   "describing a pixel as a whole picture or as a colour",
+   "confusing colour depth with image resolution or with the number of colours actually used",
+   "mixing the units in the file size working and losing the megabytes conversion"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

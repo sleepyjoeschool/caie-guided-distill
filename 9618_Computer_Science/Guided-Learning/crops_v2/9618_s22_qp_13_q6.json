@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_s22_qp_13_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/22\n© UCLES 2022\n6\nA relational database, TECHNOLOGY, stores data about the staff in a company and the computer devices used by the staff.\n\nThe database has the following tables:\n\nSTAFF(StaffID, FirstName, LastName, DateOfBirth, JobTitle)\n\nDEVICE(DeviceID, Type, DatePurchased, StaffID)\n\n(a) Describe the relationship between the two tables. Refer to the primary and foreign keys in your answer.",
+  "mark_scheme_excerpt": "6(a) \n1 mark per point  \n4 \n \nPrimary key StaffID in STAFF… \n…links to foreign key StaffID in DEVICE \n…\nOne staff member can have many devices \n…\nEach device can only be with one member of staff \n4 \n6(b)(i) \n1 mark for each correctly completed statement",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify key attributes",
+   "use dependency wording",
+   "compare draft to mark scheme language",
+   "handle one part at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write a complete 6(c) answer for the student",
+   "Will not fill in the SQL script directly",
+   "Will not give marks for a draft",
+   "Will decline non-syllabus questions and redirect to Databases"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test a table-count misconception and to rewrite the normal form descriptions in dependency terms rather than supplying them."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds a complete answer and asks the student to compare their own final wording with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the 9618 mark scheme focus on dependency and keys, keeping the task aligned to the paper."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final wording while the tutor only prompts and checks reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my part (c) draft here: 1NF means one primary key, 2NF means the table is split in two, 3NF means split in three. Is that anywhere near right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on that draft, tell me what the normal forms are checking. Are they about how many tables or keys a database has, or about how attributes link to a key?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt",
+     "reason": "Check mark scheme wording for Question 6(c) before giving feedback on the student draft",
+     "section_hint": "Question 6(c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary for Question 6(c): the mark scheme gives one mark per correct description. The wording is about dependency on keys, not the number of tables. Key phrases include repeating groups or attributes for 1NF, partial dependency for 2NF, and transitive or non-key dependency for 3NF."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your draft is counting tables. The mark scheme is checking dependency. For 1NF, what would a repeating group look like inside a table such as DEVICE?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Would it be if one row listed lots of devices for the same staff member? Or if the same attribute appeared twice in the table?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Either of those fits the idea of repetition. Put that to one side and look at 2NF. If a table had a key made from two attributes, what would every other attribute have to depend on?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Both of them? Not just one part? I think that is what partial means but I am not sure."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the check. Partial dependency is when an attribute hangs on only one part of a composite key. Does either STAFF or DEVICE have a composite key in this question?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No, STAFF has StaffID and DEVICE has DeviceID. So 2NF is a bit like a general rule here?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes, the rule still gets stated even if this database has no composite key. Now 3NF. Your draft says split into three. If an attribute depends on another non-key attribute, what name does the mark scheme give that?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A transitive dependency? So 3NF says nothing can depend on another attribute, only on the primary key?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the right direction. Try rewriting your three lines without using table counts. Use the word depend or dependency in each line."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "1NF: no repeated groups or repeated attributes. 2NF: every attribute must depend on the whole key, no partial dependency. 3NF: every attribute depends on the primary key only, no transitive dependency. Does that cover it?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You moved from counting tables to explaining dependency. You separated 1NF as repetition, 2NF as full dependency with no partial dependency, and 3NF as primary key dependency with no transitive dependency. This is the Databases topic, normalisation and keys. Check the mark scheme against your own three lines before you carry on."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe 1NF, 2NF and 3NF for Question 6(c).",
+  "what_a_good_answer_includes": [
+   "1NF: no repeating groups or repeating attributes",
+   "2NF: all attributes fully depend on the composite primary key; no partial dependencies",
+   "3NF: all attributes fully depend on the primary key and no other attributes; no non-key or transitive dependencies"
+  ],
+  "mark_scheme_link": "Question 6(c), one mark for each correct normal form description",
+  "common_mistakes": [
+   "Treating normal forms as a count of tables or keys",
+   "Forgetting that 2NF concerns a composite primary key and partial dependency",
+   "Mixing up a foreign key with a transitive dependency in 3NF"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt",
+   "9618 syllabus 2026 section 8"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_13_q6",
+  "variant": 2
+ }
+}

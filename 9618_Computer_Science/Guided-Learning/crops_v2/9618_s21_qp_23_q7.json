@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_s21_qp_23_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a pre-condition loop and a post-condition loop",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n7\nA program is needed to take a string containing a full name and produce a new string of initials.\n\nSome words in the full name will be ignored. For example, \"the\", \"and\", \"of\", \"for\" and \"to\" may all\nbe ignored.\n\nEach letter of the abbreviated string must be upper case.\n\nFor example:\nFull name\nInitials\nIntegrated Development Environment\nIDE\nThe American Standard Code for Information Interchange\nASCII\n\nThe programmer has decided to use a global",
+  "mark_scheme_excerpt": "7(a) \nFUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER \n  DECLARE Index, ThisPos, NumFound : INTEGER \n  DECLARE ThisChar : Char \n \n  CONSTANT SPACECHAR = ' ' \n \n  Index ← -1 \n  Numfound ← 0 \n  ThisPos ← 1 \n  \n  IF WordNum = 1 THEN",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module spec from the question table",
+   "separate the form of the answer from the content of the answer",
+   "two-pass walkthrough: duplicate check then unused element",
+   "prompt for the full-array case",
+   "explain back in plain English with no code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not type out the full model answer or pseudocode for AddWord",
+   "will not confirm a mark total for a draft",
+   "will not answer non-syllabus questions; redirects to topic 11"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own draft against the module spec and decides what is missing instead of being handed a finished description."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies exam-ready text; the student produces the structured English themselves and is told to compare with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme order (index variable, loop, duplicate test, unused element, store and return) without replacing the teacher's judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the submitted answer; the tutor only asks questions and names the syllabus area."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "This is my answer for 7(b). Would it get 4 marks?\nDECLARE Index : INTEGER\nIndex ← 0\nWHILE Index < 10\n  IF IgnoreList[Index] = \"\" THEN\n    IgnoreList[Index] ← Word\n    RETURN TRUE\n  ENDIF\n  Index ← Index + 1\nENDWHILE\nRETURN FALSE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "Need the exact AddWord module description and the instruction about answer form before commenting on the student draft",
+     "section_hint": "Question 7 part (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7(b): AddWord() is called with a parameter representing a word. It stores the word in an unused element of the ten-element IgnoreList array and returns TRUE. It returns FALSE if the array is already full or if the word is already in the array. Unused elements contain the empty string and may occur anywhere in the array. The part is worth 4 marks and the question adds: do not include pseudocode statements in your answer."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Set the marks aside for a second. Read the last line of part (b) in the paper. What does it say about the form your answer should take?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It says don't include pseudocode statements. So I shouldn't have written code lines at all?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the first problem, and it is about form, not logic. Keep your code as private thinking. Now go back to the module table: name the two situations where AddWord must return FALSE."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "When the array is full, and when the word is already in the array."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Your draft only deals with one of those. Which one is missing, and what would you have to look at before you store anything?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The duplicate one. I'd have to check every element for the word first, before I put it anywhere."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the check and the store cannot sit in the same single pass. How many passes over the array does that suggest, and what is each pass looking for?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Two. The first pass goes through and compares Word with each element. The second pass looks for an element holding \"\"."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Careful with that second pass. The empty strings can sit anywhere in the array, so you cannot just stop at element 0. What would you need to remember from that pass so the store step still works?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The position of the empty one I found. Like saving the index. And if the whole second pass finds nothing, then the array is full, so return FALSE."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have the pieces now, but they are still in code shape. Say the whole algorithm back to me in plain sentences, in the order the steps happen, starting with the index variable. No pseudocode."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Declare an index variable. Loop through the array and if any element equals the word, return FALSE. Then a second loop goes through the array, and when it finds an element equal to empty string it saves that index and stops. If it finds nothing, return FALSE. Otherwise put the word in the saved element and return TRUE."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that part (b) asks for a description, not code, so the answer has to be prose steps. You found the two FALSE cases, the duplicate word and the full array, and you saw that one pass cannot do both jobs, so you described a comparison pass and then a search for an empty element, saving its index, with the full-array case handled by returning FALSE. That sits in topic 11, Programming, mainly 11.2 constructs and 11.3 structured programming, with the logical structure of 11.1. Now take your own sentences, read the 7(b) mark scheme, and check which of the five credited steps each sentence covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe, without pseudocode, the algorithm for AddWord() in question 7(b).",
+  "what_a_good_answer_includes": [
+   "a variable used as an array index",
+   "a loop that checks through the IgnoreList array",
+   "a comparison of the word with each element, returning FALSE or setting a flag if the word is already stored",
+   "a search for an unused element holding the empty string, with its index saved",
+   "storing the word in that unused element and returning TRUE, or returning FALSE when no unused element exists"
+  ],
+  "mark_scheme_link": "9618/23/M/J/21 mark scheme, question 7(b), five credited steps with a maximum of 4 marks and an accepted variation that saves the index of the first unused element",
+  "common_mistakes": [
+   "writing pseudocode statements when the question asks for a description",
+   "checking only the first element for a duplicate instead of the whole array",
+   "stopping the search for an empty slot at element 0 although empty strings may occur anywhere",
+   "forgetting to return FALSE when the array contains no empty element",
+   "storing the word before the duplicate check has finished"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s21_in_23.txt"
+  ],
+  "parent_crop_id": "9618_s21_qp_23_q7",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

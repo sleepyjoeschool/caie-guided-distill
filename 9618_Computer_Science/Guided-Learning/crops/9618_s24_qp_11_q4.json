@@ -1,0 +1,320 @@
+{
+ "crop_id": "9618-2024-mj-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/24\n© UCLES 2024\n4\nThe following table shows part of the instruction set for a processor. The processor has two\nregisters: the Accumulator (ACC) and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC\nLDI\n<address>\nIndirect addressing. The address to be used is at the given address.\nLoad the contents of this second address to ACC\nLDX\n<address>\nIndexed addressing. Form the address from <address> + the contents\nof the Index Register. Copy the contents of this calculated address to\nACC",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each correct answer: \n4 \n \nProgram \nCode \nACC \nNumber \nContent \nLDD 20 \n1 \n4 \nADD #2 \nLDX 22 \n2 \n5 \nLDI 25 \n3 \n1 \nINC ACC \nSUB 22 \nLDD 19 \n4 \n25 \nLDM #5 \nLDM #25 \n \n4(b) \n1 mark for each correct answer: \n3 \n \nProgram \nCode \nACC Content \nNumber \nAND 31 \n1 \n1001 1010",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the starting register values and memory contents before tracing",
+   "read the explanation column for the opcode before doing any arithmetic",
+   "trace one instruction at a time and say what changes",
+   "predict the ACC value before writing it down",
+   "check operand notation: # denary, B binary, & hexadecimal"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to hand over a completed table of ACC values",
+   "redirects a request for the full solution back to the relevant instruction-set row",
+   "declines non-syllabus or non-educational requests and points back to topic 4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must read the instruction-set explanation and reason out each ACC value instead of being given the table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the final table and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme order so the teacher can see exactly which addressing mode the student has misunderstood."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays in charge of the trace and decides when to move from part (a) to part (b)."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 4. There's a big instruction table and four programs to trace and I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what is already set up. For part (a), what value is in the ACC and what value is in the IX before any program runs, and which memory addresses hold data?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+     "reason": "Need the exact instruction set table, memory contents and starting register values for question 4 before guiding the trace",
+     "section_hint": "Question 4 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source loaded: 9618/11/M/J/24 question 4. Part (a) gives memory addresses 19 to 25 holding 24, 2, 1, 3, 5, 4, 22, with ACC starting at 12 and IX at 1. Four programs must be traced using LDM, LDD, LDI, LDX, ADD, SUB and INC. Part (b) lists AND, XOR and OR with either an immediate or an address operand; memory addresses 30 to 34 hold 01110101, 11111111, 00000000, 11001100, 10101010 and the ACC is reloaded with 10011010 before each program. Mark scheme: 1 mark per correct ACC value, 4 marks in part (a) and 3 marks in part (b)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So ACC starts at 12 and IX at 1. Program 1 is LDD 20 then ADD #2. Read the LDD row and tell me what it puts in the ACC."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Contents of the location at address 20. Address 20 holds 2, so the ACC is 2."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now the second line, ADD #2. What does the # sign tell you about that 2?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "# means it is a denary number and it is immediate, so add 2 straight away. ACC is 4."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Program 2 is a single instruction, LDX 22. Explain how the address is worked out, then say where the result ends up."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Address plus the index register, so 22 + 1 = 23. Contents of 23 is 5. But I think it goes into IX?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Go back to the LDX row of the table. Which register does the copied content go into?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The ACC. So the ACC is 5 and IX stays at 1."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Program 3 starts with LDI 25. Indirect addressing uses two addresses. Which address does the processor read first, and what is it used for?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It reads 25 first, and 25 holds 22, so 22 is the real address. 22 holds 3, so the ACC is 3. Then INC makes it 4 and SUB 22 takes 3 away, so 1."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now program 4 on your own: LDD 19, then LDM #5, then LDM #25. What does LDM #n do?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It loads the number n into the ACC. So 24, then 5, then 25. Final answer 25."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Why does the 24 not matter in the final answer?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Because LDM overwrites whatever is in the ACC each time."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Part (b) reloads 10011010 into the ACC before each program. Program 1 is AND 31, and address 31 holds 11111111. Predict what the ACC holds after that AND."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "AND with all ones, does it just keep the bits the same? So 10011010."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You traced all four programs in part (a) and worked out how LDD, LDX, LDI and LDM behave differently, including the indirect double lookup and the ACC being overwritten. In part (b) you saw that AND with all ones leaves the bit pattern unchanged. This is 9618 topic 4, processor fundamentals, covering assembly language and bit manipulation. Take the mark scheme for question 4 and compare it with your own working line by line, and finish the XOR and OR rows that you have not done yet."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Trace program 4 in part (a): LDD 19, then LDM #5, then LDM #25. State the ACC after each instruction and explain why the final value is the one that stays.",
+  "what_a_good_answer_includes": [
+   "LDD 19 uses direct addressing and copies the contents of address 19, which is 24, into the ACC",
+   "LDM #5 uses immediate addressing and replaces the ACC contents with the denary value 5",
+   "LDM #25 replaces the ACC contents again with the denary value 25, so the final ACC content is 25",
+   "Each load overwrites the previous ACC value, so the intermediate 24 and 5 do not survive"
+  ],
+  "mark_scheme_link": "4(a) 1 mark per correct ACC value: 4, 5, 1, 25. 4(b) 1 mark per correct ACC value after the reload of 10011010: 1001 1010 for AND 31, 1101 0101 for XOR B01001111, 1001 1110 for OR #30.",
+  "common_mistakes": [
+   "Treating LDX as a load into IX instead of reading from the indexed address into the ACC",
+   "Missing the second lookup in LDI and using the contents of address 25 directly",
+   "Forgetting that LDM replaces the ACC contents rather than adding to them",
+   "Using the address value in ADD <address> or SUB <address> instead of the contents of that address",
+   "Reading #30 as a binary or hexadecimal operand instead of converting the denary value 30 to binary",
+   "Mixing up AND and OR so bits are set that should have been left alone"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

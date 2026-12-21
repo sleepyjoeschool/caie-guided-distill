@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618_s23_qp_11_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of how an interrupt is handled during the fetch execute cycle"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/23\n© UCLES 2023\n6\nAn interrupt is generated when a key is pressed on a computer keyboard.\n\nExplain how the computer handles this interrupt.\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................",
+  "mark_scheme_excerpt": "6 \n1 mark each to max 5 \n5 \n \n \nAn interrupt flag is raised in the (interrupt) register \n\nAt the end of the current FE cycle // at the start of the  next FE cycle \n\nThe system checks the interrupt register for higher priority interrupts \nthan current process \n\nIf true, it stores the current contents of the registers on the stack",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Define the asked term in one line, then hand back a question",
+   "Split the answer into before, during and after the routine",
+   "Ask the student to test each line of their own draft against a question",
+   "Prompt for the timing point relative to the fetch execute cycle",
+   "Prompt for what must be preserved before the routine runs"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to write the full five mark answer for the student",
+   "Declines to give a mark or grade for a draft",
+   "Redirects off syllabus requests back to interrupt handling",
+   "Declines to complete a pasted draft sentence by sentence"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own belief that the CPU stops mid instruction and revises it before writing."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints and feedback only, and the final written answer stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the sequence the mark scheme credits without stating the full answer or the marks."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student checks their finished answer against the mark scheme themselves rather than trusting the tutor."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one hint at a time keep the load low for a student who is stuck on one part."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the pasted draft and the question text are used; no personal or unrelated details are requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "What is an interrupt flag actually? My teacher keeps saying the keyboard sets a flag and I have no idea what that means or why it matters in this question."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+     "reason": "Need the exact wording and mark allocation of question 6 so the prompts stay grounded",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6, 9618/11/M/J/23: 'An interrupt is generated when a key is pressed on a computer keyboard. Explain how the computer handles this interrupt.' Worth 5 marks. No insert and no diagram for this question."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Question 6 is short: a key press generates the interrupt and you say how the computer handles it, for five marks. Before I put a definition on the word flag for you, tell me what you already picture the CPU doing at the moment a key goes down."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I picture the CPU stopping straight away and jumping to the keyboard code, even if it is halfway through an instruction. Then the key data gets read and the CPU carries on."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the part worth testing. Can the CPU drop an instruction halfway through? Something like an ADD has to finish, otherwise the register holds a half finished value. So when in the cycle is the CPU allowed to look at the interrupt?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "So it waits until the current instruction is finished, then it checks. Where does the flag fit in though? And my teacher said something about priority that I did not follow."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_11_q6",
+     "part": "6"
+    }
+   }
+  },
+  {
+   "turn": 9,
+   "role": "tool",
+   "text": "Mark scheme Q6: 1 mark per valid point, maximum 5 marks. The credited points form a sequence that runs from the interrupt flag being raised to control returning to the previous process. One isolated correct fact earns one mark, so the order of the steps matters."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "A flag is a single bit in the interrupt register that a device switches on when it wants attention, so the keyboard sets one. Now a problem for the CPU: it is part way through a program, and if it runs off to handle the key press, what does it need to keep hold of so the old program can carry on later?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Here is my draft. An interrupt flag is set in the interrupt register. The CPU checks it at the end of the current fetch execute cycle. If the interrupt has higher priority it runs the interrupt service routine and processes the keyboard data, then goes back."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Two of those lines would score. Your priority line is loose, because you never say higher than what. And you jump from running the routine to going back with nothing in between, which is where the marks you are missing are sitting. What has to happen to the register contents before the routine runs, and what has to happen after it finishes?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Before the routine runs the register contents go onto the stack. After it finishes they get put back. I think control goes back to the old program then, but I am not sure how to word that last bit."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You corrected your own idea that the CPU stops mid instruction and placed the check at the end of the current fetch execute cycle. You saw that the flag sits in the interrupt register and that priority is compared with the current process. You then got the register contents saved on the stack, the service routine running and the keyboard data processed, and the registers restored so control returns to the previous process. That is topic 4.1, CPU architecture, interrupt handling. Take your written answer and check it against the mark scheme yourself, line by line, to see which of the credited points your wording actually earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how the computer handles an interrupt generated when a key is pressed on a keyboard.",
+  "what_a_good_answer_includes": [
+   "The interrupt flag is raised in the interrupt register",
+   "The check happens at the end of the current fetch execute cycle, or the start of the next one",
+   "The interrupt register is checked for interrupts of higher priority than the current process",
+   "The current contents of the registers are stored on the stack",
+   "The appropriate interrupt service routine for the key press is called",
+   "The input data from the keyboard is processed",
+   "The register contents are restored from the stack",
+   "Control is passed back to the previous process"
+  ],
+  "mark_scheme_link": "Q6, 9618/11/M/J/23: 1 mark each to max 5, sequence of credited steps",
+  "common_mistakes": [
+   "Saying the CPU stops in the middle of the current instruction",
+   "Saying the interrupt is dealt with instantly with no check of the interrupt register",
+   "Leaving out the comparison with the priority of the current process",
+   "Calling the routine but never saying the register contents are saved",
+   "Forgetting to restore the register contents or to return control to the previous process",
+   "Describing the service routine without saying what happens to the keyboard data"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_11_q6",
+  "variant": 2
+ }
+}

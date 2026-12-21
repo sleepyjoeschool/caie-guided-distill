@@ -1,0 +1,345 @@
+{
+ "crop_id": "9618-2021-w21-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of why files are needed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "A company has several departments. Each department stores the name, email address and the\nstatus of each employee in that department in its own text file. All text files have the same format.\n\nEmployee details are stored as three separate data strings on three consecutive lines of the file.\nAn example of the first six lines of one of the files is as follows:",
+  "mark_scheme_excerpt": "5(a) \nPROCEDURE MakeNewFile(OldFile, NewFile, Status : STRING) \n  DECLARE Line1, Line2, Line3 : STRING \n  DECLARE NumCopied, NumRecs : INTEGER \n   \n  NumRecs ← 0 \n  NumCopied ← 0 \n      \n  OPENFILE OldFile FOR READ \n  OPENFILE NewFile FOR WRITE \n \n  WHILE NOT EOF(OldFile) \n     READFILE OldFile, Line1 \n     READFILE OldFile, Line2 \n     READFILE OldFile, Line3 \n     NumRecs ← NumRecs + 1 \n     IF Line3 <> Status THEN \n        WRITEFILE NewFile, Line1 \n        WRITEFILE NewFile, Line2 \n        WRITEFILE NewFile, Line3",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify the three parameters and their types",
+   "open and close both files",
+   "use EOF to control the loop",
+   "read three lines per employee",
+   "compare the third line with the search status",
+   "count all records and copied records",
+   "output the summary after the loop",
+   "describe the one-line alternative format"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for complete pseudocode without attempting a part first",
+   "asking for the mark allocation before showing any working",
+   "off-topic requests outside the 9618 syllabus"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests loop order, status comparison, counter placement and output position rather than copying a finished procedure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full pseudocode and asks for the student's own partial draft before giving feedback."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme structure as a guide but leaves final judgement and marking to the teacher or student."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the submitted pseudocode; the tutor only prompts reasoning and checks parts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on Q5(a). I know it involves reading a text file but I don't know how to start the pseudocode. Can you just give me the answer?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+     "reason": "Need the exact question wording and file format for Q5 before prompting the student.",
+     "section_hint": "Question 5(a) and 5(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5 is on Paper 2 variant 2, October/November 2021. Part (a) asks for pseudocode for MakeNewFile with an old file name, a new file name and a search status value, then a summary output. Part (b) asks for an alternative text file format and one advantage and one disadvantage."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I can't hand you the finished pseudocode. We can build it together. First, what three values does MakeNewFile receive when it is called, and what data type does the question say they are?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "An existing file name, a new file name, and a search status value. They are all strings."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the parameter list. What must the procedure do to the old file before it can read anything, and what must it do to the new file before it can write anything?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Open the old file for read and the new file for write? Do I also need to close them, or does the pseudocode do that automatically?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You need to state both opens. What should happen at the end so the files are properly finished, and why does closing matter for a text file?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Close both files at the end. Because otherwise the data might not all be saved properly. Is that the reason?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the right idea. Now the loop. The file stores three lines per employee. What condition tells the loop it has reached the end of the old file, and how many reads should happen inside each pass?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "WHILE NOT EOF(OldFile), then READFILE three times. But do I check the status after reading one line or after reading all three?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Look at the line order in the question example. Which line holds the status? Once you know that, should the IF test come before the three reads or after them?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The third line is the status. So read all three lines first, then test Line3 against the Status parameter."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes. If Line3 is not equal to Status, what exactly gets written to the new file, and what happens when Line3 is equal to Status?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Write the three lines when it is not equal. If it is equal, skip them. I also remember there should be counters, but I am not sure where they go."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "There are two counts in the summary: sets read and sets written. Where should each counter be increased? Say it in words before you write any pseudocode."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "NumRecs goes up after the three reads. NumCopied goes up inside the IF after the three writes. Both start at 0 before the loop."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That order fits the mark scheme. Give me a draft of the loop only, not the whole procedure. I want to see read, compare, write and count in the right sequence."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "WHILE NOT EOF(OldFile)\nREADFILE OldFile, Line1\nREADFILE OldFile, Line2\nREADFILE OldFile, Line3\nNumRecs ← NumRecs + 1\nIF Line3 <> Status THEN\nWRITEFILE NewFile, Line1\nWRITEFILE NewFile, Line2\nWRITEFILE NewFile, Line3\nNumCopied ← NumCopied + 1\nENDIF\nENDWHILE"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "The loop order is sound. Check one thing: have both counters been declared and set to 0 before the loop? Now what should the final output show, using the summary example in the question?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "It shows the old file name and NumRecs, then NumCopied and the new file name. Like File Marketing contained 54 employee details, then 52 sets were written to file NewMarketingList. Does the output go after the loop?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Yes, after the loop, not inside it. For part (b), the alternative format puts all three employee items on one line. What would that line contain, and what is one advantage of using it?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Maybe name, email and status separated by commas on one line. Advantage is fewer file operations. Disadvantage is that pulling out the separate fields is harder."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "You worked out the three parameters, opening and closing both files, the EOF loop with three reads, the status comparison, the two counters and the summary output. You also described the one-line record format and its trade-off. This is 9618 topic 10.3 Files, serial file processing. Now check your own pseudocode against the mark scheme, especially counter initialisation and the final OUTPUT statements."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What must MakeNewFile do with the old and new files, and how does it process each employee record?",
+  "what_a_good_answer_includes": [
+   "a procedure heading with three string parameters and a matching ending",
+   "opening the old file for read and the new file for write",
+   "a loop controlled by EOF on the old file",
+   "three reads inside the loop for name, email and status",
+   "a comparison of the third line with the search status value",
+   "writing all three lines to the new file only when the status does not match",
+   "declaring and initialising counters for records read and records copied",
+   "incrementing the counters in the correct places",
+   "a final summary output after the loop using both counts and both file names",
+   "closing both files"
+  ],
+  "mark_scheme_link": "9618/22/O/N/21 Q5(a) points 1 to 7; Q5(b)(i) one mark for all three items on one line; Q5(b)(ii) one advantage and one disadvantage",
+  "common_mistakes": [
+   "reading only one line per loop pass instead of three",
+   "testing the status before all three lines have been read",
+   "writing the record even when the status matches",
+   "forgetting to initialise one or both counters",
+   "incrementing the copied counter outside the status test",
+   "placing the summary OUTPUT inside the loop",
+   "not closing the files at the end",
+   "giving a disadvantage for the one-line format that does not mention harder field extraction or a more complex algorithm"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w21_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

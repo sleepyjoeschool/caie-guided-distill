@@ -1,0 +1,362 @@
+{
+ "crop_id": "9618-2021-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "10.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Identify and use variables, constants and data types in pseudocode",
+   "Select appropriate data types for a given value, including STRING, BOOLEAN, DATE and INTEGER",
+   "Understand the use of built-in functions such as MID, LENGTH and operators such as & and +",
+   "Describe the use of a record to store items of different data types under one identifier"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/21\n© UCLES 2021\n1\n(a) A program is being developed to help manage the membership of a football club.\n\n\nComplete the following identifier table.\nExample\nvalue\nExplanation\nVariable name\nData type\n\"Wong\"\nThe preferred name of the member\njoining the football club\nFALSE\nA value to indicate whether an\nexisting member of the club lives at\nthe same address\n19/02/1983",
+  "mark_scheme_excerpt": "1(a) \nExample \nExplanation \nVariable name \nData type \nvalue \nMemberName \nSTRING \nThe preferred name of the \n\"Wong\" \nmember joining the \nfootball club \nFamilyMember \nBOOLEAN \nA value to indicate \nFALSE \nwhether an existing \nmember of the club lives \nat the same address \nStartDate \nDATE \nWhen the member joined",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate what the table columns are asking for",
+   "recall the pseudocode data types list before choosing one",
+   "count characters in a string manually before judging MID",
+   "separate data type from variable name in each answer",
+   "turn the student's own draft wording into the justification"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not produce the finished table for the student",
+   "will not confirm a mark or grade",
+   "will not accept a wrong data type without asking the student to check the list",
+   "declines off-syllabus requests and returns to identifiers, data types and operators"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never fills the identifier table or the error table. The student has to decide each data type, name and error, and defend it in their own words."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds completed answers and closes the dialogue by sending the student to the mark scheme to check their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts follow the mark scheme logic for Q1(a), 1(b) and 1(c), so the teacher can see the reasoning trail and step in where the student stalls."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answers. The tutor supplies questions and a function definition from the insert, not verdicts on marks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 1 from 9618/21/M/J/21. Part (a), the identifier table. I don't get what goes in the last two columns."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+     "reason": "Need the exact wording and column layout of question 1(a) before prompting the student",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 on Paper 2, May/June 2021 has three parts. Part (a) is a four row identifier table with columns Example value, Explanation, Variable name and Data type. Values given are \"Wong\", FALSE, 19/02/1983 and 1345. Part (b) is a five row table asking for the error in each pseudocode statement or NO ERROR. Part (c) asks for a suitable data structure plus justification for a student name (string) and test score (integer). Marks are 4, 5 and 3."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "So the paper gives you the example value and the explanation, and you supply the variable name and the data type. First row: \"Wong\", the preferred name of the member joining the club. What data type and what variable name would you put in?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "String and MemberName. No spaces in a variable name."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Fine. Second row is FALSE, about whether an existing member lives at the same address. Which data type holds that, and what would you call the variable?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Boolean, and SameAddress."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now rows three and four. A student in my other class said they would store 19/02/1983 as a string. What is your view on that, and what type would you give 1345?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "DATE for the date I think, and INTEGER for 1345 because it's a whole number. But is DATE actually on our data type list?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Check the pseudocode data types in your notes and answer that yourself, then name those two variables."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It is on the list, DATE. So StartDate and Points."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is part (a) answered in your own words. On to part (b). First statement is Result ← 2 & 4. What do you think the & is doing there?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Joining things together, so 2 & 4 gives \"24\". That looks fine to me."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "If & joins things, what type is the result, and what does that row actually need? Say both before you commit to an error."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "A string then. Oh, so it should be arithmetic, + or something, because they want a calculation."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Next row: MID(\"pseudocode\", 4, 1). Before you judge it, tell me what the three parameters of MID mean. If you are unsure, say so."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The string, the start position, and how many characters? I'm not sure. Can you explain MID properly?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_21.txt",
+     "reason": "The student asked for the meaning of MID, and the insert holds the official function definition",
+     "section_hint": "STRING functions"
+    }
+   }
+  },
+  {
+   "turn": 19,
+   "role": "tool",
+   "text": "Insert page 2 defines the STRING functions. MID(ThisString : STRING, x : INTEGER, y : INTEGER) RETURNS STRING returns a string of length y starting at position x from ThisString. Worked example: MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". LENGTH(ThisString : STRING) RETURNS INTEGER returns the length of the string. LEFT and RIGHT are defined in the same list."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "The insert is in front of you. Using that definition and the worked example, count through \"pseudocode\" from position 1 and tell me what MID(\"pseudocode\", 4, 1) returns, then whether the row is an error."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "'p' is 1, 's' is 2, 'e' is 3, 'u' is 4. So it returns \"u\", one character. So NO ERROR."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Good. Last row: Message ← \"Done\" + LENGTH(MyString). What type does LENGTH give back, and what goes wrong when you use + with that type?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "LENGTH gives an integer. So it's a string plus an integer, and that's the error."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Now part (c). A name and a test score have to be stored together for each student. Sketch the structure you would choose and give me the justification in one or two sentences."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "A record, because it puts a string and an integer under one identifier. Could I also say two arrays with the same index?"
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You have worked through the table yourself: string and a sensible name for \"Wong\", boolean for the TRUE/FALSE flag, DATE for 19/02/1983, INTEGER for 1345. You caught that & cannot do arithmetic, that MID with three parameters returns a single character so that row stands, and that LENGTH hands back an integer so it cannot be added straight onto a string. Then you picked a structure for part (c) and gave a reason for it. This sits under topic 11.1, Programming Basics: identifiers, data types, operators and built-in functions, with records coming in from the data structures topic. Now open the mark scheme for Q1 and compare it line by line with what you wrote, especially the wording of your part (c) justification."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Q1: which data type fits each value in the identifier table, which pseudocode statement in part (b) contains an error and what kind, and which data structure stores a string name with an integer score?",
+  "what_a_good_answer_includes": [
+   "Part (a): a suitable variable name plus data type for each of the four rows, one mark each, so four marks in total",
+   "\"Wong\" mapped to STRING with a name such as MemberName",
+   "FALSE mapped to BOOLEAN with a name reflecting the same address check",
+   "19/02/1983 mapped to DATE",
+   "1345 mapped to INTEGER with a name such as Points",
+   "Part (b): error described for each row that needs one, one mark per row",
+   "& described as needing an arithmetic operator, OR described as needing Boolean values or a corrected condition, INT(x/2) not producing a Boolean, and string plus integer not being possible",
+   "Part (c): Record named as the structure, with justification that it allows different data types to be stored under one identifier, one mark for structure and two for justification",
+   "The alternative two 1D arrays, one string and one integer, linked by the same index"
+  ],
+  "mark_scheme_link": "9618/21/M/J/21 mark scheme Q1(a): one mark for each appropriate variable name plus data type (4 marks). Q1(b): one mark for each row of the error table (5 marks). Q1(c): one mark for the structure and two marks for the justification (3 marks), with two 1D arrays accepted as an alternative.",
+  "common_mistakes": [
+   "Storing the date 19/02/1983 as STRING because it contains slashes",
+   "Giving 1345 a REAL type instead of INTEGER",
+   "Using a reserved word or a name with a space as the variable name",
+   "Assuming & performs arithmetic addition rather than joining",
+   "Thinking MID returns more than one character when the third parameter is 1, and marking that row as an error",
+   "Treating \"Done\" + LENGTH(MyString) as acceptable concatenation",
+   "Naming a single variable as the structure in part (c) and writing a justification that does not mention different data types under one identifier"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

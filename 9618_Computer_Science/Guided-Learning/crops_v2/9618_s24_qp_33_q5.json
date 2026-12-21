@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618_s24_qp_33_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms and how they can be represented",
+   "Use a stack to evaluate a Reverse Polish Notation expression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_33_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "5\n(a) Write this Reverse Polish Notation (RPN) in infix form:\n5 2 + 9 3 - / 3 * [3]\n(b) Write this infix expression in RPN:\n((7 + 3) - (2 * 8)) / 6 [2]\n(c) Evaluate this RPN expression:\na b - c d + * e /\nwhen a = 17, b = 5, c = 7, d = 3 and e = 10\nShow the changing contents of the stack as the RPN expression is evaluated. [4]",
+  "mark_scheme_excerpt": "5(a) \n5(b) \n9618/33 \n \n \n===== PAGE 8 =====\nMay/June 2024 \n4 \nMarks \nwww.dynamicpapers.com\n12 \n \n \n \n \n \n \n \n \n \n120 \n10 \n \n \n \n \n \n \n \n \nCambridge",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "deal with only the first two tokens before looking at the rest",
+   "force the student to name which value was popped first and which was popped second",
+   "ask where the intermediate result goes before moving on",
+   "ask the student to count the rows their table needs",
+   "explain-back of the pop rule in one sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the full infix answer for 5(a)",
+   "will not produce the full RPN string for 5(b)",
+   "will not fill in the complete stack table for 5(c)",
+   "redirects requests for the finished answer back to the next single step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own stack table and corrects the popped operands rather than accepting a printed result."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished RPN and stack values and asks the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence of hints follows the 5(c) mark scheme, one mark per correct stack row, and leaves sequencing decisions to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the table and the final value; the tutor only asks the next question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done part (c) but I think my table is wrong. I pushed 17, 5, 7, 3 and 10 and at the end my stack has all of them sitting on it, and my answer came out negative."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take it a step at a time rather than fixing the whole table at once. What is the stack actually for during an RPN calculation, and what should be left on it when you reach the end?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+     "reason": "confirm the exact RPN string and the given values for part (c) before prompting the student",
+     "section_hint": "Question 5(c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary: Question 5 has three parts. 5(a) is worth 3 marks and asks for the infix form of 5 2 + 9 3 - / 3 *. 5(b) is worth 2 marks and asks for the RPN form of ((7 + 3) - (2 * 8)) / 6. 5(c) is worth 4 marks and asks for the changing contents of the stack while a b - c d + * e / is evaluated with a = 17, b = 5, c = 7, d = 3, e = 10. The mark scheme awards one mark per correct ring with a maximum of 4. Syllabus section 19.1 is Algorithms."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at only the first part of the expression. Push a, which is 17, then push b, which is 5. The next token is the minus. What does the minus do with what is on the stack?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It takes the top two numbers off. So it takes 5 and 17, then it does 5 minus 17 and I get negative 12. That's where my negative came from."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You said it takes 5 and 17. Which of those came off the stack first, and after that one came off, what was sitting on top?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "5 comes off first because it's on top. Then 17 is on top, so 17 comes off second. So it should be 17 minus 5, which is 12."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now that 12 exists, it cannot just disappear before you read the next tokens. Where does it go? Then work through c d + and tell me what the stack holds at that point."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It goes back on the stack, so the stack is just 12. Then I push 7 and push 3, and the plus takes them and leaves 10. So now I've got 12 and 10. The multiply gives 120. Then I push e which is 10."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So the stack holds 120 and 10 and there is one operator left. Which of those two is divided by which, and how do you know?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The 120 came off second, so it's 120 divided by 10 and that gives 12. Is that the answer? My table only shows the stack at the end, none of the steps before it."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Park the number for a moment. Say the pop rule back to me in one sentence, as if you were explaining it to someone in your class who missed the lesson."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Pop the top value first, but the operator uses the second popped value on its left, and then you push the result back on the stack."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You caught your own slip when the minus gave a negative, worked out that the second popped value is the one the operator uses first, and saw that the result has to be pushed back rather than thrown away. You also noticed your table was too short. This is 19.1 Algorithms in Computational thinking and Problem-solving, RPN and stack evaluation. Draw a row for every change in the stack, then check your rows and your final value against the mark scheme for 5(c) yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In 5(c), what does the examiner need to see on each line of your stack table?",
+  "what_a_good_answer_includes": [
+   "a row for every change, not one stack drawn at the end",
+   "the two values popped in the correct order so the second popped value is the left operand",
+   "the result of each operation pushed back on top of the stack",
+   "one single value left when the expression is finished"
+  ],
+  "mark_scheme_link": "5(c) awards one mark per correct ring with a maximum of 4 marks",
+  "common_mistakes": [
+   "reversing the operands for subtraction and division",
+   "not pushing the result of an operation back onto the stack",
+   "pushing every value first and applying the operators afterwards",
+   "showing only the final stack instead of the changing contents"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_33_q5",
+  "variant": 2
+ }
+}

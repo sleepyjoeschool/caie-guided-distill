@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2026-mj-q13-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/41/M/J/26\n© Cambridge University Press & Assessment 2026\n3\nA prototype for a game is designed using Object-Oriented Programming (OOP).\n\nThe game will allow a character to move along a path (for example a road or sidewalk).\n\nThe prototype requires the classes setting up and the path creating ready for the character to be implemented.\n\n(a) Each space in the path can contain an object. The path and objects are created as classes.\n\n\nThe class TheObject stores the data about the objects. The attributes are public.\nTheObject\nObjectType : String\nAmount : Integer\nstores the type of object, either ",
+  "mark_scheme_excerpt": "3(a)(i) \n1 mark each \n4  \n• \nClass declaration (and end) with attributes \n• \nConstructor header (and end) \n• \n… taking 2 parameters … \n• \n… assigning parameters to attributes \nExample program code \nPython \nclass TheObject:\ndef  init (self, pType, pAmount): \nself.ObjectType = pType #string \nself.Amount = pAmount #integer",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall class attributes and data types",
+   "chunk class declaration from constructor",
+   "prompt for constructor parameters",
+   "ask for a small draft and give feedback",
+   "link Path empty object setup to the constructor",
+   "send student to mark scheme for self-check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests to provide complete program code",
+   "redirects off-topic or non-educational requests to the syllabus topic",
+   "does not reveal a full worked solution before the student attempt"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must decide the class structure and constructor parameters, predict what the constructor does, and judge a flawed draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply full program code and asks the student to produce and check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question paper, syllabus outcome and mark scheme wording to keep prompts accurate and small."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final code, the evidence document and the test screenshot."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you write the TheObject class for me? I get stuck on constructors."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not write it for you, but I can break it into parts. Before we touch code, tell me what this class is storing here, in your own words."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+     "reason": "check the exact class attributes and constructor wording for 3(a)(i) before questioning the student",
+     "section_hint": "Question 3(a)(i) TheObject class"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source opened. Question 3(a)(i) asks for class TheObject with public attributes ObjectType String and Amount Integer, and a constructor that initialises the attributes to parameter values. The mark scheme shows worked examples in Python, VB.NET and Java and gives marks for the class and attribute structure, the constructor taking parameters, and assigning those parameters to the attributes."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So what are the two attributes and their data types?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "ObjectType string and Amount integer. Is that all?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the data part. Now the constructor. What job should it do with the values passed in?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It sets ObjectType and Amount to the values. In Python is that __init__?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, __init__ is the constructor in Python. What parameters does it need so it can receive those values?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Maybe pType and pAmount? Also do I need to mark attributes public in Python?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good question. In Python attributes are public by default, but the paper asks for comments declaring them. Keep the constructor taking parameters, not fixed empty values. Draft only the class header and the constructor lines, then paste them here."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "class TheObject:\n def __init__(self):\n  self.ObjectType = \"\"\n  self.Amount = -1\n# ObjectType string\n# Amount integer"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That draft has the attribute comments, but the constructor takes no parameters and it sets empty values instead of using the values passed in. Which two parameter names will you add, and which attribute gets each one?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "pType and pAmount. self.ObjectType = pType and self.Amount = pAmount. Is that enough for 3(a)(i)?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That covers the constructor assignment. Now look at Path. Its constructor must set NumberSpaces and make 100 empty TheObject entries in BoardArray. What values make an empty TheObject according to the question?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Empty string and -1. Do I loop 100 times to put new TheObject(\"\", -1) in BoardArray?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the two attributes, the constructor with two parameters, the assignments, and the idea that the Path constructor fills BoardArray with empty TheObject values. That is the object-oriented programming part of Further Programming, syllabus 20.1 Programming Paradigms. Compare your code with the mark scheme for 3(a)(i) and 3(a)(ii), checking each line against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does TheObject need a constructor with parameters rather than setting ObjectType to an empty string and Amount to -1?",
+  "what_a_good_answer_includes": [
+   "TheObject is declared with public ObjectType String and Amount Integer attributes.",
+   "The constructor takes two parameters.",
+   "The constructor assigns the parameter values to the two attributes.",
+   "In Python, attribute declarations are included as comments.",
+   "The class is closed correctly for the chosen language."
+  ],
+  "mark_scheme_link": "3(a)(i) class declaration and attributes, constructor header, two parameters, assigning parameters to attributes",
+  "common_mistakes": [
+   "constructor written with no parameters",
+   "setting empty or fixed values instead of using the values passed in",
+   "missing Python attribute comments",
+   "forgetting to close the class in VB.NET or Java"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

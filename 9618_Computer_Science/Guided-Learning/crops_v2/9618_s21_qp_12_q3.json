@@ -1,0 +1,283 @@
+{
+ "crop_id": "9618_s21_qp_12_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Draw logic circuits and complete truth tables for logic expressions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/21\n© UCLES 2021\n[Turn over\n3\nA logic expression is given:\nS = (A AND B AND C) OR (B XOR C)\n\n(a) Draw the logic circuit for the given expression.\nA\nB\nC\nS\n\n[4]\n\n(b) Complete the truth table for the logic expression:\nS = (A AND B AND C) OR (B XOR C)\nA\nB\nC\nWorking space\nS\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1\n1\n1\n0\n1\n1\n1\n\n[2]\n6",
+  "mark_scheme_excerpt": "3(a) \n4 \n1 mark for each correct gate, with correct inputs \n \n \n3(b) \n1 mark for each half (shaded) \n2 \n \n \nA \nB \nC \nWorking space \nS \n0 \n0 \n0 \n \n0 \n0 \n0 \n1 \n \n1 \n0 \n1 \n0 \n \n1 \n0 \n1 \n1 \n \n0 \n1 \n0 \n0 \n \n0 \n1 \n0 \n1 \n \n1 \n1 \n1 \n0 \n \n1 \n1 \n1 \n1 \n \n1 \n \n© UCLES 2021 \nPage 5 of 10",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split expression into bracketed parts",
+   "test XOR with both inputs true",
+   "link final OR to output S",
+   "chain 2-input AND gates",
+   "use mark scheme halves for truth table"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "requests for the completed truth table",
+   "requests for a full circuit drawing",
+   "non-syllabus questions"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to test XOR against OR behaviour and to correct the draft row before confirming it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the full truth table and circuit and directs the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the mark split and syllabus outcome to sequence hints for parts (a) and (b)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Teacher keeps final judgement on the student's table and circuit, with the tutor only prompting the next check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done the truth table but I'm not sure about the row A=0, B=1, C=1. I wrote S=1. Can you check my draft?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+     "reason": "Need the exact logic expression and mark split for Q3 before giving feedback on the student's draft truth table",
+     "section_hint": "Question 3 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded Q3 from Paper 1 variant 2, May/June 2021. Part (a) is a 4-mark logic circuit, one mark per correct gate with correct inputs. Part (b) is a 2-mark truth table, one mark per half. The expression is S = (A AND B AND C) OR (B XOR C)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I check that row, tell me which part of the expression you used. What did you work out for B XOR C when B=1 and C=1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I thought XOR gives 1 if either B or C is 1, so with both 1 it is 1."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is OR behaviour, not XOR. XOR means exclusive OR: one input true, the other false. Test B=1, C=1 and then B=1, C=0. What do you get?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "So B=1 C=1 gives 0, and B=1 C=0 gives 1. Then for A=0 B=1 C=1, the first AND term is 0, so S is 0 not 1. Is that right?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That row fits the mark scheme's two halves. Now look at the other half, where A=1. Which rows in your draft depend on the AND term, and what does that mean for S?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "When A=1, B=1, C=1, the AND term is 1, so S is 1 even though XOR is 0. I think my rows with A=0 are fine now. I also haven't drawn part (a) properly. I started with A AND B AND C then put XOR for B and C. Do I need separate AND gates?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Focus on the brackets first. S = (A AND B AND C) OR (B XOR C). The two bracketed parts feed the final gate. What operation joins them, and which gate should sit at the output?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The final gate is OR. So the left input comes from the AND part and the right input from the B XOR C part."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The mark scheme gives one mark for each correct gate with correct inputs. For the AND part, a 2-input AND gate can only take two inputs. How would you pass A, B and C through AND gates so the whole term works?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "A 2-input AND takes A and B, then its output goes into another 2-input AND with C. The B and C lines also go into an XOR gate. Then the two outputs go into the final OR."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You corrected the XOR row where B and C are both 1, used the AND term to settle the A=1 rows, and planned a chain of two AND gates plus a separate XOR branch into a final OR gate. This is syllabus 3.2, Logic Gates and Logic Circuits. Check your table and circuit against the mark scheme now, using the one mark per gate and one mark per half split."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In S = (A AND B AND C) OR (B XOR C), why is S 0 when A=0, B=1, C=1?",
+  "what_a_good_answer_includes": [
+   "B XOR C is 0 when both inputs are 1",
+   "A AND B AND C is 0 because A is 0",
+   "The final OR of 0 and 0 gives S=0"
+  ],
+  "mark_scheme_link": "Q3(b) awards 1 mark per half of the truth table; the row A=0 B=1 C=1 belongs to the first half.",
+  "common_mistakes": [
+   "treating XOR as OR when both inputs are 1",
+   "putting the final gate as AND instead of OR",
+   "not chaining the three-input AND correctly",
+   "connecting B and C to the wrong gate inputs"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_12_q3",
+  "variant": 2
+ }
+}

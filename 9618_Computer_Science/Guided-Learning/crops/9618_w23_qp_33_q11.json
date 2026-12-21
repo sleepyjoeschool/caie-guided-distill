@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2023-w23-q33-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm, including declarative programming",
+   "Write facts and rules in a declarative style and interpret the result of a goal"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q11",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 11,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/33/O/N/23\n© UCLES 2023\n11 A declarative programming language is used to represent subjects that students can choose to\nstudy.\n\nStudents must choose two subjects.\n\n01 subject(mathematics).\n\n02 subject(physics).\n\n03 subject(chemistry).\n\n04 subject(computer_science).\n\n05 subject(geography).\n\n06 subject(history).\n\n07 subject(english).\n\n08 subject(biology).\n\n09 student(tomaz).\n\n10 student(josephine).\n",
+  "mark_scheme_excerpt": "11(a) \nOne mark for each correctly completed clause (Max 3) \n3 \n \n(22) student(anthony). \n(23) choice1(anthony, history). \n(24) choice2(anthony, geography). \nX = tomaz, pietre, nico \n11(b) \n1 \n© UCLES 2023 \nPage 8 of 9",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the clause list line by line",
+   "match each line to its stated meaning",
+   "name the predicate before writing the argument",
+   "trace the variable match one argument at a time",
+   "re-read the English sentence of the rule word by word"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests to write the full answer for the student",
+   "declines off-topic or non-syllabus questions and redirects to topic 20.1",
+   "declines to give mark-by-mark answers before the student has attempted the parts",
+   "declines to confirm a draft without the student checking it against the clause list"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks each drafted clause against the meaning table in the question rather than accepting a supplied answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never completes the clauses, the goal result or the rule; work stays the student's own for later comparison with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark-scheme mark points to sequence hints, and the teacher can override or extend the sequence in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answers; the tutor only prompts and points at evidence in the source."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "part (a) says write extra clauses for Anthony doing history and geography. there are three lines. i don't know what the three lines should look like"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact clause list and the meanings table for question 11 before guiding the student",
+     "section_hint": "question 11, clauses 01 to 21 and the meanings table"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 11 lists clauses 01 to 21. Facts use the forms subject(name), student(name), choice1(student, subject) and choice2(student, subject). Part (a) gives answer lines 22, 23 and 24. Part (b) asks for the result of the goal choice1(X, chemistry), which the question shows as X = teresa, elspeth. Part (c) asks for a may_choose_subject(N, S) rule with four mark points."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with the clause list, not with the answer lines. Each line is one fact about one thing. What three facts have to be recorded so Anthony counts as a student with two chosen subjects?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "he needs to be a student, and he needs his two picks, history and geography"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. Now match the predicate names. Which predicate holds a student's name, and which predicates hold a first and a second choice? Use the meanings table in the question."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "student(anthony). choice1(anthony, history). choice1(anthony, geography)."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You have used choice1 twice. Look at clause 20 and the meaning printed beside it. How does the question tell the second choice apart from the first? Fix one of your lines."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "oh. choice2 for the second one. so choice2(anthony, geography). and is part (b) just X = mathematics?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Hold part (b) for a moment and think about how a variable matches. In choice1(tomaz, mathematics) the second argument is mathematics. The goal is choice1(X, chemistry). Which argument does X collect, and what has to be true of the other argument?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "X collects the first argument, so it's whoever has mathematics. tomaz, pietre and nico. but why isn't teresa in it"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Check clause 16 yourself. What subject is written as teresa's first choice? That answers your own question."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "chemistry. ok that's why. now part (c), i wrote may_choose_subject(N, S) IF student(N), subject(S), choice1(N, S). is that enough"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Read the English sentence in part (c) again, word by word. It says N has not chosen S as the first choice. Which part of your rule says not?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "none of them. i need a not in front of choice1. so NOT choice1(N, S)"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the three facts for Anthony and corrected the second choice predicate yourself. You traced which argument the variable picks up in part (b) and checked clause 16 to see why one student dropped out. For part (c) you found that the rule needed a negation and not just the three positive parts. That is syllabus 20.1, declarative programming, where you write facts and rules and then read results off a goal. Now write your three parts out in full and check them against the mark scheme, line by line against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a declarative language, write the facts for Anthony who studies history and geography, give the result of choice1(X, mathematics), and write may_choose_subject(N, S) as a rule.",
+  "what_a_good_answer_includes": [
+   "A student fact naming anthony",
+   "A first choice fact linking anthony to history",
+   "A second choice fact linking anthony to geography, using the choice2 predicate",
+   "The goal result listing every student with mathematics as first choice, in the order the clauses appear",
+   "A rule with student(N), subject(S) and a negated choice1(N, S), joined by correct logical operators and no extra code"
+  ],
+  "mark_scheme_link": "Question 11 parts (a), (b) and (c): one mark per correct clause for (a), one mark for the goal result in (b), one mark per mark point for (c) including correct logical operators.",
+  "common_mistakes": [
+   "Using choice1 twice instead of choice1 then choice2",
+   "Writing a subject fact for anthony instead of a student fact",
+   "Reporting only the first match for part (b) or including students whose first choice is chemistry",
+   "Writing the rule without the negation in front of choice1",
+   "Adding extra conditions or operators that are not in the question wording"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

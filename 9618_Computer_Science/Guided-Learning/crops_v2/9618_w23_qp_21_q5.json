@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_w23_qp_21_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/23\n© UCLES 2023\n5\nAn algorithm is designed to find the smallest numeric value from an input sequence and count\nhow many numeric values have been input.\n\nAn example of an input sequence is:\n\n23, AB56, 17, 23ZW, 4, 10, END\n\nNumeric input values are all integers and non-numeric input is ignored, except for the string \"END\"\nwhich is used to terminate the sequence.\n\nThe algorithm is expressed in pseudocode as shown:\n\nDECLARE NextInput : STRING\n\nDECLARE Min, Count, Num : INTEGER\n\nMin ← 999",
+  "mark_scheme_excerpt": "5(a)\n3\nMP2 Count & 1 should be Count + 1\nMP3 NextInput \"END\" should be NextInput = \"END\"\n5(b)(i)\nMP1 If all the numeric input values are greater than 999 // If there are no\n2\nnumeric values in the sequence\nMP2 then the minimum will be given as 999 (and not one of the input values)\n5(b)(ii)\nMany possible correct answers, for example:\n2\nMP1 Mixture non-numeric and numeric with 3 or 4 values - with all numerics greater than 999",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the pseudocode before and inside the REPEAT loop",
+   "trace a single value of END through the loop",
+   "focus on the starting value of Min",
+   "design a terminating test sequence deliberately",
+   "trace the corrected comparison through each test value"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not hand over the full part (b) explanation",
+   "will not give a ready-made four-value test sequence without the student tracing it",
+   "declines off-topic requests and returns to program testing"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own draft reason against the loop and shifts attention to Min instead of accepting the first explanation."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply the final b(i) wording or a ready-made b(ii) sequence; the student develops and traces their own test data."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme separation between the END handling and the starting-value fault to choose the next hint."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the written answer and checks it against the official mark scheme after the dialogue."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The problem is split into short checks so that part (b) does not become one large block of confusion."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Tool access is limited to the named question and mark scheme file and no personal data is requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've corrected what I think are the three operator errors in 5(a), but for 5(b)(i) I wrote this: 'The loop counts END as a number so the count is wrong.' Is that close? I'm also stuck on part (ii)."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on that draft, open your pseudocode and find the line that runs before the REPEAT loop. Which variable is given a starting value there, and what is it?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+     "reason": "Need the exact Q5 pseudocode and part b wording before giving feedback on the student's draft.",
+     "section_hint": "Question 5, pages 9-10: pseudocode and parts (a), (b)(i), (b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source file 9618_w23_qp_21.txt, Question 5: pseudocode declares NextInput as STRING; Min, Count and Num as INTEGER. Min is set to 999 and Count to 0 before REPEAT. The loop inputs NextInput, processes it only when IS_NUM(NextInput) = TRUE, and ends on NextInput = \"END\". Part (b)(i) refers to a different sequence with mixed integer and non-numeric values that terminates correctly but gives unexpected results. Part (b)(ii) asks for four test data values."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now back to your draft. Trace one input of \"END\" through the loop. Does it enter the IF IS_NUM...THEN block, or does it skip straight to the UNTIL test?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It skips the IF because IS_NUM(\"END\") is false. So Count isn't changed by END. My draft's reason is wrong."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "So drop that reason. Keep your eye on Min instead. In the corrected algorithm, what has to happen for Min to be replaced by a number that has just been input?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The new number has to be smaller than the current Min, because the comparison is Num < Min after the fix. If it's bigger, Min stays the same."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So consider a test sequence where every numeric value is larger than the starting Min. What will the final OUTPUT show for the minimum, and why is that unexpected?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It will still show 999. But 999 was never typed, so the answer is wrong. That must be the problem in b(i)."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the fault. Now make your b(ii) sequence do that deliberately. Before you write four values, decide what types of value must appear and what the final value must be for the sequence to terminate correctly."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "So I need at least one non-numeric value, some integers bigger than 999, and the last value should be END. Could I use 1200, CAT, 1500, END?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check it by tracing the corrected code, not the broken version. For each of those four values, say whether IS_NUM is true or false and what happens to Min and Count. Do that before you settle on it."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "1200 is numeric. 1200 < 999 is false, so Min stays 999 and Count becomes 1. CAT is ignored. 1500 is numeric. 1500 < 999 is false, so Min stays 999 and Count becomes 2. END is false for IS_NUM and stops the loop. Output is min 999 and count 2, but the real min should be 1200. So it shows the problem."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You moved from the wrong END explanation to the real issue: the starting Min can survive when no input value is smaller, so the output can quote a value that was never entered. You then designed a terminating sequence with mixed values and all numbers above that starting value, and traced the corrected comparison to show the unexpected output. This sits under 12.3 Program testing and maintenance, especially exposing faults and designing test data. Check your own b(i) wording and b(ii) values against the mark scheme for 5(b), and keep your trace beside them."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How does the starting value of Min and the corrected comparison explain the fault in 5(b)(i), and what must a 5(b)(ii) test sequence contain?",
+  "what_a_good_answer_includes": [
+   "states that Min starts at 999 before the loop",
+   "explains that if every numeric input is greater than 999, or there are no numeric inputs, Min is never replaced",
+   "notes that 999 is then output even though it was not one of the input values",
+   "gives a four-value sequence with a mix of numeric and non-numeric values",
+   "uses numeric values all greater than 999",
+   "ends the sequence correctly with END"
+  ],
+  "mark_scheme_link": "5(b)(i) MP1 and MP2: all numeric inputs greater than 999 or no numeric inputs, so minimum is given as 999. 5(b)(ii) MP1 and MP2: mixed non-numeric and numeric values with all numerics greater than 999, final value END.",
+  "common_mistakes": [
+   "thinking the fault is that END is counted as a number",
+   "thinking the fault is only in the operator errors from part (a)",
+   "using numeric test values smaller than 999",
+   "forgetting to terminate the test sequence correctly",
+   "giving test data that does not include a non-numeric value"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_21_q5",
+  "variant": 2
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "crop_id": "9618_w21_qp_21_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs",
+   "Select and justify normal, boundary and abnormal test data for a stated valid range",
+   "Represent the behaviour of a system as a state-transition diagram"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21 (c) UCLES 2021 [Turn over 4 A program controls the heating system in a sports hall. Part of the program involves reading a value from a sensor. The sensor produces a numeric value that represents the temperature. The value is an integer, which should be in the range 0 to 40 inclusive. A program function has been written to validate the values from the sensor. (a) A test plan is needed to test the function. Complete the table. The first line has been completed for you. You can assume that the",
+  "mark_scheme_excerpt": "4(a) Test Test data value Explanation Expected Outcome 1 23 Normal Data Data is accepted 2 0 Boundary Data Data is accepted 3 40 Boundary Data Data is accepted 4 >= 41 Abnormal Data Data is rejected 5 <= -1 Abnormal Data Data is rejected. One mark per row for rows 2 to 5. 4(b) One mark for each label: Temp < 10 (Heaters Off to Heaters On); Temp > 20 (Heaters On to Heaters Off); on BOTH loops (non-contradictory values).",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stated range before naming any test data",
+   "separate data type checks from range checks",
+   "one table row at a time",
+   "one diagram label at a time",
+   "explain back in the student's own sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not fill in the completed table for the student",
+   "will not confirm every row before the student checks the mark scheme",
+   "declines off-topic requests and returns to test data selection",
+   "staff mode note: direct answers available in staff mode only"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges each draft row against the stated range and the data type line rather than accepting the tutor's word."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student's own table and diagram are checked against the mark scheme, and the tutor never writes the finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme wording on boundary and abnormal data, leaving the sequence of hints open to teacher adjustment."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final table and diagram, and is told to verify each row against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at Q4 and I want you to check my draft before I write it up properly. For 4(a) I put 39 and 1 as boundary data because they are the closest values inside the limits, then 41 as abnormal and also 'abc' as abnormal. For 4(b) I drew one arrow from Heaters Off to Heaters On for below 10 and one arrow back for above 20. Is any of that close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "Need the exact wording of the sensor range and the structure of parts (a) and (b) before commenting on the student draft",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 is about a heating system in a sports hall. Part (a) states the sensor value is an integer that should be in the range 0 to 40 inclusive, and asks for four more rows in a test plan where row 1 is already given as 23, normal data, data is accepted. A line under the table says to assume the sensor generates only integer data values. Part (b) gives a state-transition diagram with two states already labelled Heaters Off and Heaters On, and the stem gives the below 10 and above 20 rules. Part (a) is worth 4 marks and part (b) is worth 3 marks. The insert is not used by this question."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the stem in front of me now. Before we touch your rows, look at the range again. Which two integer values sit exactly on the ends of the range 0 to 40 inclusive, and do either of those appear in your draft?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The ends are 0 and 40. My draft has 39 and 1, so neither of them is in there."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So your two rows are inside the range but not on its edges. In testing there is a name for data that sits exactly on the edge of a valid range. What is that name, and which of your rows would you relabel with it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Boundary data. So row 2 becomes 0 and row 3 becomes 40, and both of those are boundary data and accepted."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "I'm not confirming those yet. Take your 'abc' row instead. The line under the table makes a promise about the data type. What does that promise do to a test row that contains letters?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It says assume only integer values, so letters can never come out of the sensor. My row 5 is not valid test data at all."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Right. So abnormal here means outside the range, not the wrong type. The mark scheme writes those two rows as comparisons instead of single numbers. What comparison would cover every integer above the top of the range?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "So row 4 is >= 41. Then row 5 would be <= -1 for anything below the bottom."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now write both of those rows out in full, with the explanation and the expected outcome. Copy the wording pattern of row 1, which is already done for you."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Row 4 is >= 41, abnormal data, data is rejected. Row 5 is <= -1, abnormal data, data is rejected."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w21_qp_21_q4",
+     "part": "4(b)"
+    }
+   }
+  },
+  {
+   "turn": 15,
+   "role": "tool",
+   "text": "Part (b) is worth 3 marks. The marks are for the labels on the transitions between Heaters Off and Heaters On, and the labels on the two small loops that stay in the same state must not contradict the temperature rules given in the question stem."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Your two arrows match the two rules in the stem, so keep them. Now think about a reading of 15. The heaters are off and the temperature is 15. What happens to the heaters, and what does that mean for the diagram?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Nothing changes, they stay off. So there is a loop on Heaters Off labelled Temp >= 10. And if the heaters are on and it reads 15 they stay on, so the other loop is Temp <= 20."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Last step before I stop. Say in one sentence what makes a value boundary data and what makes it abnormal data in 4(a), as if you were explaining it to a classmate who missed the lesson."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Boundary data is the value sitting right on the limit, so 0 and 40 for this sensor, and it is still accepted. Abnormal data is outside the range, so 41 or more, or -1 or less, and it gets rejected."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You worked that out yourself, so here is what you have: you found the two limits of the stated range and replaced your inside-the-range rows with them, you spotted that the data type line rules out your letter row, you wrote the two out-of-range rows as comparisons with the outcome matching row 1, and you added the two loop labels so the diagram covers readings that do not change the state. That is test data selection and state-transition representation from 12.3, Program Testing and Maintenance. Check your final table and diagram against the mark scheme for question 4 and see whether the wording of your explanations and labels matches theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a sensor that returns an integer in the range 0 to 40 inclusive, which test data values are boundary data, which are abnormal data, and how should the abnormal rows be written?",
+  "what_a_good_answer_includes": [
+   "the two limits of the range identified as 0 and 40",
+   "both limits used as boundary data and expected to be accepted",
+   "abnormal values written as comparisons that cover all integers above and below the range, for example >= 41 and <= -1",
+   "abnormal rows expected to be rejected",
+   "a normal row such as 23 still present",
+   "state diagram transitions from Heaters Off to Heaters On labelled Temp < 10 and back labelled Temp > 20",
+   "loop labels that do not contradict the stem rules"
+  ],
+  "mark_scheme_link": "9618/21 October/November 2021 mark scheme, question 4(a) rows 2 to 5 and question 4(b) labels",
+  "common_mistakes": [
+   "using values just inside the range, such as 39 and 1, instead of the limits",
+   "giving a letter or string as abnormal data when the question fixes the sensor to integers",
+   "writing abnormal rows as one number so they do not cover every out-of-range value",
+   "leaving out the two self-loops on the state diagram",
+   "labelling a loop with a condition that contradicts the stem rules",
+   "saying abnormal data is accepted instead of rejected"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_21_q4",
+  "variant": 2
+ }
+}

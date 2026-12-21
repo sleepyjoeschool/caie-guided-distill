@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618-2024-mj-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling when reading from files",
+   "Store and update global arrays and counters while processing a file"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/42/M/J/24\n© UCLES 2024\n1\nA program outputs a main word. The program asks the user to enter the different words of 3 or\nmore letters that can be made from the letters in the main word. These are called the answers.\n\nThere are 3 files: Easy.txt, Medium.txt and Hard.txt. Each file has the main word on the\nfirst line.",
+  "mark_scheme_excerpt": "1(a) \n9618/42 \n===== PAGE 5 =====\nMay/June 2024 \n \nMarks \nwww.dynamicpapers.com\nDim DataReader As StreamReader = New StreamReader(FileName)  \nWordArray(NumberWords) = DataReader.ReadLine()  \nPUBLISHED \nAnswer \nPage 5 of 50",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "rephrase the task in the student's own words",
+   "name the inputs and outputs of a procedure before coding",
+   "split part (a) into the separate steps a marker looks for",
+   "use the test data in part (d) to predict behaviour",
+   "compare a shortcut solution with a line-by-line solution"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full program for any part of question 1",
+   "declines to paste a complete worked solution",
+   "redirects requests for full code to one step or one line at a time",
+   "redirects off-topic requests back to file processing and exception handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies ReadWords() or Play() in full; the student has to reason about which step earns which mark and test their own draft against the wording."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told plainly that copied code would not be their own work in the exam and is pushed to produce and explain their own lines."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Marks are only hinted at through the mark scheme headings, and the student is sent back to their teacher and the published mark scheme for the final judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the code and the evidence document, including the screenshots for part (d), and decides what to submit."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 1 of paper 42 June 2024. Part (a) is six marks and I've got nothing written. Can you just give me ReadWords() so I can see the shape of it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_42.txt",
+     "reason": "Need the exact wording of question 1 parts (a) to (d) before coaching, so I do not invent requirements",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 part (a): ReadWords() takes a file name as a parameter, opens the file, stores the main word in the first element of the global array WordArray, stores each answer in a new element, and counts and stores the number of answers, for 6 marks. Part (b): the main program asks for easy, medium or hard and calls ReadWords() with the matching file name, for 4 marks. Part (c)(i): Play() outputs the main word and the number of answers, loops until the user enters no, outputs answer or not an answer, counts correct answers and replaces each correct answer with a null value, for 6 marks. Part (c)(ii): adds the percentage of answers found and outputs the answers the user did not enter, for 3 marks. Part (d)(i): ReadWords() calls Play() after the data is read, for 1 mark. The mark scheme for 1(a) shows separate steps: file name parameter, opening the file, storing the main word, looping until end of stream, incrementing the count, closing the file, and handling a file that cannot be opened."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I won't write the procedure for you. It is six marks and a copy of my code would not be your work in the exam. Start at the edges of the routine instead. What does ReadWords() receive when it is called, and what two things must be in memory when it finishes?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It gets the file name. It should leave the words in WordArray and the count in NumberWords."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now be precise about that count. The question says the main word is on the first line of the file and the answers follow. Is the main word included in NumberWords, and which element of the array holds it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Main word is WordArray(0) I think. So NumberWords is only the answers, not including it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Two things about the file reading next. What condition tells the routine there are no more lines left, and what does the mark scheme expect around opening a file that might not be there?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The end of the file bit I get. The second one I don't, my teacher never made us use try catch for files. We just opened them and read them."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Use the test in part (d). You type hard and the program goes looking for Hard.txt. What should the program do if that file is missing from the folder? The mark scheme for 1(a) shows one line for this in every language, and it sits beside the open and the close. So which two parts of the routine does that line belong with?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "So the open goes inside a try, and if it fails we output something like file not found. And we close the file at the end."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now write only the first four or five lines of the procedure, in the language you will sit the exam in, and paste them here. No loop yet. I want to check the order of your statements."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "File = open(FileName, 'r')\nDataRead = File.read().strip()\nWordArray = DataRead.split()\nNumberWords = len(WordArray)\nIs that enough for the six marks?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "It would run, and the mark scheme does accept that Python read-and-split shortcut. But the six marks are split across separate steps: file name as a parameter, opening the file, the main word stored on its own, a loop that runs to the end of the file, the count going up for each answer, closing the file, and dealing with a file that cannot be opened. Which of those does your draft actually show a marker?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Only opening, reading and counting I suppose. The main word isn't separate and I never closed it. The null value in part (c) still makes no sense to me though. Can I have a quick check question on (c)(ii) as well?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "One thing at a time. Null here means an empty value sitting in that slot, not the word removed, so the positions stay put and your loop can skip past it. Before I set that check, answer this in one sentence: how does NumberWords change each time an answer line is read?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It goes up by one for every answer, after the main word has been read. Can I have the check on the percentage now?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Quick check then. Play() stores the number of correct answers in QuantityFound. Write the one line that turns that into a percentage, and tell me one value that must not be zero when you divide."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Correct = QuantityFound / NumberWords * 100. But in Python that gives 0 when it's integer division. And NumberWords can't be zero or it crashes."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "That is where we stop. You worked out for yourself that ReadWords() takes a file name and leaves the array and the count behind, that the main word sits in WordArray(0) and is not part of the count, that the reading loop runs to the end of the file and the file is closed after it, and that opening and closing belong with the handling of a missing file. You also spotted that your read-and-split draft does not cover the separate steps the marker looks for, that a null value is an empty slot rather than a deleted item, and that the percentage needs a real division with a safe divisor. This sits in topic 20 Further Programming, section 20.2 File Processing and Exception Handling. Take your own working for parts (a), (b) and (c) and check it line by line against the published mark scheme, then finish the evidence document and the two screenshots exactly as part (d) asks."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (a), which separate steps does the mark scheme reward in ReadWords(), and why is the main word in WordArray(0) not counted in NumberWords?",
+  "what_a_good_answer_includes": [
+   "a procedure that takes the file name as a parameter",
+   "the file opened and read, with the main word stored separately in the first element of WordArray",
+   "each answer stored in a new element, with a loop that runs to the end of the file",
+   "the count held in the global NumberWords and increased only for answer lines",
+   "the file closed and a missing or invalid file handled with exception handling",
+   "the link to part (b) where the user choice easy, medium or hard is converted into the matching file name and passed as the parameter"
+  ],
+  "mark_scheme_link": "Mark scheme 1(a) lists the separate steps: parameter, open, main word, loop to end of stream, count increment, close, and exception handling, each carrying a mark.",
+  "common_mistakes": [
+   "counting the main word as one of the answers",
+   "using a read-all-and-split shortcut that never shows the main word stored on its own",
+   "forgetting to close the file",
+   "leaving out exception handling around the open",
+   "comparing the user input with WordArray(0) as if the main word were an answer",
+   "integer division when calculating the percentage in part (c)(ii)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

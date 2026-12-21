@@ -1,0 +1,325 @@
+{
+ "crop_id": "9618_s21_qp_42_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understand the object-oriented programming paradigm, including classes, objects, attributes and methods",
+   "Write program code to declare a class and its private attributes",
+   "Write code to perform file-processing operations",
+   "Use exception handling when reading from a file"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_42_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_42.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/42/M/J/21\n© UCLES 2021\n3\nA computer game requires users to travel around a world to find and open treasure chests. Each\ntreasure chest has a mathematics question inside. The user enters the answer. The number of\npoints awarded depends on the number of attempts before the user gives the correct answer.\n\nThe program will be created using object-oriented programming (OOP).\n\nThe following class diagram ",
+  "mark_scheme_excerpt": "3(a) \n9618/42 \n \n===== PAGE 22 =====\nMay/June 2021 \n \n8 \n \nMarks \npublic treasureChest(String questionP, Integer answerP, Integer pointsP){ \nCambridge International AS & A Level Mark Scheme \ndeclare arraywith 4 elements type treasureChest arrayTreasure  \nPUBLISHED \nAnswer \nPage 22 of 30 \n…reading in and storing each group of 3 lines appropriately \n…with question, answer and points from file as parameters \n \n… repeatedly for all 5 questions in correct order \ncreating object of type…treasureChest   \n..adding to next array element/appending \nUse of appropriate exception handler…  \nquestion = questionP; \nprivate String question; \n…appropriate output if file not found \nprivate Integer answer; \nprivate Integer points; \n",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question wording for file layout",
+   "trace one group of three lines",
+   "predict loop stopping condition",
+   "check method signature against class diagram",
+   "test getPoints cases with integer division"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for complete program code",
+   "asking for the full mark scheme",
+   "off-topic requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks the file layout, traces the read loop and tests getPoints cases instead of copying a finished program."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds complete code so the student produces and submits their own saved program for question 3."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are grounded in the 9618 mark scheme, but the teacher still judges the student's code and evidence document."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing, testing and checking the final code against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my readData draft: file = open('TreasureChestData.txt','r'); question = file.readline(); answer = file.readline(); points = file.readline(); arrayTreasure.append(TreasureChest(question, answer, points)). It only makes one chest. I think I should split each line by commas. Why only one?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the loop, check the file layout in the question. It says the first three lines are for the first question. How many lines belong to one chest?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_42.txt",
+     "reason": "Check the exact 3(b) file layout and array requirements before giving feedback on the student's readData draft",
+     "section_hint": "Question 3(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "3(b): TreasureChestData.txt stores data for five questions in the order question, answer, points. The first three lines are for the first question. The procedure readData() must read each question, answer and points, create a TreasureChest object for each question, declare an array named arrayTreasure, append each object, and use exception handling to output a message if the file is not found."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You have read one group of three lines. What has to happen after the first chest is appended so the next chest can be made?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Read the next three lines again. But I do not know how many times. Maybe five?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "The file holds five questions. How would your loop know when to stop if the file had a different number of questions?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Check end of file? Or stop when readline returns empty?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now look at the array. The question says declare an array named arrayTreasure. What type should its elements be, and what size fits five questions?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Type TreasureChest, size 5 maybe. But my array is empty and I append."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That matches the mark scheme idea of appending objects. Part (b) also asks for exception handling. What event should the handler catch, and what should the user see?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "If the file is not found. Print something like Could not find file."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Right. Let us switch to a method. Part (c)(ii) checkAnswer takes the user's answer. What should it compare, and what should it return in each case?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Compare to the object's answer attribute. Return True if equal, False otherwise."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Correct in words. Now part (c)(iii) getPoints. If attempts is 2 and points is 100, what should it return, and what does DIV actually do there? I only know /."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "50 because 100 DIV 2. DIV discards the remainder?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "DIV is integer division: it gives the whole number part and ignores any remainder. With 100 DIV 2 that is 50. What expression would you use for attempts 3 or 4?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "points DIV 4?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now trace one more case. If attempts is 5, what should getPoints return, and which branch handles it?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "0, the else branch."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out that each chest uses three lines, that readData needs a loop to read all five groups, that arrayTreasure holds TreasureChest objects, that a file-not-found handler is needed, that checkAnswer compares the stored answer and returns Boolean, and that getPoints uses integer division for 1, 2, 3 or 4 attempts and returns 0 otherwise. This is topic 20.1 OOP and 20.2 file processing and exception handling. Check your own code against the mark scheme for question 3(b) and 3(c)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What must readData do with each group of three lines before appending to arrayTreasure?",
+  "what_a_good_answer_includes": [
+   "reads question, answer and points in the correct order",
+   "creates a TreasureChest object using those three values",
+   "appends the new object to arrayTreasure",
+   "repeats for all five questions",
+   "catches a file-not-found exception and outputs an appropriate message",
+   "closes the file after reading"
+  ],
+  "mark_scheme_link": "3(b): 1 mark per bullet point to max 8, including reading groups, object creation, array append and exception handling",
+  "common_mistakes": [
+   "reading only one group of three lines",
+   "splitting a single line on commas when the file uses three separate lines",
+   "declaring arrayTreasure as the wrong type",
+   "missing the exception handler or wrong output",
+   "not closing the file"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_ms_42.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_42_q3",
+  "variant": 2
+ }
+}

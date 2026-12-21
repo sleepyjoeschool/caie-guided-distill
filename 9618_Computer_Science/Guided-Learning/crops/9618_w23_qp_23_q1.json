@@ -1,0 +1,325 @@
+{
+ "crop_id": "9618-2023-on-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Apply knowledge of pseudocode operators and built in functions to evaluate expressions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_23_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/23\n© UCLES 2023\n1\nA program is being developed in pseudocode before being converted into a programming\nlanguage.\n\n(a) The following table shows four valid pseudocode assignment statements.\n\n\nComplete the table by giving the data type that should be used to declare the variable\nunderlined in each assignment statement.\nAssignment statement\nData type\nMyVar1 ← Total1 / Total2",
+  "mark_scheme_excerpt": "1(a) \n \n4 \nAssignment statement \nData type \nMyVar1  Total1 / Total2 \nREAL \nMyVar2  27/10/2023 \nDATE  \nMyVar3  \"Sum1 / Sum2\" \nSTRING \nMyVar4  Result1 AND Result2 \nBOOLEAN \n1(b) \n \n4 \nExpression \nEvaluates to \nFraction >= 0.2 AND NOT Active \nFALSE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the operator before naming the data type",
+   "treat each table row as its own small task",
+   "use the insert function list for return types",
+   "evaluate inner brackets first, then the outer function",
+   "count string positions out loud from 1"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the full four row table at once",
+   "declines to confirm all expressions in a single turn",
+   "declines off topic requests and returns to the question part in hand"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the completed table. The student evaluates each expression and justifies each data type choice before moving on."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student keeps their own working and checks it against the mark scheme rather than copying a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme wording for this part so the teacher can map the student's talk to the assessed points."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answers in the exam; the tutor only asks the next question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've started question 1 on 9618/23 paper 2. Part (a) wants the data type for each variable but I can't tell when to pick INTEGER and when to pick REAL."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Part (a) gives you four assignment statements. For each one you decide what sort of value the variable on the left will hold. Before we go through them, tell me what the / symbol does in MyVar1 ← Total1 / Total2."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_in_23.txt",
+     "reason": "Need the list of built in string and numeric functions with their return types so part (b) can be checked against the insert",
+     "section_hint": "String and character functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert page 2 lists LEFT, RIGHT and MID as returning STRING, with MID returning a string of length y starting at position x. LENGTH returns INTEGER, the length of the string. STR_TO_NUM returns a numeric representation of a string, which may be REAL or INTEGER. NUM_TO_STR returns CHAR or STRING. IS_NUM returns BOOLEAN and ASC returns INTEGER."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The insert gives us the functions for part (b), so keep it to hand. Back to part (a): what does / do in MyVar1 ← Total1 / Total2, and what type of result can come out of it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It divides. I wrote REAL because dividing can give decimals."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now MyVar2 ← 27/10/2023. A student in my class wrote STRING for that row because they saw the slashes. What is that value actually meant to represent?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "oh it's a date. So DATE. I nearly wrote STRING as well."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Say back to me why DATE fits better than STRING there. Then finish MyVar3 and MyVar4 yourself and paste both answers with a short reason for each."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "DATE because it holds a date value you can compare with other dates, not just a row of characters. MyVar3 is STRING because it's in quote marks. MyVar4 is BOOLEAN because AND gives TRUE or FALSE."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That reasoning holds for all four. Part (b) now. Active is TRUE and Fraction is 0.2. Take Fraction >= 0.2 AND NOT Active. Work out Fraction >= 0.2 first, then the NOT, then the AND. What do you get?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "0.2 >= 0.2 is TRUE. NOT TRUE is FALSE. Then TRUE AND FALSE is FALSE."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Next line: INT((Fraction * 100) + 13.3). Do the inner bracket first. What number goes into INT, and what does INT do to it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "0.2 * 100 is 20, plus 13.3 is 33.3. INT drops the .3 so it gives 33."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now STR_TO_NUM(MID(Code, 4, 2)) + 5. Code is \"Ab12345\". Count the positions from 1. Which two characters does MID pull out?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "A is 1, b is 2, 1 is 3, 2 is 4. So the two characters are 23. Then STR_TO_NUM makes it 23 and + 5 is 28."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Last expression: LENGTH(\"TRUE\" & Code). What does the & do to the two strings?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Joins them into TRUEAb12345. That's 4 plus 7, so 11. Do the quote marks get counted?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "The quote marks are only how you write a string literal, they are not characters inside the string, so your 11 stands. Part (c) next. These statistical functions are not built in and are too complex to write. Other than paying another programmer, state one other way the functions can be made available to the program."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Could you use a library of functions that someone has already written?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out the four data types yourself, explaining why division gives REAL, why a date value beats a STRING of characters, why quote marks point to STRING and why AND points to BOOLEAN. You then evaluated all four expressions by taking the brackets and functions in order, and you landed on the idea of a program library for part (c). This sits under topic 10, section 10.1, Data Types and Records, with type inference and expression evaluation. Check your own written working against the mark scheme for question 1, and try part (d) on your own before we talk about it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Before checking the mark scheme, write the four data types for MyVar1 to MyVar4 and the four evaluated expression values, plus one sentence on why MyVar2 is not STRING.",
+  "what_a_good_answer_includes": [
+   "MyVar1 REAL because division can produce a value with a fractional part",
+   "MyVar2 DATE because the value represents a date, not a row of characters",
+   "MyVar3 STRING because the value is in quote marks",
+   "MyVar4 BOOLEAN because the AND result is TRUE or FALSE",
+   "Fraction >= 0.2 AND NOT Active evaluates to FALSE",
+   "INT((Fraction * 100) + 13.3) evaluates to 33",
+   "STR_TO_NUM(MID(Code, 4, 2)) + 5 evaluates to 28",
+   "LENGTH(\"TRUE\" & Code) evaluates to 11",
+   "part (c) answered with the use of a program library of routines"
+  ],
+  "mark_scheme_link": "9618/23 October/November 2023 mark scheme, question 1 parts (a), (b) and (c)",
+  "common_mistakes": [
+   "choosing INTEGER for MyVar1 and ignoring the fractional part of a division",
+   "writing STRING for MyVar2 because the slashes look like text",
+   "answering TRUE for the first part (b) line by applying AND before NOT",
+   "rounding 33.3 up to 34 instead of applying INT which drops the fractional part",
+   "taking MID from position 3 and getting 12 instead of 23",
+   "counting the two quote marks as characters and answering 13 for LENGTH"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

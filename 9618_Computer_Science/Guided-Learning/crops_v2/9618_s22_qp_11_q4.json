@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_s22_qp_11_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file-based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a DBMS that address issues of a file-based approach",
+   "Show understanding that the DBMS carries out all creation or modification of database structure using its Data Definition Language (DDL)",
+   "Write SQL scripts using SELECT, WHERE and AVG (DML) for at most two database tables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/22\n© UCLES 2022\n[Turn over\n4\nA teacher uses a relational database, MARKS, to store data about students and their test marks.\n\nThe database has the following structure:\n\nSTUDENT(StudentID, FirstName, LastName)\n\nTEST(TestID, Description, TotalMarks)\n\nSTUDENT_TEST(StudentID, TestID, Mark)\n\n(a) Describe the advantages of using a relational database compared to a file-based approach.",
+  "mark_scheme_excerpt": "4(a) \n1 mark per bullet point to max 4 \n \ne.g. \n Reduces data redundancy // less repeated data \n \n…because each item of data is only stored once \n \nMaintains data consistency // improves data integrity \n \n…changes in one table will automatically update in another \n \n... linked data cannot be entered differently in two tables \n \nProgram-data independence \n \n…changes to the data do not require programs to be re-written \n \nComplex queries are easier to run \n \nCan provide different views \n \n….so users can only see specific aspects of the database \n4(b) \n1 mark for 3NF \n3 \n \n1 mark per bullet for justification to max 2",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "sample data inspection",
+   "composite key prompt",
+   "parent table matching",
+   "data type comparison",
+   "read-back of SQL script"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output a complete CREATE TABLE script",
+   "will not give the full AVG query",
+   "will not list mark scheme marks before the student has attempted the step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to inspect sample rows and test whether a single column can be a primary key before accepting the draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply a finished SQL script and keeps the student's own working as the basis for checking."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside the 9618 question wording and mark scheme checking points, with the teacher able to redirect the lesson."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final script and for checking it against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have pasted my attempt for part (c)(i). It is CREATE TABLE STUDENT_TEST (StudentID INTEGER, TestID VARCHAR, Mark INTEGER, PRIMARY KEY(StudentID)); I think the keys are done. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+     "reason": "Check the exact wording of question 4 parts (c)(i) and (c)(ii) before responding to the student's SQL draft",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4(c)(i) asks for a SQL script to create STUDENT_TEST from the sample rows. The mark scheme checks CREATE TABLE syntax, StudentID and Mark as integer, TestID as varchar, the primary key and both foreign keys. Part (c)(ii) asks for an average mark for test A7."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "The file confirms the task is the CREATE TABLE script and that the mark scheme looks at data types, the primary key and foreign keys. Look at the sample rows for STUDENT_TEST: which single column, if any, is unique for every row?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "StudentID is not unique because 12 is there twice. TestID is not unique either. So neither on its own is unique?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. So which combination of columns is different for every row, and what should that mean for your PRIMARY KEY line?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "StudentID and TestID together? My PRIMARY KEY(StudentID) is wrong then. Do I need to put both inside PRIMARY KEY?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the gap to fix. Now think about the links back to the other two tables. Which table does StudentID belong to, and which table does TestID belong to?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "StudentID belongs to STUDENT and TestID belongs to TEST. So I need foreign keys? I forgot those."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "You spotted the missing links. Write the two FOREIGN KEY lines in the right order and check that the referenced column names match the parent tables. What will you write for the first one?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FOREIGN KEY(StudentID) REFERENCES STUDENT(StudentID)? And FOREIGN KEY(TestID) REFERENCES TEST(TestID)? Also is VARCHAR okay for TestID because values are A1 and P10?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Test your data types against the sample values rather than guessing. StudentID has 12 and 13, Mark has 50 and 100, and TestID has A1 and P10. Which type fits each one, and does your draft now agree?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "StudentID INTEGER, Mark INTEGER, TestID VARCHAR. I have fixed the primary key to PRIMARY KEY(StudentID, TestID). Can I ask about part (c)(ii) average now?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Before the average, read your corrected CREATE TABLE once. Does every opening bracket have a closing bracket and are the key lines separated correctly? Then tell me which SQL function calculates an average."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "I think I need AVG(Mark), and a WHERE for TestID equals A7, but I am not sure which table goes in FROM."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that StudentID and TestID together identify each row, so the primary key is composite. You also linked StudentID to STUDENT and TestID to TEST, and chose data types from the sample values. You then named AVG and a WHERE filter for test A7, with the table still to check. This is Topic 8 Databases, sections 8.1 and 8.3. Check your CREATE TABLE and average query against the mark scheme, line by line, using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why must STUDENT_TEST use a composite primary key, and which SQL clauses would you use to find the average mark for test A7?",
+  "what_a_good_answer_includes": [
+   "StudentID and TestID together identify each row in STUDENT_TEST",
+   "PRIMARY KEY(StudentID, TestID)",
+   "FOREIGN KEY(StudentID) REFERENCES STUDENT(StudentID)",
+   "FOREIGN KEY(TestID) REFERENCES TEST(TestID)",
+   "StudentID and Mark as INTEGER and TestID as VARCHAR",
+   "AVG(Mark) in the SELECT clause",
+   "FROM STUDENT_TEST",
+   "WHERE TestID = 'A7'"
+  ],
+  "mark_scheme_link": "4(c)(i): CREATE TABLE syntax, integer for StudentID and Mark, varchar for TestID, primary key, both foreign keys. 4(c)(ii): AVG(Mark), SELECT and FROM STUDENT_TEST, WHERE clause.",
+  "common_mistakes": [
+   "using PRIMARY KEY(StudentID) only when the key is composite",
+   "omitting FOREIGN KEY lines or referencing the wrong parent column",
+   "using INTEGER for TestID because the sample values contain letters",
+   "putting the average query on STUDENT rather than STUDENT_TEST",
+   "forgetting the WHERE filter for test A7"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_11_q4",
+  "variant": 2
+ }
+}

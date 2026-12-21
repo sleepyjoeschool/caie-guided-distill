@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2023-w23-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.1",
+   "14.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why a protocol is essential for communication between computers",
+   "Show understanding of circuit switching"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "2\n(a) Draw one line to connect each protocol to its most appropriate use.\n\n\nProtocol\nUse\nHTTP\nto provide peer-to-peer file sharing\nwhen retrieving email messages from a mail server over a TCP/IP connection\nwhen transmitting hypertext documents\nto map MAC addresses onto IP addresses\nwhen sending email messages towards the intended destination\nBitTorrent\nSMTP\nIMAP\n\n[4]",
+  "mark_scheme_excerpt": "2(a) \nOne mark for each correct line connecting a protocol to its most appropriate \n4 \ndescription (Max 4). \n \n        Protocol                                                          Use \n \n \nto provide peer-to-peer file sharing \n \nHTTP \n \nwhen retrieving email messages from a \n \nmail server over a TCP/IP connection \nBitTorrent",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one protocol at a time",
+   "read the use descriptions aloud and paraphrase them",
+   "leftover or odd description used as a bridge into part (b)",
+   "draft written by the student before any feedback"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not state the four protocol pairings as a list",
+   "does not quote mark scheme wording as the answer",
+   "declines off-topic or non-syllabus requests and redirects to protocols and the TCP/IP layer model"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never hands over the pairings or the Link layer points. The student justifies each match and has to explain the leftover description in their own words."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student's own draft is the only text worked on, and the final turn sends them to the mark scheme to check their own working instead of copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The mark scheme stays out of the dialogue, so the teacher keeps control of when answers are revealed and can switch to direct mode for class teaching."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer. The tutor only asks, hints and confirms, and the wrap up names only what the student produced."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have to draw lines between four protocols and some uses for question 2, and part b is about the Link layer. BitTorrent is the one I really don't get."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Need the exact protocol names and the exact use descriptions so I can prompt with the real wording rather than a paraphrase",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source file read. Question 2(a) is a matching task: four protocols, HTTP, BitTorrent, SMTP and IMAP, each join to one use from a list of five descriptions. Question 2(b) asks for an outline of the purpose of the Link layer in the TCP/IP protocol suite and is worth 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with two you probably already know. In your own words, what is HTTP for, and what is SMTP for?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "HTTP is for web pages. SMTP sends email. And IMAP is email too, which is why I keep getting stuck."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You spotted the trap. Two descriptions in that list are about email. Read them both again. One says retrieving messages from a mail server, the other says sending messages towards the destination. Which one is about pulling messages out of your mailbox?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The retrieving one, so that is IMAP. SMTP is the sending towards the destination one."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now BitTorrent. What is different about the way it gets a file compared with downloading the whole thing from one server, and which description in the list matches that?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It splits the file and lots of people share the pieces at the same time, so it is peer to peer. BitTorrent goes with peer-to-peer file sharing. HTTP then takes hypertext documents. And there is one line left over about mapping MAC addresses onto IP addresses."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good, and that leftover line is the clue for part (b). Forget the exam for a second. The Link layer sits at the bottom of the TCP/IP suite, so what is it physically connected to?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The actual network hardware, so the cables and the network card inside the machine."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Then two things happen before data goes onto that hardware. One of them is about how the data is packaged. Write a two sentence draft for part (b) and paste it here, then I will pick at it."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Draft: The Link layer makes sure the correct protocols are followed and it sends the data along the cable so the web page loads for the user."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The first half is close to one mark point. The second half, so the page loads, is too vague for a second mark. What does the Link layer do to the data before it goes onto the cable, and what does it do with addresses on the local segment?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "It puts the data into frames. And it maps IP addresses to MAC addresses so the frame reaches the right device on the local network."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the whole of part (a) yourself by asking what each protocol actually does, and you used the leftover description to get into part (b). For part (b) you built your own two points: frames for transmission, and IP addresses mapped to MAC addresses on the local segment. That sits in topic 14, Communication and internet, under protocols and the TCP/IP layer model, and it is AO1 knowledge. Now take your answers and check them line by line against the mark scheme, including the descriptions you did not use, and see which of your own words match a mark point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does the description about mapping MAC addresses onto IP addresses not belong to any of HTTP, BitTorrent, SMTP or IMAP, and how does that same job appear again in part (b)?",
+  "what_a_good_answer_includes": [
+   "the address mapping description belongs to the Link layer, not to an application layer protocol",
+   "part (b) rewards a point about mapping IP addresses to MAC or physical addresses",
+   "part (b) also rewards points about formatting data into frames for transmission",
+   "part (b) can reward a point about enabling the upper layers to access the physical medium or about following the correct network protocols",
+   "each part (a) line must join a protocol to the description of what that protocol is actually used for"
+  ],
+  "mark_scheme_link": "Part (a) awards one mark per correct line, maximum 4. Part (b) awards one mark per mark point, maximum 2, taken from the listed Link layer points.",
+  "common_mistakes": [
+   "swapping SMTP and IMAP because both mention email",
+   "joining HTTP to peer-to-peer file sharing or to the MAC address description",
+   "leaving part (b) as a vague statement about the internet working or a page loading",
+   "describing the Link layer as the top layer or confusing it with the transport layer",
+   "writing about cables only and missing what happens to the data and the addresses"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": [
+   "no_full_answer_in_dialogue",
+   "mark_scheme_summary_kept_short",
+   "tool_call_before_first_explanation"
+  ]
+ }
+}

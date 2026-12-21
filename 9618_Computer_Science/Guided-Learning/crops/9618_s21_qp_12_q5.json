@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618-2021-mj-q125-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/21\n© UCLES 2021\n[Turn over\n5\nSeth uses a computer for work.\n\n(a) Complete the following descriptions of internal components of a computer by writing the\nmissing terms.\n\n\nThe  ............................................................ transmits the signals to coordinate events based\non the electronic pulses of the ............................................................ .",
+  "mark_scheme_excerpt": "5(a) \n5 \n1 mark for each term correctly inserted \n \nThe control unit/bus transmits the signals to coordinate events based on the \npulses of the (system) clock.   \n \nThe data bus carries data to components, while the address bus carries the \naddress where data is being written to or read from.   \n \nThe arithmetic logic unit/ALU performs mathematical operations and logical \ncomparisons. \n5(b) \n1 mark per bullet point to max 3 per factor. max 4 overall.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "match component job to sentence wording",
+   "split Question 5 into parts a to d",
+   "contrast public and private IP visibility",
+   "use mark scheme wording for self-check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for the complete answer to all parts at once",
+   "asking the tutor to write the final homework answer",
+   "off-topic requests unrelated to the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student predicts component roles and tests each guess against the sentence wording before checking the mark scheme."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds full answers and asks the student to write their own response, then compare it with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The task is chunked by question part and syllabus section so a teacher can review the student transcript and step in."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains accountable for the final written answer; the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm doing 5(a) and keep mixing up the control unit, clock and buses. Can you ask me questions instead of telling me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+     "reason": "Need the exact wording of Question 5 blanks and part d terms before guiding.",
+     "section_hint": "Question 5, parts (a) and (d)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5, Paper 1 variant 12. Part (a) has five blanks. The first sentence asks for the component that transmits signals to coordinate events and the source of the electronic pulses. The second sentence asks for the bus carrying data and the bus carrying the address. The third asks for the component that performs mathematical operations and logical comparisons. Part (d) lists Public IP address, Private IP address, Dynamic IP address and Static IP address with six descriptions."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with the first sentence. It has two blanks. One component sends signals to coordinate events; the other supplies the electronic pulses those events are based on. Which one is the clock and which is the control unit? Give your guess with a reason."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The clock gives pulses. The control unit uses them to coordinate. So first blank control unit, second blank clock? I'm not fully sure."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That fits the grammar: the first component transmits signals based on pulses of the second. Now the bus sentence. It says the first blank carries data and the second carries the address where data is written or read. Which word is repeated in the first part of the sentence?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Address bus carries data? Or is data bus the one that carries data? I always swap them."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Use the sentence itself. It says the first blank carries data, and the second carries the address where data is written or read. Which repeated word tells you the first blank is the data bus?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Data. So data bus first. Then address bus. Sorry, I was swapping them."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the fix. Next blank: it performs mathematical operations and logical comparisons. What is the full name of that component? Expand the acronym if you can."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "ALU, arithmetic logic unit. That's the maths and logic part."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now part b. A core processes one instruction on a clock pulse. If a laptop has more cores, what can happen to a sequence of instructions? Use the idea of splitting work."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "More cores means instructions split between them. So more than one instruction per clock pulse and less time for a task. Clock speed is pulses per second, so faster means more instructions per second."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Those fit. Now part c. Seth uses cloud for software and data. Give one benefit that is about access or backup, and one drawback that is about control or internet. Keep each to one line."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Benefit: access from any computer with internet. Drawback: you need internet; also security is out of your control."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Those fit. Part d. Public versus private: which one is visible to any device on the internet and which is only visible within the LAN? Answer in one sentence."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Public is visible on the internet; private is only visible in the LAN. Dynamic changes when connecting; static does not change."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out the control unit and clock roles, the data and address bus split, the ALU name, how more cores and higher clock speed affect performance, two cloud points about access and dependence on internet, and the public/private and dynamic/static IP pairs. This is 9618 topic 3.1 Computers and their components. Check your own written answers against the mark scheme for Question 5, especially the exact wording in 5(a) and 5(b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain in your own words how the number of cores and clock speed affect laptop performance, and give one cloud benefit and one cloud drawback.",
+  "what_a_good_answer_includes": [
+   "a core processes one instruction on a clock pulse",
+   "more cores can split sequences of instructions and reduce time for a task",
+   "higher clock speed means more instructions per second",
+   "one cloud benefit such as access from any computer with internet or in-built backup",
+   "one cloud drawback such as needing internet access, weak control over security, or cost"
+  ],
+  "mark_scheme_link": "Question 5 parts (b), (c)(i) and (c)(ii)",
+  "common_mistakes": [
+   "saying more cores always speeds up a single program without mentioning instruction splitting",
+   "confusing clock speed with storage capacity",
+   "treating cloud storage as the same thing as internet access only",
+   "saying a private IP address is visible to any device on the internet"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

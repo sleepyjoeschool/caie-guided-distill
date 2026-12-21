@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_s22_qp_43_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_43_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/43/M/J/22\n© UCLES 2022\n1\nThe text file HighScore.txt stores the players who have scored the top ten scores in a game,\nin descending order of score. The file stores the 3-character name of the player, and their integer\nscore, in the order: player, score.\n\nFor example, the current top player in the text file:\n\n\nFYI is the player name\n\n\n10 000 is the score\n\nThe program:\n•\nreads in the data from HighScore.txt\n•\nallows the user to enter a new player name and their score",
+  "mark_scheme_excerpt": "Looping 10 times // looping until end of file (e.g. 10 pairs of data) \n    BufferedReader Reader = new BufferedReader(F); \nPUBLISHED \nAnswer \nPage 5 of 34 \n    FileReader F = new FileReader(Filename); \n \n      System.out.println(\"No file found\"); \n… storing player name and score in data structure(s) \n      FileData[x][0] = Reader.readLine(); \n      FileData[x][1] = Reader.readLine();",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "procedure frame for ReadHighScores",
+   "file handling checklist",
+   "trace the loop counter at the tenth pair",
+   "pair the exception type to the failure point",
+   "separate text storage from numeric comparison"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for complete program code",
+   "redirects non-syllabus queries back to file processing",
+   "asks the student to test and check their own draft",
+   "does not give mark values during the dialogue"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace the loop boundary and exception types instead of supplying code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is asked to compare their own draft with the published mark scheme, not to submit tutor-written code."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme wording to guide questioning and keeps the final code with the student."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for testing the program, choosing the loop condition and checking output."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 1(b). My ReadHighScores() draft opens HighScore.txt and uses a while loop until the file ends. It reads name and score but when I test it I get an error and sometimes the last player is missing. Can you look at my draft?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's check the task and your loop condition first. Part (b) says the file stores the top ten scores in the order player then score. How many players are in the file, and how many readLine calls does that need per player?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+     "reason": "Need the exact wording and file format for part 1(b) before giving feedback on the student's ReadHighScores draft.",
+     "section_hint": "Question 1(b), ReadHighScores()"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(b): procedure ReadHighScores() opens HighScore.txt and reads the data into the structures from 1(a). Mark scheme expects procedure declaration, opening file to read, try and catch on file handling, reading each pair of lines, looping 10 times or until end of file, and closing the file. It does not give code to copy."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I thought until end of file was safer. My loop was While Not EOF. And I didn't put try/catch because it worked on my computer."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "If the file holds exactly ten players, a fixed loop for ten pairs is one accepted route. But your While Not EOF can overshoot after the tenth score if the EOF check happens after a read. Where should the check sit so you only read a name when a name exists?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Before reading each name? And should I close the file inside the try or after catch?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Close it in a place that runs after the reads succeed. If an exception happens during opening, there may be nothing to close. What does the mark scheme list as a separate mark for file handling that you have not done yet?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Try and catch? I don't get what catch should do, just print no file found? And does it need IOException too?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is a concept request. Think of two failures: the file is missing when opening, and reading fails after open. Which exception type fits each, and what should the user see rather than a crash?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FileNotFoundException for missing file, IOException for read? And output 'No file found' for the first. But I still don't know if my draft stores score correctly. I read score as string and put it straight in FileData[x][1]."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Look back at part (a). You chose arrays. Is FileData[x][1] meant to hold a score as text or as an integer? Check the mark scheme wording for 1(b) and say what type your array should be, then adjust one line in your draft."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The mark scheme example uses strings for both columns. But part (e)(ii) compares score with >, so maybe string works if cast? Actually Java parseInt. I'll store strings and cast when comparing."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now test your own trace with FileData[0][0] = 'FYI' and FileData[0][1] = '10000'. After ten iterations, what are x and the next index your loop would use if it did not stop?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "x would be 10 after ten pairs, so index 10 is the spare slot. If the loop reads an 11th pair it fills the spare slot before insertion, which is wrong."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that the reading loop must stop before the eleventh slot, that a missing file and a read failure are different exceptions, and that storing the score as text means you need a cast before comparing numbers. This is syllabus 20.2 File Processing and Exception Handling. Check your own ReadHighScores() draft against the mark scheme for 1(b) line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In ReadHighScores(), what must happen around the file so that ten player and score pairs are read and the spare eleventh slot stays free?",
+  "what_a_good_answer_includes": [
+   "procedure declaration for ReadHighScores()",
+   "opening HighScore.txt for reading",
+   "exception handling for missing file and read failure with suitable output",
+   "two reads per player, one for name and one for score, into the correct data structure positions",
+   "loop that reads ten players or stops at end of file without filling the spare slot",
+   "closing the file after the reads"
+  ],
+  "mark_scheme_link": "9618/43/M/J/22 mark scheme Question 1(b), pages 5 to 6",
+  "common_mistakes": [
+   "looping until EOF without a ten-player bound and filling the spare slot",
+   "forgetting to close the file",
+   "no try and catch around file handling",
+   "reading one line per player instead of a name line and a score line",
+   "storing the score as text and comparing it without a cast"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_43_q1",
+  "variant": 2
+ }
+}

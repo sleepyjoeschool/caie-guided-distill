@@ -1,0 +1,299 @@
+{
+ "crop_id": "9618-2022-w22-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show an understanding of abstraction"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_21_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/22\n© UCLES 2022\n2\nA system is being developed to help manage a car hire business. A customer may hire a car for a number of days.\n\nAn abstract model needs to be produced.\n\n(a) Explain the process of abstraction and state four items of data that should be stored each time a car is hired.\nExplanation ...\nItem 1 ...\nItem 2 ...\nItem 3 ...\nItem 4 ...\n\n[3]",
+  "mark_scheme_excerpt": "2(a) \nOne mark for Explanation: \n3 \n• \nAbstraction is used to filter out information / data that is not necessary \nfor the task \n \nOr the opposite: \n• \nTo keep only information / data that is necessary for the task \n \nOne mark for each TWO data items (not dependent on 'Explanation'): \nItems include: \n• Car details: ID, Car Registration, car type etc \n• Customer details: ID, name, address, licence details etc \n• Start date (of hire)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the two parts of part (a) before defining anything",
+   "use a paper hire form as a concrete analogy",
+   "group data items by car, customer, hire period and money",
+   "trace a hire from start to finish to find operations"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "requests for the complete written answer",
+   "requests to write the answer for the student",
+   "off-topic or non computer science questions"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student is asked to test their own definition of abstraction and to justify which data belongs in the model before writing anything."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished four items and two operations, so the submitted answer stays the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme split between the explanation mark, the data item marks and the operation marks, and stays inside syllabus 9.1."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides which items and operations to write, and is sent to the mark scheme to judge their own attempt."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 2, the car hire one. What even is abstraction? I never understand that word."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's start from what you already know rather than a definition. Part (a) asks for two things: a short explanation and four data items. In your own words, what do you think abstraction means when we build a model of a real business?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Maybe a simpler version of the real thing? Like a diagram that only shows some of it."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+     "reason": "Need the exact wording and mark allocation for question 2 before explaining anything",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 2 (9618/21, October/November 2022). Context: a system to manage a car hire business, a customer may hire a car for a number of days, an abstract model needs to be produced. Part (a) is worth 3 marks and asks for an explanation of the process of abstraction plus four items of data stored each time a car is hired. Part (b) is worth 2 marks and asks for two operations required to process the car hire data. Mark scheme for (a): one mark for the explanation, defined as filtering out data not necessary for the task, or as keeping only data necessary for the task. One mark for each two data items, from groups such as car details, customer details, start date, return date or number of days, cost of hire. Mark scheme for (b): one mark per operation, maximum two, with examples including input customer details, input car details, input payment details, create hire, return car, change or check car status, cancel hire, process payment or calculate hire cost. No insert is needed for this question."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The paper says an abstract model is needed for the car hire business. Picture a paper hire form with dozens of boxes on it. Which of those boxes would the system not need at all?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The customer's favourite colour? So we delete that data from the system?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Careful with the word delete. The business may still hold that data somewhere, abstraction just filters it out of the model. So the model keeps only what the task needs. Try one sentence for the explanation mark, starting with 'Abstraction is...'."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Abstraction is when you filter out information that is not needed for the task and keep only the information that is needed."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That sentence carries the filtering idea and the keeping idea, so keep it. Now the four data items. Split them in your head: what does the model need to know about the car, and what about the customer?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Car registration and car type. Customer name and address."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Those fit the car group and the customer group. A hire record also has to say when the car was taken and when it comes back, and the business has to record what it is paid. What is missing from your four?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Start date, return date, cost of hire. That makes seven now, do I write all of them?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Check the mark allocation: one mark for each two data items, up to three marks. So four well spread items are enough, and a long list of near duplicates earns the same as two. Pick four that cover car, customer, hire dates and cost. Then tell me for part (b), what would an operation be? Trace a hire from the moment the customer takes the car."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Four items: car registration, customer name, start date, cost of hire. For part (b) I'd say start hire and return car."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Your four items now sit in different groups. For the operations, the mark scheme examples also include recording details before anything else can happen and handling the payment. Which operation would you add so one of your two covers the input stage?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Input customer details and start hire. Or input car details, that works too."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that abstraction filters out what the task does not need and keeps only what it does, that the abstract model needs data about the car, the customer, the hire dates and the cost, and that an operation is something the system does with that data, from inputting details to starting, ending and paying for a hire. This sits in topic 9.1, Computational Thinking Skills, abstraction, within Algorithm Design and Problem-solving. Now write your answer and check it against the mark scheme for question 2 yourself, in particular whether your four items fall into different groups and whether both operations say what the system actually does."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain the process of abstraction, state four items of data the car hire system should store each time a car is hired, and identify two operations needed to process the hire data.",
+  "what_a_good_answer_includes": [
+   "An explanation that abstraction filters out data not necessary for the task, or keeps only data that is necessary for the task",
+   "Four data items taken from different groups: car details such as registration or type, customer details such as name or licence, start date, return date or number of days, and cost of hire",
+   "Two operations that say what the system does with the data, such as input customer details, input car details, create hire, return car, check or change car status, cancel hire, or process payment and calculate hire cost"
+  ],
+  "mark_scheme_link": "9618/21 October/November 2022 question 2: part (a) one mark for the explanation plus one mark for each two data items, up to 3 marks; part (b) one mark per operation, maximum 2 marks",
+  "common_mistakes": [
+   "Describing abstraction as deleting data from the database instead of filtering it out of the model",
+   "Giving several items from one group, for example car ID and car registration only, so only one data mark can be earned",
+   "Writing four data items but leaving the explanation blank",
+   "Naming operations that do not say what happens to the data, such as 'hire a car', or listing data items in part (b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

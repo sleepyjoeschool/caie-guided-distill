@@ -1,0 +1,312 @@
+{
+ "crop_id": "9618-2022-mj-q19-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors",
+   "Read and interpret simple assembly language instructions from a given instruction set",
+   "Identify immediate, direct and indirect addressing and trace the contents of the accumulator"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_31_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "The table shows assembly language instructions for a processor that has one general purpose register, the Accumulator (ACC). Instruction / Explanation / Label / Opcode / Operand. LDM #n Load the number n to ACC. LDD <address> Load the contents of the given address to ACC. LDI <address> The address to be used is at the given address. Load the contents of this second address to ACC. ADD <address> Add the contents of the given address to the ACC. STO <address> Store the contents of the ACC at the given address.",
+  "mark_scheme_excerpt": "9(a) 9(b) [mark scheme file 9618_s22_ms_31.txt gives 3 marks for part (a) and 7 marks for part (b)]",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the two given memory facts (address 500 holds 100, address 100 holds 20)",
+   "work one instruction at a time instead of all three at once",
+   "ask the student to say the instruction in their own words before naming the addressing mode",
+   "write only the first two lines of part (b) before attempting the rest"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the three addressing modes and ACC values as a list",
+   "declines to write the full part (b) program for the student",
+   "declines off-syllabus or non-computer-science requests and redirects to topic 15.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces each instruction themselves and justifies the addressing mode name rather than copying a list."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply the finished answers to 9(a) and 9(b) and pushes the student to produce and check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the paper's own instruction table and the 3 mark and 7 mark split, so the teacher can see where the student is stuck."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the assembly code and the addressing mode answers; the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 9 part (a). I get that LDM loads a number but I keep mixing up LDD and LDI. Can you just tell me the three addressing modes?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not hand you the three answers, but I can get you there. Start with the table on the paper. What does the # in LDM #n tell you about where the number comes from?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+     "reason": "Need the exact wording of the instruction table and the two given memory values before hinting.",
+     "section_hint": "Question 9"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 9 part (a) gives this instruction set: LDM #n loads number n to ACC, LDD <address> loads contents of the given address, LDI <address> uses the address found at the given address and loads contents of that second address, ADD <address> adds contents of the given address, STO <address> stores ACC at the given address. Labels can replace addresses and # means a denary number. It states address 500 contains 100 and address 100 contains 20, then asks for the addressing mode and ACC contents after LDM #500, LDD 500 and LDI 500, worth 3 marks. Part (b) asks for assembly code to store the constant 20, add it to the value held at the address contained in variable Y, and store the result in Z, worth 7 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So you have two facts from the paper: address 500 holds 100, and address 100 holds 20. For LDM #500, does the processor touch memory at all?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "No, it just puts 500 into the accumulator. So ACC is 500."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. What is the addressing mode called when the operand is the value itself and no memory address is used?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Immediate addressing?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes. Now LDD 500. Which number ends up in ACC: 500, 100, or 20? Say which one and why in a sentence."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "100, because LDD loads the contents of address 500 and that holds 100. Then LDI would be 20? That feels too easy, I am probably wrong."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Explain back to me the difference between LDD 500 and LDI 500. How many memory lookups does each one do?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "LDD goes to 500 and stops, so ACC is 100. LDI goes to 500, finds 100, then goes to address 100, so ACC is 20. Two lookups for LDI."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Now part (b). You need the constant 20 available so you can add it later. Why can you not just write ADD #20?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Because ADD takes an address, not a # value. So I store 20 somewhere first. My draft is LDM #20 then STO temp. Is that the right start?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That start is sound. You have 20 in the accumulator and then in a labelled location. The second bullet says the value is stored at the address contained in variable Y. Which of LDD Y or LDI Y reads that value, and why?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "LDI Y, because Y holds an address, not the value. LDD Y would give me the address itself."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Yes. So put your lines in order and tell me where 20 is sitting at the moment you add it, and where the final result must go."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "LDM #20, STO temp, LDI Y, ADD temp, STO Z. The 20 is in temp when I add, and the result goes to Z."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out the three addressing modes by tracing memory yourself, and you built the part (b) program from the given instruction set only. The topic is 9618 syllabus 15.1, assembly language instructions and addressing modes within hardware and processors. Now check your own lines against the mark scheme for question 9, part (a) and part (b), and see which of your answers line up with each mark."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State the addressing mode and the contents of ACC after LDM #500, LDD 500 and LDI 500, then write assembly code using only the given instruction set to store the constant 20, add it to the value stored at the address held in Y, and store the result in Z.",
+  "what_a_good_answer_includes": [
+   "LDM #500: immediate addressing, ACC holds 500",
+   "LDD 500: direct addressing, ACC holds 100",
+   "LDI 500: indirect addressing, ACC holds 20",
+   "part (b): LDM #20 to put the constant in the accumulator",
+   "part (b): storing 20 at a labelled location so it can be referenced by ADD",
+   "part (b): LDI Y to load the value held at the address inside Y",
+   "part (b): ADD the stored constant, then STO Z for the result"
+  ],
+  "mark_scheme_link": "Question 9 part (a) is worth 3 marks, one for each addressing mode with its ACC value; part (b) is worth 7 marks for correct use of the given instruction set across the store, add and store steps.",
+  "common_mistakes": [
+   "giving 500 as the ACC contents for LDD 500",
+   "swapping the direct and indirect answers for LDD and LDI",
+   "using ADD #20 when the instruction set only allows ADD <address>",
+   "using LDD Y instead of LDI Y for a variable that holds an address",
+   "forgetting to store the constant 20 before trying to add it",
+   "storing the result in the wrong variable at the end"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

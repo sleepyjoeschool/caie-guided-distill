@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_w21_qp_31_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how an interpreter can execute programs without producing a translated version",
+   "Use Backus-Naur Form (BNF) and syntax diagrams to describe the syntax of a language"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_31_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "4\nThe following syntax diagrams for a particular programming language show the syntax of:\n•\na digit\n•\na capital letter\n•\na character.\n0\ndigit\n1\n2\n3\n4\n5\n6\n7\n8\n9\nA\ncapital letter\nE\nI\nO\nU\n$\ncharacter\n%\n&\n*\n#\n\n(a) Write the Backus-Naur Form (BNF) notation of the syntax diagram for character.",
+  "mark_scheme_excerpt": "4(a) \nOne mark for each marking point (Max 2) \n2 \n \n• \n<character>::= \n• \n$|%|&|*|#  \n \nComplete answer \n<character>::= $|%|&|*|# \n4(b)(i) \nFor example: $A9E3 \n1 \n4(b)(ii) \nOne mark for each marking point (Max 4) \n4 \n \n• \n<password>::=<character> … \n• \n… <code>  \n \n• \n<code>::= … \n• \n… <digit>|<capital_letter>",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stem back word by word",
+   "annotate the syntax diagram arrow by arrow",
+   "name the rule before writing it",
+   "build the shortest valid string first",
+   "test the draft rule against a real example password",
+   "write the repeat as recursion and check it terminates"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a complete BNF answer for the whole question",
+   "will not list mark scheme points as a ready-made answer",
+   "declines non-syllabus requests and redirects to topic 16.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads the stem, tests a pasted rule against a real password and finds the flaw in the repetition themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on a draft but never supplies the finished two rule answer, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the 9618 mark scheme split between the password rule and the code rule, with the teacher able to step in."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to compare their own rules with the mark scheme and with part (a), keeping judgement with the person."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (b)(ii) already. This is my line: <password>::=<character><digit>|<character><capital_letter>. Can you tell me if it is right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the line, read the stem with me. It says the password begins with a character and is then followed by one or more digits or capital letters. Your rule allows exactly two symbols in total. What would your rule do with a password like $A9E3?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt",
+     "reason": "Need the marking points for part (b)(ii) so the feedback on the student's draft is grounded in the mark scheme.",
+     "section_hint": "4(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part (b)(ii) carries 4 marks. The mark scheme gives marks separately: one for the opening of the <password> rule referencing <character>, one for referencing a second non-terminal (the mark scheme names it <code>), one for defining that second rule with alternatives, and one for the repeating alternatives inside it. The complete answer is two BNF lines. Part (b)(i) is a single mark for any example password that fits the pattern."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The mark scheme splits this part across two rules and one of them repeats. Put the summary aside for now and think about the phrase one or more. If a password can be any length, what would a single BNF rule have to be able to do to itself?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I think it would have to repeat? But writing <digit><digit><digit> gives a fixed number. Unless a rule is allowed to mention its own name."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, a rule can name itself, and that is called a recursive rule. It lets one definition cover any number of repeats without you listing symbols one by one. So take <code> as a rule meaning one or more digits or capital letters. What is the shortest thing <code> could stand for on its own?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Shortest is just one digit or one capital letter by itself. So <code>::=<digit>|<capital_letter>."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That covers a single symbol. Now the repeat. If <code> already means one or more, how would you build a longer one from a shorter one? Which symbol goes in front of <code>?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Maybe <code>::=<digit><code>|<capital_letter><code>. Is that the lot?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Read your version aloud as a sentence. A code is a digit followed by a code, or a capital letter followed by a code. Does that sentence ever finish? Test it on the password $A."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It never finishes, so $A is not allowed. I need the short case in the same rule. That gives <code>::=<digit>|<capital_letter>|<digit><code>|<capital_letter><code>."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now the top rule. The diagram shows a character, then a code, and the stem says the password begins with a character. What is the whole <password> rule?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "<password>::=<character><code>. That is two lines total, not one."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You did three things here. You read the stem closely enough to see that two fixed symbols cannot satisfy one or more. You worked out that a rule can call itself to repeat, then found that your recursive version never ended until you put the single digit and single capital letter alternatives back in. Together those gave you a two rule BNF for the password diagram. This sits in 9618 topic 16.2, translation software, in the BNF and syntax diagram part. Check your two rules against the mark scheme yourself, and run the same check on your part (a) answer."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does the BNF for a password need a second non-terminal rule that refers to itself?",
+  "what_a_good_answer_includes": [
+   "states that one or more means an unknown number of repeats",
+   "explains that a recursive rule referring to its own name provides the repeats",
+   "keeps a non-recursive alternative so that a single digit or capital letter can end the string",
+   "links the <password> rule to <character> followed by the <code> rule",
+   "uses angle brackets for non-terminals, the ::= definition symbol and the | choice symbol"
+  ],
+  "mark_scheme_link": "4(b)(ii) marking points: <password>::=<character> plus <code>, the definition of <code> with alternatives, and the repeating alternatives <digit><code> and <capital_letter><code>",
+  "common_mistakes": [
+   "writing only <character><digit>|<character><capital_letter> and ignoring the words one or more",
+   "repeating symbols a fixed number of times instead of using recursion",
+   "making the recursive rule without a terminating single symbol alternative",
+   "missing the <character> at the start of the <password> rule",
+   "using round brackets instead of angle brackets for non-terminals"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_31_q4",
+  "variant": 2
+ }
+}

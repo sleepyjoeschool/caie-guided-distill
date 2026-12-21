@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2023-on-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Show an understanding of abstraction"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_22_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "An algorithm will:\n\n1.\ninput a sequence of integer values, one at a time\n\n2.\nignore all values until the value 27 is input, then sum the remaining values in the sequence\n\n3.\nstop summing values when the value 0 is input and then output the sum of the values.\n\n(a) Draw a program flowchart to represent the algorithm.\n\nSTART\nEND\n\n[5]\n\n(b) The solution to the algorithm includes iteration.",
+  "mark_scheme_excerpt": "2(a) Example Solution One mark per point: 1 Initialise Total to zero 2 Check for only first input of 27 in a loop then attempt to sum values 3 Loop until 0 input 4 Sum values input (after input of first 27) in a loop 5 Output Total after a reasonable attempt 2(b) One mark per point: 1 Name: (pre / post) conditional loop 2 Justification: the number of iterations is not known // loop ends following a specific input (in the loop)",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the algorithm in the student's own words before any drawing",
+   "split the task into the skip phase and the summing phase",
+   "force a read-aloud check of the student's own draft flowchart",
+   "separate the flowchart marks from the short definition marks in part (b)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to draw or describe the finished flowchart for part (a)",
+   "declines to state the part (b) name and justification as a completed answer",
+   "redirects off-syllabus or non-educational requests back to algorithm design and iterative constructs"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the flowchart. It makes the student trace their own draft and find where the total gets wiped out."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student's own working is the only artefact produced. The tutor points them back to the mark scheme to self-assess rather than handing over the model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The scaffold order follows how a teacher would sequence flowcharts: plain English, loop count, initialisation, then loop naming."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final drawn flowchart and for checking it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 2. Part (a) wants a flowchart and I keep ending up with lines going everywhere. Can you just show me the flowchart?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+     "reason": "Get the exact wording and mark split for question 2 before guiding the student, so nothing is added from memory",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Paper 2, October/November 2023, 9618/22, Question 2. Part (a) is worth 5 marks and asks for a program flowchart for an algorithm that inputs integer values one at a time, ignores values until 27 is input, then sums the remaining values, stops when 0 is input and outputs the sum. Part (b) is worth 2 marks and asks for the name of a suitable loop structure plus a justification. The topic is algorithm design and problem solving, with program flowcharts and iterative constructs."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the paper open now. I won't draw the flowchart for you, because the five marks are for your drawing, but we can build it in parts. Start with the plain English. What should happen to a value that arrives before 27?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Nothing? It just gets ignored and we ask for the next one."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, so that ignoring keeps repeating. What has to happen before the ignoring can stop?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "When 27 comes in. After that every value gets added up until a 0 shows up."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is two different jobs in one algorithm. Think about how many loops you need, and say what each one is for."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Two loops then. Loop one skips until it sees 27, loop two does the adding. In my draft I put SET Total TO 0 right at the end, just before OUTPUT Total, so all the setting up is in one place."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Read that draft the way the computer would run it. Values get added inside loop two, then the flow reaches SET Total TO 0. What is left to output at that point?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Oh. It would reset the sum back to zero. So the total has to be set before any adding happens, not at the end."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good, keep that in mind when you draw. Now part (b) is only 2 marks. What loop names have you met in pseudocode?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Pre-conditional and post-conditional. I always mix up which one means what."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Pre-conditional tests the condition before the body runs, post-conditional tests it after. Look at this algorithm and tell me this: can you say in advance how many values the user will type before they hit 0?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "No, it could be any amount. So it's a pre-conditional loop, and the justification is that the number of iterations isn't known, plus the loop ends when a 0 is input."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked that out yourself. You split the problem into a skip loop and a summing loop, you caught that the total must be set before any adding, and you named a conditional loop with the reason that the number of iterations is not known. That sits under algorithm design and problem solving, with iterative constructs and program flowcharts. Now check your own flowchart against the mark scheme, point by point, and tell yourself which of the five points your drawing already covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 2(a), what must a flowchart show for the five marks, and for 2(b) why does a conditional loop suit this algorithm?",
+  "what_a_good_answer_includes": [
+   "the total is initialised to zero before any values are summed",
+   "a loop that keeps taking input until the first 27 appears",
+   "the summing only starts after the first 27 is input",
+   "a loop that ends when 0 is input",
+   "the sum is output after a genuine attempt at the two loops",
+   "part (b) names a pre-conditional or post-conditional loop",
+   "part (b) justifies it because the number of iterations is not known, or the loop ends following a specific input inside the loop"
+  ],
+  "mark_scheme_link": "9618/22 October/November 2023 mark scheme, question 2(a) five one-mark points and 2(b) two one-mark points",
+  "common_mistakes": [
+   "setting the total to zero after the loops, which overwrites the sum",
+   "using a single loop to try to skip and sum at the same time",
+   "summing values before the first 27 is input",
+   "never leaving the first loop, so the sum is never reached",
+   "naming a counted loop such as FOR and justifying it with a known number of iterations"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w23_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

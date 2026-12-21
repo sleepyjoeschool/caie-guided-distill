@@ -1,0 +1,284 @@
+{
+ "crop_id": "9618-2024-mj-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/24\n© UCLES 2024\n3\nA record structure is declared to hold data relating to components being produced in a factory:\n\n\nTYPE Component\n\n\n   DECLARE Item_ID : STRING\n\n\n   DECLARE Reject : BOOLEAN\n\n\n   DECLARE Weight : REAL\n\n\nENDTYPE\n\nThe factory normally produces a batch (or set) of 1000 components at a time. A global array is\ndeclared to store 1000 records for a batch:",
+  "mark_scheme_excerpt": "3(a)(i) \nExample solution using AND \n \n   IF Batch[ThisIndex].Weight >= Min AND \n      Batch[ThisIndex].Weight <= Max THEN \n \nAlternative solution using OR \n \n   IF Batch[ThisIndex].Weight < Min OR \n      Batch[ThisIndex].Weight > Max THEN \n \n \nMark as follows: \n1. Reference to Batch[ThisIndex].Weight \n2. A valid check for one boundary \n3. A valid check for other boundary",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name the fields of the record before writing any pseudocode",
+   "build the comparison in two pieces, one boundary at a time",
+   "check the logic operator against an inclusive range",
+   "link the unused element idea back to an existing field in the record"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 3 mark clause for the student",
+   "will not draw or describe the completed BatchCheck flowchart zones",
+   "will not answer non-syllabus or off-topic requests, redirects to Topic 10"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the clause and makes the student test their own draft against the inclusive range and the logic operator."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final turn sends the student to the mark scheme to compare their own working rather than handing over a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme structure for 3(a)(i) and 3(a)(ii) without exposing the mark allocation."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the pseudocode and the flowchart; the tutor only prompts and confirms."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 3 part (a)(i). I don't really get it. Is Batch[ThisIndex] one component or the whole batch?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start from what the question gives you. Look at the TYPE Component block and name its three fields with the data type of each. Then tell me what one element of the Batch array holds."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+     "reason": "Get the exact wording of question 3 and the record and array declarations so the hints match the paper",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 of 9618/23/M/J/24. Component is a record with Item_ID : STRING, Reject : BOOLEAN and Weight : REAL. Batch is a global array declared as ARRAY [1:1000] OF Component. Min and Max are global REAL variables giving an inclusive acceptable weight range. Part (a)(i), 3 marks, asks for a pseudocode clause to check whether the weight of an individual component is within range, using ThisIndex as the array index. Part (a)(ii), 1 mark, asks how an unused array element could be indicated. Part (b), 5 marks, asks for the completed flowchart for module BatchCheck."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So one element of Batch is one whole Component record. For (a)(i), which field is being tested, and what does ThisIndex stand for in that test?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Weight. ThisIndex is the position of the record I'm looking at, so the weight is Batch[ThisIndex].Weight."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the first thing the mark scheme looks for. Now build the test around it. The range is inclusive, so give me one comparison against Min and say whether you use >= or >. Just that one line for now."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Weight >= Min. Then the other one is <= Max. So IF Batch[ThisIndex].Weight >= Min AND Batch[ThisIndex].Weight <= Max THEN ... is that ok?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Hold that draft and test it. Does an inclusive range need >= and <=, or would > and < also be acceptable? And in your version, are both conditions required before you accept the component?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": ">= and <=, because a component exactly on Min or Max is still fine. Both have to be true, so AND."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Now (a)(ii). If a batch has only 800 components, 200 array elements hold nothing. Which field could you set to a value that clearly means unused, and what value would that be?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Item_ID could be an empty string? Or Weight set to 0 or less, since a real component would weigh something."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out that one array element is one Component record and that the weight is reached through Batch[ThisIndex].Weight. You built the comparison with both boundary checks joined by AND, and you tested whether the boundary operators match an inclusive range. For (a)(ii) you proposed marking unused elements with an empty Item_ID or a weight of zero or less. This sits in 9618 Topic 10, Data Types and Structures, sections 10.1 records and 10.2 arrays. Part (b), the BatchCheck flowchart, is still yours to attempt. Now open the mark scheme for 9618/23/M/J/24 Question 3 and compare your own wording and your flowchart zones against it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write a pseudocode clause that tests whether the component stored at position ThisIndex has a weight inside the inclusive range held in Min and Max, and describe one way to mark an array element as unused.",
+  "what_a_good_answer_includes": [
+   "the indexed record field written as Batch[ThisIndex].Weight",
+   "one correct boundary comparison against either Min or Max",
+   "the second boundary comparison with a logic operator that matches the direction of the test",
+   "recognition that Min and Max are both acceptable values because the range is inclusive",
+   "an unused element indicated by an empty string or NULL in Item_ID, or a weight of zero or below"
+  ],
+  "mark_scheme_link": "9618/23/M/J/24 mark scheme, Question 3(a)(i) three marking points and 3(a)(ii) one mark for a valid unused indicator",
+  "common_mistakes": [
+   "writing Batch.Weight or Weight instead of indexing the record with ThisIndex",
+   "using > Min and < Max so components exactly on the boundary are wrongly rejected",
+   "joining the two boundary checks with OR when the test is for a component inside the range",
+   "treating the array element as the whole batch rather than one Component record",
+   "for (a)(ii), offering a value that could be a real component weight, such as a positive number"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "Inserts/9618_s24_in_23.pdf"
+  ],
+  "validation_flags": [
+   "no_full_answer_in_dialogue",
+   "tool_call_before_first_explanation",
+   "insert_referenced"
+  ]
+ }
+}

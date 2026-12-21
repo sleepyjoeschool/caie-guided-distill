@@ -1,0 +1,362 @@
+{
+ "crop_id": "9618-2022-w22-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Apply logic gates to build a logic circuit from a given logic expression",
+   "Complete a truth table for a given logic expression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "5(a) Draw a logic circuit for the logic expression:\nX = NOT ((NOT (A AND B)) OR (NOT (B AND C)))\nA\nB\nX\nC\n\n[3]\n\n(b) Complete the truth table for the logic expression:\nY = (NOT P AND Q) OR (Q AND NOT R)\nP\nQ\nR\nWorking space\nY\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1",
+  "mark_scheme_excerpt": "5(a)\n1 mark for each bullet point:\n3\n• NOT (A AND B)\n• NOT (B AND C)\n• NOT(NOT(A AND B) OR NOT(B AND C))\n\n5(b)\n1 mark for each set of highlighted rows.\n2\nP Q R Y\n0 0 0 0\n0 0 1 0\n0 1 0 1\n0 1 1 1\n1 0 0 0\n1 0 1 0\n1 1 0 1",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the expression inside out using brackets",
+   "name one gate at a time before drawing anything",
+   "split the truth table into bracket columns before the output column",
+   "work one row fully, then repeat",
+   "say the gate order out loud before sketching"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw the finished circuit for the student",
+   "will not fill in the truth table column for the student",
+   "will not state the mark scheme bullets as a list",
+   "will not answer off-topic requests, redirects to 3.2 logic gates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the expression and checks their own draft instead of copying a finished circuit."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Worked answers stay with the student, and the tutor prompts rather than supplies the table values."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can see the prompts used and follow up in class on bracket reading and operator priority."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their own working against the mark scheme, so the judgement stays with them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 5(a) I have to draw a logic circuit for X = NOT ((NOT (A AND B)) OR (NOT (B AND C))). I never know which gate goes where first."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Need the exact expression and the marks for question 5 before questioning the student",
+     "section_hint": "Question 5(a) and 5(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5(a): expression X = NOT ((NOT (A AND B)) OR (NOT (B AND C)), inputs A, B and C, 3 marks. Question 5(b): complete a truth table for Y = (NOT P AND Q) OR (Q AND NOT R), eight rows from P Q R = 000 to 111, 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the expression from the inside out, not left to right. Look at the innermost brackets. Which two inputs are combined first?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "A and B? Oh, and B and C as well maybe."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Two AND operations then. Each AND result has its own NOT wrapped around it. Which gates have you got so far, in order?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Two AND gates, and after each one a NOT gate."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now the OR in the middle. What feeds its two inputs, and what sits outside that whole bracket, acting on X?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "So A and B into AND then NOT, B and C into AND then NOT, both into an OR, then one more NOT to X. Is that it?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "You check it, not me. Trace the path from A to X and count the gates you pass, then do the same from C. What do you notice about the two paths?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "From A it is AND, NOT, OR, NOT, so four gates. Same from C. And B goes through both AND gates."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now part (b). Take the row P=0, Q=0, R=1. Work out NOT P first, then the value of NOT P AND Q."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "NOT P is 1, and 1 AND 0 is 0."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Same row, second bracket: Q AND NOT R. What is NOT R when R is 1, and what does that make the bracket?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "NOT R is 0, so 0 AND 1 is 0. Both brackets are 0."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_13_q5",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 17,
+   "role": "tool",
+   "text": "Part 5(b) is marked as 1 mark for each set of highlighted rows, so a single wrong row can cost a mark. The eight rows are marked as one column, not row by row."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That means accuracy across the whole column matters. Before you fill any more rows, say the priority order you are using for NOT, AND and OR, and why that order."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "NOT first, then AND, then OR, because AND binds tighter than OR."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Test a misconception for me. If a student did the OR before the AND in row P=1, Q=1, R=0, what would they get, and what would it be done properly?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "They would OR Q with NOT R first, 1 OR 1 is 1, then NOT P AND 1 is 0. Proper way: NOT P AND Q is 0, Q AND NOT R is 1, so OR gives 1."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Your order is right, so keep applying it row by row. Which rows in the table are the ones where NOT R actually changes the answer? List them for me."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Can you give me a different expression to practise the same idea on? Drawing circuits still feels slow."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Try Z = NOT (P AND Q) OR R on paper yourself and say the gate order out loud before drawing. How many gates, and where does the OR sit?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "P and Q into AND, a NOT on that, then OR with R. Three gates."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "Keep that practice beside the real question; I will not mark it. One last thing on 5(a): how would you explain to a classmate why you read the brackets inside out instead of left to right?"
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "Because the brackets say what happens first, and the outer gate is applied last to whatever came out of the brackets."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "You worked out that the inner brackets give two AND gates each followed by a NOT, that the two NOT outputs meet at an OR, and that one outer NOT produces X last. In part (b) you worked NOT first, then AND, then OR, and you caught the trap of ORing too early. That is syllabus 3.2, Logic Gates and Logic Circuits. Check your circuit sketch and every table row against the mark scheme for question 5 yourself, and mark each part you got right without help."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the gate order for X = NOT ((NOT (A AND B)) OR (NOT (B AND C)) from the inputs to X, and show your working for one row of the Y truth table.",
+  "what_a_good_answer_includes": [
+   "An AND gate combining A and B, with a NOT gate on its output",
+   "An AND gate combining B and C, with a NOT gate on its output",
+   "An OR gate taking those two NOT outputs, with a final NOT gate giving X",
+   "Truth table rows worked with NOT first, then AND, then OR, not OR first",
+   "All eight Y values correct in the order 0, 0, 1, 1, 0, 0, 1, 0"
+  ],
+  "mark_scheme_link": "5(a) 3 marks, one for each bullet: NOT (A AND B), NOT (B AND C), and NOT(NOT(A AND B) OR NOT(B AND C)). 5(b) 2 marks, one for each set of highlighted rows.",
+  "common_mistakes": [
+   "Drawing the outer NOT somewhere in the middle instead of on X",
+   "Missing one of the two inner NOT gates",
+   "Reading NOT P AND Q as NOT (P AND Q)",
+   "Working the OR before the AND in the truth table",
+   "Losing or skipping one of the eight rows"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

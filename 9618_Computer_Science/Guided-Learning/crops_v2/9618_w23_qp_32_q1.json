@@ -1,0 +1,288 @@
+{
+ "crop_id": "9618_w23_qp_32_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n1\n(a) Real numbers are stored in a computer using floating point representation with:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\ntwo’s complement form for both the mantissa and the exponent.\n\n\nWrite the normalised floating‑point representation of -96.75 in this system.\n\n\nShow your working.\n\nMantissa\nExponent\nWorking  ",
+  "mark_scheme_excerpt": "1(a) \nOne mark per mark point (Max 1) \n3 \n• \nconversion of −96.75 to binary e.g., positive 96.75, flip the bits + 1 to give \n10011111.01  \n// -128 + 16 + 8 + 4 + 2 + 1 + 0.25 / ¼ seen \n \nOne mark per mark point (Max 2) \n• \ncorrect mantissa \n• \ncorrect exponent  ",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask student to define normalised form before checking bits",
+   "separate conversion, mantissa and exponent marks",
+   "use conversion back to test a proposed shift",
+   "link part b to exact binary fractions and fixed length"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the final mantissa and exponent together as an answer",
+   "will not write the full worked solution for part a",
+   "will not mark a pasted draft as finished without the student testing it",
+   "will not answer questions outside the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to test the normalised mantissa and convert the result back instead of accepting the pasted draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the final mantissa and exponent and asks the student to do the working and check the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the mark scheme's separate mark points for conversion, mantissa and exponent to guide the questioning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for the final answer and for checking whether the shift and exponent reproduce -96.75."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried -96.75 like this: -1100000.11. Then I wrote mantissa 1110000011 and exponent 000110 because the mantissa starts with 1. Can you mark it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Need the exact question wording and mark allocation before giving feedback on the student's floating-point draft",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1(a): 10-bit mantissa, 6-bit exponent, both two’s complement; write the normalised floating-point representation of -96.75 and show working, 3 marks. Question 1(b): explain why a binary representation is sometimes only an approximation to the real number it represents, 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft gives me something to check. Before I mark it, tell me what normalised means for a two's complement mantissa. Where does the binary point sit, and what should the first two bits look like for a negative number?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I thought it just starts with 1 because the number is negative. So 111... seemed fine."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The first bit is the sign bit, yes. Now test the second bit. For a negative normalised mantissa, should the next bit be 0 or 1? Compare that with your 1110000011 and tell me what you notice."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Then 11 at the start is not normalised? I just padded the negative sign."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the bit to fix. Go back one step. Write the positive magnitude 96.75 in fixed-point binary, splitting 96 and 0.75. What do you get?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "96 is 1100000 and .75 is .11, so 1100000.11."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now make it negative with two's complement: flip every bit and add 1. What fixed-point value do you get? Keep the point where it is."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I get 10011111.01 but I am not sure about the carry into the fraction."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You have the fixed-point value. Now fit it into 10 mantissa bits by moving the point, not by chopping bits. Which direction and how many places gives a mantissa starting 10? That shift count becomes your exponent. While you try that, look ahead to part b: which fractions can binary store exactly?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "For part b, only fractions with powers of two on the bottom like 1/2, 1/4 and 1/8 are exact, so 0.1 repeats. For part a I will try shifting the point and then convert back to check."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You found the fixed-point two's complement value, spotted that a negative normalised mantissa cannot start 11, and worked out why binary fractions like 0.1 cannot be stored exactly. That is topic 13.3, floating-point numbers, representation and manipulation, looking at the mantissa and exponent format. Now take your shift and exponent, convert the mantissa and exponent back to check it gives -96.75, and compare your working line by line with the mark scheme. If the check does not land on -96.75, adjust the shift by one place and test again."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For part (a), which steps and checks show that your 10-bit mantissa and 6-bit exponent represent -96.75 in normalised two's complement form? For part (b), why can a binary representation only approximate some real numbers?",
+  "what_a_good_answer_includes": [
+   "working that converts -96.75 to fixed-point binary, showing the two's complement result 10011111.01 or an equivalent value",
+   "a normalised 10-bit mantissa 1001111101",
+   "a 6-bit two's complement exponent 000111",
+   "part b: real numbers can have fractional parts that are not sums of powers of two",
+   "part b: fixed length limits range and precision, so some fractions cannot be stored exactly"
+  ],
+  "mark_scheme_link": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt Question 1(a) and 1(b)",
+  "common_mistakes": [
+   "using 1110000011 as the mantissa and calling it normalised because it starts with 1",
+   "padding the fixed-point value to 10 bits without shifting the point",
+   "forgetting to adjust the exponent when normalising",
+   "using a positive exponent for a left shift",
+   "part b: saying only that computers use binary without linking to fractions, fixed length or precision"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": [
+   "variant_2",
+   "no_full_answer_in_dialogue"
+  ],
+  "parent_crop_id": "9618_w23_qp_32_q1",
+  "variant": 2
+ }
+}

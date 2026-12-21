@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_w22_qp_41_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_41_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_41.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/41/O/N/22\n© UCLES 2022\n3\nA binary tree consists of nodes. Each node has 3 integer values: a left pointer, data and a right pointer.\n\nThe binary tree is stored using a global 2D array.\n\nThe pseudocode declaration for the array is:\n\nDECLARE ArrayNodes : ARRAY[0:19, 0:2] OF INTEGER\n\nFor example:\n•\nArrayNodes[0, 0] stores the left pointer for the first node.",
+  "mark_scheme_excerpt": "3(a) \n1 mark per point: \n3 \n \n• \nDeclaring (global) 2D array ArrayNodes  \n• \nlooping through all 20  3 elements of array  … \n• \n…. storing −1 in each element \n \nExample program code: \n \nJava \n \npublic static Integer[][] ArrayNodes = new \nInteger[20][3]; \nfor(Integer X = 0; X<20; X++){ \n  for(Integer Y = 0; Y<3; Y++){ \n    ArrayNodes[X][Y] = -1 \n}}",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the three steps of the traversal in the question before touching the code",
+   "compare the student draft against one mark point at a time",
+   "test the null pointer case on paper before running it",
+   "decide the parameter type first, then the body follows"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to paste a complete working procedure or function",
+   "declines to list the mark scheme points for the student",
+   "redirects off-syllabus or non-educational requests back to recursion on a binary tree"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft against the three steps in the question and predicts the null pointer failure before the tutor confirms anything."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor hints at the mark scheme points but never supplies the completed PostOrder() or SearchValue(), so the saved evidence stays the student's own code."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue keeps to the 9618 mark points for 3(c) and 3(d) and leaves the final judgement of the student's code to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student runs the program, takes the part (e)(ii) screenshot and checks the mark scheme, so the result is owned by the student."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have pasted my draft for part (d) below. The output starts with 20 and ends with 3, so something must be wrong.\n\ndef PostOrder(RootNode):\n    print(RootNode[1])\n    if RootNode[0] != -1:\n        PostOrder(ArrayNodes[RootNode[0]])\n    if RootNode[2] != -1:\n        PostOrder(ArrayNodes[RootNode[2]])"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Keep the draft on screen for now. Part (d) lists three steps for a post order traversal. Read those three lines and tell me which step happens last, in your own words."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "The output of the root comes last I think. That would mean my print line is in the wrong place, because it runs before the two recursive calls."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_41.txt",
+     "reason": "Check the mark points and mark allocation for question 3(d) so the hints match the published mark scheme",
+     "section_hint": "Question 3(d), page 21"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 3(d) is worth 7 marks. Mark points: a procedure header with one parameter and at least one recursive call; a test that the left pointer is not -1 before the left recursive call; a test that the right pointer is not -1 before the right recursive call; output of the node data; and all three steps in the correct order. The example programs in the mark scheme pass a whole row of ArrayNodes as the parameter."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Your draft prints first, so that line has to move. Before the output runs, what do the two if blocks need to check, and what do they hand to the next call?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Both ifs check for -1 and then call PostOrder again. My draft already does that part."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Try it without the test then. If you deleted the -1 check on the left pointer and a node had no left child, what would the next call receive, and what would it try to do with that?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It would receive -1, and then asking for RootNode[0] of -1 makes no sense, so it crashes or prints junk."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the test protects the call. Now look at what you pass in. Your draft treats RootNode as a full row of the array. If you keep it that way, what goes inside the brackets on the left call?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "PostOrder(ArrayNodes[RootNode[0]]) for the left, and the same with RootNode[2] for the right. Quick thing, in part (c) I wrote RETURN ArrayNodes[Root, 1] when the value matches. Is that fine?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Park part (d) for a second. Read the sentence in part (c) that says what the function returns if the value is found. Does it ask for the value, or for the index?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The index. So it should be RETURN Root, not the data."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "I will retype it now with the print at the end. Thanks."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that the print moves after both recursive calls, that each recursive call needs a -1 test before it runs, and that the call passes ArrayNodes[RootNode[0]] or ArrayNodes[RootNode[2]] when RootNode is a row. You also fixed the part (c) return to the index. That is syllabus 19.2 recursion, with the searching from 19.1 underneath. Run it, take the screenshot for part (e)(ii), then check the mark scheme points against your own working before you paste into the evidence document."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, why does PostOrder() test a pointer for -1 before making a recursive call, and what must SearchValue() return when it finds the value?",
+  "what_a_good_answer_includes": [
+   "a procedure header with one parameter and at least one recursive call",
+   "the left pointer checked against -1 before the left recursive call",
+   "the right pointer checked against -1 before the right recursive call",
+   "the node data output after both recursive calls",
+   "the order left, then right, then root for post order",
+   "SearchValue() returning the index Root when the value is found"
+  ],
+  "mark_scheme_link": "9618/41/O/N/22 mark scheme, question 3(c) and question 3(d), pages 19 to 21",
+  "common_mistakes": [
+   "outputting the root before the recursive calls, which gives pre order instead of post order",
+   "leaving out the -1 test so a null pointer is used as an array index",
+   "returning ArrayNodes[Root, 1] instead of Root when the value is found in SearchValue()",
+   "passing the index to PostOrder() but then indexing the parameter as if it were still an index"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_41.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_41_q3",
+  "variant": 2
+ }
+}

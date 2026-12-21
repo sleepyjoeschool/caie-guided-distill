@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618-2024-mj-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1",
+   "3.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage",
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/ M/J/24\n© UCLES 2024\n[Turn over\n2\nA video doorbell is attached to the front door of a house. The doorbell uses a motion sensor to\ndetect when a visitor walks in front of the door. When the motion sensor is activated:\n•\nThe digital camera in the doorbell starts recording a video.\n•\nA message is transmitted to a smartphone so that the person who lives in the house can\nwatch the video.",
+  "mark_scheme_excerpt": "2(a) \n1 mark each to max 2: \n2 \n \n \nThe doorbell only performs the specific tasks of motion detection/video recording/doorbell ringing \nThe motion sensor and digital camera are built into the doorbell \nThe CPU/memory/storage/software are all dedicated to this task only \nOnly a dedicated microprocessor is required due to the limited processing requirements",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the part of the question being answered",
+   "recall the meaning of an embedded system",
+   "break the question into short parts",
+   "use a misconception test for monitoring versus control",
+   "hint at mark scheme wording without giving full answers",
+   "ask the student to explain a table row or buffer use back in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not produce a complete answer for the student",
+   "Will not write an essay or full report",
+   "Will redirect off-topic or personal data requests to the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to decide monitoring or control and justify it instead of copying a label."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final turn tells the student to check their own working against the mark scheme, not copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme distinction between a label and a justification to sequence the prompts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps the student responsible for each answer and does not finish the response for them."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns stay short and the tutor checks confusion without pressure."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor stays on the syllabus question and does not invite personal or unrelated data."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on Q2, the video doorbell. I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with part (a). What does the phrase embedded system mean to you? Give me a rough idea, not a full definition."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+     "reason": "Confirm the exact wording of Question 2 and the context of the video doorbell before prompting the student.",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Q2 introduces a video doorbell with a motion sensor, camera, button, smartphone messages, internal secondary storage and a buffer. Part (a) asks for two characteristics that suggest the doorbell is an embedded system. The mark scheme allows specific tasks, built-in sensor and camera, dedicated CPU/memory/storage/software, or a dedicated microprocessor."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Embedded means it's built into another device? Like it's not a normal PC."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, built into a larger device for a specific job. For part (a), look for two clues in the doorbell: what it does, and what parts are already attached inside it. Give me one clue from each."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It only does motion detection and recording video. And the camera and motion sensor are inside it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Those are two characteristics. Now part (b). Is the doorbell a monitoring system or a control system? Don't just choose the label. Tell me whether the camera turning on changes the input from the sensor."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I think monitoring because it watches. But it does process data and send a message, so I'm not sure. Maybe the camera turning on is control?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Let's test that. In a control system, the output changes something in the physical process. Does the smartphone message change the visitor or the sensor reading? Answer that, then use it to justify monitoring or control."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "No, the message doesn't change the sensor. So it's monitoring. The camera turning on doesn't affect the sensor input."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good justification. Now part (c)(i). Primary memory holds current data and instructions. Name two things the doorbell would keep in primary memory while it is running."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The motion sensor reading and the video being recorded? Or instructions being executed?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Those are acceptable. Choose two for your answer. Now part (c)(ii) is the solid state memory table. First row asks for two logic gate types used to make solid state devices. What two gate names from your logic gates topic come up in flash memory?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "NAND and NOR? Then each cell has 2 transistors. Floating gate keeps electrons without power, and control gate allows or stops current."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have filled the table correctly. Part (c)(iii): what does the buffer do in this doorbell? Tie it to the video going to secondary storage or the sensor readings waiting for the processor."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It stores recent video before it goes to secondary storage. And maybe sensor readings until the processor can handle them."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out the embedded characteristics, the monitoring justification, two primary memory items, the solid state table and the buffer's role. This is 9618 topic 3 Hardware, sections 3.1 and 3.2. Check your own answers against the mark scheme part by part now, and compare your wording with what the mark scheme accepts."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Q2(c)(ii), complete the four rows of the solid state memory table. Then explain how the doorbell uses its buffer in part (c)(iii).",
+  "what_a_good_answer_includes": [
+   "solid state devices use NAND and NOR gates",
+   "each cell has 2 transistors",
+   "floating gate can retain electrons without power",
+   "control gate allows or stops current",
+   "buffer temporarily stores captured video before transfer to secondary storage or the smartphone",
+   "buffer can store motion sensor readings until the microprocessor processes them"
+  ],
+  "mark_scheme_link": "9618/11/M/J/24 mark scheme Q2(c)(ii) and Q2(c)(iii)",
+  "common_mistakes": [
+   "naming only one logic gate type",
+   "writing a sentence instead of the missing word",
+   "confusing the floating gate and control gate roles",
+   "describing primary memory instead of the buffer",
+   "saying the buffer improves performance without saying what it stores"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

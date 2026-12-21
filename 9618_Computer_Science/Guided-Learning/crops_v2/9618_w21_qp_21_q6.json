@@ -1,0 +1,326 @@
+{
+ "crop_id": "9618_w21_qp_21_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write a pre-condition loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21\n© UCLES 2021\n6\nA mobile phone has a touchscreen. The screen is represented by a grid, divided into 800 rows\nand 1280 columns.\n\nThe grid is represented by a 2D array Screen of type INTEGER. An array element will be set to 0\nunless the user touches that part of the screen.\n\nMany array elements are set to 1 by a single touch of a finger or a stylus.\n\nThe following diagram shows a simplified touchscreen.",
+  "mark_scheme_excerpt": "6(a) \nPROCEDURE SetRow(Row, SkipNum, SetNum : INTEGER) \n  DECLARE Col : INTEGER \n    \n  // array is 1280 x 800 \n   \n  FOR Col ← SkipNum + 1 TO SkipNum + SetNum \n     Screen[Row, Col] ← 1 \n  NEXT Index \n \nENDPROCEDURE \n \nALTERNATIVE 1: \n \n  FOR Col ← 1 TO SetNum \n     Screen[Row, SkipNum + Col] ← 1 \n  NEXT Col \n \nALTERNATIVE 2: \n \n  WHILE SetNum > 0 \n     Screen[Row, SkipNum + SetNum] ← 1 \n     SetNum ← SetNum - 1 \n  ENDWHILE",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "module description checklist",
+   "parameter meaning table",
+   "trace table for StartCol at 1280",
+   "mark scheme criteria used as self-check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete pseudocode for 6(a), 6(b) or 6(c)",
+   "Will not reveal marks line by line during the attempt",
+   "Declines unrelated or non-syllabus requests and redirects to the touchscreen task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace a StartCol of 1280 and decide loop boundaries rather than supplying pseudocode."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full solution and asks the student to revise their own draft against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the module contract and mark scheme criteria to sequence hints for 6(b) and 6(c)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final pseudocode and for checking it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 6(b) SearchInRow and it keeps returning -1 or the wrong column. My draft is FUNCTION SearchInRow(ThisRow, StartCol) DECLARE ThisCol : INTEGER FOR ThisCol <- StartCol TO 1280 IF Screen[ThisRow, ThisCol] = 1 THEN RETURN ThisCol ENDIF NEXT ThisCol RETURN -1 ENDFUNCTION. Can you tell me what to fix?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's check the module contract before changing the loop. The table says SearchInRow is given a start column of 1 or 1280. What does it say about the direction of the search, and what must the function return when there is no 1 in the row?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "need the exact 6(b) module description and Screen dimensions before giving feedback on the draft",
+     "section_hint": "Question 6(b) SearchInRow"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6(b) states that SearchInRow takes a row number and a start column of 1 or 1280. It searches that row from the start column either left to right or right to left for the first column containing a 1. It returns that column number, or -1 if no element in the row is set to 1. The Screen array has 800 rows and 1280 columns."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So the start column is not just a place to begin. It decides whether I go up or down the columns. My draft always goes from StartCol up to 1280, so when StartCol is 1280 it only checks one cell. I did remember the -1."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the main gap. If StartCol is 1, which columns do you need to visit and where do you stop? If StartCol is 1280, which columns do you need to visit and where do you stop?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "For 1, I visit 1,2,3 up to 1280. For 1280, I visit 1280,1279 down to 1. I could use a Step variable, +1 or -1."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "A Step variable is a good route. But how will your code set Step and the stopping value from StartCol before the loop starts? Write just those setup lines, not the whole function."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "IF StartCol = 1 THEN Step <- 1 ELSE Step <- -1 ENDIF. I am not sure what to compare ThisCol with so the loop stops after the last column."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "You need a sentinel column that is one past the last column you want to check, so the loop can test ThisCol <> sentinel. What is one past 1280 when you are moving up, and one past 1 when you are moving down?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "1281 and 0. Then WHILE ThisCol <> EndCol AND Found = FALSE. Inside, if Screen[ThisRow, ThisCol] = 1 then Found <- TRUE, else ThisCol <- ThisCol + Step. Why do I need Found though? Can I just RETURN ThisCol when I find a 1?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Both patterns can work if the return is in the right place. But think about what the mark scheme asks the loops to do. If you return at once, does the loop need to keep going? And if nothing is found, where does the -1 return have to happen?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "If I return at once the loop ends there, so I do not need Found. But then I still need a RETURN -1 after the loop. Is that allowed if I also have a RETURN inside?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Trace it instead of guessing. Take ThisRow = 3 and StartCol = 1280, and imagine row 3 has 1s from column 9 to 13. What is the first column your loop checks, what happens next, and what column does it finally return?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "First checks 1280. It is 0, so ThisCol becomes 1279, and so on. It reaches 13, sees 1, and returns 13. That would be the end column in part c. For the centre, is it just (StartCol + EndCol)/2?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Part c builds on those two searches. Read the GetCentreCol description. What must it do if SearchInRow returns -1 for the start or the end, and what does the average need before it becomes a column number?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "If the start search gives -1 then return -1. Otherwise do the end search and average. I wrote CentreCol <- (StartCol + EndCol) / 2 but my teacher said use INT or DIV. Which one?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Which one makes it clear you want a whole column number, not a real number? Check the pseudocode guide for INT() and DIV, then say why that matters when StartCol + EndCol is odd."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "INT((StartCol + EndCol)/2) because a column has to be an integer. For SearchInRow I need to set Step and EndCol from StartCol, loop while not found and ThisCol <> EndCol, then return ThisCol if found or -1 after the loop."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have worked out why StartCol must choose the direction, why the loop needs a sentinel end column, why -1 is returned after an unsuccessful search, and why GetCentreCol uses both searches plus an integer average. This is topic 11, structured programming with 2D arrays, searching and subprograms. Take your draft and compare each line with the mark scheme for 6(b) and 6(c), then decide which parts still need changing."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How does SearchInRow use StartCol, and how does GetCentreCol build on it?",
+  "what_a_good_answer_includes": [
+   "6(b) has a function heading with typed parameters and an INTEGER return type",
+   "StartCol decides the direction and the sentinel end column",
+   "The loop uses ThisCol with Step and stops when the row element equals 1 or when ThisCol reaches the sentinel",
+   "The Screen element is compared with 1 inside the loop",
+   "The function returns the found column, or -1 when no 1 is found",
+   "6(c) calls SearchInRow with StartCol 1 and 1280, handles -1 and uses INT() or DIV for the centre column"
+  ],
+  "mark_scheme_link": "Mark scheme 6(b) and 6(c): direction from StartCol, sentinel end column, Screen element comparison, return column or -1, and integer centre column.",
+  "common_mistakes": [
+   "Looping only from StartCol up to 1280 and ignoring the 1280 start direction",
+   "Forgetting the -1 return after the loop",
+   "Using / without INT() or DIV for the centre column",
+   "Not checking the -1 from SearchInRow before averaging",
+   "Wrong function heading or missing return type"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "parent_crop_id": "9618_w21_qp_21_q6",
+  "variant": 2,
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": [
+   "variant_of_existing_dialogue",
+   "tool_call_before_explanation",
+   "no_full_solution_in_dialogue"
+  ]
+ }
+}

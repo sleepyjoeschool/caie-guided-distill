@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618-2023-w23-q35-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors",
+   "Show understanding of the concepts of parallel processing"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "Describe the features of SISD and MIMD computer architectures.\nSISD  ........\n........\nMIMD ........\n........\n[4]",
+  "mark_scheme_excerpt": "MP1 Single Instruction, Single Data (architecture). // Data is taken from a single source and a single instruction is performed on the data. MP2 Contains one processor, a control unit and a memory unit. MP3 that executes instructions sequentially. MP4 Multiple Instruction, Multiple Data (architecture). // At any time, any processor can execute different instructions on different sets of data.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "unpack the letters of each acronym before describing hardware",
+   "take one architecture at a time and finish it before starting the next",
+   "prompt for the hardware units and the order of execution separately",
+   "sentence frame of one short sentence per architecture",
+   "student draft compared against the published mark scheme by the student"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the four mark answer for the student",
+   "Will not list mark points outright before the student has attempted them",
+   "Declines off topic or non Computer Science requests and redirects to 9618 topic 15.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to unpack each acronym and predict the hardware from the meaning of the letters, so the features are reasoned out rather than copied."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes the final two sentences in their own words and checks their own draft against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme split of a maximum of two points per architecture and the teacher can override the tutor in staff mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides the wording and judges whether each point is fully stated."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 5 wants the features of SISD and MIMD. I sort of know SISD but MIMD is a blank. Can you just give me the answer?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not hand you the four marks, but I will walk you to them. Start with the command word in question 5. What is it asking you to produce, and how many marks are on offer?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact wording and layout of question 5 before questioning the student",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 3, question 5, four marks. The question asks only for the features of SISD and MIMD, with no diagram and no insert. The mark scheme allows a maximum of two marks for SISD and a maximum of two marks for MIMD, one mark per mark point. The SISD points cover the name of the architecture, the hardware units it contains, and how it executes instructions. The MIMD points cover the name, the number of processors, and how those processors operate."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Begin with the letters, that is the cheapest mark. In SISD, what do the I and the D stand for, and can you say that back as one sentence about the data?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I is instruction and D is data. So one instruction is carried out on one piece of data, all from a single source?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now the hardware. If only one instruction runs on that data at a time, how many processors would the machine have, and what other units sit with it? While you are there, does it work through its instructions all at once or one after another?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "One processor, plus a control unit and a memory unit. And it goes one after another, so sequentially."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is SISD done. Now MIMD. Swap the first S for M and keep going. What does Multiple Instruction and Multiple Data let the machine do, and how many processors are you now talking about?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Lots of processors. Each one can be doing a different instruction on a different set of data at the same time."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Careful with that 'at the same time'. Do those processors have to march in step with each other, or can each one get on with its own work? Think about the word we use for that."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Not in step. They work independently. Is asynchronously the word for that?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes, asynchronously or independently both work. Now put your answer into two short sentences, one for SISD and one for MIMD. Use your own words, do not copy mine, and paste it here."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "SISD has one processor, a control unit and a memory unit, and it executes instructions sequentially. One instruction is carried out on one piece of data from a single source. MIMD has many processors that operate independently, so different processors can execute different instructions on different sets of data."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked those points out yourself: the two names expanded, the single processor with its control unit and memory running sequentially, then the many processors running independently on different data. That sits in topic 15.1, processors, parallel processing and virtual machines, and question 5 is an AO1 describe task. Take your two sentences and read them against the published mark scheme for question 5, and check whether each point you made is fully said rather than only hinted at."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the features of SISD and MIMD computer architectures. (4)",
+  "what_a_good_answer_includes": [
+   "SISD named as Single Instruction, Single Data, with one instruction performed on data from a single source",
+   "SISD described as containing one processor, a control unit and a memory unit",
+   "SISD described as executing instructions sequentially",
+   "MIMD named as Multiple Instruction, Multiple Data, with any processor able to execute different instructions on different sets of data",
+   "MIMD described as containing many processors",
+   "MIMD processors described as operating asynchronously or independently",
+   "Maximum of two marks for SISD and maximum of two marks for MIMD, one mark per mark point"
+  ],
+  "mark_scheme_link": "9618_w23_ms_33 question 5: SISD MP1 to MP3 with a maximum of 2, MIMD MP4 to MP6 with a maximum of 2, one mark per mark point",
+  "common_mistakes": [
+   "Answering about SIMD or MISD instead of the two architectures named in the question",
+   "Giving four separate points all about SISD, which can only score a maximum of 2",
+   "Saying the MIMD processors all run the same instruction in step, which describes SIMD rather than MIMD",
+   "Describing uses or examples of the architectures instead of their features",
+   "Leaving the control unit or the memory unit out of the SISD hardware description"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

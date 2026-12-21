@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618-2022-s22-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/22\n© UCLES 2022\n2\nA car has several features.\n\n(a) One feature is a lane detection system. This system monitors the lines on either side of the\nlane. If the car gets too close to one line, the system automatically moves the car away from\nthe line.\n\n\nExplain why the lane detection system is an example of an embedded system.",
+  "mark_scheme_excerpt": "2(a) \n1 mark per point to max 2 \n2 \n \n• \nThe lane detection system is built into / integrated into the car \n \n \n• \nThe lane detection system only performs one task  \n \n \n• \nThe lane detection system is not easily changed/updated by the car \nowner \n2 \n2(b) \n1 mark for primary \n• \ne.g. Miles travelled in the current journey, before the engine is turned off",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the exact wording of each part",
+   "recall volatile and non volatile storage",
+   "split part b into current journey and total mileage",
+   "test the word always in a true or false statement",
+   "ask for short explain back before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for a full written answer are refused until the student attempts the step",
+   "Off syllabus or non educational requests are redirected to 9618 topic 3.1",
+   "Requests for exam answers during assessment are redirected to checking understanding"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test wording such as always and to separate the two storage records rather than accepting a first guess."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply a full model answer and tells the student to check their own wording against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts stay within 9618 syllabus 3.1 and the mark scheme points for question 2."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final written answer and decides which points to include."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 2a, is an embedded system just any computer inside a machine? I keep mixing it up with a normal PC."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the car example. What is the lane detection system physically part of, and does it do many jobs or one fixed job?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "Need the exact wording of question 2 parts a, b and c so the prompts stay grounded.",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2(a) asks why lane detection is an embedded system. 2(b) asks what is stored in primary and secondary storage for current journey miles and total miles. 2(c) asks true or false about resistive touchscreen layers, processor coordinates and any object touch."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The mark scheme rewards two separate points for 2a. One is where the system sits, one is what it is limited to doing. Say those two points in one sentence, using your own words."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It is built into the car and it only does lane detection, so it is not a general purpose computer."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That covers the two directions. Part b now. If the engine is switched off, which store keeps data, primary or secondary?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Secondary, because primary is volatile. But I am not sure which miles go where."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Use that difference. Which mile record only matters during the journey, and which one has to last from when the car was built?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Current journey miles in primary, total miles in secondary. Is that right?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test that against the power off case. The current journey record is only needed while the engine runs, and the total has to last for years. Now 2c. First statement: the screen always has five different layers. What does the word always do to a true or false statement?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It makes it false if there is one exception. I think the five layers bit is false."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Two left. Does a processor work out the horizontal and vertical coordinates, and will a resistive screen respond only to a finger or to any object that presses it? Answer both in short."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Processor for coordinates is true. Any object is true too because it works by pressure, not a special finger."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked through the three parts: you linked embedded to built in and single purpose, separated primary and secondary by what survives power off, and tested the word always plus pressure response. This is 9618 topic 3.1, computers and their components. Check each of your written points against the mark scheme for question 2 and see where your wording matches or needs tightening."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Can you explain why the lane detection system is embedded and identify what the car stores in primary and secondary storage?",
+  "what_a_good_answer_includes": [
+   "2a: the system is built into or integrated into the car",
+   "2a: it performs one task only, or it is not easily changed by the car owner",
+   "2b: primary stores miles for the current journey before the engine is turned off",
+   "2b: secondary stores total miles since the car was built, or the last journey after the engine is switched off",
+   "2c: false for the statement that the screen always has five different layers",
+   "2c: true for the processor working out horizontal and vertical coordinates",
+   "2c: true for the screen working if any object touches it"
+  ],
+  "mark_scheme_link": "Mark scheme 9618/12/M/J/22 question 2 parts a, b and c",
+  "common_mistakes": [
+   "Calling an embedded system the same as a general purpose computer",
+   "Putting the current journey miles in secondary storage",
+   "Putting the total miles in primary storage because the car needs them later",
+   "Saying a resistive touchscreen always has exactly five layers",
+   "Saying a resistive touchscreen needs a special finger or stylus rather than pressure"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

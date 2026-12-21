@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s22_qp_32_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "17.1 Encryption, Encryption Protocols and Digital Certificates"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_32_q7",
+  "source_file": "9618_s22_qp_32.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/22\n© UCLES 2022\n7\nA digital signature is used to validate the authenticity of an electronic message.\n\nIn order to produce a digital signature, a digital certificate is required.\n\n(a) State how a digital certificate is obtained.\n ................................................................................................................................................... [3]\n\n(b) (i) Explain how a digital signature is produced before the message is sent.",
+  "mark_scheme_excerpt": "7(b)(ii)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 4,
+  "scaffolds": [
+   "key ownership prompt",
+   "hash before sign prompt",
+   "three step send chain",
+   "recompute and compare prompt",
+   "certificate issuer prompt"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 4 mark answer",
+   "will not list mark points in order",
+   "will not confirm a wrong key use as correct",
+   "redirects off topic requests back to 17.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student checks their own draft against the question and corrects the key use themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints and prompts, never a model answer to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher can review the dialogue and adjust hints to match class coverage of 17.1."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement of the answer stays with the student and teacher, not the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have done a draft for 7(b)(ii) and I want it checked. It says: the receiver decrypts the digital signature using the sender's private key, then compares it with the message to see if it changed. It is 4 marks so I have probably lost some."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt",
+     "reason": "Need the mark scheme wording for part 7(b)(ii) before giving any feedback on the student draft",
+     "section_hint": "7(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source file fetched: 9618_s22_ms_32.txt. The supplied mark scheme extract for this question is the label 7(b)(ii) only; the extract holds no point list. From the question paper: part (a) is 3 marks, part (b)(i) is 3 marks, part (b)(ii) is 4 marks. Syllabus 17.1 outcome: show understanding of how encryption works."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I comment on the draft, sort out the keys. In a public key system one key is handed out freely and one stays with the owner. Tell me which is which, then read your own sentence again and see which key the receiver has."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The public key is the one you share. The private key stays with the owner and should not leave them. So the receiver would not have the sender's private key at all."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, so one word in your draft has to change. Next point. Does the sender sign the whole message, or a short value produced from the message? Say which, and name the process that produces it."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It is a hash. The hash of the message is what gets signed, not the full message, because the hash is a fixed length."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now build the send side as a chain of three steps and name the key in each step. Start with the sender hashing the message, then tell me what happens to that hash and what gets sent."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Sender hashes the message, encrypts the hash with their own private key, then attaches that encrypted hash to the message and sends both."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is (b)(i) in shape. Now the part you drafted, (b)(ii). Your draft says the receiver compares the signature with the message, but a hash cannot be compared to a whole message. What must the receiver do to the message they received, and what do they do with the decrypted signature?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The receiver decrypts the signature with the sender's public key and gets the original hash. Then they run the same hash function on the message they received and compare the two hash values. If the two match, the message was not altered."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Actually can I ask one more thing. In part (a), is the certificate just downloaded from the sender's website, or does someone else issue it?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Think about trust. If anyone could make their own certificate, the public key on it would mean nothing. Which organisation is trusted to check identity and then issue the certificate, and what does that certificate carry besides the owner's name?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "So a certificate authority issues it after checking who you are, and the certificate carries the public key. Can I get a short practice question on the receive side to test myself?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that the private key never leaves the sender, that the signed value is a hash and not the whole message, and that the receiver decrypts the signature with the sender's public key, rehashes the received message and compares the two values. You also placed certificate issue with a trusted authority. That is topic 17.1 Security, encryption protocols and digital certificates. Write your four lines for (b)(ii) in your own words, then check them against the mark scheme for 7(b)(ii) yourself and see which of your points match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how the digital signature is checked on receipt to show the message was not altered.",
+  "what_a_good_answer_includes": [
+   "receiver decrypts the signature using the sender's public key",
+   "that gives back the hash the sender made",
+   "receiver runs the same hash function on the received message",
+   "the two hash values are compared",
+   "a match shows the message is unchanged, a mismatch shows alteration"
+  ],
+  "mark_scheme_link": "9618_s22_ms_32.txt part 7(b)(ii); extract supplied is the label only, so student compares own points with the full scheme",
+  "common_mistakes": [
+   "using the sender's private key at the receiver end",
+   "comparing the decrypted hash with the message text",
+   "hashing the signature instead of hashing the received message",
+   "forgetting to mention the comparison of the two hash values",
+   "saying the message itself is encrypted with the private key"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt_short"
+  ],
+  "parent_crop_id": "9618_s22_qp_32_q7",
+  "variant": 2
+ }
+}

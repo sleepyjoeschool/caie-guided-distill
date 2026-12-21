@@ -1,0 +1,362 @@
+{
+ "crop_id": "9618-2026-mj-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Apply algorithmic thinking to implement and follow a linked list stored in a 2D array using pointers",
+   "Program procedures that traverse a list structure and stop correctly at a null pointer"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_42_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_42.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 2,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/42/M/J/26\n© Cambridge University Press & Assessment 2026\n3\nA 2D array is used to store the linked list, LinkedList. The linked list stores a maximum of\neight data items. Each data item is an integer.\n\nThe array elements not currently used in the linked list are stored as the empty list.\n\nLinkedList has two pointers:\n•\nStartLinkedList stores a pointer to the first node in the linked list",
+  "mark_scheme_excerpt": "3(a) \n1 mark each \n5  \n• \nLinkedList 2D array with 8 × 2 elements (integer global) \n• \nStartLinkedList (int) initialised with 2 \n• \nStartEmptyList (int) initialised with 7 \n• \nLinkedList initialised with correct data … \n• \n… in correct indices",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13 (AS/A Level, Years 12 and 13)",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read part (a) wording before any code is written",
+   "Trace the pointer chain on paper from StartLinkedList before programming",
+   "Separate the three tasks: declare, traverse, insert",
+   "Name the variable that tracks the current node",
+   "Name the condition that stops the traversal",
+   "Check the student's own draft against the given table row by row"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not paste a complete program that answers 3(a), 3(b) or 3(c)",
+   "Will not give the mark allocation per line of code during the dialogue",
+   "Will not do the trace or the stopping condition for the student",
+   "Declines non-syllabus requests and redirects to topic 19.1 algorithms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the pointer chain and decides the stopping condition themselves; the tutor only questions and hints."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not supply the program code for 3(a) to 3(c); the student must produce and paste their own code into the evidence document."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts are grounded in the published mark scheme wording and syllabus section 19.1, and staff can override to direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of design and testing decisions, including the 8451 insertion test and its screenshot."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 3, the linked list one with the 2D array. I do not really know where to start with this."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_42.txt",
+     "reason": "Need the exact wording of parts (a), (b) and (c) before questioning the student",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Paper 4, Question 3, 9618/42/M/J/26. LinkedList is a 2D array storing a maximum of eight integer data items. Unused elements form the empty list. Two global pointers: StartLinkedList currently 2, StartEmptyList currently 7. Data value -1 means no data in the node. Pointer -1 means end of the linked list or end of the empty list. Parts: 3(a) declare and initialise [5]; 3(b)(i) PrintListItems [4]; 3(b)(ii) PrintEmptyList [3]; 3(b)(iii) extend main program [2]; 3(b)(iv) test [2]; 3(c)(i) AddItem inserts at the end [8]; 3(c)(ii) extend main program [2]; 3(c)(iii) test [1]."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with part (a) only. How many elements does LinkedList need, and what does each of the two parts of an element hold?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Eight items, so 8 rows. Each node needs the data and a pointer, so two columns."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the right shape. Which two variables are specified as pointers, what value does each start with in this question, and why must they be global?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "StartLinkedList starts at 2 and StartEmptyList starts at 7. Global because the procedures all need them."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Fine. Now paste your attempt at the initialisation of the array and the two pointers, and I will look at it rather than write it for you."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "LinkedList = []\nLinkedList.append([9512,5])\nLinkedList.append([5541,3])\nLinkedList.append([1999,0])\nLinkedList.append([6651,-1])\nLinkedList.append([-1,6])\nLinkedList.append([5612,1])\nLinkedList.append([-1,-1])\nStartLinkedList = 2\nStartEmptyList = 7"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Count your append lines and count the indices in the table in the question. Which index has no row, and what should that row contain?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I only appended seven. Index 7 is missing. It should be [-1, 4] because StartEmptyList points at 7."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Fix that one, then look at 3(b)(i). Do the trace by hand first: start at StartLinkedList and follow the pointer column. Which indices do you visit, and where do you stop?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "2, then 0, then 5, then 1, then 3. The pointer at index 3 is -1 so it stops there. Data is 1999, 9512, 5612, 5541, 6651."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Another student wrote a loop from index 0 to 7 and printed LinkedList[i][0] for each row. Using your trace, what extra values would appear in their output?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The -1 values at indices 4, 6 and 7, because those nodes are in the empty list, not the linked list."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "So the loop must not run over all eight indices. Which variable keeps track of the node you are on, and what condition ends the loop for the last node, index 3?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "A temp variable set to StartLinkedList, and while the node value is not -1 I print and then move the temp to the pointer. But then the last one might not print."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That is exactly where marks go missing, so decide it before you code. Which loop arrangement prints data for index 3 and then stops, without printing anything twice?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "The one where I check the current node is not -1, print its data, then update the temp to its pointer. That ends after 3. Can I have a quick check question on the empty list part before I write it?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Trace it: 7 points to 4, 4 points to 6, 6 points to -1. PrintEmptyList outputs the index, not the data. Which three indices come out, and why is the last one easy to lose?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "7, 4, 6. It is easy to lose because the pointer of 6 is -1, so a loop that stops on -1 before printing would skip index 6."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Good. On to 3(c)(i), AddItem, which is the big part. A new node is inserted at the end. Which pointers change when the list is not full, and in what order?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "The data goes into the index stored in StartEmptyList and its pointer becomes -1 because it is now the last node. Then StartEmptyList moves to that node's old pointer. Also the old last node's pointer has to stop being -1 and point to the new node."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Before any of that, one check must come first. What is it, what does AddItem output if it fails, and where would you keep the empty node's old pointer so you do not lose the rest of the empty list?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "If StartEmptyList is -1 then output \"List is full\". And I keep the old pointer in a temp variable before I overwrite it with -1."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "That is your plan, so go and write it. Test AddItem with 8451 and check the printed linked list ends with 8451 while the empty list has lost one index."
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "Okay, I will run it and take the screenshot for the test part."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "You have worked out the 8 by 2 global array and the two starting pointer values yourself, and you found the missing row at index 7 from your own draft rather than from me. You traced the chain 2, 0, 5, 1, 3 and reasoned why looping over every index pulls in the -1 values from the empty list. You decided that PrintListItems must print the current node before moving on, so node 3 is not lost, and that PrintEmptyList outputs indices rather than data. For AddItem you worked out the full check first, then the order of pointer changes, including holding the old StartEmptyList pointer in a temp variable before overwriting it. This sits under topic 19, Computational thinking and Problem-solving, section 19.1 algorithms, linked list operations using pointers in a 2D array. Now open the mark scheme for 3(a) to 3(c) and check each bullet against your own code and your screenshot."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a linked list held in a 2D array with a separate empty list, how would you output every data item in the linked list, then every index in the empty list, and then insert a new value at the end?",
+  "what_a_good_answer_includes": [
+   "A global 2D array with 8 rows and 2 columns, holding data in column 0 and pointers in column 1",
+   "StartLinkedList initialised to 2 and StartEmptyList initialised to 7, both global integers",
+   "All eight rows initialised exactly as given, including the last row of -1 and 4",
+   "A traversal that starts at StartLinkedList, outputs the data of the current node, then moves to that node's pointer",
+   "A stopping condition based on the pointer value -1, arranged so the final node is still output once",
+   "A traversal of the empty list that outputs the index of each node rather than the data, still stopping on -1",
+   "A full-list check on StartEmptyList before insertion, outputting \"List is full\" when it equals -1",
+   "Insertion that writes the new data at the StartEmptyList index, sets that node's pointer to -1, links the old last node to it, and updates StartEmptyList from the saved old pointer"
+  ],
+  "mark_scheme_link": "3(a) 5 marks: array shape, StartLinkedList 2, StartEmptyList 7, correct data, correct indices. 3(b)(i) 4 marks: procedure header starting at StartLinkedList, following pointers, outputting data, stopping on null pointer. 3(b)(ii) 3 marks: header starting at StartEmptyList, following pointers and outputting, stopping correctly. 3(b)(iii) 2 marks: headings and calls. 3(b)(iv) 2 marks for the two outputs. 3(c)(i) up to 8 marks: parameter, full check, \"List is full\", store at StartEmptyList, pointer -1, start at StartLinkedList, follow to last node, repoint last node, update StartEmptyList. 3(c)(ii) 2 marks, 3(c)(iii) 1 mark for the test output.",
+  "common_mistakes": [
+   "Declaring seven rows and dropping index 7",
+   "Looping from 0 to 7 and printing -1 values that belong to the empty list",
+   "Stopping the loop before printing the last node",
+   "Printing the data in PrintEmptyList instead of the index",
+   "Overwriting the StartEmptyList pointer before saving it, so the empty list chain is lost",
+   "Forgetting the full-list check, or checking the linked list instead of the empty list",
+   "Changing the last node's pointer to the new index without setting the new node's pointer to -1 first"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

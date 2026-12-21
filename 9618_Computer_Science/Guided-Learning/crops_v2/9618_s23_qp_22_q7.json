@@ -1,0 +1,308 @@
+{
+ "crop_id": "9618_s23_qp_22_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.1",
+   "12.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the purpose of a development life cycle",
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n7\nA computer system for a shop stores information about each customer. The items of information\ninclude name and address (both postal and email) together with payment details and order history.\nThe system also stores the product categories they are interested in and how they would like to be\ncontacted.\n\n(a) The shop wants to add a program module that will generate emails to be sent to customers who may be interested in receiving details of new products.",
+  "mark_scheme_excerpt": "7(a)(i) \nCorrect answers include: \n \n \nInformation: customer name \nJustification: to personalise / address the email \n \n \nInformation: email address \nJustification: so that the email can be delivered correctly \n \n \nInformation: product category preference \nJustification: to check that the customer would be interested in the product",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the table one row at a time",
+   "name the current state, input, output and next state separately",
+   "check each drawn arrow against the row it came from",
+   "sort fields by what the module does, not by what the database stores",
+   "say the justification as a purpose sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw the completed diagram for the student",
+   "will not list the full set of acceptable answers",
+   "will not mark a draft for them, only question it",
+   "will not answer non-syllabus requests, redirects to Topic 12 program design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks each arrow against the table row themselves instead of accepting a finished diagram."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft work is questioned, never corrected outright, so the submitted answer stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme structure for parts (a) and (b) without publishing the marks."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final diagram and the final justifications and checks them against the mark scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one row at a time keep the task small when the student says they are stuck on part (b)."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor only uses the supplied question, insert and mark scheme and does not ask for personal data or card details from the student."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 7(b) I drew S1 to S2 with nothing on the arrow, then a loop on S2 saying Re-input PIN | Display error, then an arrow to S4 saying Valid PIN, and I sent Too many tries | Block Account back to S1. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+     "reason": "Need the exact table in question 7(b) before checking the student diagram",
+     "section_hint": "Question 7(b) state-transition diagram"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7(a): a new email module for new product details, part (i) asks for three items of information with a justification each, part (ii) asks for two stored items the module would not need with a justification each. Part (b) gives a table with columns current state, input, output, next state, rows for S1 and S2, and asks the student to complete the state-transition diagram. Part (b) is worth 4 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Take the last row of the table on its own. What does it give as the next state after Too many tries?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "S3. But there is no S3 anywhere in my drawing. I thought Block Account just went back to the start."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "S3 is a state in its own right, so what has to appear in the diagram for it, and what goes into it from S2?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A circle labelled S3, with an arrow into it from S2 labelled Too many tries | Block Account."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one of the marks. The stem already prints the S2 Cancel | Re-prompt loop, so look at the rows you have not used yet. Which row gives the label for the arrow from S1 to S2?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The first row, Input PIN. The output box is empty there, so the arrow just says Input PIN?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Arrow labelled with the input, nothing else. Now move to part (a)(i). Draft three items of information plus a justification for each for the new email module."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Name: to personalise the email. Email address: so it actually gets delivered. Payment details: they have their card on file with us."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Read the third one again. Does payment details change who receives this email, or what the email says?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "No, it does nothing for the email at all. So it should not be in (a)(i)."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right, that puts it in part (a)(ii) instead. You need one more stored item that this email module does not use. Which stored contact detail only works for letters, not email?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Postal address. Justification, the email is sent by email not by post."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You checked the last table row and found the state you had missed, labelled the start arrow from the first row, and in part (a) you sorted the fields by what the email module actually does rather than by what the shop stores. That is requirements analysis and state-transition design, from Topic 12 on software development. Put your finished diagram and your two lists beside the mark scheme for 7(a) and 7(b), and compare every arrow and every justification yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In 7(b), why does the Too many tries row need a new state S3, and in 7(a)(ii), why is payment details a better answer there than in 7(a)(i)?",
+  "what_a_good_answer_includes": [
+   "S3 is given as the next state in the table, so it needs its own circle",
+   "the incoming arrow from S2 is labelled Too many tries | Block Account",
+   "payment details has no purpose for an email about new products, nothing is being bought",
+   "a matching justification for each item, such as postal address because a letter is not being sent",
+   "one mark per information item with its justification, within the stated maximum"
+  ],
+  "mark_scheme_link": "7(a)(i) and 7(a)(ii) one mark per information item with matching justification; 7(b) one mark for each of the arrow, the S2 loop label, the S3 circle and incoming label, and the S4 circle and incoming label",
+  "common_mistakes": [
+   "sending Too many tries back to S1 instead of drawing S3",
+   "labelling the S1 to S2 arrow with an output when the output cell is empty",
+   "choosing a stored field because it is in the system rather than because the module uses it",
+   "writing a justification that repeats the field name instead of giving a purpose"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s23_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_22_q7",
+  "variant": 2
+ }
+}

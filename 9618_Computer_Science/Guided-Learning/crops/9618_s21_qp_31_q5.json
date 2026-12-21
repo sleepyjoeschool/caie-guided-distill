@@ -1,0 +1,332 @@
+{
+ "crop_id": "9618-2021-mj-q31-q5-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion",
+   "Apply algorithmic thinking to trace a shortest-path algorithm and justify each update"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_31_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/21\n© UCLES 2021\n[Turn over\n5\n(a)  Calculate the shortest distance between the base and each of the other towns in the diagram\nusing Dijkstra’s algorithm.\n\n\nShow your working and write your answers in the table provided.\nBase\nTown 1\nTown 3\n4\n5\n5\n8\n2\n1\n7\n6\n1\n3\nTown 5\nTown 4\nTown 2\nTown 6\nWorking  .........",
+  "mark_scheme_excerpt": "5(a) \nWorking (Max 3) \n5 \n \nMay be seen on diagram  \n• \nInitialisation: setting Base to 0  \n• \n…  and the rest of the towns to ∞  \n• \nEvidence to show values at nodes being updated   \n• \nEvidence to show ‘visited node(s)’ \n \nMay be seen in working section of paper \n• \nEvidence to show calculation of at least one route",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one step of the algorithm at a time",
+   "student says back the meaning of a term before using it",
+   "student writes its own working line before any hint",
+   "part (b) handled as three separate prompts"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not produce the finished Town 1 to Town 6 table for the student",
+   "will not write the full three-mark part (b) answer",
+   "will not do the whole trace in one reply",
+   "redirects off-topic requests back to Dijkstra or graphs in AI"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces the algorithm and tests its own direct-edge assumption instead of being handed the table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Working lines are the student's own, and the finished table is never supplied by the tutor."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme order of initialisation, update evidence and visited nodes, so the teacher can see where the student stalled."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final values and checks them against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 5 part (a). I have a diagram of towns all joined up and I have to fill a table of shortest distances from the Base. I have read about Dijkstra but I do not know how to start it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the setup, before you look at a single road. Dijkstra needs a number sitting at every town first. What does the Base hold at the start, and what do the other towns hold?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+     "reason": "Need the exact Q5 wording and the working and answer table layout so my hints match the printed paper",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Q5(a) shows a diagram of towns joined by weighted edges with Base as the start node, and asks for the shortest distance from the Base to each of the other towns using Dijkstra's algorithm. Working space and an answer table for Town 1 to Town 6 are provided, 5 marks. Q5(b) asks candidates to explain the use of graphs to aid Artificial Intelligence, 3 marks. Mark scheme for (a) gives up to 3 marks for working: initialisation of Base to 0 and the rest to infinity, evidence of values being updated, evidence of visited nodes, and calculation of more than one route for at least one town. The edge weights exist only in the printed diagram."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper gives you working space and a table for Town 1 to Town 6. So before touching the roads, what value does Base hold and what value does every other town hold?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Base is 0. The others are infinity until we can get to them. Is that right?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the initialisation step. Now a word we will use a lot. What does a tentative distance mean, as opposed to a final one?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Tentative means it is the best I have found so far but it might get smaller later."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes. So the algorithm picks the unsettled town with the smallest tentative value and checks whether going through it gives anything shorter. Take the Base as that first pick. Which town does it settle, and does any other town's value change because of it?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Hmm, I thought I just take the smallest edge from the Base to each town and write that down. That is the shortest, is it not?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test that on a two-edge route. Base to Town 3 to Town 1. What does the direct edge give you for Town 1, and what does the route through Town 3 give you?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Direct is 5, but through Town 3 it is 2 plus 1, so 3. So the direct edge is not always the shortest."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the update step doing its job. What will you put in the working box so the examiner can see values changing and towns being finished?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "I will write the values on the diagram and cross out the visited towns, with each route I calculated underneath. Do I need a calculation for more than one town?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "One full route calculation and more than one route tried for at least one town will do. Finish the rest of the table yourself. Now part (b): explain the use of graphs to aid AI. Where does a graph structure appear inside AI, rather than in route finding?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Neural networks are graphs? I wrote graphs are used in AI to store data so it runs faster, but that feels wrong."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Storing data is not the point. Think about what the nodes and the connections stand for in a neural network. What is a graph giving the AI system there?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "The connections between the nodes. So it gives relationships."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is one marking point. A second is about AI problems being solved as finding a path through a graph. Name a search algorithm that does that."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "A* or Dijkstra's, like in part (a)."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Either is accepted as an example. The third point is machine learning. Give one method where a network is used, and then all three points are covered."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Back propagation of errors. Can I do one more quick practice on Dijkstra before I stop?"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out the setup with Base at 0 and the rest at infinity, what tentative means, and why the update step matters when a two-edge route beats a direct edge. You also showed how to record values and visited towns in your working. For part (b) you moved from storing data to graphs giving relationships, path finding as an AI problem and a named learning method. This sits under topic 19, Computational thinking and Problem-solving, with algorithms and graph algorithms. Your practice can be redrawing the Base trace tomorrow without the paper in front of you. Now take the published mark scheme for 5(a) and 5(b) and check each value and each point against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Part (b): explain the use of graphs to aid Artificial Intelligence (3 marks). What should a full-mark answer contain?",
+  "what_a_good_answer_includes": [
+   "Artificial neural networks can be represented using graphs",
+   "Graphs provide structures for relationships, or show relationships between nodes",
+   "AI problems can be defined or solved as finding a path in a graph",
+   "Graphs can be analysed or ingested by a range of algorithms, for example A* or Dijkstra's algorithm",
+   "Used in machine learning",
+   "An example of a method, for example back propagation of errors or regression methods"
+  ],
+  "mark_scheme_link": "9618/31 May/June 2021 mark scheme, question 5(b): one mark for each correct marking point, maximum 3. Question 5(a): up to 3 marks for working, up to 2 marks for the correct distances.",
+  "common_mistakes": [
+   "Describing a graph as a way of storing data or making AI run faster",
+   "Naming Dijkstra or A* without linking it to AI problems as path finding",
+   "Giving no example of a learning method such as back propagation",
+   "In part (a), taking only direct edges from the Base and never updating a value",
+   "In part (a), doing the trace on the diagram only, with no visible calculation of at least one route"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

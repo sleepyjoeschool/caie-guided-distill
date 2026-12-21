@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618-2022-mj-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_43_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/43/M/J/22\n© UCLES 2022\n1\nThe text file HighScore.txt stores the players who have scored the top ten scores in a game,\nin descending order of score. The file stores the 3-character name of the player, and their integer\nscore, in the order: player, score.\n\nFor example, the current top player in the text file:\n\n\nFYI is the player name\n\n\n10 000 is the score\n\nThe program:",
+  "mark_scheme_excerpt": "1(a) \n9618/43 \n \n===== PAGE 5 =====\nMay/June 2022 \n \n6 \nMarks \nCambridge International AS & A Level Mark Scheme \nLooping 10 times // looping until end of file (e.g. 10 pairs of data) \n    BufferedReader Reader = new BufferedReader(F); \nPUBLISHED \nAnswer \nPage 5 of 34",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reread the question wording to find the number of elements",
+   "name the file and the first action inside the procedure",
+   "list the run-time failures a file open or read can cause",
+   "check the student's own draft against the point list they built",
+   "say the requirements back in order before coding further"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full program for the student",
+   "declines to give the finished procedure or the full mark list before the student has attempted it",
+   "declines non-syllabus requests and redirects to file processing and exception handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks the element count and the run-time failure cases themselves before any code is confirmed."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft feedback points at the gaps and asks the student to close them rather than handing over a finished procedure to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the 9618 mark points for 1(a) and 1(b) and leaves the final marking judgement with the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the code and checks the result against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "sir, for 1(a) i declared PlayerNames[10] and PlayerScores[10]. is that enough?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Look at the wording of part (a) again. It gives you the number of elements the structure must hold. Find that number, then tell me what the spare element is for."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+     "reason": "Check the exact wording and mark allocation for question 1 parts (a) and (b) before discussing the array size and file reading procedure",
+     "section_hint": "Question 1 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 1(a), 2 marks: declare one or more global data structures holding 11 elements, 10 read from HighScore.txt plus 1 for the player the user inserts, storing the 3-character player name and the integer score. Part 1(b), 6 marks for ReadHighScores(): procedure heading and end, opening the text file HighScore.txt for reading, try and catch around the file handling with suitable output, looping 10 times (or until end of file) over the pairs of lines, storing the name and score in the structure, and closing the file."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So 10 is one short. What number belongs in both declarations, and why does the mark scheme keep the two arrays the same size?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "11, one for the new player. also what does global mean here?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Global means the arrays are declared outside the procedures, so every procedure works on the same data. Where will you put those two declarations? And what would go wrong if one array were longer than the other?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "at the top, before the procedures. if one was longer the name and score wouldnt line up"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now part 1(b). What is the very first action inside ReadHighScores(), and which file name does it use?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "open HighScore.txt for reading"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Name two things that can go wrong at run time when a program opens or reads a file."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "the file isnt there, and something goes wrong while reading"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Right. So what structure wraps the file work to handle those, and what should the program do when it catches one of them?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "this is my 1(b) so far:\n\ndef ReadHighScores():\n  File = open(\"HighScore.txt\", \"r\")\n  for x in range(0, 10):\n    Names[x] = File.readline()\n    Scores[x] = File.readline()\n  File.close()\n\nis this ok?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have the loop, the two reads at the same index and the close. What from turn 13 is still missing? And what would your loop do if the file held fewer than ten pairs?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "oh right, no try and catch. it would probably crash on a short file"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Fix both of those, then say back to me, in order, everything a full-mark ReadHighScores() needs."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "heading, open the file, try and catch with a message, loop ten times reading name then score, close the file"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Before you carry on with the rest of question 1, look back at what you worked out here. You found that 11 elements are needed because the new player needs a slot, you explained what global means and where the declarations go, you worked out that the file is opened by name, and you named the run-time failures before adding try and catch around the file work. You also spotted that your own draft was missing that handling and that a short file would break your loop. The syllabus topic is 20.2, File Processing and Exception Handling. Take your corrected procedure and check it line by line against the 1(b) mark scheme yourself, then bring back anything that does not match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the ReadHighScores() procedure for question 1(b) so that it opens HighScore.txt, reads the ten pairs of name and score into the global arrays, handles file errors and closes the file.",
+  "what_a_good_answer_includes": [
+   "procedure heading and end",
+   "opening HighScore.txt as a text file for reading",
+   "try and catch around the file handling with a suitable message such as no file found",
+   "looping ten times, or until end of file, over the pairs of lines",
+   "reading the player name then the score and storing both at the same index in the structures",
+   "closing the file at the end"
+  ],
+  "mark_scheme_link": "1(b), 6 marks, 1 mark per mark point to a maximum of 6",
+  "common_mistakes": [
+   "arrays declared with 10 elements instead of 11",
+   "no try and catch, so a missing file crashes the program",
+   "reading the name and the score into different indexes so the pair no longer matches",
+   "forgetting to close the file",
+   "looping 11 times and reading an extra empty pair"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_ms_43.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "crop_id": "9618_s21_qp_31_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Normalise a binary floating-point number",
+   "Calculate the denary value of a binary floating-point number",
+   "Explain the effect of the number of mantissa and exponent bits on range and precision"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/21\n© UCLES 2021\n1\nReal numbers are stored in a computer system using floating-point representation with:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\nTwo’s complement form for both the mantissa and the exponent.\n\n(a) Calculate the normalised floating-point representation of -7.25 in this system.",
+  "mark_scheme_excerpt": "1(a) \nWorking: one mark for calculation of the mantissa and one mark for \n3 \ncalculation or use of the exponent \n \nExponent: one from: \n= 0.11101 × 23 // 0.11101 × 211 //  0.11101 × 103 //  0.11101 × 1011 \n= 1.00011 × 23 // 1.00011 × 211 //  1.00011 × 103 //  1.00011 × 1011 \n= appropriate shifting of binary point for +7.25",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the normalisation rule before touching bits",
+   "count places by writing the string out",
+   "separate range from precision",
+   "one part of the question at a time",
+   "student checks own draft before tutor comments"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not hand over the finished mantissa and exponent pair",
+   "will not mark the draft for the student",
+   "will not skip straight to part (d) before part (c) is corrected",
+   "declines non-syllabus requests and redirects to topic 13.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the normalisation rule and corrects the shift direction before any marking happens."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor critiques the reasoning but never supplies the finished mantissa and exponent pair, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints stay inside the 9618 mark scheme wording for 1(c) and 1(d) and the 13.3 outcomes, with staff able to take over in direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Each step ends with the student deciding the next move, and the final check against the mark scheme is done by the student, not the model."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at part (c). The mantissa is 0000000111 and the exponent is 100111. I moved the mantissa six places to the right to get 0000111000 and added six to the exponent to get 101101, so the value stays the same. Can you check it before I move on to part (d)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can check one thing at a time. Start with the rule rather than my opinion. In two's complement, what has to be true of the leftmost two bits of a normalised mantissa?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+     "reason": "confirm the exact bit strings printed in part (c) and the part structure for (d)",
+     "section_hint": "Question 1 parts (c) and (d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 uses 10 mantissa bits and 6 exponent bits, two's complement for both. Part (c) supplies mantissa 0000000111 with exponent 100111 and asks for the normalised form for 3 marks. Part (d)(i) asks why 513 cannot be stored accurately for 3 marks, and (d)(ii) asks for an alteration that keeps the same total number of bits for 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The first two bits have to be different, so 01 or 10. Ours starts 00, so it was never normalised. I moved it the wrong way, didn't I."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Go with that. Write 0000000111 out and move it left one place at a time until the first two bits read 01 or 10. Count each move out loud. How many places does it take?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Six places. I land on 0111000000, and the first two bits are 01. So the mantissa is 0111000000."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now the exponent, and the value must not change. If the mantissa moved six places to the left, what has to happen to the exponent? Put it in words first, then do the arithmetic."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It has to come down by six, because the mantissa got bigger. So minus 25 minus 6 gives minus 31. In six bits, 32 minus 31 is 1, so 100000 add 1 is 100001. Exponent 100001."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s21_qp_31_q1",
+     "part": "1(d)(i)"
+    }
+   }
+  },
+  {
+   "turn": 11,
+   "role": "tool",
+   "text": "Mark scheme 1(d)(i) awards one mark each for: saying 513 needs 11 bits or more than the 10 available, giving 513 in binary as 1000000001 or its normalised form, and naming overflow."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "So the working earns marks even when the final bits are wrong. Fair enough. But I still don't see the problem with 513. The exponent can reach 31, so the range looks enormous, why would that number not fit?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "What you just described is range. The trouble with 513 is precision instead. Write 513 in binary, normalise it, then count how many mantissa bits you would need. What comes out?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "513 is 1000000001. Normalised it becomes 0.1000000001, so that is ten bits after the point plus the leading 0, and I only have ten mantissa bits altogether. So it cannot fit and part of it is lost. That is the overflow."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That covers (d)(i). For (d)(ii) the total must stay at 16 bits. If the mantissa needs more room, where do the extra bits come from, and what does that cost you?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "From the exponent. Give the mantissa 11 bits and the exponent 5, then 0.1000000001 fits. The cost is a smaller exponent range, so very large numbers get harder to store."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You corrected the shift direction yourself, moved the mantissa six places to 0111000000, took the exponent down to 100001, then linked 513 to an 11 bit mantissa and overflow, and finished by trading mantissa bits against exponent bits. That is topic 13.3 on floating-point representation and manipulation. Now open the mark scheme for 1(c) and 1(d) and go line by line through what you wrote, deciding which of your statements match a marking point and which do not."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a system with 10 two's complement mantissa bits and 6 two's complement exponent bits, normalise the number 0000000111 100111, then explain in your own words why 513 cannot be stored accurately using the same 16 bits.",
+  "what_a_good_answer_includes": [
+   "the mantissa moved six places left to give 0111000000",
+   "the exponent reduced by six to give 100001",
+   "the statement that the first two bits now differ, so the mantissa is normalised",
+   "513 in binary written as 1000000001, whose normalised mantissa needs 11 bits",
+   "overflow named as the result of the value not fitting",
+   "for (d)(ii) more mantissa bits matched by fewer exponent bits with the total still 16"
+  ],
+  "mark_scheme_link": "1(c) one mark for working, one for correct mantissa, one for correct exponent. 1(d)(i) one mark each for the 11 bit requirement, the binary or normalised form of 513, and overflow. 1(d)(ii) one mark for increasing mantissa bits and one for the matching reduction in exponent bits.",
+  "common_mistakes": [
+   "shifting the mantissa to the right instead of to the left",
+   "adding the shift to the exponent instead of subtracting it",
+   "reading the six exponent bits as unsigned rather than two's complement",
+   "answering (d)(i) with a statement about range when the issue is precision",
+   "leaving out the word overflow",
+   "giving extra mantissa bits in (d)(ii) without saying where the bits come from"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_31_q1",
+  "variant": 2
+ }
+}

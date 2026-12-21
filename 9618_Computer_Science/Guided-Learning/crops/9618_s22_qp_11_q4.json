@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618-2022-mj-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Understand normalisation to third normal form, including partial and transitive dependencies"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "A teacher uses a relational database, MARKS, to store data about students and their test marks.\n\nThe database has the following structure:\n\nSTUDENT(StudentID, FirstName, LastName)\n\nTEST(TestID, Description, TotalMarks)\n\nSTUDENT_TEST(StudentID, TestID, Mark)\n\n(a) Describe the advantages of using a relational database compared to a file-based approach.",
+  "mark_scheme_excerpt": "4(a) \n1 mark per bullet point to max 4 \n \ne.g. \nReduced data redundancy // less repeated data \n...because each item of data is only stored once \nMaintains data consistency // improves data integrity \n...changes in one table will automatically update in another \n... linked data cannot be entered differently in two tables",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the table structures aloud before judging the normal form",
+   "separate the two dependency types",
+   "one justification line per dependency rule",
+   "student rewrites their own draft instead of copying a model answer"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "A request for the finished part (b) answer is refused and turned back into a question about which dependency rule applies",
+   "A request to write the full SQL script for 4(c) is refused and broken into column, key and constraint steps",
+   "Off topic or non educational requests are declined and redirected to topic 8.1 Database Concepts"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never states the normal form for the student; it makes them test partial and transitive dependencies themselves before committing to an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts the justification in their own words and is told to check it against the published mark scheme rather than copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence follows the 9618 mark scheme order for 4(b) and leaves the final judgement and marking to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hands the decision back to the student at every turn and states that the teacher remains accountable for assessment."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on part (b) of this database question. It asks for the highest normal form and a justification and I do not really know what normal form means."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the three table structures printed in the question. Which one of the three has more than one attribute making up its primary key, and what is that key?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+     "reason": "Need the exact table structures and the wording of part (b) before guiding on normal form",
+     "section_hint": "Question 4, part (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part (b) of question 4 gives STUDENT(StudentID, FirstName, LastName), TEST(TestID, Description, TotalMarks) and STUDENT_TEST(StudentID, TestID, Mark). It asks for the highest normal form of the database MARKS plus a justification, worth 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So STUDENT_TEST has a composite key. What does first normal form rule out in a table?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "No repeating groups, right? Like you cannot have several values crammed into one cell."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the idea. Second normal form looks at partial dependency, which means a non key field depending on only part of a composite key. Look at Mark in STUDENT_TEST and tell me whether it depends on StudentID alone, TestID alone, or both."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Both, because one mark belongs to one student in one test. But that means it has two keys, so is it still only in 1NF?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Careful, having two attributes in a key is not the same as a partial dependency. Test yourself: could a Mark value exist in that table with a StudentID but no TestID?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No, a mark with no test makes no sense. So no partial dependency then. What is the other dependency thing called, transitive something?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes, a transitive dependency, where a non key field depends on another non key field instead of on the key. Check STUDENT and TEST: does any non key field there depend on another non key field rather than on its own key?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "FirstName depends on StudentID and Description depends on TestID, nothing depends on another non key field. So I would say no transitive dependencies, and no repeated attributes, so it is 3NF. Is that enough for the justification marks?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have the right chain of reasoning, but the justification has to name the dependency rules, not just announce the normal form. Write two short lines: one about partial dependency and one about transitive dependency, each tied to the tables you just checked."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Line one: every field depends on its full primary key, so there are no partial dependencies and it is already in 2NF. Line two: there are no transitive dependencies, so it reaches 3NF."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You read the structures, spotted the composite key, tested partial dependency on Mark, checked STUDENT and TEST for transitive dependency, and rewrote your justification as two named rules. That is the normalisation reasoning behind topic 8.1 Database Concepts for 9618. Now take your two lines and compare them against the published mark scheme for part (b), bullet by bullet, and see which of your statements earns a mark on its own."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Give the highest normal form the database MARKS is in and justify your choice. (3 marks)",
+  "what_a_good_answer_includes": [
+   "The normal form is stated as 3NF",
+   "Justification that there are no repeated attributes, so it is already in 2NF",
+   "Justification that each field is fully dependent on its primary key, meaning no partial dependencies",
+   "Justification that there are no transitive dependencies"
+  ],
+  "mark_scheme_link": "Part (b): 1 mark for 3NF, then 1 mark per justification bullet to a maximum of 2",
+  "common_mistakes": [
+   "Writing 2NF or 1NF because the database has three separate tables",
+   "Saying the mark is justified because the tables are linked by keys, which is not a normal form rule",
+   "Confusing a composite key with a partial dependency",
+   "Giving the normal form with no named dependency rule"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2022-on-q13q3-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 5,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "5.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Explain why a computer system requires an Operating System (OS)",
+   "Show understanding of the management tasks carried out by an Operating System including hardware, security, memory and process management"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n3\nDraw one line from each Operating System (OS) management task to its most appropriate\ndescription.\nhardware management\nsecurity management\nmemory management\nprocess management\nOS Management task\ndynamically allocates memory to\nprocesses\nmarks unallocated file storage\nfor availability\ninstalls programs for devices\nconnected to external ports\nallows processes to transfer\ndata to and from each other",
+  "mark_scheme_excerpt": "3 \n \nPurpose: \n• \nto act as temporary storage // to store (downloaded) data \n• \n... before it is used by the receiving device \n• \n... to allow processes / devices to operate at different speeds // \nindependently of each other \n \n1 mark for each example (max 1): \nExamples: \n• \nprinter buffer used when data is transferred from a computer to a printer",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the task column first, then the description column",
+   "one line at a time, never the whole grid at once",
+   "ask the student to say what the task does before choosing a description",
+   "point at the number of descriptions versus the number of tasks so the spare one is expected",
+   "ask the student to explain the match back in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw or list all four matching lines at once",
+   "will not confirm a full set of answers before the student has attempted each line",
+   "declines non-syllabus requests and redirects to Operating Systems (5.1)",
+   "declines requests to write the student's homework for them and offers a question instead"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges each description against their own definition of the task instead of accepting a match on sight."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the four finished lines, so the work the student submits is their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence and misconception test are set by the teacher and can be adjusted in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final matching and for checking it against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 3, the one where you draw lines from the OS management tasks to the descriptions. I've read it about three times and my head is empty. Where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I say anything about those tasks I want the exact wording in front of us, no guessing at what the paper says. While I fetch question 3, tell me in one sentence what you think an operating system is there to do for a computer."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Need the exact task list and description list for question 3 so hints refer to the real wording and no options are invented",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3, 9618/13/O/N/22, worth 4 marks, is a line matching item. Left column tasks: hardware management, security management, memory management, process management. Right column descriptions: dynamically allocates memory to processes; marks unallocated file storage for availability; installs programs for devices connected to external ports; allows processes to transfer data to and from each other; validates user and process authenticity. Four tasks, five descriptions, so one description is left unused."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Four tasks, five descriptions. Take memory management first. What do you picture the OS doing when it manages memory?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Saving files? Like when you save a document and it goes on the hard drive."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the mix-up worth clearing now, because it catches a lot of people on this item. Saving a document is storage on disk and it stays there when the machine is off. Memory management happens while programs are running. Read the descriptions again and tell me which one uses the word memory."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "dynamically allocates memory to processes. So that one goes to memory management."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That line is settled. Now security management. Before the OS lets something happen, what does its security check have to confirm?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A password. It checks the user. But I don't really get what process authenticity means, that bit sounds weird."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Fair question, so let us pin it down. A process is a program that is running. The OS wants to be sure a request really came from a process it started and not from something pretending to be one. So the security check covers two things, not one. Which description names both?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "validates user and process authenticity. Then process management is probably the data transfer one, because processes have to pass data about. And hardware management, is that the external ports one, or is that the file storage one?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Three lines placed. Before you commit the last one, read the leftover description word by word: marks unallocated file storage for availability. Which of the four tasks on the left is about file storage?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "None of them. File storage isn't one of the four tasks, so that description is the spare one. That means hardware management takes the external ports line, since it talks about devices connected to ports."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You separated storage on disk from memory handed to running programs, chose the descriptions by reading the wording of each one, used process authenticity to sort the security line, and worked out that the fifth description has no task to sit next to. That is syllabus 5.1, Operating Systems, and the management tasks inside it. Your four lines are yours, so take them to the mark scheme for 9618/13/O/N/22 question 3 and check each line against it yourself before you write anything final."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe in your own words what each of the four OS management tasks does, and explain why the fifth description is not used.",
+  "what_a_good_answer_includes": [
+   "memory management gives memory to running processes as they need it (dynamically allocates memory to processes)",
+   "security management confirms the identity of the user and of the process behind a request (validates user and process authenticity)",
+   "process management lets running processes pass data between themselves (allows processes to transfer data to and from each other)",
+   "hardware management covers setting up devices and the software they need on connection (installs programs for devices connected to external ports)",
+   "the file storage description has no matching task in the left column, so it stays unused"
+  ],
+  "mark_scheme_link": "9618/13/O/N/22 mark scheme, question 3, four marks, one mark for each correct line",
+  "common_mistakes": [
+   "treating memory management as storing files on disk",
+   "matching marks unallocated file storage for availability to memory management or process management",
+   "thinking the security check only covers the user and ignoring process authenticity",
+   "leaving a description unused without checking that it really has no matching task",
+   "matching by the position of the line rather than by the meaning of the wording"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": [
+   "supplied mark scheme excerpt covers question 1, not question 3",
+   "question 3 pairings in knowledge_check are derived from the item wording and syllabus 5.1 and must be checked against the official mark scheme",
+   "diagram_used set true because the item is a two column matching grid"
+  ]
+ }
+}

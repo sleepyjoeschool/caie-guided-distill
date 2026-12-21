@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2023-w23-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage",
+   "Show understanding of the purpose and use of buffers",
+   "Show understanding of how ports are used to connect peripherals"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/23\n© UCLES 2023\n7\nA laptop computer has Static RAM (SRAM).\n\nA virtual reality headset and a laser printer are connected to the laptop.\n\n(a) Explain why Static RAM is used in the laptop instead of Dynamic RAM. [2]\n\n(b) Identify two reasons for using Electrically Erasable Programmable ROM (EEPROM) in a virtual reality headset. [2]",
+  "mark_scheme_excerpt": "7(a) 1 mark for each bullet point (max 2). • Static RAM has faster access time • …because it does not need to be refreshed • …used on the CPU for improvement of CPU cache speed 7(b) 1 mark for each bullet point (max 2) • EEPROM allows frequent / multiple read / write / erase operations • …which means that the contents of the firmware in the headset can be changed easily",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "asks the student to locate SRAM inside the laptop before discussing speed",
+   "prompts the student to contrast refreshing in DRAM with SRAM",
+   "asks the student to name the part of the EEPROM name that signals rewritability",
+   "turns the buffer into a slow-printer versus fast-laptop story",
+   "asks the student to link a port choice to what the headset must carry"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 11-mark answer for the student",
+   "will not read out the mark scheme bullets as a list",
+   "will not answer non-syllabus or off-topic requests, redirects to Topic 3 Hardware"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student builds each part of the answer from their own reasoning about memory refresh, firmware rewriting and speed mismatch, rather than copying a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished answer and tells the student to check their own working against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question prompts follow the 9618 mark scheme order (a to d) so the teacher can see which bullet the student is missing."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the answer stays with the student and the teacher; the tutor only prompts and summarises what was worked out."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 7. Part (a) says explain why SRAM is used instead of DRAM and all I know is that SRAM is static RAM."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take it a part at a time. For (a), tell me where SRAM actually sits inside a laptop and what job it is doing there."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+     "reason": "Check the exact wording and part order of question 7 before prompting the student",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 has four parts. Part (a) asks why SRAM is used in the laptop instead of DRAM, 2 marks. Part (b) asks for two reasons for using EEPROM in a VR headset, 2 marks. Part (c) asks how the laser printer makes use of a buffer, 4 marks. Part (d) asks for one port for the VR headset plus a justification, 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So four parts, (a) to (d). Back to (a): where in the laptop is the SRAM, and what is it holding?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "In the CPU cache I think. It holds what the processor needs next."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now the other half of (a), the 'instead of DRAM' half. What does DRAM have to keep doing that SRAM does not, and what does that do to how quickly it can be read?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Refreshing? DRAM keeps refreshing itself so maybe it's slower."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Put those two ideas into one sentence an examiner can tick, and name the place the SRAM is being used."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "SRAM has a faster access time because it does not need to be refreshed, and it is used on the CPU to improve cache speed."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That covers both marks for (a). Now (b). Which part of the name EEPROM tells you the contents can be changed, and what inside a VR headset would you want to change?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Electrically erasable, so the firmware can be changed. Do you have to wipe the whole chip before writing to it?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have just asked the question that leads to the second mark, so answer it yourself and then give me two short reasons for EEPROM. Then move to (c): what problem is the buffer solving when the laptop sends a job to a laser printer?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The printer is much slower, so the laptop would be stuck waiting. The laptop sends the print data to the buffer at laptop speed and the printer takes it at printer speed. When the buffer is empty it sends an interrupt asking for more data."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is most of (c). One thing you have not said yet: what can the user keep doing while the printer is still printing? Add that, then go to (d). The headset carries video, audio and data. Which port would you choose, and what is your reason?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "HDMI, because the video and audio go down the same cable so I only need one cable."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the refresh and access-time link yourself for (a), you got to rewritable firmware for (b) and to the speed mismatch and interrupt for (c), and you justified HDMI from what the headset has to carry in (d). This sits in Topic 3.1, computers and their components. Before you write it out, compare each of your four answers against the mark scheme and see which bullet points you actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why SRAM is used in a laptop instead of DRAM, give two reasons for using EEPROM in a VR headset, describe how a laser printer uses a buffer, and name one port for the headset with a justification.",
+  "what_a_good_answer_includes": [
+   "(a) SRAM access time is faster than DRAM, and the reason is that SRAM does not need to be refreshed",
+   "(a) a link to the CPU cache, where SRAM is used to improve cache speed",
+   "(b) EEPROM allows frequent or multiple read, write and erase operations",
+   "(b) firmware in the headset can be changed without fully erasing it first",
+   "(c) print instructions and data are sent from the laptop to the buffer at laptop speed",
+   "(c) data is transferred from the buffer to the printer at printer speed, so the user can keep using the laptop instead of waiting for the slower printer",
+   "(c) an interrupt is sent to the laptop when the buffer is empty, requesting more data",
+   "(d) USB with fast data transfer speeds and its universal standard, or HDMI with video and audio on one cable and the convenience of one cable"
+  ],
+  "mark_scheme_link": "Q7(a) 2 marks, Q7(b) 2 marks, Q7(c) 4 marks, Q7(d) 3 marks, Cambridge 9618/13/O/N/23",
+  "common_mistakes": [
+   "Saying SRAM is faster without saying why, so only the first bullet is credited",
+   "Confusing SRAM with ROM or with the hard drive instead of the CPU cache",
+   "Treating EEPROM as ordinary ROM and saying it cannot be changed",
+   "Describing a buffer as storage for files rather than a temporary store between a fast and a slow device",
+   "Forgetting the interrupt that requests more data when the buffer empties",
+   "Naming a port with no justification, or giving a justification that does not match the port"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

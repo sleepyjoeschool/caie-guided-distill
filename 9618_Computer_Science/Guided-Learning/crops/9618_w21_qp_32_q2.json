@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2021-w21-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_32_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "2\nDraw one line from each programming paradigm to its most appropriate description.\n\nDeclarative\nImperative\nLow-level\nObject-oriented\nProgramming paradigm\nPrograms using the instruction set of a\nprocessor\nPrograms based on events such as user\nactions or sensor outputs\nPrograms with an explicit sequence of\ncommands that update the program state,\nwith or without procedure calls",
+  "mark_scheme_excerpt": "2 \n \n• \n010111000110 (correct mantissa)  \n• \n0111 (correct exponent)  \n2 \n1(a)(ii) \nOne mark for each correct consequence \nOne mark for each correct justification \n \nConsequence \n• \nThe precision/accuracy of the number would be reduced \n \nJustification \n• \n… because the least significant bits of the original number have been",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the right hand column of descriptions before touching the left column of paradigm names",
+   "match one line at a time, starting with the description that is easiest to recognise",
+   "say the match aloud in the student's own words before committing to the line",
+   "notice that there are five descriptions but only four paradigms, so one description is unused"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw or state the four correct lines outright",
+   "will not paste out a full written answer for the student to copy",
+   "will not answer off-topic questions; redirects to syllabus 20.1 programming paradigms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the completed matching and asks the student to justify each line using the wording of the description itself."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student does the reasoning and drafting; the tutor never supplies a finished answer to submit as their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows syllabus section 20.1 and the mark allocation of four marks, keeping the teacher's judgement about the final answer."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check against the mark scheme stays with the student and their teacher, not with the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "This matching one is four marks and I don't know where to start. Do I draw the lines anywhere or is there a right order?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+     "reason": "Need the exact wording of Question 2 so I question the student on the real descriptions rather than invented ones",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Opened 9618_w21_qp_32.txt. Question 2 is a line-matching task worth 4 marks. Left column has four paradigms: Declarative, Imperative, Low-level, Object-oriented. Right column has five descriptions, including one about a processor instruction set, one about events such as user actions or sensor outputs, one about an explicit sequence of commands that update program state, one about class, inheritance, encapsulation and polymorphism, and one about specifying the desired result rather than how to get it. There are more descriptions than paradigms."
+  },
+  {
+   "turn": 4,
+   "role": "student",
+   "text": "So there are five descriptions and only four paradigms? Do I use all five?"
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You spotted that yourself, so there must be one description that no paradigm needs. Start with the description that is hardest to mix up. Which one mentions the instruction set of a processor?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The first description on the right. Programs using the instruction set of a processor."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now look at the four paradigm names on the left. Which name fits a program built from a processor's own instruction set, and what makes that name the right one?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Low-level? Because machine code instructions are low level, close to the hardware."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is one line placed. Next take the description that lists class, inheritance, encapsulation and polymorphism. Which paradigm name does that vocabulary belong to?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Object-oriented, that's easy. But can I ask something? What actually is a paradigm? I can match these but I don't really get the word."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "It is just a style or approach to writing programs, a shared set of ideas about how code is organised. In your own words, how would a low-level style differ from an object-oriented style?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Low-level works with the raw instructions, object-oriented works with objects and classes that hold their own data and behaviour. So my draft is low-level goes to the processor one, object-oriented goes to the classes one."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Two lines done. Two descriptions are left that describe an approach rather than a low-level or class-based one: the explicit sequence of commands that updates program state, and the desired result rather than how to get it. Which two paradigm names are still unused?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Imperative and declarative. Imperative sounds like commands, so that's the sequence one. Declarative I keep mixing up with imperative."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Think about asking for a cake. One way is to give every step in order. The other way is to say what you want the finished cake to be. Which of the two leftover descriptions matches the second way, and why does the word declarative suit it?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Desired result rather than how to get it. Because you declare what you want, you don't spell out the steps. So declarative goes to that one and imperative goes to the command sequence one."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now say back the four lines you have built and tell me which description is left with no line. Then have a go at a blank copy without looking."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Low-level, imperative, declarative, object-oriented are matched. The events one is left, sensor outputs and user actions. Can we do one more like this for practice?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that a paradigm is a style of programming, and you matched each line by pulling a key phrase out of the description: instruction set for low-level, classes and inheritance for object-oriented, sequence of commands for imperative, desired result for declarative. You also noticed the events description is the extra one that no paradigm needs. That is syllabus 20.1 Programming Paradigms, and it is AO1 recall of the definition of a paradigm. Check your four lines and your leftover description against the mark scheme for 9618_w21_ms_32 Question 2, and see whether your reasons match the wording there."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain, in your own words, what is meant by a programming paradigm and why the description about events such as user actions or sensor outputs is not matched to any of the four paradigms.",
+  "what_a_good_answer_includes": [
+   "a paradigm is a style or approach to programming, a set of shared ideas about how programs are organised",
+   "naming at least two of the paradigms and the key phrase from their description, for example instruction set for low-level and class, inheritance, encapsulation, polymorphism for object-oriented",
+   "recognising that the events description belongs to event-driven programming, which is not one of the four names offered, so it stays unused"
+  ],
+  "mark_scheme_link": "9618_w21_ms_32, Question 2: one mark for each correct line, four marks in total",
+  "common_mistakes": [
+   "forcing every description onto a paradigm instead of leaving the events description unused",
+   "swapping declarative and imperative, usually by ignoring the phrase about the desired result",
+   "treating low-level as the same as object-oriented because both can be written in code",
+   "describing a paradigm as a specific language rather than a style or approach to programming"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

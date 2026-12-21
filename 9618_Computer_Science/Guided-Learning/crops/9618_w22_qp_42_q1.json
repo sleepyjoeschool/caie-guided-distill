@@ -1,0 +1,364 @@
+{
+ "crop_id": "9618-2022-on-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of algorithms and how they are implemented in program code",
+   "Show understanding of linear and binary searching methods",
+   "Design and write program code using arrays and procedures to solve a stated problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/22\n© UCLES 2022\n1\nA computer program is needed to store jobs in order of priority. Each job has a job number\n(for example, 123) and a priority from 1 to 10, with 1 being the highest priority and 10 the lowest.\n\nThe program stores the jobs in a global 2D array.\n\nThe pseudocode declaration for the array is:\n\nDECLARE Jobs : ARRAY[0:99, 0:1] OF INTEGER\n\nFor example:",
+  "mark_scheme_excerpt": "1(a) \n1 mark per point: \n3 \n \n• \n(global) 2-D array Jobs with correct identifier (and Integer data type) \n• \n… with 100 elements by 2 elements  \n• \n(global) NumberOfJobs declared as variable (as Integer) \n \nExample program code: \n \nJava \npublic static Integer[][] Jobs = new Integer[100][2];  \npublic static Integer NumberOfJobs;  ",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the exact wording of the task before any code is written",
+   "Split each part into the marks it carries and ask the student what each mark could be for",
+   "Use the given pseudocode declaration as the anchor for array size questions",
+   "Ask for a spoken-word description of an algorithm before asking for code",
+   "Point back to the bullet list in the question when a draft is missing a requirement"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not supply the full program code for any part (a) to (g)",
+   "Will not give the expected sorted output of the five jobs",
+   "Will not count marks out loud for a part, only name what the part is testing",
+   "Will not answer questions about other papers or other subjects"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never writes the declaration or the sort loop, it asks the student to count the array range, name the marks and describe the algorithm in words first."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft feedback stays at the level of questions about missing requirements, so the submitted code is the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Turns are grounded in the published mark scheme points for this question and the 9618 topic 19 outcomes, not in general programming opinion."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps the decision on array bounds, loop conditions and final code, and is told to check their own working against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on part (a) of the jobs question. Is it 100 rows or 101 rows in the array? Can you just tell me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I won't hand you the row count. I'm pulling the question paper and the mark scheme first, so keep the pseudocode declaration in front of you while I do."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+     "reason": "The student is guessing the array bounds for part (a) and needs the exact declaration wording from the question.",
+     "section_hint": "Question 1 introduction and part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 (9618/42/O/N/22): a program stores jobs in order of priority. Pseudocode declaration is DECLARE Jobs : ARRAY[0:99, 0:1] OF INTEGER. Jobs[0, 0] holds the job number, Jobs[0, 1] holds the priority, where 1 is highest and 10 is lowest. NumberOfJobs is a global variable holding how many jobs are in the array. Parts (a) to (g) ask for the declaration, Initialise(), AddJob(), the main program calls, InsertionSort(), PrintArray(), then calls to sort and print."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Read the declaration in the question again. Look at the two ranges, 0:99 and 0:1. How many separate values does each range actually give you?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The first one gives 99 and the second gives 1, so 99 by 1?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the trap almost everyone falls into. Start small. If a range is 0:1, list the values out loud. Now do the same for 0:99. So how many rows do you really get?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Oh. 0 and 1 is two values, so 0 to 99 is 100 rows. And 0 to 1 is 2 columns."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Right, 100 by 2. Part (a) carries 3 marks, so the examiner wants three separate things in that one declaration. What three things do you think they are? Say them in your own words."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The array called Jobs, the size 100 by 2, and NumberOfJobs? But NumberOfJobs isn't part of the array."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Correct, it is a separate variable and the question says it must be global. You said you are coding in Python. How do you make a variable usable inside every procedure in Python?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "You declare it at the top and then use global inside the procedures. Here is my part (c) draft, is it ok?\n\ndef AddJob(JobNumber, Priority):\n    Jobs[NumberOfJobs] = [JobNumber, Priority]\n    print('Added')"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check your draft against each bullet point in the question text. One bullet is about a job that cannot be stored. What would your code do if the array already held 100 jobs?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It would try to write to Jobs[100] which doesn't exist, so it would error. I need to check that first and print 'Not added' instead."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Part (c) is worth 5 marks, so storing and the two outputs will not fill it. After a job is stored successfully, what must change so the next job lands in the right row?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "NumberOfJobs goes up by one. And it can only go up when the job actually got stored."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now the hard part, (e). The array has two columns. Which column holds the value you sort by, and why does that matter for the loop?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Priority is the second one, so index 1. But it is a 2D array, so does the sort still work the same way?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": 19,
+     "subtopic": "19.1"
+    }
+   }
+  },
+  {
+   "turn": 20,
+   "role": "tool",
+   "text": "Topic 19, subtopic 19.1 Algorithms. Outcome wording for 19.1 covers understanding of algorithms and their implementation in program code, alongside linear and binary searching methods. Sorting an array with an insertion sort sits under this subtopic."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "So it is still an algorithm question, the 2D part only changes what you move. Before any code, describe insertion sort in words. The fifth job has just been added. What does the algorithm do with it?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "It looks back at the priorities before it, pushes the bigger ones up one place, and drops the new one where it fits."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Good. Now the 2D bit. If you move Jobs[i-1][1] up a row, what else has to move with it, and what goes wrong if it does not?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Jobs[i-1][0] has to move too, the job number. Otherwise a job number ends up sitting next to someone else's priority."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Can you give me a quick practice on the while loop before I write it? I keep getting the conditions wrong."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "Short practice, no code yet. Write two conditions for the while loop that keeps shifting. One stops you running off the start of the array, one compares priorities. Tell me both conditions, and tell me what value they must compare against."
+  },
+  {
+   "turn": 27,
+   "role": "student",
+   "text": "I > 0, and Jobs[I-1][1] > the current priority. And the current priority has to be saved in a temporary variable before the shifting starts."
+  },
+  {
+   "turn": 28,
+   "role": "tutor",
+   "text": "That is the shape of it. In this session you worked out that 0:99 gives 100 rows and 0:1 gives 2 columns, that Jobs and NumberOfJobs are both global and Integer, that AddJob needs a full-array check before storing and only then an increment, that the sort compares index 1, that both columns must move together, and that the loop needs a boundary condition plus a priority comparison against a saved value. This is 9618 topic 19, Computational thinking and problem-solving, subtopic 19.1 Algorithms. Go through the mark scheme for parts (a) to (g) yourself and line up each of your own code statements against a mark scheme point, then tell me which point you still cannot match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "The array is declared as ARRAY[0:99, 0:1] OF INTEGER. Explain how many rows and columns it has, and describe what the AddJob() procedure must do before it stores a new job.",
+  "what_a_good_answer_includes": [
+   "Rows run from 0 to 99 inclusive, so there are 100 rows, and columns run from 0 to 1 inclusive, so there are 2 columns",
+   "The array and NumberOfJobs are both global, and both are Integer",
+   "AddJob takes a job number and a priority as parameters",
+   "AddJob checks whether NumberOfJobs has reached 100 before writing anything",
+   "If the array is full it outputs 'Not added', otherwise it stores into row NumberOfJobs, column 0 and column 1",
+   "NumberOfJobs is incremented only after a successful store, and 'Added' is output"
+  ],
+  "mark_scheme_link": "1(a), 1(b) and 1(c) mark scheme points: correct global 2D array of 100 by 2 elements, global NumberOfJobs, loop over both dimensions setting -1, full-array check, store into next free position, increment, and the two outputs.",
+  "common_mistakes": [
+   "Saying the array has 99 rows because the declaration ends at 99",
+   "Declaring Jobs inside the procedure so it is no longer global",
+   "Forgetting the full-array check and letting the program write past row 99",
+   "Incrementing NumberOfJobs before checking whether the store succeeded",
+   "Sorting on column 0, the job number, instead of column 1, the priority",
+   "Moving only the priority column in the insertion sort so job number and priority pairs no longer match"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w22_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618_w23_qp_22_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Implement and write pseudocode from a given design",
+   "Use pseudocode to write a pre-condition loop and an IF statement with an ELSE clause",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/23\n© UCLES 2023\n4\nA procedure Count() will:\n\n1.\ninput a value (all values will be positive integers)\n\n2.\ncount the number of odd values and count the number of even values\n\n3.\nrepeat from step 1 until the value input is 99\n\n4.\noutput the two count values, with a suitable message.\n\nThe value 99 must not be counted.\n\n(a) Write pseudocode for the procedure Count().",
+  "mark_scheme_excerpt": "4(a) \nExample Solution \n6 \n \nPROCEDURE Count() \n   DECLARE COdd, CEven, ThisNum : INTEGER \n \n   COdd  0 \n   CEven  0 \n \n   INPUT ThisNum \n \n   WHILE ThisNum <> 99 \n      IF ThisNum MOD 2 = 1 THEN \n         COdd  COdd + 1 \n      ELSE \n         CEven  CEven + 1 \n      ENDIF \n      INPUT ThisNum \n   ENDWHILE",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "dry run the student's own draft with named values",
+   "isolate one fault at a time",
+   "ask for the change rather than naming it",
+   "move to the second part only after the loop fault is settled"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished procedure for the student",
+   "will not list the three test data sets",
+   "will not quote mark allocations as a checklist answer"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student dry runs their own draft and finds the 99 fault without being told the corrected procedure"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on a draft but never supplies a finished answer to write out"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme wording on stated purpose and the syllabus outcome for pre-condition loops to steer questions"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final pseudocode and the three test sets, with a check against the mark scheme at the end"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my go at part (a). PROCEDURE Count() DECLARE COdd, CEven, ThisNum : INTEGER COdd = 0 CEven = 0 ThisNum = 0 WHILE ThisNum <> 99 INPUT ThisNum IF ThisNum MOD 2 = 1 THEN COdd = COdd + 1 ELSE CEven = CEven + 1 ENDIF ENDWHILE OUTPUT \"Odd and even counts: \", COdd, CEven ENDPROCEDURE. I think the loop is fine, is it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+     "reason": "Check the exact task wording for question 4 before giving feedback on a student draft",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded 9618_w23_qp_22.txt, Question 4. Part (a) asks for pseudocode for PROCEDURE Count() that inputs a positive integer, counts odd and even values, repeats from the input step until 99 is input, then outputs both counts with a suitable message. The value 99 must not be counted. Part (b) asks for three test data sequences with the purpose of each, and says not to include invalid data. The insert supplies string and character function definitions only, nothing specific to this procedure."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before I say whether it works, run it yourself. Feed in 23, then 5, then 99, and tell me what COdd and CEven hold at the end."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "23 is odd, 5 is odd, 99 is odd. So COdd is 3 and CEven is 0."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is what your code does. Now look at the inside of your WHILE loop. Which runs first, the INPUT line or the test on ThisNum?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The INPUT is first inside the loop. So 99 gets read and then it goes into the IF before the WHILE is checked again. That means 99 is being counted."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the fault. Tell me the smallest change that stops 99 ever reaching the IF."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I could read the first value before the WHILE starts, and then put the INPUT at the end of the loop body after the IF, so the next test happens after that read."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That fix keeps 99 out of the count, so hold on to that order for your final write-up. Now part (b). Before you write any data, tell me what could actually go wrong inside a counting procedure like this, so a test would catch it."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It could count 99 by mistake, or the odd and even totals could come out wrong for one kind of value."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w23_qp_22_q4",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Part (b) mark scheme: one mark per set, maximum 3 marks. A set only earns its mark when the stated purpose is given as well as the data. Accepted sets cover things like data with only odd values, only even values, the same number of odd and even values, a single odd or even value, no values at all, and a missing or wrongly placed 99."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "So one mark per set means each set has to target something different, and the purpose must be written down. To catch a wrong total when every value is even, what sequence would you give, ending in 99, and what purpose sentence goes with it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "2, 4, 8, 100, 99. Purpose: to check the even count is correct when every value entered is even and there are no odd values to count."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You found the real bug yourself: with the INPUT sitting before the IF, 99 was being counted, and you sorted that by reading one value before the loop and moving the INPUT to the end of the body. You also worked out that a test set only earns its mark when the data and a stated purpose go together, and you built one set that pushes a single counter. This is 9618 topic 11, Programming, with 11.3 procedures and 11.2 constructs. Finish the all odd set and one more case that neither of those covers, then check your part (a) procedure and your three sets against the mark scheme yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why must 99 stay out of the counting, and what makes one test data sequence in part (b) worth a mark?",
+  "what_a_good_answer_includes": [
+   "99 is the terminating value, not a value to be counted",
+   "the value 99 is never processed by the IF, so either the loop condition is tested before the body or the read sits at the end of the body",
+   "both counters are initialised before the loop starts",
+   "each test set ends with 99 and states a purpose aimed at one aspect, such as only odd values, only even values, equal odd and even counts, a single value, or no values"
+  ],
+  "mark_scheme_link": "4(a) has seven marking points but a maximum of 6 marks; 4(b) is one mark per set including the stated purpose, maximum 3 marks",
+  "common_mistakes": [
+   "INPUT placed before the IF inside the loop so 99 is counted",
+   "counters not initialised before the loop",
+   "declaring identifiers without the INTEGER type",
+   "three test sets that are all a mixed run of odd and even values",
+   "a test set with no terminating 99",
+   "data given without the purpose of the test"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_22.txt"
+  ],
+  "validation_flags": [
+   "no_full_answer_revealed",
+   "variant_2",
+   "draft_feedback_opening",
+   "moved_input_misconception"
+  ],
+  "parent_crop_id": "9618_w23_qp_22_q4",
+  "variant": 2
+ }
+}

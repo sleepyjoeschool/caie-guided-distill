@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2022-mj-q32-2-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the role of the registers in the fetch-execute cycle",
+   "Show understanding of how interrupts are handled during the fetch-execute cycle"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/22\n© UCLES 2022\n2\n(a) The Fetch-Execute (F-E) cycle is represented in register transfer notation.\n\n\nDescribe each of the given steps.\nStep\nDescription\nPC\n [PC] + 1\n......................................................................................................\n......................................................................................................\n......................................................................................................\nMDR\n [[MAR]]\n......................................................................................................\n......................................................................................................\n......................................................................................................\nMAR\n [PC]\n",
+  "mark_scheme_excerpt": "2(a) \n1 mark for each correct description \n3 \n \nStep \nDescription \nPC  [PC] + 1 \nAddress in PC is incremented  \nMDR  [[MAR]] \nThe data in the address held in the MAR is copied \nto the MDR \nMAR  [PC] \nThe contents of the PC are copied to the MAR \n \n2(b) \n1 mark per point to max 5 \n5 \n \n Check for interrupt at start/end of an F-E cycle \n Priority is checked \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "register transfer notation decoded one step at a time",
+   "bracket order rule, inner brackets before outer brackets",
+   "vocabulary prompts, address, contents, incremented",
+   "interrupt handling built as an ordered timeline of events",
+   "mark scheme held back until the student has drafted both parts"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for the full five mark interrupt answer to copy down",
+   "asking to see the mark scheme before attempting a draft",
+   "off topic requests such as other subjects, games or essay writing"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the descriptions and makes the student decode each register transfer and order the interrupt events themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts the answer in their own words and is told to check their own working against the mark scheme rather than being handed the model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence of prompts follows the 9618 mark scheme points for Question 2 and leaves the judgement of a finished answer to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final written answer, the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 2. It has all these arrows and brackets like PC arrow [PC] + 1 and I do not know what to write. Do I just say it adds one to the PC?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Hold on before you write anything. In register transfer notation the arrow shows where a value goes. Tell me what the square brackets around a register name are standing for."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+     "reason": "Need the exact register transfer steps and the part (b) wording for question 2",
+     "section_hint": "Question 2 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2(a) lists three register transfer steps to describe: PC arrow [PC] + 1, MDR arrow [[MAR]], and MAR arrow [PC]. Three description lines are printed, one for each step, and the part is worth 3 marks. Question 2(b) reads: Explain how interrupts are handled during the F-E cycle, worth 5 marks, with twelve answer lines."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So there are three separate steps and each one gets its own description. Take the first one, PC arrow [PC] + 1. At that moment, what does the PC hold?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The contents of the PC? I think it holds the address of the next instruction to fetch."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the right idea. Write that step out as one exam sentence. It needs to say what is being changed and where the changed value ends up."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "PC gets one added to it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Too thin. An examiner wants to read that it is the address in the PC that is incremented, and that the new value goes back into the PC. Add those parts, then look at the second step, MDR arrow [[MAR]]. What is different about the double brackets?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "That is the bit I do not get. Why are there two sets of brackets? Can you explain what [[MAR]] is actually saying?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Think of it like brackets in maths, the inner one is dealt with first. So the processor uses the address that is sitting in the MAR. Once it has that address, what is it pulling in, and which register does it land in?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The data at that address gets copied into the MDR. And the last one, MAR arrow [PC], is the contents of the PC copied into the MAR. Then part (b) says explain how interrupts are handled during the F-E cycle and it is 5 marks."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Three descriptions done, so on to part (b). Start with timing. At which point in the cycle does the processor look to see whether an interrupt has arrived?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "At the start or the end of the cycle I think. Then it checks priority, and if the interrupt matters more than what is running it stops and does the interrupt. Then it goes back to what it was doing."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Timing and priority are both in there. Three gaps to fill. What has to be saved before the processor jumps away, where is it saved, and what is the name of the routine that runs to handle the interrupt?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The registers get saved on the stack. The routine is the interrupt service routine. And if the interrupt was lower priority it just carries on with the F-E cycle. When the routine ends I think it loads the data back from the stack and continues with the next cycle."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have built the sequence yourself, the timing check, the priority comparison, the saved registers on the stack, the ISR and the return. This sits in topic 4.1, CPU architecture and the fetch-execute cycle, under Processor Fundamentals. Go back to the mark scheme for Question 2 and check your own wording against it, point by point, then tighten the sentences you would actually write in the exam."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the three register transfer steps given in Question 2(a), then explain how interrupts are handled during the F-E cycle for Question 2(b).",
+  "what_a_good_answer_includes": [
+   "Part (a), step 1: the address in the PC is incremented, and the increased value is stored back in the PC",
+   "Part (a), step 2: the data held at the address in the MAR is copied into the MDR, with the inner brackets handled first",
+   "Part (a), step 3: the contents of the PC are copied into the MAR",
+   "Part (b): interrupts are checked at the start or end of a fetch-execute cycle",
+   "Part (b): the priority of the interrupt is checked, and a lower priority interrupt lets the current cycle continue",
+   "Part (b): for a higher priority interrupt the state of the current process, including the registers, is stored on the stack",
+   "Part (b): the location or type of the interrupt is identified and the appropriate interrupt service routine is called",
+   "Part (b): when the ISR finishes, further interrupts are checked, otherwise the data is loaded back from the stack and the next cycle continues"
+  ],
+  "mark_scheme_link": "9618/13/M/J/22 Question 2. Part (a) awards 1 mark for each correct description, 3 marks total. Part (b) awards 1 mark per valid point to a maximum of 5 marks.",
+  "common_mistakes": [
+   "Writing that the PC is increased by one without saying the address in the PC is incremented and returned to the PC",
+   "Working from the outer brackets first in MDR arrow [[MAR]] and losing the meaning of the address in the MAR",
+   "Saying data is copied from the MAR rather than from the address held in the MAR",
+   "Treating the interrupt check as happening at any random moment in the cycle rather than at the start or end",
+   "Omitting the saving of the registers on the stack, or omitting the return from the stack after the ISR",
+   "Calling the handler a subroutine or a normal function instead of an interrupt service routine"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_13.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_wording_paraphrased_in_knowledge_check"
+  ]
+ }
+}

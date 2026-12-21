@@ -1,0 +1,339 @@
+{
+ "crop_id": "9618-2022-mj-q32-1-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "Declare and use user-defined data types in pseudocode: records, enumerated types and classes"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/22\n© UCLES 2022\n1\nData types can be defined using pseudocode.\n\nThe data type, BuildingRecord, is defined in pseudocode as:\n\nTYPE BuildingRecord\n\n   DECLARE BuildingID : INTEGER\n\n   DECLARE BuildingGroup : STRING\n\n   DECLARE OwnerName : STRING\n\n   DECLARE BuildingAddress : STRING\n\n   DECLARE DateLastSold : DATE\n\n   DECLARE PriceLastSold : REAL\n\nENDTYPE\n",
+  "mark_scheme_excerpt": "1(b)(iii) \n1(b)(ii) \n1(c)(ii) \n1(b)(i) \n1(c)(i) \n9618/32 \n1(a)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reuse the BuildingRecord block on the paper as the pattern for new declarations",
+   "one part at a time, in the order (a), (b)(i), (b)(ii), (b)(iii), (c)(i), (c)(ii)",
+   "prompt for the separator between variable name and field name before writing the line",
+   "compare enumerated type against record so the student separates the two ideas",
+   "ask the student to say the purpose of PRIVATE back in one sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full set of pseudocode answers for the student",
+   "will not state the marks for each part before the student has attempted it",
+   "declines non-computer-science or off-topic requests and redirects to syllabus 13.1",
+   "declines to complete homework or controlled assessment answers directly"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished pseudocode and makes the student derive each declaration from the pattern already printed on the question paper."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft answers are checked and questioned, not replaced, so the work handed in stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark-scheme parts of 9618/32/M/J/22 question 1 and the 13.1 outcome, and the teacher can step in at any point."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student makes and owns every decision about field names, separators, quotes and the privacy explanation; the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 1 has a big TYPE block and then five small parts. For part (a) do I have to rewrite the whole record again?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "No, part (a) only wants two assignment statements. Before we touch them, tell me in your own words what a record is."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+     "reason": "Need the exact field names and the wording of parts (a) to (c) so the prompts match the printed paper.",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 defines TYPE BuildingRecord with fields BuildingID (INTEGER), BuildingGroup, OwnerName and BuildingAddress (STRING), DateLastSold (DATE) and PriceLastSold (REAL). A variable BuildingRegister is declared of type BuildingRecord. Part (a) asks for two assignments: 1067 into BuildingID and house into BuildingGroup. Part (b) changes BuildingGroup to an enumerated type BuildingType with the values house, bungalow, apartment and farm. Part (c) turns the record into a class with all properties PRIVATE."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "BuildingRegister holds one BuildingRecord. How would you name only the BuildingID inside it? Something has to sit between the variable name and the field name."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A dot? Like BuildingRegister.BuildingID"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "The naming is right. Now the assignment itself. Which symbol does 9618 pseudocode use for assignment, and which side does 1067 go on? Write the line."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "BuildingRegister.BuildingID ← 1067. For the second one, does house need quote marks? It was STRING in part (a)."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Judge that from the type, not from the word. In part (a) BuildingGroup is STRING, so what do STRING values look like in pseudocode? Write the second statement with your decision."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Then BuildingRegister.BuildingGroup ← \"house\""
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is part (a) done. Part (b)(i) wants a whole new type. What is an enumerated type, in your words?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Is it a type where you list all the values it is allowed to be?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes, and that is the difference from a record. A record has fields, an enumerated type has no fields, only a named set of values. So how would you declare BuildingType using house, bungalow, apartment and farm? Have a go."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "TYPE BuildingType = house, bungalow, apartment, farm ENDTYPE"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "The values are in the right place. Check the BuildingRecord block again: what comes straight after the type name there? Copy that pattern instead of using an equals sign."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It goes straight to DECLARE. So TYPE BuildingType, then the four values, then ENDTYPE. Does the order of the values matter?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Order does not change the declaration here, the four names just have to be there. Write the three lines out properly. Then part (b)(ii): BuildingGroup now has type BuildingType, so what is its new declaration?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "DECLARE BuildingGroup : BuildingType"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Good. Now part (b)(iii): assign house to BuildingGroup of BuildingRegister. Since the value now comes from an enumerated type, do you still need quotes? Write the line."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "BuildingRegister.BuildingGroup ← house"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Now part (c)(ii), the explanation. In BuildingClass every property is PRIVATE. Who is allowed to read or change a PRIVATE property?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Only the methods inside the class itself?"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Right, anything outside has to go through the class's own methods. So why does a program benefit from that? Give me one sentence of your own."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "So the rest of the program can't change the price by accident and mess up the data."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "That is the idea behind setting properties to PRIVATE. You worked out the dot notation for field access, when a value needs quotes and when it does not, the pattern for an enumerated type declaration, and the reason for private properties. This sits in syllabus 13.1 on user-defined data types: records, enumerated types and classes. Go through the mark scheme for 9618/32/M/J/22 question 1 part by part and check each of your lines against it, especially the wording in (c)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why all the properties of BuildingClass have been declared as PRIVATE.",
+  "what_a_good_answer_includes": [
+   "Only methods of the class can access the properties directly",
+   "Code outside the class cannot read or change them directly, it must use the class methods",
+   "This protects the data from accidental or unwanted change by other parts of the program",
+   "It hides the internal detail of the class from the rest of the program, which is data hiding or encapsulation"
+  ],
+  "mark_scheme_link": "9618/32/M/J/22 mark scheme, part 1(c)(ii), two marks for a valid explanation of restricted access and data protection",
+  "common_mistakes": [
+   "Writing the field name alone instead of variable name, dot, field name",
+   "Putting the value on the left of the assignment arrow",
+   "Using an equals sign in the TYPE declaration or declaring each enumerated value with DECLARE",
+   "Adding quote marks around house after BuildingGroup becomes an enumerated type",
+   "Explaining PRIVATE as making the code neater or easier to read instead of restricting access"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

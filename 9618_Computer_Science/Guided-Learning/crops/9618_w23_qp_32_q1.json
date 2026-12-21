@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618-2023-w23-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n1\n(a) Real numbers are stored in a computer using floating point representation with:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\ntwo’s complement form for both the mantissa and the exponent.\n\n\nWrite the normalised floating‑point representation of -96.75 in this system.",
+  "mark_scheme_excerpt": "1(a) \nOne mark per mark point (Max 1) \n3 \n• \nconversion of −96.75 to binary e.g., positive 96.75, flip the bits + 1 to give \n10011111.01  \n// -128 + 16 + 8 + 4 + 2 + 1 + 0.25 / ¼ seen \n \nOne mark per mark point (Max 2) \n• \ncorrect mantissa \n• \ncorrect exponent",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify bit widths",
+   "convert decimal to binary",
+   "apply two’s complement",
+   "normalise mantissa",
+   "adjust exponent",
+   "explain precision limits"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not provide the full worked answer in one turn.",
+   "Will not give the final mantissa and exponent without the student attempting the step.",
+   "Declines off-topic or non-educational requests and redirects to floating-point representation."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test conversions and exponent choices rather than accepting a finished string."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final mantissa and exponent for the student to complete and check against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark-scheme structure to guide the method, while leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for their working and for verifying the final answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I know it is floating point but I do not get how to start with -96.75. Do I convert the whole number first?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Need the exact bit widths and wording before guiding the student.",
+     "section_hint": "Question 1(a)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source check: Q1(a) gives 10 bits for the mantissa, 6 bits for the exponent and two’s complement for both. It asks for the normalised representation of -96.75. Q1(b) asks why a binary representation is sometimes only an approximation. The mark scheme gives credit for conversion, mantissa and exponent in 1(a), and for fractional and precision limits in 1(b)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "The question fixes 10 bits for the mantissa and 6 for the exponent, both two’s complement. Before converting, what job does the mantissa do and what job does the exponent do?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Mantissa holds the digits and exponent moves the binary point? I think."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Roughly. Start with the size: convert positive 96.75 to binary. What is 96 in binary, and what is 0.75 as a fraction of powers of two?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "96 is 1100000. 0.75 is 0.11, so 1100000.11."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now make it negative. In two’s complement you invert the bits and add 1. Which bit do you add 1 to, and what binary do you get for -96.75?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Add 1 at the right end I think. I got 10011111.01. Is that right? Also part b is because 1/3 cannot be stored, right?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Check 10011111.01 by adding the place values from -128 upward. Keep part b for later. For normalising, a two’s complement mantissa must start 10 for a negative value or 01 for a positive value. Your point is after six integer bits. How many places will you shift it, and what happens to the exponent?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Shift left six places? Then mantissa 1001111101 and exponent 000110? I am not sure because the exponent is only 6 bits."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Your mantissa has the right pattern to check. If the point moved six places left, the exponent must record that shift, not just the original number. Test your exponent by moving the point back. What does an exponent of 000110 mean in two’s complement, and does it put the point back where it was?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "000110 is +6, so moving back six gives 10011111.01 again? But if I shifted seven it would be 000111. Which one do I write? Also for b, is approximation because binary uses powers of 2 and 1/3 repeats?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the positive binary for 96.75, applied two’s complement for the negative, and tested the exponent by moving the point back. That is the method the mark scheme rewards for part a. For part b, you were starting to link approximation to fractions that binary cannot store exactly, such as 1/3. This is syllabus 13.3, floating-point numbers, representation and manipulation. Check your own mantissa and exponent against the mark scheme and compare your part b wording with the mark points on fractional parts, fixed length and precision."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 9618/32/O/N/23 Q1, how would you explain the steps for normalising -96.75 and why binary is sometimes only an approximation?",
+  "what_a_good_answer_includes": [
+   "conversion of -96.75 to binary as 10011111.01",
+   "normalised 10-bit mantissa 1001111101",
+   "6-bit exponent 000111, which is +7 in two’s complement",
+   "normalised two’s complement mantissa starts with 10 for a negative value",
+   "part b: fractions such as 1/3 or 0.4 cannot be represented exactly with limited binary places",
+   "binary stores fractional parts as sums of powers of 2 such as 1/2, 1/4 and 1/8",
+   "fixed length storage limits range and precision"
+  ],
+  "mark_scheme_link": "Q1(a): conversion mark plus up to 2 marks for correct mantissa and exponent. Q1(b): up to 3 marks for fractional part, fixed length and limited precision.",
+  "common_mistakes": [
+   "using sign-and-magnitude instead of two’s complement",
+   "not normalising the mantissa so that it starts with 10 or 01",
+   "forgetting to adjust the exponent after shifting the binary point",
+   "stating only that binary is approximate without explaining limited fractional precision or fixed length",
+   "treating the exponent as unsigned"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

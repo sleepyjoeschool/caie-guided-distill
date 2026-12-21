@@ -1,0 +1,327 @@
+{
+ "crop_id": "9618_s22_qp_23_q9-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a pre-condition loop",
+   "Use pseudocode to write a post-condition loop"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 9,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n9\nA program allows a user to save passwords used to log in to websites. A stored password is then\ninserted automatically when the user logs in to the corresponding website.\n\nA student is developing a program to generate a strong password. The password will be of a fixed\nformat, consisting of three groups of four alphanumeric characters, separated by the hyphen\ncharacter '-'.\n\nAn example of a password is: \"FxAf-3hzV-Aq49\"",
+  "mark_scheme_excerpt": "9(a) \n   DECLARE Password, Group : STRING \n   DECLARE NextChar : CHAR \n   DECLARE ACount, BCount : INTEGER \n   CONSTANT HYPHEN = '-' \n   \n   Password  \"\" \n   \n   FOR ACount  1 TO 3 \n      Group  \"\" \n      FOR BCount  1 TO 4  \n         REPEAT   \n            NextChar  RandomChar()   \n         UNTIL Exists(Group, NextChar) = FALSE \n         Group  Group & NextChar \n      NEXT BCount \n      Password  Password & Group & HYPHEN \n   NEXT ACount \n   Password  LEFT(Password, 14)  // remove final hyphen \n   RETURN Password \nENDFUNCTION \n \nMarks as follows to Max 7:",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module contract for AddPassword",
+   "separate the duplicate check from the free-row search",
+   "trace a row through column 1 and column 2",
+   "use a flag for loop exit",
+   "check the return value in both outcomes"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste the complete pseudocode for 9(b)",
+   "will not reveal mark allocations before the student attempts",
+   "will not write the final return line for the student"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the column used for an unused row and to check the flag logic against both outcomes."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the complete AddPassword pseudocode out of the dialogue and tells the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the module contract, array layout and mark scheme ideas as the source of each hint."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing the final pseudocode and checking line order and return values."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The problem is chunked into small checks so the student is not overloaded by the whole 9(b) task."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor will not accept requests to reveal full answers or paste completed code."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I drafted AddPassword() but my version keeps writing the same website into two rows. Can you check where it goes wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Get the exact 9(b) wording for AddPassword and the Secret array layout before giving any hint.",
+     "section_hint": "Question 9(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Q9(b) summary: Secret is a global 2D array of STRING with 500 rows and 2 columns. Unused elements contain the empty string and may occur anywhere. AddPassword takes a website domain name and a password as strings. It searches for the domain name and, if not found, adds the domain name and the encrypted password to the array. It returns TRUE if added, otherwise FALSE. FindPassword and Encrypt are given modules."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let us split the module into two checks. First, how should AddPassword know that the website is not already stored?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Search Secret for the same website name. If it is there, do not add it."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The question gives you FindPassword(). What does FindPassword(Name) return when the domain is not found, and what does that let you test?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It returns an empty string. So if FindPassword(Name) = \"\" then it is not there. My draft did not call it, I only looked for an empty cell."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one issue. Now look at your empty cell test. Which column holds the domain name, and which value marks an unused row?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Column 1 is domain. I thought column 2 because it is the password. If column 1 is \"\" the row is unused, but the password column might not be empty even if the domain is missing?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Test that idea against the note about encrypted passwords. What does the question say about an encrypted password and the empty string?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It says the encrypted password will not be an empty string. So checking column 2 for \"\" is wrong. I need to check column 1."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Your search loop still needs a stopping condition. What two things must stay true while you look for a free row?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Not added yet, and Index <= 500. A flag Added starts FALSE, and the loop keeps going while Added = FALSE and Index <= 500."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now what should happen inside the IF when Secret[Index, 1] is empty? Mention the given Encrypt module, but do not paste the whole answer yet."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Put Name in column 1, Encrypt(Password) in column 2, set Added TRUE, then return Added. But what about Index increment in ELSE?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "The ELSE branch moves to the next row when that row is not free. Last step: explain back in two sentences why returning Added works for both the duplicate case and the full array case."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Added starts FALSE. If the domain is already there, or there is no empty row, it stays FALSE, so the module returns FALSE. If it writes the row, Added becomes TRUE and the module returns TRUE."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You have enough to finish your own pseudocode. You worked out the duplicate check using FindPassword, the unused row marker in column 1, the flag and bounds in the search loop, the encrypted password being stored, and the returned flag covering both outcomes. This is syllabus 11.3 structured programming with a module, a loop and an array. Check your line order, ELSE branch and RETURN value against the mark scheme for 9(b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does AddPassword test Secret[Index, 1] for an empty string when looking for a free row, rather than testing column 2?",
+  "what_a_good_answer_includes": [
+   "Column 1 stores the website domain name and is the marker for an unused row",
+   "Column 2 stores the encrypted password and an encrypted password is not an empty string",
+   "The row is free only when the domain column contains the empty string",
+   "The module must still avoid adding a duplicate by checking FindPassword(Name) first",
+   "The flag Added controls the loop and is returned to show whether insertion happened"
+  ],
+  "mark_scheme_link": "9(b) checks the domain is not already present using FindPassword or a search, loops while not added and not past the end of the array, tests column 1 for an unused element, writes the name and encrypted password, sets a flag, and returns the Boolean value.",
+  "common_mistakes": [
+   "Testing Secret[Index, 2] for an empty string instead of testing column 1",
+   "Adding a new row without checking whether the domain already exists",
+   "Forgetting to use Encrypt(Password) before storing the password",
+   "Not stopping the loop when the array is full",
+   "Returning TRUE when nothing was added"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": [
+   "variant_mode",
+   "tool_call_before_explanation",
+   "no_full_answer_in_dialogue",
+   "student_mode_only"
+  ],
+  "parent_crop_id": "9618_s22_qp_23_q9",
+  "variant": 2
+ }
+}

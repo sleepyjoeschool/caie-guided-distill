@@ -1,0 +1,299 @@
+{
+ "crop_id": "9618_s22_qp_21_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "11.2",
+   "11.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Use pseudocode to write a pre-condition loop and an IF statement",
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/22\n© UCLES 2022\n[Turn over\n7\nA string is a palindrome if it reads the same forwards as backwards.\n\nThe following strings are examples of palindromes:\n\n\n\"Racecar\"\n\n\n\"madam\"\n\n\n\"12344321\"\n\nUpper-case and lower-case characters need to be treated the same. For example, 'A' is equivalent\nto 'a'.\n\n(a) A function IsPalindrome() will take a string parameter. The function will return TRUE if the\nstring is a palindrome",
+  "mark_scheme_excerpt": "7(a) \n  DECLARE IsPal : BOOLEAN \n  DECLARE Index, Num : INTEGER \n  DECLARE CharA, CharB : CHAR \n\n  IsPal  TRUE \n  Index  1 \n\n  Num  INT(LENGTH(InString) / 2) \n\n  WHILE Index <= Num AND IsPal = TRUE \n     CharA  MID(InString, Index, 1) \n     CharB  MID(Instring, LENGTH(Instring) - Index + 1, 1) \n     IF UCASE(CharA) <> UCASE(CharB) THEN \n        IsPal  FALSE // RETURN FALSE",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "student draft read back one line at a time",
+   "insert function definitions quoted before any comment",
+   "hand trace on a named example string",
+   "split into header, setup, loop, compare, return",
+   "check both return paths"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the finished seven mark pseudocode",
+   "will not state which labels B to G go in the 7(b) table",
+   "will not give a grade or predicted mark",
+   "declines anything that is not 9618 programming content and redirects to the syllabus topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student keeps ownership of the trace and has to decide whether a line will run or error, the tutor only asks which line to test next."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft stays the student's work; the tutor gives hints about the insert definitions, never a complete solution to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor routes the student to the insert and the mark scheme that the class teacher will use, and staff can take over in direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the answer and the mark stays with the student and the teacher, the tutor only points at what to check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 7(a) and want you to check it before I lose the marks. FUNCTION IsPalindrome(InString) DECLARE Index : INTEGER DECLARE CharA, CharB : CHAR Index  0 WHILE Index < LENGTH(InString) CharA  MID(InString, Index, 1) CharB  MID(InString, LENGTH(InString) - Index, 1) IF CharA <> CharB THEN RETURN FALSE ENDIF Index  Index + 1 ENDWHILE RETURN TRUE ENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will read it, but I want the insert in front of both of us first so we quote the same function definitions. Of the lines you pasted, which one are you least sure about?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s22_in_21.txt",
+     "reason": "The student's draft uses MID, LENGTH and case handling; I need the exact string function definitions from the insert before hinting.",
+     "section_hint": "String and Character Functions, page 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/21/M/J/22 page 2. MID(ThisString, x, y) returns a string of length y starting at position x, example MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". LENGTH returns the integer length of ThisString, example LENGTH(\"Happy Days\") returns 10. UCASE(ThisChar) returns the upper-case equivalent of a single CHAR, example UCASE('a') returns 'A'. TO_UPPER(ThisString) returns a STRING with all characters in upper case."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now look at the line that sets CharA. The insert says MID gives a string of length y starting at position x. On your very first pass, what value of x are you passing, and does the insert list a position like that?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "x is 0 because Index starts at 0. The only example in the insert starts at 2, so I suppose 0 is not a real position."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "The note at the top of the insert says an incorrect value generates an error, so that line would not run at all. Put that on hold for a second. For the word \"madam\", which positions actually have to match each other, and how many passes does that take?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Position 1 with position 5, then 2 with 4. The middle letter is on its own. So it is 2 passes, not 5. My loop runs 5 times and goes past the middle."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Trace your draft by hand on the string \"Racecar\" and tell me what it returns. Watch the actual characters on each side when you compare them."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "First pass compares 'R' with 'r'. They are not equal so it jumps straight to RETURN FALSE. But Racecar is supposed to be a palindrome, so my comparison is wrong."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the point the question makes about upper and lower case. The insert offers UCASE for one CHAR and TO_UPPER for a whole STRING. Where in your draft would each of those fit?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "UCASE could go around CharA and CharB inside the IF. Or I could put TO_UPPER on InString at the start and leave the IF alone. Which one do they want?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Either route is acceptable, one costs a line at the top and the other costs a call on each side of the compare. Now check your header. A string goes in, but what comes back out, and have you told the examiner that?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "TRUE or FALSE comes back, so it needs RETURNS BOOLEAN in the header. I left that out completely."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have now found the things that were costing you marks: MID positions start at 1, only the half of the string found with LENGTH halved needs comparing, case has to be evened out with UCASE or TO_UPPER, and the header must state RETURNS BOOLEAN. You also checked that a value is returned whether the string is a palindrome or not. That work sits in topic 11, Programming, under structured programming and the built-in string functions, 11.3 and 11.2. Take your draft back to the 7(a) mark scheme and tick each line against it yourself, then look at the 7(b) flowchart labels with the same insert open beside you."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the function IsPalindrome(InString) that returns TRUE for a palindrome and FALSE otherwise, treating upper and lower case as the same.",
+  "what_a_good_answer_includes": [
+   "a FUNCTION header with a string parameter and RETURNS BOOLEAN, closed with ENDFUNCTION",
+   "a starting index of 1 and a limit based on LENGTH(InString) halved with INT",
+   "a pre-condition loop that runs only over the pairs, not the whole string",
+   "characters pulled from both ends with MID, using LENGTH(InString) - Index + 1 for the mirror position",
+   "both characters put into the same case with UCASE or the whole string converted with TO_UPPER",
+   "a mismatch test that sets or returns FALSE",
+   "a Boolean returned on both outcomes, not only the failing one"
+  ],
+  "mark_scheme_link": "7(a) seven marks: function header, calculation of number of pairs, loop over half or whole string, extracting characters to compare, converting to the same case, mismatch check, returning Boolean in both cases",
+  "common_mistakes": [
+   "starting MID at index 0, which errors because positions begin at 1",
+   "looping over the full LENGTH so the loop walks past the middle",
+   "comparing characters without matching case, so \"Racecar\" fails",
+   "omitting RETURNS BOOLEAN from the function header",
+   "returning a value only inside the loop, leaving the palindrome case with no return",
+   "using a procedure instead of a function, or forgetting the parameter"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_21.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_21_q7",
+  "variant": 2
+ }
+}

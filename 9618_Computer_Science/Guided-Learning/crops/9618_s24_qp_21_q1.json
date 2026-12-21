@@ -1,0 +1,362 @@
+{
+ "crop_id": "9618-2024-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Show understanding of how data types are chosen for variables in a program"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/24\n© UCLES 2024\n1\nAn algorithm is developed in pseudocode before being coded in a programming language.\n\n(a) The following table shows four valid pseudocode assignment statements.\n\n\nComplete the table by giving an appropriate data type to declare each of the variables A, B, C\nand D.\nAssignment statement\nData type\nA\n LEFT(MyName, 1)\nB\n Total * 2\nC\n INT(ItemCost) / 3\nD\n \"Odd OR Even\"\n\n[4]",
+  "mark_scheme_excerpt": "1(a) \n4 \nAssignment statement \nData type \nA  LEFT(MyName, 1) \nCHAR / STRING \nB  Total * 2 \nINTEGER / REAL \nC  INT(ItemCost) / 3 \nREAL \nD  \"Odd OR Even\" \nSTRING \n \nOne mark per row \n \n1(b) \n4 \nExpression \nEvaluates to \nTries < 10 AND NOT Sorted \nTRUE \nTries MOD 4 \n1 \nTO_LOWER(MID(ID, 3, 1))",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Point the student at the insert before any typing of answers",
+   "Ask the student to read the right side of an assignment statement before naming a type",
+   "Work one table row or one expression at a time",
+   "Ask the student to say the sub-steps out loud before giving a value",
+   "Offer a worked counter-example (ItemCost 10) instead of stating the rule"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the completed table or the full list of evaluated expressions are declined and turned back into a single sub-step",
+   "Requests to write the whole program or code for the student are declined and redirected to the syllabus skill",
+   "Off-topic or non-educational requests are declined and redirected to topic 10.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the completed table; the student works out each row and expression from the insert and the given values."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final turn tells the student to check their own working against the mark scheme rather than copying a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the order of the mark scheme rows and uses the insert definitions the examiner expects students to apply."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the one who decides and writes the answer; the tutor only prompts, hints and tests the reasoning."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one sub-step at a time keep a four part question from feeling overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Input is limited to the paper, insert and syllabus content; unrelated requests are redirected."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1 part (a). It wants a data type for A, B, C and D and I don't know how to work out which is which."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what the right side of each statement produces, not with the letter. Look at row A. Which function is used there, and what does that function hand back?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_21.txt",
+     "reason": "Need the insert definitions of the string and character functions used in part (a) and part (b)",
+     "section_hint": "String and character functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert page 2 lists the string and character functions. LEFT(ThisString, x) RETURNS STRING and returns the leftmost x characters. A string of length 1 may be considered to be either CHAR or STRING. MID(ThisString, x, y) returns a string of length y starting at position x. LENGTH(ThisString) RETURNS INTEGER. TO_LOWER(x) RETURNS the same datatype it is given, CHAR or STRING. The insert does not define INT; rows B and C rely on the numeric operators used in the paper."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So A is LEFT(MyName, 1). That takes one character from the start of MyName."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. The insert has a rule about a string of length 1. What two answers would the examiner accept for row A then?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "CHAR or STRING, because it is only one character."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now row C. INT(ItemCost) keeps only the whole number part, then that is divided by 3. Predict the type if ItemCost is 10. What does 10 / 3 actually give you?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "3.33? So it isn't a whole number. It has a decimal point."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That decimal is the point of the row. So which data type must C be declared as, and why not INTEGER? Say it back in one sentence."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "C has to be REAL because dividing can give a fractional part, so INTEGER would lose the .33."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now B and D together. D sits inside quote marks, so what type is that? And for B, Total * 2, you are not told the type of Total. What does the mark scheme allow there?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "D is STRING. For B I think INTEGER or REAL, because Total could be either one."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now part (b). Sorted is False and Tries is 9. Take the first expression, Tries < 10 AND NOT Sorted. Work out NOT Sorted first, then combine it. What do you get?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "NOT False is True. 9 < 10 is True. True AND True is TRUE."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Next, TO_LOWER(MID(ID, 3, 1)) with ID equal to ZGAC001. Count the character positions from the left, starting at 1. What does MID pick out, and what does TO_LOWER do to it?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Position 3 is 'A'. So TO_LOWER turns it into 'a'."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Now Tries MOD 4. If you are not sure what MOD does, think of dividing 9 by 4 and what is left over. What is the answer?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "9 divided by 4 is 2 with 1 left over. So 9 MOD 4 = 1."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Last expression: LENGTH(ID & \"xx\") >= Tries. The & joins the two strings into one. How long is the joined string, and is it greater than or equal to 9?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "ID has 7 characters, then xx makes 9. So 9 >= 9 is TRUE."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Part (c)(i). Why is calling these variables A, B, C and D not suitable?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Because the names don't tell you what is stored in them. They aren't meaningful."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Correct. Now (c)(ii): what problem do those names cause for someone reading or fixing the program later? Then (c)(iii): naming is one good practice, so give one other example."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "It makes the program harder to understand, debug and maintain. Another good practice is using comments."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You worked through all four parts yourself: you matched the right side of each statement to a type using the insert, you caught the division in row C, you evaluated the four expressions from the given values, and you explained why the names are unsuitable and named one other good practice. This is topic 10.1, Data Types and Records, in Paper 2. Now go back to the mark scheme for question 1 and check each row against your own working, including the rows where more than one answer is allowed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, explain how you choose the data type for an assignment statement, and why INT(ItemCost) / 3 must be REAL.",
+  "what_a_good_answer_includes": [
+   "Match the declared type to what the right side produces: a quoted value is STRING, and a string of length 1 may be CHAR or STRING",
+   "LEFT and MID return a string, so their results fit CHAR or STRING",
+   "INT(ItemCost) gives a whole number but / performs real division, so a fractional part is possible and REAL is needed",
+   "Total * 2 is INTEGER or REAL because the type of Total is not fixed by the question",
+   "Boolean expressions using AND and NOT evaluate to TRUE or FALSE",
+   "MOD returns the remainder, so 9 MOD 4 is 1",
+   "MID counts from position 1 and TO_LOWER keeps the datatype, giving 'a' or \"a\"",
+   "LENGTH returns an integer, so LENGTH(ID & \"xx\") >= Tries compares 9 with 9 and gives TRUE",
+   "Variable names must reflect their purpose, otherwise the program is harder to understand, debug and maintain",
+   "One other good practice: indentation, capitalisation of keywords, comments, modular programming or local variables"
+  ],
+  "mark_scheme_link": "9618/21/M/J/24 mark scheme, question 1(a) to 1(c)(iii), one mark per row and one mark per short answer",
+  "common_mistakes": [
+   "Treating INT(ItemCost) / 3 as INTEGER and ignoring the division",
+   "Forgetting that NOT False gives True before combining with AND",
+   "Counting MID positions from 0 instead of from 1",
+   "Saying MOD gives the quotient rather than the remainder",
+   "Giving the length of ID as 7 or 8 instead of 9 after joining xx",
+   "Giving a vague reason for (c)(i) such as 'they are letters' instead of saying the names are not meaningful",
+   "Writing more than one answer for (c)(iii) when only one mark is available"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

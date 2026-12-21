@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618_s24_qp_12_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/24\n© UCLES 2024\n7\nA computer stores binary data.\n\n(a) Tick (3) one box only to identify the largest file size.\n\n\n 3300 kibibytes\n\n\n 0.3 megabytes\n\n\n 3 mebibytes\n\n\n 3300 kilobytes\n\n[1]\n\n(b) Subtract the denary number 10 from the denary number 100 using binary subtraction.\n\n\nShow your working.\nWorking  .....................................................................................................................................",
+  "mark_scheme_excerpt": "7(a) \n1 mark for: \n \n3300 kibibytes \n7(b) \n1 mark each: \n3 \n \nConverting 100 to binary 0110 0100 and 10 to binary 0000 1010 \nSubtraction method - converting 10 to -10 and adding // direct subtraction \n... correct answer 0101 1010 \n \nMethod 1: Converting to -10 and adding:",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 4,
+  "scaffolds": [
+   "clarify which part is being checked",
+   "recall binary and decimal prefix meanings",
+   "model one subtraction column at a time",
+   "compare converted byte values",
+   "check a binary result against its denary value"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Refuse to give the full worked solution in one response",
+   "Refuse to confirm a final answer without the student showing the method",
+   "Redirect a request for all three parts to one part at a time"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each column of the subtraction and to check the result against denary rather than accepting the first answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor guides the method and asks the student to show working, so the final answer remains the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme structure to prompt conversion, method and answer without replacing the teacher's judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for checking their own working against the mark scheme after the dialogue."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you check my working for part (b)? I wrote 100 as 0110 0100 and 10 as 0000 1010. Then I subtracted each column and got 0110 0010. I think that is 98. Is my method okay?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let us be clear which part you want checked. You pasted part (b), the binary subtraction. Before I look at your columns, what does the question ask you to subtract from what? Say it back in your own words."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Check the exact wording and working space for question 7 part (b)",
+     "section_hint": "Question 7(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(b) asks: Subtract the denary number 10 from the denary number 100 using binary subtraction. Show your working. It is worth 3 marks. The mark scheme gives credit for converting both numbers to 8-bit binary, showing a subtraction method, and a correct binary result."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So you need to stay in binary and show the method. You wrote 100 as 0110 0100 and 10 as 0000 1010. Try one column on its own. The rightmost bit is 0 minus 0. What about the next column to the left, 0 minus 1? What has to happen there?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "You cannot do 0 minus 1. Do I just put 1 and carry on?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the point to slow down. In denary subtraction, when a column is too small you borrow from the next column. What would you borrow in binary, and what does that do to the column you borrowed from?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Borrow 1 from the next column makes it 10, which is 2. Then 2 minus 1 is 1. But the column I borrowed from becomes less, right?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes. A borrow gives you 10 in that column, which is 2 in denary, and you reduce the next column by 1. Try that along the whole 8-bit pattern. Write the borrows above the top number. What does your result look like when you finish?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I got 0101 1010. But I am not sure if the last borrow matters or if I just ignore it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Check the leftmost column after your borrows. Does it need another borrow, or have you got a clean 0? Then read your result back in denary and see if it matches what 100 minus 10 should be. What do you get?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "0101 1010 is 64 plus 16 plus 8 plus 2, so 90. That matches. My earlier 0110 0010 was wrong because I did not borrow."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now part (a). You have four file sizes and one tick. Which units are binary prefixes and which are decimal prefixes? Name them before you compare numbers."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Kibi is binary, kilo is decimal, mega and mebi are the other ones. So 3300 kibibytes is 3300 times 1024 bytes. 0.3 megabytes is 0.3 times 1000 squared. 3 mebibytes is 3 times 1024 squared. 3300 kilobytes is 3300 times 1000."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have the conversions. Before you multiply everything, predict which will be largest. Compare 3300 times about a thousand, 0.3 times a million, 3 times about a million, and 3300 times a thousand. Which two are close and which is clearly bigger?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "3300 kibibytes is 3.3 million bytes. 3 mebibytes is 3.1 million. 0.3 MB is 300000. 3300 kB is 3.3 million but slightly less. So 3300 kibibytes is largest."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is part (a) settled by converting to bytes. For part (c), C0F in hex. What place values does each hex digit stand for, starting from the right? Say what C, 0 and F are in denary."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "F is 15, 0 is 0, C is 12. Place values are 16 to the power 0, 16 to the power 1, 16 to the power 2. So 15 times 1 plus 0 times 16 plus 12 times 256, which is 3087."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked through all three parts yourself. You spotted that binary column subtraction needs a borrow, checked your binary result against denary, compared file sizes by converting binary and decimal prefixes to bytes, and used hex place values with C and F. This is topic 1.1 Data Representation in Information representation. Check your own working against the mark scheme for question 7 and see where the marks fall."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 7, explain how you would compare the four file sizes, perform the binary subtraction, and convert C0F to denary.",
+  "what_a_good_answer_includes": [
+   "Part (a): convert each option to bytes, using 1024 for kibi and mebi and 1000 for kilo and mega; 3300 kibibytes is the largest",
+   "Part (b): convert 100 to 0110 0100 and 10 to 0000 1010, show borrows or adding -10, and give 0101 1010 which is 90",
+   "Part (c): expand C0F as 12 times 256 plus 0 times 16 plus 15, giving 3087"
+  ],
+  "mark_scheme_link": "9618/12/M/J/24 mark scheme question 7",
+  "common_mistakes": [
+   "Subtracting binary columns without borrowing",
+   "Mixing up binary prefixes such as kibi and mebi with decimal prefixes such as kilo and mega",
+   "Treating C as 13 or F as 16",
+   "Writing only the final answer and not showing the working"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_12_q7",
+  "variant": 2
+ }
+}

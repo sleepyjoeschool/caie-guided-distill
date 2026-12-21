@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2024-mj-q22-1-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Recognise selection, iteration and input/output in given pseudocode",
+   "Use pseudocode constructs including FOR, REPEAT UNTIL and IF statements",
+   "Select built-in functions so that an expression matches the declared data type of the target variable",
+   "Document program variables at the design stage to support maintenance"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/24\n© UCLES 2024\n1\n(a) The following table contains pseudocode examples.\n\n\nEach example may contain statements that relate to one or more of the following:\n•\nselection\n•\niteration (repetition)\n•\ninput/output.\n\n\nComplete the table by placing one or more ticks (3) in each row.",
+  "mark_scheme_excerpt": "1(a)  \n4 \nPseudocode example \nSelection \nIteration \nInput/Output \nFOR Index  1 TO 10 \n   Data[Index]  0 \n \n \nNEXT Index \nWRITEFILE ThisFile, \n\"****\" \nUNTIL Level > 25 \nIF Mark > 74 THEN \n   READFILE OldFile, \nData \nENDIF \nOne mark per row.",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "judge each table row on its own printed lines before ticking",
+   "name the construct keyword first, then decide the column",
+   "work from the innermost bracket outwards in nested function calls",
+   "match the return type of each function to the declared data type",
+   "name the documentation before adding the extra information"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asked to fill in the whole table at once, offer one row and ask the student to classify it",
+   "asked for the complete nested expression, ask for the innermost function only",
+   "asked about anything outside the 9618 syllabus, decline and redirect to topic 11"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the ticked table; the student justifies each column from the pseudocode keywords and checks their own nested function order."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The dialogue stops short of the finished answer and tells the student to compare their own working with the mark scheme rather than copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning inside the 9618 insert function list and the published mark scheme, and leaves judgement of the final response to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final answer, with the tutor prompting and the teacher reviewing the work."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 1 part (a) is a table with three tick columns and some rows look like they fit two of them. I do not know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with one row only and ignore the rest for now. Row one runs FOR Index 1 TO 10, then Data[Index] 0, then NEXT Index. In your own words, what is being repeated in that row, and how many times?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_22.txt",
+     "reason": "Part (b) needs the built-in function list from the insert before I can guide the nested calls",
+     "section_hint": "String and character functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/22/INSERT/M/J/24 page 2 lists the string and character functions: LEFT(ThisString, x) returns the leftmost x characters, RIGHT(ThisString, x) returns the rightmost x characters, MID(ThisString, x, y) returns y characters starting at position x, LENGTH(ThisString) returns an INTEGER, TO_UPPER and TO_LOWER convert case, NUM_TO_STR returns a string representation of a numeric value, STR_TO_NUM returns a numeric representation of a string, and IS_NUM returns BOOLEAN. The 1(b) mark scheme also uses INT and CHR. An error is generated if a function call is malformed or the parameter types or values are wrong."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The function list is ready for part (b), but stay on part (a) for now. With that FOR loop repeating ten times, which column does it belong in, and is there a second column you would tick for that same row?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Iteration, because it repeats ten times. Nothing gets read or written, so just the one tick."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Next row as printed is WRITEFILE ThisFile, \"****\", with UNTIL Level > 25 on the line below it. Read the rows exactly as the paper lays them out. Which column fits WRITEFILE itself, and how many ticks would you put on that row?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "I ticked iteration on that row as well, because UNTIL is a loop so the whole row must count as iteration too."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Check the mark allocation in your head for a second. It is one mark per row, so each row is judged on its own lines. UNTIL closes a loop that belongs to its own row. Does WRITEFILE itself repeat, or does it just put characters into a file?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "WRITEFILE just writes to the file, so that row is input/output only. The UNTIL row is the iteration one. And the last row has IF Mark > 74 THEN and READFILE OldFile, Data, so that is selection and input/output, two ticks."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "You are reading the rows properly now. Move to part (b), first row: MyInt <- ...... (3.1415926). MyInt is declared as INTEGER. What must happen to that value before the assignment is valid, and which function does it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It has to become a whole number. I get muddled between INT and NUM_TO_STR though, they both seem to change the type. Which one do I want here?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Look at what each one returns, not what it sounds like. NUM_TO_STR hands you back a string, INT hands you back an integer. Which of those can sit in MyInt, and does INT round the decimals or cut them off? Write the first row of the table once you have decided."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "INT returns an integer and I think it cuts the decimals, so INT(3.1415926) gives 3. MyInt <- INT(3.1415926). For the nested one I would go NUM_TO_STR(INT(27.509)) because 27.509 starts as a REAL and MyString needs a string."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That nesting is one accepted route, and the mark scheme allows a couple of others for the outer function, so keep it simple. Look at your working for the last row, MyInt <- ......( ......(\"ABC123\", 3) ). Which function takes the last three characters, and what then makes the result acceptable to an INTEGER?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "RIGHT gives me the 123, then STR_TO_NUM turns it into 123. LENGTH would give 3 instead, which is also an integer. Last thing, part (c) says the variables are documented at design stage. Is the answer an identifier table, and do I write what each variable is used for?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the three parts yourself: you separated the table rows by their own lines, matched each function's return type to the declared variable type, and worked the nested call from the inside outwards. That is syllabus topic 11, Programming, sections 11.1 and 11.2, and part (c) sits on documenting variables at the design stage. Take your own table and your identifier table answer, put them next to the mark scheme for 9618/22/M/J/24 Q1, and check them line by line yourself before you ask for feedback."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In 9618/22/M/J/24 Q1, how do you decide which columns to tick for a pseudocode row, and how do you choose functions so that a nested expression matches the declared data type of the variable?",
+  "what_a_good_answer_includes": [
+   "names the construct keyword in the row, such as FOR and NEXT, UNTIL, IF and ENDIF, or WRITEFILE and READFILE",
+   "accepts that a single row can carry more than one tick when its lines do more than one job",
+   "matches the return type of each function to the declared data type of the target variable",
+   "builds nested calls from the innermost bracket outwards",
+   "names an identifier table and records purpose, not just the data type"
+  ],
+  "mark_scheme_link": "9618/22/M/J/24 mark scheme Q1: 1(a) one mark per row; 1(b) one mark per row with alternative accepted outer functions; 1(c) 1 mark for the way of documenting and 1 mark for the extra information recorded.",
+  "common_mistakes": [
+   "ticking iteration on a WRITEFILE line because a loop keyword appears nearby",
+   "assuming each row can only have one tick",
+   "using NUM_TO_STR when the target variable is an INTEGER",
+   "putting the outer function first in a nested call",
+   "naming a variable list but not saying what information is recorded"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

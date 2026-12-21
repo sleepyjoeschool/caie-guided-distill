@@ -1,0 +1,323 @@
+{
+ "crop_id": "9618-2022-mj-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/22\n© UCLES 2022\n[Turn over\n2\nExamine the following state-transition diagram.\nSTART\nButton-Z\nButton-Y\nButton-Y\nButton-X\nButton-Z | Output-B\nButton-Z | Output-C\nButton-Y | Output-A\nS1\nS2\nS4\nS3\n\n(a) Complete the table with reference to the diagram.\nAnswer\nThe number of different inputs\nThe number of different outputs\nThe single input value that could result in S4\n\n[3]",
+  "mark_scheme_excerpt": "2(a) \nOne mark per row \n3 \n \nAnswer \nThe number of different inputs \n3 \nThe number of different outputs \n3 \nThe single input value that could result in S4 \nButton-Y \n \n© UCLES 2022 \nPage 3 of 12",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the diagram before naming answers",
+   "count distinct labels not arrows",
+   "trace arrow heads into a state",
+   "start every trace from the initial state",
+   "reuse the printed row in part (b) as a model"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give full table answers",
+   "declines to confirm a whole part in one reply",
+   "redirects off-topic requests back to the state-transition diagram",
+   "will not write the student's answers for them"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads the diagram and counts distinct labels themselves; the tutor only asks what to look at next, so the reasoning stays with the learner."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No table answers are issued. The tutor prompts the student to produce each row and to check it against the mark scheme afterwards."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence follows the paper's mark allocation, one mark per row, and keeps to the FSM content the class has covered."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hands back the final judgement to the student and teacher, and marks are never awarded in the chat."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 2 with a state diagram, S1 to S4 and buttons X, Y and Z. Part (a) wants the number of different inputs and I don't know if that means the buttons or the arrows."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Each circle is a state the system can be in, and each arrow is a change from one state to another. Look at the labels written on the arrows. What do you think the button labels are doing there?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+     "reason": "Need the state-transition diagram for question 2 so the arrows and labels can be described accurately",
+     "section_hint": "Question 2, state-transition diagram and tables for parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 2 question 2 shows a state-transition diagram with four states, S1, S2, S3 and S4, and a START arrow pointing into S1. Arrows are labelled Button-X, Button-Y or Button-Z. Some arrows also carry an output label: Output-A, Output-B or Output-C."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "With that in front of you, count the button labels that are different from each other. Count distinct labels, not the number of arrows. How many different inputs are there?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Button-X, Button-Y, Button-Z. That's 3. So the answer is 3?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Tell me why it is 3 and not 8 or 9 arrows. What makes two arrows count as the same input? Then do the same count on the output labels. How many different outputs can the machine produce?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Because it's the same button being pressed again, so it isn't a new input. For outputs I can see Output-A, Output-B and Output-C. So 3 outputs. Seems too easy for 3 marks though."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "It is three separate rows, one mark each, so each row is a small piece of thinking. Now the third row: the single input value that could result in S4. What does the word single tell you about the arrows going into S4?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It means only one input can get you into S4? I think it's Button-Y and Button-Z though, there are arrows near S4 with both on them."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Near S4 is not the same as pointing into S4. Follow the head of each arrow. Which arrows actually end at the S4 circle, and what label is written on that arrow?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Right, only one arrow ends at S4 and it's labelled Button-Y. So Button-Y."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Say back to me in one sentence how you decided that, so the method sticks."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "I followed the arrow heads into S4, only one arrow went in, and its label was Button-Y."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now part (b). The initial state is S1 and each row wants an input, an output and a next state. Take the Button-Y row first. Find the arrow that leaves S1 labelled Button-Y and tell me where it goes and whether it carries an output label."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "From S1 the Button-Y arrow goes to S2 and there's no output label on it. So output is none and next state is S2."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That matches the row already printed in the question. Before you fill the other rows, what should you do when an arrow does carry an output label?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Write that output in the output column instead of none. Can I try a quick practice one before I finish the table?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Try this. A light has one button. In state Off, pressing the button goes to On. In state On, pressing it goes back to Off. Tell me how many different inputs it has, how many different outputs it has, and what the next state is for a press starting in Off."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "One input, the button. Zero outputs because no output labels anywhere. Pressing in Off goes to On with no output."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out that inputs and outputs are counted as distinct labels rather than arrows, and that you find the S4 row by following arrow heads into that state. For part (b) you traced from the initial state S1, read the arrow label, checked for an output, and recorded the next state. This sits in topic 9, Algorithm Design and Problem-solving, under computational thinking and finite state machines. Finish your table and then check each row against the mark scheme for question 2 yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the state-transition diagram for question 2, how many different inputs are there, how many different outputs, and which single input could result in S4?",
+  "what_a_good_answer_includes": [
+   "3 as the number of different inputs, from the distinct labels Button-X, Button-Y and Button-Z",
+   "3 as the number of different outputs, from Output-A, Output-B and Output-C",
+   "Button-Y as the single input that results in S4",
+   "For part (b), one mark per row with the correct output and next state read from the arrow leaving the stated state, starting from S1",
+   "Part (b) accepts other valid answers, so the trace must be shown correctly even if the row differs from the example"
+  ],
+  "mark_scheme_link": "9618/21 May/June 2022, question 2(a) one mark per row for the three table rows, and 2(b) one mark per row with the note that other valid answers are accepted.",
+  "common_mistakes": [
+   "Counting arrows instead of counting distinct labels",
+   "Naming outputs as inputs or mixing the two columns",
+   "Assuming more than one arrow leads into S4 without tracing the arrow heads",
+   "Leaving the output column blank when an arrow has no output instead of writing none",
+   "Starting a part (b) trace from a state other than the initial state S1"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s22_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

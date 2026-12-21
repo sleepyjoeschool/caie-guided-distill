@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618_s21_qp_13_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_13_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/21\n© UCLES 2021\n[Turn over\n5\nKiara has a washing machine and a refrigerator.\n\n(a) She has an embedded system in her washing machine.\n\n\nDescribe what is meant by an embedded system, using the washing machine as an example.\n\n\n(b) The washing machine’s embedded system makes use of both Random Access Memory (RAM) and Read Only Memory (ROM).",
+  "mark_scheme_excerpt": "5(a) \n1 mark per bullet point to max 2 \n \n• \nDefinition: Microprocessor/microcontroller within a larger system // \nmicroprocessor/microcontroller that performs one specific task  \n \n• \nExample: e.g. Embedded system in washing machine only controls the \nprograms for the washing cycle // it is part of the washing machine but \ndoes not perform any other function within it \n2 \n5(b) \n1 mark for RAM, 1 mark for ROM",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the student's own draft back to them",
+   "one memory type at a time",
+   "power-off test to separate RAM from ROM",
+   "action versus observation prompt for control systems"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 5(b) or 5(c) answer for the student",
+   "will not confirm a draft as correct without the student testing each line",
+   "will not give mark allocations before the student has attempted the wording"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to test each line of their own draft against the power-off behaviour of RAM rather than accept a verdict from the tutor."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies model sentences for 5(b) or 5(c); the wording that ends up on paper is the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme's split of RAM purpose and ROM purpose and the control/feedback idea, and leaves the final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for checking their answer against the published mark scheme at the end of the dialogue."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one memory type at a time keep a stuck student from being overloaded."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only syllabus content is discussed; off-topic requests are redirected back to topic 3.1."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "for 5b i wrote: RAM stores the wash program so it isn't lost when the power goes off, ROM stores the temperature reading from the sensor. is that right? i'm also stuck on 5c."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Take just your first line. When the washing machine is switched off at the wall, what happens to what is held in RAM?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "it stays there? RAM is where the programs are kept, that's what i thought."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+     "reason": "Check the exact wording of 5(b) and 5(c) before giving feedback on the student's draft",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 5(b) says the washing machine's embedded system makes use of both RAM and ROM and asks the student to state the purpose of each within the embedded system. 5(c) says the refrigerator temperature must stay between 4 and 6 degrees Celsius, the microprocessor turns cooling on when too high and off when too low, and asks the student to explain why the system is a control and not a monitoring system."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the wording is \"within the washing machine's embedded system\", which means memory while the machine is running. Which of RAM and ROM loses what it holds once the power is removed?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "RAM does. so RAM isn't the one keeping the program after a power cut."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Agreed. Now the start-up instructions the machine needs every time it is switched on, before Kiara touches a dial, have to survive that power cut. Which memory holds them?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "ROM then, because it's read only and it keeps them."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Back to your RAM line. During a wash, what information does the processor need to hold that keeps changing second by second?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "the temperature from the sensor? and the program she picked, and the time left."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Say your RAM answer out loud in one sentence starting with \"RAM stores\", then give me the same for ROM."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "RAM stores the wash program the user selected and the data from the sensors while the cycle runs. ROM stores the start-up instructions for the washing cycles."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now 5c. The fridge microprocessor switches the cooling on when it is too warm and off when it is too cold. Is it doing something to the temperature, or only watching it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "it's changing it, it turns the cooling on. so it's not just watching."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That gives you one reason. The reading comes back in and the system responds to it, so there is a loop. What is the one-word name for that loop, and how would you write the second reason?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "feedback. so it uses feedback and it causes the temperature to change."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Put those two short points into 5c in your own words and you have covered the whole question. You worked out the power-off test yourself to separate the two memory types: RAM holds the wash program and the changing sensor data while the cycle runs, ROM holds the start-up instructions. For 5c you reasoned that a control system uses feedback and produces an action that changes the temperature, unlike a monitor that only observes. This sits in 9618 topic 3.1, computers and their components. Check the published mark scheme for 5(b) and 5(c) against the sentences you have just written."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State the purpose of RAM and of ROM in the washing machine's embedded system, then explain why the refrigerator system is a control system and not a monitoring system.",
+  "what_a_good_answer_includes": [
+   "RAM stores the wash program the user has chosen and the data read from the sensors while the cycle runs",
+   "RAM may hold the time left in the program",
+   "ROM stores the start-up instructions for the washing cycles",
+   "control system because it uses feedback from the temperature readings",
+   "control system because it causes the temperature to change, for example switching the cooling on or off"
+  ],
+  "mark_scheme_link": "9618/13/M/J/21 mark scheme, 5(b) one mark for RAM and one for ROM, 5(c) one mark per bullet for feedback and for producing an action",
+  "common_mistakes": [
+   "Saying RAM keeps the wash program when the power is off",
+   "Saying ROM stores the sensor readings or the current temperature",
+   "Describing the fridge system as monitoring because it reads the temperature",
+   "Forgetting the feedback point and only saying the cooling is switched on"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_13_q5",
+  "variant": 2
+ }
+}

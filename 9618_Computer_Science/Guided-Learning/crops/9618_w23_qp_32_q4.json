@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618-2023-w23-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why a protocol is essential for communication between computers",
+   "Show understanding of a protocol suite and the layered TCP/IP model"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "mark_scheme_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "4\n4\nComplete the following paragraph about a protocol suite, using words from the given list.\n\nSome words are not used.\n\nBitTorrent\ncircuit switching\nlayered\nlink\nlist\n\npeer‑to‑peer\nqueue\nstack\nstar\nTCP/IP\nThe protocols in a ............................................................................. determine the interconnectivity\nrules for a ............................................................................. network model such as the\n............................................................................. model.\n\n[3]",
+  "mark_scheme_excerpt": "4 \nMP1 \nA (user defined) data type that is a collection of data that can consist \nof multiple elements \nMP2 \n…of different or the same data types \nMP3 \n…grouped under a single identifier.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the instruction line before the word list",
+   "treat each gap as its own mini question",
+   "match a word to the grammar of the sentence, not just to the topic",
+   "justify the two unused words to prove the choice"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not give the three gap answers together",
+   "will not write the completed paragraph for the student",
+   "will not answer questions outside the 9618 syllabus without redirecting"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student justify each word against the sentence structure and explain why the two distractors fail, rather than accepting a guess."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The completed paragraph is never written out by the tutor; the student produces it and self-checks against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme for question 4 and syllabus section 14.1, and the teacher can override or tighten the hints."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final three words and the reasoning; the tutor only prompts and the teacher remains accountable for assessment."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "i dont get question 4. there are three gaps but ten words in the list, do i have to use all of them?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Read the line that sits just above the word list. It tells you how many words you actually need. What does that line say?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Need the exact wording of question 4 and the full word list before guiding the student",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 asks the student to complete a paragraph about a protocol suite using words from a list of ten. The instruction says some words are not used. There are three gaps, so three words are needed and seven are distractors. The list is BitTorrent, circuit switching, layered, link, list, peer-to-peer, queue, stack, star, TCP/IP. The paragraph reads: The protocols in a [gap1] determine the interconnectivity rules for a [gap2] network model such as the [gap3] model. Worth 3 marks, one per correct word."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "it says some words are not used. so with three gaps i only pick three words and the rest are just there to trick me."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is right. Now take gap one on its own. The sentence says the protocols in a something. Which word in the list means a set of protocols arranged one on top of another?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "stack? like a protocol stack"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Say what makes stack fit and why list does not, since both are nouns that could sit in that gap."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "stack fits because protocols are stacked one above the other. list is just any list, it doesnt say anything about layers."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Gap two: rules for a something network model. The word has to describe the model having levels. Which list word does that, and what is the model called that you have met with the levels application, transport, internet and network access?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "layered for the gap. and the model is TCP/IP, i think it has four layers. so gap three is TCP/IP."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Hold on, TCP/IP is a pair of protocols, so how can it also be the model name in gap three? Check the wording of the sentence again."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "the sentence says such as the .... model, so it wants the name of the model, not just the protocols. TCP/IP is the name of the model too. ok so gap three is TCP/IP."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now prove the leftovers. Peer-to-peer and circuit switching are both in the list. Why can neither of them fill any of the three gaps?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "peer to peer is a type of network, not a set of protocols or a model name. circuit switching is how data is sent, not a model. so neither fits."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Last check. Read the whole paragraph back to yourself with your three words in place and tell me if it still makes sense as a sentence about protocol suites."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "the protocols in a stack determine the interconnectivity rules for a layered network model such as the TCP/IP model. yeah that reads fine."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that a protocol suite is described as a stack, that the model built in levels is described as layered, and that the third gap needed the name of a specific model rather than a general term. You also ruled out the two distractors by explaining what they actually are. This is syllabus 14.1, protocols and the layered TCP/IP model. Take your three words and your reasons and compare them with the published mark scheme for question 4, then note any gap in your reasoning before you move on."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A protocol suite is described as a stack that sets the interconnectivity rules for a layered network model. Name the model and explain why the words stack and layered are used.",
+  "what_a_good_answer_includes": [
+   "The model named as the TCP/IP model",
+   "Stack because the protocols are arranged one on top of another, each layer using the services of the layer below",
+   "Layered because the model is split into levels with defined jobs such as application, transport, internet and network access",
+   "Each of the three gap words matched to the grammar and meaning of the sentence, not chosen because it looks technical"
+  ],
+  "mark_scheme_link": "Question 4, one mark for each correct word, maximum 3: stack, layered, TCP/IP.",
+  "common_mistakes": [
+   "Choosing peer-to-peer or circuit switching because they are familiar networking words",
+   "Writing TCP/IP as the answer to gap two instead of the word describing levels",
+   "Using list or queue as a synonym for stack",
+   "Trying to use all ten words instead of reading the instruction that some are not used"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

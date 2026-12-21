@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_s22_qp_22_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n8\nA program allows a user to save passwords used to log in to websites. A stored password is then\ninserted automatically when the user logs in to the corresponding website.\n\nA global 2D array Secret of type STRING stores the passwords together with the website domain\nname where they are used. Secret contains 1000 elements organised as 500 rows by 2 columns.",
+  "mark_scheme_excerpt": "8(a) \n                RETURNS BOOLEAN \n   DECLARE Found : BOOLEAN \n   DECLARE Index : INTEGER \n \n   Found  FALSE \n   Index  1 \n   \n   WHILE Found = FALSE AND Index <= LENGTH(ThisString) \n      IF MID(ThisString, Index, 1) = Search THEN",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the note printed under the question part",
+   "predict the first pass of nested loops",
+   "start the inner loop after the current row",
+   "use a conditional loop for the early stop",
+   "skip unused rows before decrypting",
+   "explain the module back in order"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a finished SearchDuplicates() module",
+   "will not confirm mark allocations for a student draft",
+   "will not mark a draft as correct before the student has checked it against the scheme",
+   "redirects non-syllabus requests back to question 8"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft by predicting what the loops do on the first pass instead of being told the corrected module."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to hand over the finished pseudocode and pushes the student to verify their own working against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning inside the 9618 9.2 outcomes and the wording of part (b), so the student still has to produce the algorithm."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement about correctness and mark value stays with the student and their teacher, not with the tutor."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have written part (b) already and I think it finds the duplicates. Can you check it before I waste time on part (c)?\n\nPROCEDURE SearchDuplicates()\n  DECLARE IndexA, IndexB : INTEGER\n  DECLARE Duplicates : BOOLEAN\n  Duplicates <- FALSE\n  FOR IndexA <- 1 TO 500\n    FOR IndexB <- 1 TO 500\n      IF Encrypt(Secret[IndexB,2]) = Secret[IndexA,2] THEN\n        OUTPUT \"Password for \" & Secret[IndexA,1] & \"also used for \" & Secret[IndexB,1]\n        Duplicates <- TRUE\n      ENDIF\n    NEXT IndexB\n  NEXT IndexA\n  IF Duplicates = FALSE THEN OUTPUT \"No duplicate passwords found\"\nENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not rewrite the module for you. Start with the Note line printed under part (b). Read that line aloud in your own words and tell me what it makes you do before two passwords can be compared."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s22_in_22.txt",
+     "reason": "Check which string functions are offered on the insert for Paper 2 question 8 and whether Decrypt and Encrypt are listed there",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/22/INSERT/M/J/22 page 2 lists these string and character functions: LEFT, RIGHT, MID, LENGTH, LCASE, UCASE, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM, ASC. Decrypt() and Encrypt() are not on the insert. They are defined in the module table inside question 8 of the question paper."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Ok so the note says it is necessary to decrypt each password before checking its value. My IF is comparing an encrypted value. So I need Decrypt() in there instead of Encrypt()."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, the comparison has to happen on plain text. Now take your loops exactly as they are. First time through, IndexA is 1 and IndexB is 1. What does your IF compare, and what does that do to Duplicates?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It compares Secret[1,2] with itself, so it always matches. It would output that the password for the first website is also used for the first website. That is rubbish."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So the inner loop must not look backwards at rows already dealt with. Give me the starting value for IndexB, and say what that does to the number of comparisons your code makes."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Start at IndexA + 1 and go to 500. Then I only compare a row with rows after it, so each pair is checked once instead of twice."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the efficiency point. Now the task wording: find the first password that occurs more than once, output a message for each duplicate, then end. Your outer FOR always runs all 500 rows. Which loop type would let the outer search stop at the first password with duplicates?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A WHILE loop, WHILE Duplicates = FALSE AND IndexA <= 499. But why did I say 499 and not 500? Is that just normal for this kind of nested loop?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Test it. If IndexA reaches 500, what would the inner loop range be, and how many times would its body run? Then tell me, in order, what your rewritten module does, including the empty strings and the final message."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "At IndexA 500 the inner range would be 501 TO 500, so the body never runs, so the outer limit can stop at 499. In order: outer WHILE goes up while Duplicates is still FALSE. Inside, I skip the row when Secret[IndexA,2] is empty because an encrypted password is never empty, otherwise Decrypt it once into ThisPassword. Then inner FOR from IndexA + 1 to 500, skip empty rows, Decrypt and compare with ThisPassword, output the message and set Duplicates to TRUE. After the WHILE, if Duplicates is still FALSE, output the no duplicates message."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the comparison must be on decrypted text and not re-encrypted text, the inner loop starting one row ahead so each pair is tested once, the outer loop stopping at the first password with duplicates, and the empty string check before any decryption. Mention the ThisPassword variable you added, since that saves repeat calls to Decrypt. That is 9618 syllabus 9.2, Algorithms, and Paper 2 question 8(b). Write it out cleanly, then sit with the published mark scheme and tick each point your own working earns against the wording of part (b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why must SearchDuplicates() compare decrypted passwords rather than encrypting the stored value again, and why does the inner loop start at the outer index plus one?",
+  "what_a_good_answer_includes": [
+   "compares two plain text passwords obtained with Decrypt()",
+   "Decrypts the outer row once into a variable such as ThisPassword",
+   "inner loop runs from outer index plus one to 500 so pairs are not compared twice and a row is not matched with itself",
+   "outer WHILE loop stops once a duplicate set has been found and all messages printed",
+   "empty column 2 rows are skipped before decrypting",
+   "outputs the no duplicates message after the loop if none found"
+  ],
+  "mark_scheme_link": "Part (b) awards conditional loop from 1 to 499 while no duplicate, skip unused password, use of Decrypt() with return assigned to a variable, inner loop from outer index plus one to 500, comparison of decrypted values, setting the outer loop termination on a match, output message for the duplicate, and the no duplicates message after the loop.",
+  "common_mistakes": [
+   "comparing Encrypt() of a stored value with a stored value",
+   "inner loop running from 1 so every row matches itself",
+   "checking all rows so the search never stops after the first duplicated password",
+   "decrypting inside both loops repeatedly instead of storing the outer decrypted password",
+   "forgetting the empty string check or testing column 1 instead of column 2",
+   "placing the no duplicates message inside the loop"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_22.txt"
+  ],
+  "parent_crop_id": "9618_s22_qp_22_q8",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

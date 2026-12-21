@@ -1,0 +1,312 @@
+{
+ "crop_id": "9618-2022-s22-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1",
+   "3.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage",
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_11_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/22\n© UCLES 2022\n[Turn over\n2\nA computer has hardware and software.\n\n(a) The hardware includes different types of memory.\n\n\n(i) Complete the description of computer memory.\n\n\n Random Access Memory (RAM) and Read Only Memory (ROM) are both examples of\n\n......................................................................... memory.\n\n\n One item that is stored in RAM is  ..................",
+  "mark_scheme_excerpt": "2(a)(i) \n1 mark for each correct term. \n \nRandom Access Memory (RAM) and Read Only Memory (ROM) are both \nexamples of primary memory.   \n \nOne item that is stored in RAM is currently running software/data/part of \nOS. \n \nOne item that is stored in ROM is the start-up/boot-up instructions/BIOS. \n \nRAM can be either Static RAM (SRAM) or Dynamic RAM (DRAM).    \nSRAM uses transistors arranged as flip-flops/latches.    \nDRAM uses transistors and capacitors.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one blank at a time",
+   "recall primary versus secondary storage",
+   "compare SRAM and DRAM component by component",
+   "split PROM, EPROM and EEPROM into write once, erase method and erase scope",
+   "name hard disk parts before writing a description",
+   "test one logic gate row at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot give the full mark scheme answer; I can ask you one blank at a time.",
+   "If you ask for the completed table, I will ask you to test one gate row first.",
+   "Questions outside 9618 Hardware are redirected to sections 3.1 and 3.2."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each blank and test the NAND misconception instead of copying a completed table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the full finished answer and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses syllabus sections 3.1 and 3.2 and exact mark scheme wording to shape each prompt."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps control of the final written answers and the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I started 2(a)(i). I put primary for the first blank, the open program for RAM and BIOS for ROM. For SRAM I guessed capacitors. Can you check my start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take the blanks in order. RAM and ROM are both examples of what kind of memory? One word."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+     "reason": "Get the exact blank wording for 2(a)(i) before giving feedback.",
+     "section_hint": "2(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "2(a)(i) has five one-mark blanks. The first blank follows RAM and ROM are both examples of ... memory. The next two ask for one item stored in RAM and one item stored in ROM. The last two ask how SRAM transistors are arranged and what DRAM uses with transistors."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The source confirms five separate one-mark blanks, so keep each answer short. Your first word is right. What does the CPU keep in RAM while a program runs?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The running program and its data?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. What is stored in ROM before the computer can load the operating system?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The boot instructions, or BIOS."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now the SRAM line. You guessed capacitors, but SRAM holds a bit with a two-state circuit. What is it called in the mark scheme?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A flip flop? I always mix it with a latch."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Either is accepted. DRAM adds a component that stores charge. Name it."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Capacitor. For 2(a)(ii), I wrote PROM can be set once but EPROM and EEPROM can be overwritten."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is one difference. For the hard disk, name two physical parts inside the sealed case."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Platters and the read/write head on an arm."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. One more part of the hard disk: the surface is split into circles and pie-slice sections. What are those two called?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Tracks and sectors? I think so. NAND gave me trouble because 1 and 1 gives 0."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You found the trap. NAND output is 1 when the inputs are not both 1. Give me one valid pair for the NAND row."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "0 and 1?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You have worked out the primary memory category, the RAM and ROM examples, the SRAM and DRAM structures, one PROM difference, hard disk parts, tracks and sectors, and a valid NAND input pair. The syllabus topic is Hardware, sections 3.1 and 3.2. Check your own answers for 2(a)(ii), 2(b) and 2(c) against the mark scheme, especially the other EPROM and EEPROM differences and the logic expression in 2(c)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 2(a)(i), give the five short answers and state one difference between EPROM and EEPROM.",
+  "what_a_good_answer_includes": [
+   "primary memory",
+   "running software, data or part of the OS in RAM",
+   "start-up instructions or BIOS in ROM",
+   "SRAM uses flip-flops or latches",
+   "DRAM uses capacitors",
+   "PROM is set once, EPROM and EEPROM can be rewritten",
+   "EPROM erased by UV and EEPROM erased by voltage, or one other valid EPROM and EEPROM difference"
+  ],
+  "mark_scheme_link": "9618/11/M/J/22 mark scheme 2(a)(i) and 2(a)(ii)",
+  "common_mistakes": [
+   "calling RAM and ROM secondary memory",
+   "saying SRAM uses capacitors",
+   "treating EPROM and EEPROM as identical",
+   "writing long phrases where a single term is needed"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

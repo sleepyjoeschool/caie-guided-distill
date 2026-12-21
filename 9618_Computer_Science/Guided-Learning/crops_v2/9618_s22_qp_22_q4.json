@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618_s22_qp_22_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "4 (a) A procedure LastLines() will: • take the name of a text file as a parameter • output the last three lines from that file, in the same order as they appear in the file. Note: • Use local variables LineX, LineY and LineZ to store the three lines from the file. • You may assume the file exists and contains at least three lines. Write pseudocode for the procedure LastLines().",
+  "mark_scheme_excerpt": "4(a) DECLARE ThisLine, LineX, LineY, LineZ : STRING OPENFILE ThisFile FOR READ LineY \"\" LineZ \"\" WHILE NOT EOF(ThisFile) READFILE Thisfile, ThisLine // read a line LineX LineY LineY LineZ LineZ ThisLine ENDWHILE CLOSEFILE ThisFile OUTPUT LineX OUTPUT LineY OUTPUT LineZ ENDPROCEDURE Marks as follows to Max 6: 1 Procedure heading (including parameter) and ending 2 Declaration of local variables for three lines",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the student's own draft on a small sample file",
+   "compare the draft against the wording of the question note",
+   "isolate commenting on one block of the draft at a time",
+   "separate part (a) code fixing from part (b) design changes",
+   "use the mark scheme summary to check coverage, not to read out an answer"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a complete finished procedure for 4(a)",
+   "will not list the three part (b) changes as a numbered answer",
+   "declines non-syllabus requests and redirects to 9.2 algorithm design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces and corrects their own pasted pseudocode, so the reasoning stays with them rather than with the tool."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Feedback on the draft is given as questions and prompts so the student's submitted answer remains their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme point order used in class, and staff can override to direct mode when needed."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides what to change in the draft and checks each mark scheme point themselves before submitting."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for part (a). I think it works, can you check it before I start part (b)? PROCEDURE LastLines(FileName) OPENFILE FileName FOR READ WHILE NOT EOF(FileName) READFILE FileName, ThisLine LineZ <- LineY LineY <- LineX LineX <- ThisLine ENDWHILE OUTPUT LineX OUTPUT LineY OUTPUT LineZ ENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I react to the draft, run it. Imagine the file holds four lines: A, B, C, D. Walk the loop by hand and tell me what LineX, LineY and LineZ hold when it finishes."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "LineX = D, LineY = C, LineZ = B. Also what is EOF actually checking, is it true on the last line or after it?"
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+     "reason": "Student has pasted a draft for 4(a) and needs feedback checked against the official mark points",
+     "section_hint": "Question 4(a)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Mark scheme for 4(a): seven mark points, awarded to a maximum of 6. They cover the procedure heading with its parameter and ENDPROCEDURE; declaration of local variables for three lines together with OPENFILE in READ mode and CLOSEFILE; a loop running until EOF(ThisFile); reading a line from the file inside the loop; an attempt at a shuffle inside the loop; a correctly ordered shuffle of LineX, LineY and LineZ; and OUTPUT of the three lines in the correct sequence. An alternative two-loop solution is also credited."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "EOF(ThisFile) is true when there are no lines left to read, so the loop keeps going while a line is still available, and READFILE runs once per line. Your trace is right, the three newest lines are sitting in those variables. Now put your OUTPUT block next to the note in the question. What order does your draft print them in, and what order does the question ask for?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Question says same order as in the file, so B then C then D. Mine prints D then C then B. It's reversed."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So the reading is sound and the shuffle is not. Look at those three assignment lines. Which one throws away a value you still needed?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "LineZ <- LineY happens first and LineZ's old value is lost before it has moved on. If I flip it to LineX <- LineY then LineY <- LineZ then LineZ <- ThisLine, after the loop LineX = B, LineY = C, LineZ = D and the outputs give B, C, D."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That trace holds. Now stop staring at the loop. Look at the top of your procedure and the end of it. Given that this is a procedure reading a file, what is missing in each of those two places?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "There is no declare line and no CLOSEFILE. Do the three line variables have to be local?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The note in the question answers that one, so declare ThisLine along with LineX, LineY and LineZ. Then the heading itself: what type is the file name parameter, and what keyword ends the procedure?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "PROCEDURE LastLines(ThisFile : STRING) at the start and ENDPROCEDURE at the end. So part (a) is fixed. Part (b) asks for three changes and I cannot see what they would be."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s22_qp_22_q4",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 15,
+   "role": "tool",
+   "text": "Mark scheme for 4(b): one mark per point, maximum 3. Points are: change the procedure header to include a numeric parameter as well as the filename; replace LineX, LineY and LineZ with an array; amend the shuffle mechanism; use the new parameter to determine the first line to output; output the lines in a loop. The two-loop alternative credits the header change, a loop counting total lines, a single variable instead of LineX, LineY and LineZ, closing and re-opening the file, use of the parameter to find the first line, and output in a loop."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Part (b) now passes a number as well, anything from 1 to 30. Start with the heading: what extra parameter goes in and what type is it? Then think about your three line variables, can they really hold 30 lines?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Add a number parameter, INTEGER. And no, three variables only hold three lines, so I would need an array instead."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Good. Two of the changes are still to describe. With an array in place of the three variables, what happens to the shuffle inside the loop, and how do the lines get out at the end?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Instead of shifting three variables, a FOR loop moves every element down one place and the new line goes in the last slot. Then another loop outputs them, using the number parameter to work out how many."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the amended procedure, what has to change in the header, in the storage of lines, and in the way lines are produced as output?",
+  "what_a_good_answer_includes": [
+   "a numeric parameter added to the procedure header alongside the file name parameter",
+   "the three string variables replaced by an array able to hold the required number of lines",
+   "the shuffle amended so the array elements shift rather than three named variables",
+   "the new parameter used to decide the first line that gets output",
+   "the lines output inside a loop rather than three fixed OUTPUT statements"
+  ],
+  "mark_scheme_link": "9618/22 May/June 2022 mark scheme, Question 4(b): one mark per point to a maximum of 3",
+  "common_mistakes": [
+   "leaving the three OUTPUT statements in fixed order after switching to an array",
+   "adding the numeric parameter but not using it anywhere in the body",
+   "shuffling the array in the wrong direction so the lines come out reversed",
+   "forgetting CLOSEFILE after the amended algorithm finishes reading"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_22.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_22_q4",
+  "variant": 2
+ }
+}

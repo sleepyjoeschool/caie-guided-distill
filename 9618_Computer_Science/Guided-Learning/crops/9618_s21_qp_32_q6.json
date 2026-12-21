@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618-2021-mj-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of circuit switching",
+   "Show understanding of packet switching and how it differs from circuit switching"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_32_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/21\n© UCLES 2021\n6\nGive two benefits and two drawbacks of packet switching.\nBenefit 1  ...........................................................................................................................................\n ..........................................................................................................................................................\nBenefit 2  ...........................................................................................................................................\n ..........................................................................................................................................................",
+  "mark_scheme_excerpt": "6 \nOne mark for each correct benefit (Max 2) \n4 \n• \nAccuracy - Ensures accurate delivery of the message \n• \nCompleteness - Missing packets can be easily detected and a re-send request sent so the message arrives complete \n• \nResilience - if a network changes the router can detect this and send the data another way to ensure it arrives \n• \nPath also available to other users",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the command words and the marks available before any content",
+   "split the task into two benefits and two drawbacks and take them one at a time",
+   "use what happens to one lost or damaged packet to unlock the completeness point",
+   "use a plausible wrong statement about real time video to surface the ordering and delay drawbacks",
+   "take the student's own wording and push it one step further instead of replacing it"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not give the four mark-scheme points in one turn",
+   "does not hand over the mark scheme wording before the student has attempted both parts",
+   "declines non-syllabus or off-topic requests and redirects to topic 14 communication"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test their own claims, for example the claim that packets arrive in order on a live video call, instead of accepting a list of points."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student builds the four points from their own reasoning and is told to check their working against the published mark scheme rather than copying it."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside topic 14.2 and uses the command words and mark split from the real paper, leaving the teaching judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check sits with the student and the teacher; the tutor summarises what the student worked out and does not certify a mark."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 6 in front of me. It just says give two benefits and two drawbacks of packet switching. I know packets are small chunks of data but I don't know what counts as a benefit here. Do I have to compare it with circuit switching?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Comparing helps your thinking, but the command words are simpler than that. The question says give two benefits and two drawbacks. How many marks are on offer, and how do you think they are split?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+     "reason": "Check the exact wording and mark allocation of question 6 before hinting at any content",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6, 9618/32 May/June 2021. Command: Give two benefits and two drawbacks of packet switching. Total 4 marks. Four answer lines: Benefit 1, Benefit 2, Drawback 1, Drawback 2. No insert and no diagram."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Four marks then, two and two. One benefit I can think of is that it doesn't tie up the whole line, so other users can send at the same time."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is close to one of the ideas the examiner rewards. Push it a little further. When a message is split into packets and one packet goes missing or arrives damaged, what can the receiver do about it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The receiver notices which packet is missing and asks for it to be sent again, so the message still arrives complete. And if a router goes down, the packets can go a different way."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good, you have just described two benefits in your own words. One check before you move on. A student tells me packet switching is perfect for a live video call because the packets arrive in the same order they were sent. What is wrong in that sentence?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "They don't arrive in order, they get reordered at the end. And it can be slow, so live video might stutter. So real time use is a drawback."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is your first drawback. Now the second one. Think about the work each router has to do: numbering packets, choosing a route for each one, and putting them back in order at the destination. What does that demand from the network?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It needs complex protocols to deliver and reassemble everything, and network problems can add errors to packets. What counts as a protocol here though? And could you give me a short practice question on circuit switching after this?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "A protocol is a set of rules for communication, which you met in 14.1. Keep it at the level of the network needing rules to number, route and reassemble packets. Now the practice you asked for: before any data is sent, what does circuit switching do with the route?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Circuit switching sets up a dedicated path before sending, so the whole line is reserved for that call. So my four points would be: shared bandwidth and resending missing packets as benefits, and delays with real time plus complex protocols as drawbacks. Does that cover it?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out the benefits yourself: the line is shared so other users can send at the same time, missing packets can be detected and resent so the message arrives complete and accurate, and routers can send data another way if the network changes. You also worked out the drawbacks: packets can be delayed or reordered, which makes it unsuitable for real time use, and the network needs complex protocols to deliver everything. That is topic 14 Communication and internet, section 14.2 on circuit switching and packet switching. Now open the mark scheme for question 6 and compare it line by line with what you wrote, then tell your teacher which of your four points you would tighten up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Give two benefits and two drawbacks of packet switching.",
+  "what_a_good_answer_includes": [
+   "a benefit linked to accurate and complete delivery, such as missing packets being detected and a resend requested",
+   "a benefit linked to resilience, such as a router detecting a network change and sending data by another route",
+   "a benefit linked to shared use of the channel, such as the path staying available to other users or not using the whole bandwidth",
+   "a drawback linked to delay or errors, such as time taken to correct errors or network problems introducing errors in packets",
+   "a drawback linked to the network needing complex protocols for delivery",
+   "a drawback linked to real time transmission, since packet switching is unsuitable for it"
+  ],
+  "mark_scheme_link": "Question 6, 9618/32 May/June 2021: one mark per correct benefit (max 2) and one mark per correct drawback (max 2).",
+  "common_mistakes": [
+   "giving a benefit and a drawback that describe the same idea, for example shared bandwidth twice",
+   "claiming packets arrive in order at the destination",
+   "claiming packet switching is ideal for live streaming or voice calls",
+   "writing vague answers such as it is faster or it is safer without saying what is faster or safer",
+   "answering by comparing with circuit switching instead of stating the benefit or drawback itself"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

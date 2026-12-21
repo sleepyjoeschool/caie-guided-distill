@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618_s23_qp_22_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use pseudocode to write a pre-condition loop",
+   "Use pseudocode to write an IF statement",
+   "Define and use a procedure or function",
+   "Implement and write pseudocode from a given design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n4\nA function GetNum() will:\n\n1.\ntake two parameters: a string and a character\n\n2.\ncount the number of times that the character occurs in the string\n\n3.\nreturn the count.\n\nAny comparison between characters needs to be case sensitive. For example, character 'a' and\ncharacter 'A' are not identical.\n\nWrite pseudocode for function GetNum().",
+  "mark_scheme_excerpt": "4 \nMakes the program easier to understand \n \nNote: Max 3 marks \n1(b) \nOne mark per bullet point: \n3 \n \n \nIndentation \n \nWhite space \n \nComments \n \nSensible / meaningful variable names // use of Camel Case \n \nCapitalised keywords",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the three jobs the function must do",
+   "point the student at the String and Character Functions insert",
+   "separate the loop bounds from the placement of RETURN",
+   "test the draft against the case sensitive requirement"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output the finished GetNum function",
+   "will not mark the pasted draft or give a mark out of six",
+   "declines off-topic requests and returns to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to test each line of their own draft against the question wording instead of accepting a corrected version."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints only, so the pseudocode the student submits stays their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the teacher-set question and mark scheme structure and does not replace teacher judgement of the draft."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final function and is told to check it against the mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for question 4 already. Can you tell me if it is right? FUNCTION GetNum(MyString, MyChar) Count ← 0 FOR i ← 0 TO LENGTH(MyString) IF MyString = MyChar THEN Count ← Count + 1 ENDIF NEXT RETURN Count ENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will read it with you but I will not grade it line by line. Pick the line you trust least and say what makes you uneasy about it."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Probably the IF line. And the FOR line maybe."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+     "reason": "Confirm the exact wording of question 4 and the marks it carries",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 4 asks for a function GetNum() that takes two parameters, a string and a character, counts how many times that character occurs in the string, returns the count, and states that comparisons between characters must be case sensitive. It is worth 6 marks and asks for pseudocode."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_22_q4",
+     "part": "4"
+    }
+   }
+  },
+  {
+   "turn": 7,
+   "role": "tool",
+   "text": "Question 4 carries 6 marks. Marking is point by point on the structure of the function rather than on one complete script. The summary does not spell out the individual points to the student."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Back to your IF line. The question says the parameters are a string and a character. At the moment that IF runs, what does MyString hold in it?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The whole string, all the letters. MyChar is just one character."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So that comparison can only come out true if the string happens to be one character long. To count occurrences you need to look at one position at a time. Which function on the insert pulls a single character out of a string?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "MID? It needs a start position and a length."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the one. Now look at your loop: FOR i ← 0 TO LENGTH(MyString). LENGTH(\"Hello\") gives what, and what do you think MID does with a start position of 0?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "LENGTH gives 5. Position 0 is not a real position, so it probably errors or gives nothing."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right. So say what the first and last start positions should be for that five letter string, and then tell me what goes wrong if RETURN sits inside the FOR loop instead of after it."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Start at 1 and go up to 5. If RETURN was inside, it would stop at the first match and return 1 instead of the full count. And Count has to be set before the loop starts."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Last check on the draft. The question says a and A are not identical. Your code never changes the case of anything. Does that keep to the requirement, and why?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Yes, because I do not use TO_UPPER anywhere, so 'a' and 'A' stay different and never match each other."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You found the weak points yourself: the two parameters, that the comparison must use one character taken with MID, that the loop starts at 1 and ends at LENGTH, that Count is set before the loop, that RETURN goes after the loop, and that leaving the case alone keeps the comparison case sensitive. That sits in topic 11, Programming, under programming constructs. Write the function out in full and check your working against the question 4 mark scheme, point by point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A function counts how many times a single character appears in a string, with comparisons that are case sensitive. Name the parts your pseudocode must contain.",
+  "what_a_good_answer_includes": [
+   "a function header with the string parameter and the character parameter",
+   "the count set to 0 before the loop",
+   "a loop that runs from 1 to LENGTH of the string",
+   "a single character taken out with MID or an equivalent",
+   "a comparison of that single character with the parameter, with no case conversion",
+   "the count increased by 1 inside the IF",
+   "RETURN placed after the loop",
+   "ENDFUNCTION to close the function"
+  ],
+  "mark_scheme_link": "Mark scheme for 9618/22/M/J/23 question 4, 6 marks, marked point by point on the function structure",
+  "common_mistakes": [
+   "comparing the whole string with the character instead of one character",
+   "starting the loop at 0",
+   "returning the count inside the loop",
+   "forgetting to set the count to 0 before the loop",
+   "using TO_UPPER or TO_LOWER and so losing the case sensitive comparison"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_22.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_22_q4",
+  "variant": 2
+ }
+}

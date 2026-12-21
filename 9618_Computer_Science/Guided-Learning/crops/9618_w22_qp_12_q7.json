@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618-2022-on-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22\n© UCLES 2022\n7\nThe following table shows part of the instruction set for a processor. The processor has one\ngeneral purpose register, the Accumulator (ACC), and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given address to\nACC\nLDX\n<address>",
+  "mark_scheme_excerpt": "7(a) \n1 mark for each set of highlighted rows. \n5 \n \nMemory address \nInstruction \nIX \nACC \naddress \n100 101 102 103 110 111 112 \n \n \n \n0 \n0 \n112 \n4 \n1 \n4 \n0 \n75 \n \n0 \n \n \n \n \n \n \n \n76 \n1 \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace one instruction at a time",
+   "compare trace columns to memory values",
+   "bitwise rule card",
+   "RTN register roles"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not give the completed trace table",
+   "I will not list all four bitwise answers",
+   "I will not write the three RTN rows for you"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to justify each trace and bitwise step instead of copying a final table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor points the student to their own working and the mark scheme rather than supplying completed answers."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the syllabus and mark scheme to sequence hints, leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Tutor keeps the student responsible for checking the trace and bit patterns against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 7(a). The trace table has lots of blank columns. Do I fill every row or only the rows where something changes?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with line 75 only. It says LDR #0. Which register receives the 0, and does the accumulator change on that line?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+     "reason": "Need the exact instruction table and memory values for question 7(a) to ground the first hint.",
+     "section_hint": "Question 7, instruction set and memory contents"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source summary: Question 7(a) uses instruction addresses 75 to 91. Memory values are 100=0, 101=0, 102=112, 103=4, 110=1, 111=4, 112=0. The trace stops when line 90 is executed a second time. Columns are instruction address, ACC, IX, and memory addresses 100, 101, 102, 103, 110, 111 and 112."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Use the source summary. Line 75 loads 0 into IX. Line 76 is LDX 110. The address is 110 plus the index register. What value at address 110 is copied into ACC?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "IX is 0, so address 110. The table says 110 has 1, so ACC becomes 1. But I thought LDX used ACC, not IX."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Look at the LDX explanation. It says the address is formed from <address> plus the contents of the index register. So which register is being indexed?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "IX. Then line 77 CMI 102 means indirect. Do I compare ACC with the value at 102 or with the address stored at 102?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "CMI is indirect addressing. The address to be used is at the given address. So first read what is in 102, then use that as the second address. What are you comparing after that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "102 holds 112, so compare ACC with contents of 112. ACC is 1 and 112 is 0. So compare is false. Then JPE 91 does not jump, so line 79."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Check JPE and JPN conditions. JPE jumps when the compare is true. With a false compare at line 78, what is the next instruction address?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "79. Then CMP 103 compares ACC with 4, false, so JPN 84 jumps to 84. At 84 INC ACC makes ACC 2. Then line 85 STO 101 stores 2. Is that first pass right?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You have the first pass logic. Keep going to line 90 and stop when 90 runs a second time. For part (b)(i), ACC is 0101 0011 and the instruction is XOR B00011111. What is the rule for XOR bit by bit?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "XOR gives 1 when the bits are different. I tried it and got 0100 1100 but the left bit might be wrong."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Your rule is right. Check the leftmost bits too, not just the right-hand end. For (b)(ii), address 50 holds 0100 1101. What does AND do to a bit when the memory bit is 0?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "AND gives 0 when either bit is 0. So I line up ACC with 0100 1101 and write 0 wherever address 50 has 0. I think the left four bits stay 0100. Is that the same method for OR?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "For OR, a bit becomes 1 if either bit is 1. Try (b)(iv) with address 51 yourself. For part (c), which register holds the address of the next instruction before it is copied into MAR?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "The program counter. Is the first row MAR gets PC, or does it need square brackets around PC? Then increment PC. Do I write PC <- [PC] + 1?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Use the square brackets for contents. Now the third row: copy the contents of MDR into CIR. Write that in the same RTN style yourself, then say which syllabus topics 4.1, 4.2 and 4.3 this question touches."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "The topics are CPU architecture for the fetch-execute RTN, assembly language for the trace, and bit manipulation for shifts and logic."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out the trace logic line by line, the XOR and AND rules, and the RTN pattern for the registers. This is syllabus 4.1 CPU architecture, 4.2 assembly language, and 4.3 bit manipulation. Check your own table and bit patterns against the mark scheme, line by line, rather than copying the final values."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What does question 7 assess across its three parts?",
+  "what_a_good_answer_includes": [
+   "Completed trace table with instruction address, ACC, IX and memory columns",
+   "Correct bitwise results using XOR, AND, LSL and OR rules",
+   "RTN statements using [PC], [MDR] and register assignments"
+  ],
+  "mark_scheme_link": "7(a) 5 marks, 7(b)(i) to 7(b)(iv) 1 mark each, 7(c) 3 marks",
+  "common_mistakes": [
+   "Using ACC instead of IX for LDX",
+   "Treating CMI as a direct compare",
+   "Forgetting square brackets in RTN",
+   "Shifting in the wrong direction for LSL"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

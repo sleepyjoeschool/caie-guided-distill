@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618_s22_qp_23_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q4",
+  "source_file": "9618_s22_qp_23.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "Items in a factory are weighed automatically. The weight is stored as an integer value representing\nthe item weight to the nearest gram (g).\n\nA function is written to validate the weight of each item. The function will return \"PASS\" if the\nweight of the item is within the acceptable range, otherwise the function will return \"FAIL\".\n\nThe acceptable weight range for an item is 150 g to 155 g inclusive.\n\nThe validation function is to be properly tested. Black-box testing will be used and a test plan\nneeds to be produced.\n\nComplete the table by writing additional tests to test this function.",
+  "mark_scheme_excerpt": "4 \n2 \nDependent marks \nOne mark for type; one mark for matching reason  \n \nAnswers include: \n \nType: \nAdaptive \nReason: \nTo accommodate a change in the requirement / technology / \nlegislation \ne.g. a new HTML version is available \n \nType: \nCorrective \nReason: \nThe program does not operate as expected / contains a bug \ne.g. passwords are not hidden",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the pass condition from the question stem",
+   "separate the idea of inside the range from on a limit",
+   "name one type of test data at a time",
+   "model the explanation column from the given row",
+   "use the student's own draft rows as the working example"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write out the finished table for the student",
+   "turns a request for the complete answer into a question about the next row only",
+   "declines off-syllabus or non-educational requests and returns to 12.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student classifies each test value and justifies it; the tutor never supplies the finished rows."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the model table so the submitted work is the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher sets the sequence of hints and can replace the tutor prompts with direct instruction."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Responsibility for checking the table against the mark scheme stays with the student and teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've filled in some of the table for question 4 but I'm stuck on the last row. So far I have Normal 153 PASS, then Extreme 149 FAIL because it is under 150, then Abnormal 'abc' FAIL because it is not a number. What is missing?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the job the function does. It takes one weight and returns a string. What has to be true about the weight for the return value to be PASS, and what does the word inclusive in the question change about that?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Check the exact wording of question 4 and the column headings of the test plan table before prompting the student",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 2 variant 3, question 4: item weights are stored as integers to the nearest gram. The validation function returns \"PASS\" when the weight is in the range 150 g to 155 g inclusive, otherwise \"FAIL\". Black-box testing is used and a test plan table must be completed. The columns are type of test data, example test value, expected return value and explanation, and the part carries 4 marks. One row is given: Normal, 153, PASS, value within the acceptable range."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the passing band runs from 150 to 155 and both ends count. If a programmer typed a strict greater than instead of greater than or equal to, which single weights would expose that bug?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The two ends, 150 and 155. But they are inside the range, so wouldn't they just count as normal?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the part worth separating. Being inside the range and sitting exactly on a limit are two different things when you choose test data. What type name would you give to a value exactly on a limit, and does your table contain one yet?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "No, I haven't got one. So I need rows for 150 and 155 as well. Then what do I call 149, extreme or abnormal? I keep mixing those two up."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Take them one at a time. Abnormal data is data the function should never really be asked to treat as a weight. Is 149 that kind of data?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Not really. 149 is a real weight that is just too light, so it is extreme. Abnormal would be something like a negative weight, or text where a number should be."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Look at the row the question already gives you. Its explanation names the type and says why the value fits it. What would you write in the explanation column for the row that uses 150?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Boundary, 150, PASS, because 150 is the lowest weight that is still acceptable. Is that the sort of thing the mark scheme wants?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Let me pull the mark scheme summary for this part so we check the structure rather than guess. While I do that, tell me what you think a completed row has to contain to earn credit."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s22_qp_23_q4",
+     "part": "4"
+    }
+   }
+  },
+  {
+   "turn": 15,
+   "role": "tool",
+   "text": "Question 4, 4 marks. Credit is for additional completed test rows in the table, each giving a type of test data with a matching example value, the expected return value and an explanation that fits the type. The tests are black-box, so they are derived from the specification in the question."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Two checks before you finish. First, does every row in your draft have all four columns filled and agreeing with each other? Second, black-box testing is named in the question, so what are you not allowed to look at when you choose these values?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The code. I only use the spec, so I test the two ends and some values outside them. My 'abc' explanation is weak though, I just wrote 'not a number'."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that the passing band is 150 to 155 inclusive, that a weight exactly on a limit needs its own boundary test, that a weight just outside the band is extreme data rather than abnormal data, and that abnormal data is something the function should not be asked to treat as a weight at all. You also worked out that each row needs an explanation matching its type, and that black-box tests come from the specification rather than the code. This sits in section 12.3, Program Testing and Maintenance, on exposing and avoiding faults in programs. Now check your finished rows against the mark scheme yourself, column by column, and fix the explanation you were unsure about."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Add further rows to the test plan table for the weight validation function, giving the type of test data, an example value, the expected return value and an explanation for each.",
+  "what_a_good_answer_includes": [
+   "test values on the limits of the inclusive range, 150 and 155, each expected to return PASS",
+   "a value outside the range with expected return FAIL and a reason that matches its type",
+   "abnormal or erroneous data with an explanation saying why it does not fit the weight being validated",
+   "each row complete, with type, example value, expected return value and explanation agreeing with each other",
+   "the explanation naming the type and saying why that value belongs to it",
+   "tests taken from the specification because black-box testing is used"
+  ],
+  "mark_scheme_link": "Q4 [4]: additional completed test rows, credit for the type of test data with a matching example value, the expected return value and an explanation that fits the type; black-box testing means the tests come from the specification.",
+  "common_mistakes": [
+   "calling a value that sits on the limit normal simply because it is inside the range",
+   "calling every out-of-range weight abnormal",
+   "writing an explanation that does not match the type chosen for the row",
+   "giving a value and an expected return but leaving the explanation empty",
+   "choosing test values by reading the program instead of the specification"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_23.txt"
+  ],
+  "parent_crop_id": "9618_s22_qp_23_q4",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

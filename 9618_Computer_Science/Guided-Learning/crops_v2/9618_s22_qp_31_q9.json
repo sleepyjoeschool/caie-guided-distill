@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618_s22_qp_31_q9-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors",
+   "Apply the given instruction set, including immediate, direct and indirect addressing, to trace and write assembly language code"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_31_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/22\n© UCLES 2022\n9\nThe table shows assembly language instructions for a processor that has one general purpose\nregister, the Accumulator (ACC).\nInstruction\nExplanation\nLabel\nOpcode\nOperand\nLDM #n\nLoad the number n to ACC\nLDD <address>\nLoad the contents of the given address to ACC\nLDI <address>\nThe address to be used is at the given address\nLoad the contents of this second address to ACC\nADD <address>\nAd",
+  "mark_scheme_excerpt": "9(a) \n9(b)\n\n\n======================================================================\nIMAGE CONTENT TRANSCRIPTIONS (from embedded images in this PDF)\nText below transcribes diagrams, tables and program output embedded as images.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task bullet in the student's own words",
+   "point back to the instruction table row by row",
+   "ask the student to trace ACC contents after each line",
+   "use the part (a) memory values as a worked example",
+   "ask the student to mark their own draft against the mark scheme at the end"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print the three addressing modes for part (a)",
+   "will not write the finished part (b) program for the student",
+   "will not confirm a draft line as correct or incorrect outright",
+   "will not give mark allocations during the dialogue"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each draft line against the instruction table and reasons about addressing modes instead of copying a finished program."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed answer and tells the student to check their written table against the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher keeps the sequencing and the decision about when to reveal mark-scheme ideas; the tutor only asks questions."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final code and for judging whether their label handling is acceptable."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my attempt for part (b): LDM #20, then ADD Y, then STO Z. Three lines, done. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not mark it line by line, because that checking is yours to do. Let me pull the paper first. While I do that, reread the second bullet in part (b) and underline the words that tell you where the value actually sits."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+     "reason": "Need the exact instruction table and the three bullets of part (b) to question the student's draft",
+     "section_hint": "9(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 9 opens with a table of instructions for a processor with one register, the Accumulator (ACC): LDM #n loads the number n to ACC, LDD <address> loads the contents of the given address, LDI <address> uses the address held at the given address and loads the contents of that second address, ADD <address> adds the contents of the given address to ACC, STO <address> stores ACC at the given address. The label row gives a symbolic address to a memory location with chosen contents, and a label can replace <address>. Part (a) states address 500 holds 100 and address 100 holds 20. Part (b) asks for assembly code that uses the constant 20, which needs to be stored, adds it to the value stored in the address contained in variable Y, and stores the result in variable Z, using only this instruction set. Part (b) is worth 7 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Take your first line, LDM #20. Look at the LDM row. Where does that 20 come from, and where does it end up?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It goes straight into ACC. But my next line loads something else into ACC, so the 20 would be overwritten. That feels wrong."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You spotted the problem yourself. If ADD only ever takes an address, the 20 has to be sitting in memory before it can be added. Which instruction in the table puts something into memory?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "STO does that. So LDM #20 then STO somewhere, except I have no name for that somewhere."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Then read the label row again. What does a label give you, and what can it replace?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A label is a symbolic address for a memory location with contents I choose, and it can be used instead of an address. So I could call it CONST and refer to CONST later. But if CONST already holds 20, do I still need the LDM and STO lines?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Worth testing that at the end against the mark scheme. For now, the second bullet is the hard one. It says the value is stored in the address contained in Y. Is Y holding the value itself, or is it holding an address?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Y holds an address. So the value I want is at that address, not in Y. My ADD Y line would add whatever sits at address Y, which is not the thing I was told to add."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Right. Which of the two load instructions matches the wording that the address to be used is at the given address? And after that value is in ACC, which instruction brings the 20 into the sum?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "LDI Y loads the value I need. Then ADD CONST adds the 20. Then STO Z stores the result. So LDM #20, STO CONST, LDI Y, ADD CONST, STO Z."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Write that into the answer table with the label column filled in, then run it in your head. What exactly sits in ACC straight after LDI Y?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The value at the address that Y points to. After ADD CONST it is that value plus 20. Then STO Z puts it at address Z."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You compared each line of your draft against the instruction table, caught that ADD needs an address rather than a number, decided the 20 had to be stored before it could be used, and worked out that Y needed indirect addressing through LDI. You then rebuilt the code yourself and traced ACC through it. The syllabus topic is 9618 section 15.1, assembly language instructions and addressing, applied to the given instruction set. Now check the marks for 9(b) against the mark scheme using your own written table, especially how your CONST label is handled and whether every instruction you need is listed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why ADD Y is wrong in the second bullet, and how the index addressing style of LDI Y and a stored constant would be written using only the given instruction set.",
+  "what_a_good_answer_includes": [
+   "LDD and LDI differ because one uses the operand as the address and the other uses the operand as the address of the address",
+   "Y holds an address, so the value required sits at that address and needs LDI Y",
+   "the instruction set has no ADD with an immediate number, so 20 must be stored at a labelled location with LDM #20 and STO",
+   "ADD then takes that label as its operand, and STO Z stores ACC at address Z",
+   "labels are symbolic addresses that can replace an address operand"
+  ],
+  "mark_scheme_link": "9618/31/M/J/22 question 9(b), [7] marks; mark scheme rows 9(a) and 9(b)",
+  "common_mistakes": [
+   "using ADD Y and adding the contents of address Y instead of the value at the address held in Y",
+   "forgetting that 20 must exist in memory before ADD can use it",
+   "confusing the label column with the operand column or leaving the label column blank",
+   "treating LDD Y as indirect addressing",
+   "storing into ACC with STO instead of into memory"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_31.txt"
+  ],
+  "parent_crop_id": "9618_s22_qp_31_q9",
+  "variant": 2,
+  "validation_flags": [
+   "mark_scheme_text_in_source_is_headers_only"
+  ]
+ }
+}

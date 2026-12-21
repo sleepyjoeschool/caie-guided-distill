@@ -1,0 +1,349 @@
+{
+ "crop_id": "9618-2023-on-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of how sound is represented and encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_12_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/23\n© UCLES 2023\n[Turn over\n6\n(a) A real-time video of a music concert needs to be streamed to subscribers.\n\n\nTick (✓) one box to identify the most appropriate type of compression and justify your answer.\nLossy\nLossless\nJustification  ...............................................................................................................................\n",
+  "mark_scheme_excerpt": "6(a) \n1 mark for each bullet point (max 3) \n3 \n \nLossy compression (ticked) \n \n• \nLoss of quality will not be noticed \n• \nNeeds to be viewed in real time so less bandwidth needed if file size \nsmaller \n• \nSmaller file sizes will reduce buffering so the video will play more \nsmoothly \n• \nViewers may watch on different devices, so may not need high quality \nresolution",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stem aloud before choosing anything",
+   "separate the tick from the justification",
+   "split part (b) into increase and decrease",
+   "keep sampling rate and sampling resolution apart",
+   "work bits to bytes to mebibytes one step at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the final tick plus full justification in one go",
+   "will not give the final file size answer before the student shows working",
+   "will not answer off-topic requests, redirects to topic 1 multimedia and compression"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student chooses the compression type and builds each justification from the scenario, the tutor only asks questions that test the reasoning."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished answer, so work submitted is the student's own, checked later against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The mark scheme ideas sit behind the prompts, and staff can move to direct mode for planning and review."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the decision maker for the tick, the justification and the file size estimate, and confirms the result with the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 6 part (a). It wants me to tick lossy or lossless for a live music stream and I do not know which box to pick."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+     "reason": "Need the exact wording of question 6 before I scaffold it",
+     "section_hint": "Question 6 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6: (a) a real-time video of a music concert is streamed to subscribers, tick one box (Lossy or Lossless) and justify your answer, 3 marks. (b) explain the impact of changing the sampling resolution on the accuracy of a sound recording, 3 marks. (c) a bitmap image is 2048 pixels wide and 1024 pixels high with a bit depth of 10 bits per pixel, estimate the file size in mebibytes and show your working, 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read part (a) again. In your own words, what two things is it asking you to do?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Pick one of the boxes, then explain why I picked it. The explain part is where the marks are."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Before you pick, say what lossy and lossless each do to the data. One short line for each."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Lossy throws some data away for good. Lossless keeps everything so you can get the original back."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is right. Now the detail that matters in the stem is real time. What does real time demand of the file size and the connection?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It has to arrive while the concert is still happening. So the file has to be small enough to keep up with the stream."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Given that, which type fits? And predict what the viewer sees if the file is too big for the connection."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Lossy then. If it is too big the video keeps stopping to load. What is that stopping called?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "It is called buffering, that is when the player waits for more data. So how does a smaller file change the buffering? And look at the stem again, who is watching this stream?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Smaller file means less buffering so it plays smoothly. And subscribers watch on phones and laptops, so they will not notice the lost quality anyway."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is two justification points in your own words. The mark scheme style also mentions bandwidth: a smaller file needs less of it for the same live feed. Add one line about bandwidth, then we move to part (b). What do you understand by sampling resolution?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Is it how many samples you take per second? Like 44.1 thousand for a CD."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Careful, that is the sampling rate and it is a different thing. Sampling resolution is about how many bits are used for each sample. If that number of bits goes up, what do you get for each sample?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "More possible values, so more different amplitudes can be stored for each sample."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Now think about the gap between the stored binary value and the true analogue value. What happens to that gap, and what is the error called?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "The gap is smaller so the digital wave is closer to the analogue one. The gap is the quantisation error, right? So going the other way, fewer bits means a bigger gap and it sounds less like the original."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Phrase that decrease case in one line for part (b). Then for part (c), write your working out step by step and tell me what unit you are aiming for."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Fewer bits per sample means fewer amplitudes available so the digital wave is further from the analogue wave. For (c): 2048 x 1024 x 10 = 20971520 bits. Divide by 8 gives 2621440 bytes. Then I divided by 1000 twice and got 2.62 MB."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Check that last step. The question says mebibytes, not megabites. What does the prefix mebi stand for in bytes?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Mebi is the binary one, so 1024 times 1024. Dividing by 1024 twice gives me 2.5. Can I try one more like this before I move on?"
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Try this one. A bitmap is 1024 pixels wide and 512 pixels high with a bit depth of 8 bits per pixel. Work out the file size in mebibytes and show every step."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "1024 x 512 x 8 = 4194304 bits. Divide by 8 is 524288 bytes. Divide by 1024 twice is 0.5 mebibytes."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You worked out the compression choice yourself from the real time and bandwidth clues, then built the justification without me handing it to you. You separated sampling rate from sampling resolution and described what happens to accuracy and quantisation error when it goes up or down. You also converted bits to bytes and then to mebibytes with binary prefixes. This is topic 1, Information representation, the multimedia and compression sections. Go through the published mark scheme for question 6 and match each of your own lines to the credit points there, then note which of your lines would not score and why."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a real-time streamed concert, explain why lossy compression is chosen and what happens to the sound quality when the sampling resolution is increased.",
+  "what_a_good_answer_includes": [
+   "lossy ticked with a reason tied to real time streaming, such as needing a smaller file size or less bandwidth",
+   "a second reason such as reduced buffering and smoother playback",
+   "a third reason such as viewers on different devices not needing high resolution or not noticing lost quality",
+   "sampling resolution described as bits per sample, not samples per second",
+   "more bits gives more values so more amplitudes are represented",
+   "the digital values sit closer to the analogue values so quantisation error falls and the recording is more accurate"
+  ],
+  "mark_scheme_link": "Question 6(a) 1 mark per valid bullet point, max 3, for lossy with matching justification; 6(b) 1 mark per valid bullet point, max 3, for the effect of increased or decreased sampling resolution on accuracy; 6(c) 1 mark for the answer 2.5 mebibytes and 1 mark for the working (2048 x 1024 x 10) / (8 x 1024 x 1024).",
+  "common_mistakes": [
+   "confusing sampling resolution (bits per sample) with sampling rate (samples per second)",
+   "ticking lossless for a live stream without justifying it from the scenario",
+   "giving just one justification sentence when three credit points are available",
+   "dividing by 1000 twice instead of 1024 twice when converting to mebibytes",
+   "forgetting to divide by 8 to turn bits into bytes"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

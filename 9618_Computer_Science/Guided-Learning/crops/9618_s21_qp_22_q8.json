@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2021-mj-q28-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as structured English",
+   "Use pseudocode to write a post-condition loop (REPEAT UNTIL)",
+   "Use pseudocode to write an IF statement including the ELSE clause",
+   "Define and use a procedure or function, including parameters and a return value",
+   "Use a 1D array of type STRING with a fixed number of elements"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_22_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/21\n© UCLES 2021\n8\nA program is needed to take a string containing a full name and to produce a new string of initials.\n\nSome words in the full name will be ignored. For example, “the”, “and”, “of”, “for” and “to” may all\nbe ignored.\n\nEach letter of the new string must be upper case.\n\nFor example:\nFull name\nInitials\nIntegrated Development Environment\nIDE",
+  "mark_scheme_excerpt": "8(a) \nFUNCTION IgnoreWord (ThisWord : STRING) RETURNS BOOLEAN \n \n  DECLARE Found : BOOLEAN \n  DECLARE Index : INTEGER \n \n  Found ← False \n  Index ← 1 \n  ThisWord ← TO_LOWER(ThisWord) \n \n  REPEAT \n     IF TO_LOWER(IgnoreList[Index]) = ThisWord THEN \n        Found ← TRUE \n     ENDIF \n     Index ← Index + 1 \n  UNTIL Found = TRUE OR Index > 10 \n \n  RETURN Found \n \nENDFUNCTION",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module contract from the table before any code",
+   "recall the available STRING functions from the paper 2 insert",
+   "name the loop construct that repeats over array elements",
+   "introduce the idea of a BOOLEAN flag as a variable that remembers a match",
+   "trace one example by hand with mixed case strings",
+   "ask the student to paste a draft and check it line by line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the complete IgnoreWord or GetInitials module for the student",
+   "will not award or estimate marks for the student's draft",
+   "declines requests that are not about 9618 Computer Science and redirects to the paper 2 topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the worked module and asks the student to trace and test their own pseudocode against the case conversion and return value requirements."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces their own pseudocode in the exam space and is told to check it against the published mark scheme rather than copying the model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 8(a) mark scheme point order (loop, case conversion, comparison, flag, return) without inventing marking rules, and hands final judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stays inside the paper 2 insert and syllabus outcomes, and the teacher remains accountable for the marking and the student's progress."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 8 of 9618 paper 2 May June 2021, the one about building initials from a full name. Part (a) wants pseudocode for IgnoreWord() and I do not know how to start with that array."
+  },
+  {
+   "turn": 2,
+   "role": "student",
+   "text": "The table says IgnoreWord is called with a string and searches IgnoreList. That is all I understand so far."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+     "reason": "I need the list of STRING functions provided in the paper 2 insert before I can hint about comparing words of different case",
+     "section_hint": "Insert: STRING Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "The paper 2 insert lists these string functions: LEFT, RIGHT, MID, LENGTH, LCASE, UCASE, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM, ASC, CHR. TO_UPPER and TO_LOWER take a whole string and return a whole string. The question states that IgnoreList is a ten element 1D array of type STRING and FNString holds the full name."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Right. So the header ends with RETURNS BOOLEAN. Then do I just write ten IF statements, one for each element of IgnoreList?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Ten IF statements would work but you would write the same line ten times. Which construct on your syllabus repeats one block of code over the elements of an array?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A loop, fine. But the word in IgnoreList might be stored as The and the word I pass in is the. I think comparing them straight is fine because it is the same word."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "The computer is not comparing meaning, it is comparing characters. Test it: is the string The equal to the string the in pseudocode? So before you compare, what has to happen to the two strings, and which function from the insert does it?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "TO_LOWER on both of them then. And I keep seeing the word flag in mark schemes. What is a flag, and is REPEAT UNTIL the right loop here?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "A flag is a BOOLEAN variable that remembers whether something has happened yet. Start it as FALSE, and set it TRUE inside the loop when the two strings match. Now, given that flag, when should your loop stop, and what should the function return if the loop ends and no match was ever found?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FUNCTION IgnoreWord(ThisWord : STRING) RETURNS BOOLEAN\n  DECLARE Found : BOOLEAN\n  DECLARE Index : INTEGER\n  Found <- FALSE\n  Index <- 1\n  REPEAT\n    IF IgnoreList[Index] = TO_LOWER(ThisWord) THEN\n      Found <- TRUE\n    ENDIF\n    Index <- Index + 1\n  UNTIL Found = TRUE OR Index > 10\nENDFUNCTION\nThat is my draft, is it close?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Close. Trace it with IgnoreList[1] holding The and ThisWord holding the. Does that comparison come out TRUE? Now look at the end of your module: after the loop finishes, what value does the function actually hand back to the code that called it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The comparison fails because the array side still has a capital T. And nothing is returned, I stopped at ENDFUNCTION. So I need TO_LOWER on the array element too, and RETURN Found just before ENDFUNCTION. Can I try a similar one on my own afterwards, like searching an array for a name?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out the contract yourself: a FUNCTION with a STRING parameter that returns BOOLEAN, a boolean flag started as FALSE, an index, and a loop that stops either on a match or when the index passes ten. You also found the case trap and fixed it by applying TO_LOWER to both sides, and you spotted that the flag must still be returned when no match is found. That is syllabus topic 11 Programming, writing a function that uses a string and a 1D array. Check your finished pseudocode against mark scheme 8(a) yourself, point by point, and note that part (b) GetInitials will call this module, so the return type has to be right. For practice, write a short function that searches a ten element array of names and returns TRUE when a name is present."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (a), how does IgnoreWord decide whether the word passed in is one of the words in IgnoreList, and what must it return in every case?",
+  "what_a_good_answer_includes": [
+   "A function header with a STRING parameter and RETURNS BOOLEAN",
+   "Local declarations for a BOOLEAN flag and an INTEGER index, flag set to FALSE and index started at 1",
+   "Both the parameter and the array element converted to the same case with TO_LOWER before the comparison",
+   "A loop that accesses IgnoreList[Index] and compares it with the converted word",
+   "The flag set to TRUE when a match is found",
+   "A stop condition of flag TRUE or index greater than 10",
+   "RETURN of the flag so the function gives TRUE or FALSE in every case"
+  ],
+  "mark_scheme_link": "9618/22/M/J/21 mark scheme 8(a), 5 marks: loop through array elements, convert both strings to same case, compare array element with the parameter inside the loop, set a flag on a match, return TRUE or FALSE in all cases. Maximum 4 if the function declaration is incorrect.",
+  "common_mistakes": [
+   "Comparing IgnoreList[Index] with the parameter without any case conversion",
+   "Converting only one of the two strings",
+   "Declaring the function as a procedure or leaving out RETURNS BOOLEAN",
+   "Never returning the flag, or using OUTPUT instead of RETURN",
+   "Forgetting to set the flag back to FALSE before the loop, or incrementing the index only on a match",
+   "Writing a loop that cannot stop, for example no test on the index limit"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s21_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

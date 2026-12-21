@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618_s23_qp_12_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how numbers are represented in binary, including one's complement and two's complement",
+   "Show understanding of how hexadecimal is used to represent data in a computer"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_12_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "Data in a computer is stored in binary form.\n\n(a) State the number of unique binary values that can be represented in 16 bits.\n ............................................................................................................................................. [1]\n\n(b) Give the 8-bit one's complement representation of the denary number −120.\n\nShow your working.",
+  "mark_scheme_excerpt": "4(a) \n216 // 65536 \n1 \n2 \n4(b) \n1 mark for working; 1 mark for answer \n \n \nWorking: +120 = 0111 1000 \n \n \nAnswer: 1000 0111 \n \n4(c) \n1 mark for working; 1 mark for answer \n2",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to restate the method in their own words before applying it",
+   "break each part of question 4 into a single operation",
+   "two step shift so working can be shown",
+   "binary check of a hexadecimal conversion",
+   "compare one's complement with two's complement to separate the rules"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Does not supply final answers to parts 4(a) to 4(d)",
+   "Declines to produce a full worked solution before the student has attempted each part",
+   "Redirects off-topic requests back to syllabus section 1.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own 1111 1000 against the one's complement rule and discards it themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not complete the four parts for the student and returns every step to them."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence follows the mark scheme split of working mark plus answer mark, so the teacher can see method errors, not just final values."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the written answer and the decision about what to submit."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did part 4(b) of this paper at home and I want it checked. I wrote +120 as 0111 1000, then put a 1 on the front for the minus, so 1111 1000. Right or wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+     "reason": "Check the exact wording of part (b) and whether working must be shown",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 has four parts. Part (b) asks for the 8-bit one's complement representation of the denary number -120 and shows space for Working and Answer. Part (c) asks for hex A04 in denary with working. Part (d) asks for the result of a 2-place left logical shift on 01001111. No insert and no diagram."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "The paper asks for working as well as an answer, which helps us here. Put my check aside for a moment. In your own words, what does the one's complement of a binary number mean?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Flipping the bits? I only flipped the first one because I thought that first bit was the sign."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the sign bit habit from two's complement, and it does not carry over to one's complement. Take 0111 1000 and flip every one of the eight bits. Tell me what you get, and how it compares with your 1111 1000."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "1000 0111. So my answer has the right first bit but the other seven stayed the same. That is wrong then."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You have the method now. Quick check so it sticks: if the question had said two's complement instead, what extra step would you do after flipping the bits?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Add one. So 1000 1000. Wait, that means my 1111 1000 was wrong twice over."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, and you found both faults without me naming them. Move to part (d). The shift is 2 places to the left and it is logical. What does the word logical tell you about the bits that fill the empty places on the right?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Zeros? I always mix up logical and arithmetic. Arithmetic keeps the sign bit, doesn't it?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the difference, and you said it yourself. Now do the shift in two steps so you have working to show. Shift 01001111 left by one place, write that down, then shift that result left once more. What do you get?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "First step gives 1001 1110. Second step gives 0011 1100. The 0 at the front falls off, I think."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good, and that falling bit is worth one sentence in your working. Now part (c). A04 has three hex digits. How many place values does that give you, and what are they as powers of 16?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Three of them. 16 to the 2, 16 to the 1 and 16 to the 0. So 256, 16 and 1. A is 10, so it is 10 times 256 plus 0 times 16 plus 4."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is the kind of working the mark scheme wants to see. Give me the denary answer, then tell me one way to check it by turning A04 into binary first."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "2564. In binary A04 is 1010 0000 0100, which is 2048 plus 4, so 2564. It matches."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You corrected your own one's complement by inverting all eight bits rather than only the sign bit, then you separated one's complement from two's complement using the extra add one step. You also explained what logical means for the empty places and produced the shift in two steps, and you built the three hex place values and checked your denary result in binary. This sits in Information representation, section 1.1, data representation covering complements, hexadecimal and shifts. Compare your written lines with the mark scheme yourself, including part (a) which we did not touch, and see which marks your own working earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the denary number -120, describe the steps for an 8-bit one's complement representation, and explain how two's complement would differ.",
+  "what_a_good_answer_includes": [
+   "shows +120 as the 8-bit value 0111 1000",
+   "inverts every one of the eight bits, not only the leading bit",
+   "gives the one's complement result 1000 0111",
+   "explains that two's complement adds 1 to the inverted value"
+  ],
+  "mark_scheme_link": "4(b): 1 mark for working showing +120 = 0111 1000, 1 mark for the answer 1000 0111",
+  "common_mistakes": [
+   "changing only the sign bit to give 1111 1000",
+   "giving the two's complement 1000 1000",
+   "losing the 8-bit width and writing +120 in seven bits",
+   "giving an answer with no working shown"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_12.txt"
+  ],
+  "parent_crop_id": "9618_s23_qp_12_q4",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

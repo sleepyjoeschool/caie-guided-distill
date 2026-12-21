@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618-2024-s-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes",
+   "Show understanding of the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how characters are represented using a character set"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n1\n(a) Complete the following description.\n\n\nA kibibyte has a ................................................ prefix. Three kibibytes is the same\n\nas ................................................ bytes.\n\n\nA megabyte has a ................................................ prefix. Two terabytes is the same\n\nas ................................................ gigabytes.\n\n[4]\n\n(b) Convert the denary number 241 to hexadecimal.\n ......",
+  "mark_scheme_excerpt": "1(a) \n1 mark for each correct answer: \n4 \n \n \nbinary \n \n3072 \n \ndenary/decimal \n \n2000 \n \nA kibibyte has a binary prefix. Three kibibytes is the same as 3072 bytes. \nA megabyte has a decimal/denary prefix. Two terabytes is the same as 2000 gigabytes. \n1(b) \n1 mark for correct answer: \n1 \nF1 \n1 \n1(c) \n1 mark for a correct answer: \n \nThe answer is too long to be represented in the same number of bits as the \nbinary numbers being added",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one blank at a time in part (a)",
+   "power of two recall as an anchor for binary prefixes",
+   "divide by 16 and keep the remainder as a hex method",
+   "check the hex answer by converting back to denary",
+   "tighten the overflow sentence so it mentions the bits of the numbers being added"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "no full worked answer written out",
+   "no marks disclosed before the student attempts the part",
+   "off-topic requests are declined and redirected to topic 1.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to check the hex answer by converting back and to justify the overflow wording, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final turn sends the student to the mark scheme to compare their own working rather than supplying marks."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning sequence follows the order of parts (a) to (d) and the mark allocation in the 9618 mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The teacher decides what is revealed and when; the tutor only hints and asks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 1 and there are four parts. The kibibyte one is confusing me, I don't know what prefix goes in the blank."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with part (a). Before the prefix, tell me what you already know. What does kilo mean, and how many bytes do you think are in one kibibyte?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Need the exact wording of question 1 parts (a) to (d) so the prompts match the paper",
+     "section_hint": "Question 1, parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 has four parts. Part (a) asks for the missing prefix words and the byte and gigabyte values for a kibibyte and a megabyte, 4 marks. Part (b) asks for denary 241 converted to hexadecimal, 1 mark. Part (c) asks what an overflow in binary addition means, 1 mark. Part (d)(i) is a table of bits per character for ASCII, extended ASCII and Unicode, 1 mark in total. Part (d)(ii) asks how the word 'Clock' is represented by a character set, 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So part (a) is about the two families of prefixes. Kibi is the binary one. What is 2 to the power 10, and how does that number link to a kibibyte?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "1024. So a kibibyte is 1024 bytes, and three kibibytes is 3072. The prefix word is binary."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You have the first sentence. Now the megabyte sentence. Which prefix does megabyte use, and how many gigabytes are in two terabytes?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Megabyte has a decimal prefix. One terabyte is 1000 gigabytes so two is 2000."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "On to part (b). There are two ways in: split 241 into powers of 16, or divide by 16 and keep the remainder. Try it and tell me what you get."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "241 divided by 16 is 15 remainder 1. So F1?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Check it by converting F1 back to denary. Then for part (c), write one sentence for what overflow means."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "F is 15, so 15 times 16 is 240, plus 1 is 241. Overflow is when the result is too long to fit in the same number of bits as the numbers being added."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now part (d)(i). That table is one mark, so all three rows have to be correct. What bit counts do you remember for ASCII, extended ASCII and Unicode?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "ASCII is 7 bits, extended ASCII is 8, and Unicode is 16 or 32 bits."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Last part. For (d)(ii) you need two marks about how 'Clock' is represented. What does each character need first, and then what happens to those codes?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Each character has a unique binary code, and the codes are stored in sequence."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the difference between the binary and decimal prefixes, got 3072 bytes and 2000 gigabytes, checked 241 as F1 by converting back, tightened the overflow sentence, and gave the bit counts and the two points for storing 'Clock'. This sits in 9618 topic 1.1, Information representation. Open the mark scheme for question 1 and compare it line by line with what you wrote."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain the difference between a binary prefix and a decimal prefix using kibibyte and megabyte, convert denary 241 to hexadecimal, define overflow in binary addition, state the bits per character for the three character sets, and describe how the word 'Clock' is represented.",
+  "what_a_good_answer_includes": [
+   "kibibyte has a binary prefix and three kibibytes is 3072 bytes",
+   "megabyte has a decimal prefix and two terabytes is 2000 gigabytes",
+   "241 in hexadecimal is F1",
+   "overflow is when the result is too long to be represented in the same number of bits as the binary numbers being added",
+   "ASCII 7 bits, extended ASCII 8 bits, Unicode 16 or 32 bits",
+   "each character has a unique binary code and the codes are stored in sequence"
+  ],
+  "mark_scheme_link": "9618/13/M/J/24 mark scheme question 1(a) to 1(d)(ii)",
+  "common_mistakes": [
+   "using 1000 bytes for one kibibyte",
+   "treating terabyte to gigabyte as 1024 steps instead of 1000",
+   "giving a denary answer for part (b) or writing 151 instead of F1",
+   "saying overflow just means the number is too big without linking it to the bits of the numbers being added",
+   "mixing up extended ASCII and Unicode bit counts",
+   "describing the whole word as one code instead of a unique code per character stored in sequence"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

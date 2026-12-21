@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618_s22_qp_31_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2022,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors",
+   "Apply stack operations to evaluate a Reverse Polish Notation expression, as used by the virtual machine in this question"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_31_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/22\n© UCLES 2022\n5\nPart of a program’s calculations uses the integer variables j, k, m, n and p.\n\n\nj = 3\n\n\nk = 2\n\n\nm = 10\n\n\nn = (j + k)/(j - k)\n\n\np = m * (m - j * k)\n\n(a) Write the Reverse Polish Notation (RPN) for the expression:\n\n\n(j + k)/(j - k)\n ............................................................................................................................................. [2]\n\n(b) (i) Show the changing contents of the stack as the value for p is calculated from its RPN",
+  "mark_scheme_excerpt": "5(b)(ii) \n5(b)(i) \n9618/31 \n5(a) \n5(c) \n \n===== PAGE 8 =====\nMay/June 2022 \n \n6 \nMarks \nUsing virtual machine means execution of extra code // A virtual machine might not be as efficient // resources e.g. memory \nVirtual machines may not be able to emulate the new hardware (1) because this hardware may have been developed since \nUse of a virtual machine increases the maintenance overheads (1) because both host system and the virtual machine must",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "12-13",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the student's own RPN string left to right as the machine would",
+   "trace one symbol at a time, never the whole table at once",
+   "keep the stack trace and the written description as two separate jobs",
+   "ask the student to name the top two values before any arithmetic"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full RPN string or a complete stack table for the student",
+   "will not turn part (b)(ii) into a ready made paragraph",
+   "declines off topic or non syllabus requests and redirects to stack operations"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own pasted RPN string against the way the machine reads it, finds the fault in the ordering and rebuilds it instead of being handed the string."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the trace table or the final description, so the work the student submits stays their own; they are told to check their answers against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the wording of question 5 and the mark scheme, one hint at a time, leaving the teacher to judge the finished work in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides when the trace is finished and what counts as a correct operand order for the subtraction."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've pasted my answer for 5(a) below. I wrote j k + / j k - because the divide sign sits in the middle of the expression in the question. Is that the right idea?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Hold off on the verdict. Walk your string through the machine from the left: it pushes j, pushes k, then it hits the +. What does + take, and what is sitting on the stack after it has run?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+     "reason": "Need the exact wording and mark allocation of question 5 before hinting further, so hints stay inside the printed parts",
+     "section_hint": "Question 5, parts (a), (b)(i), (b)(ii) and (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 of 9618/31 May/June 2022 has four printed parts. Part (a) asks for the RPN of (j + k)/(j - k), 2 marks. Part (b)(i) asks for the changing stack contents while p is calculated from the RPN string m m j k * - *, 4 marks. Part (b)(ii) asks for a description of the main steps in evaluating that expression using a stack, 4 marks. Part (c) asks for two other uses of a stack, 2 marks. Integer values are j = 3, k = 2, m = 10. No insert or diagram is used."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So + takes j and k and makes j+k. Then the next thing in my string is /, but there is only one value sitting there. That can't work, can it?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have found the fault without me. An operator can only run when there are two finished values underneath it, so decide how many results have to be waiting by the time the / arrives and where each bracket group has to sit. Write the string again with that in mind."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Then it should be the j k + part first, then the j k - part, then the / at the end. So j k + j k - /."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That ordering holds together. Keep it. Now part (b)(i) uses a longer string, m m j k * - *, and you must show the stack after each symbol, not just at the end. Take the first four symbols: what ends up in the stack, and which value is on top?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Push m, so 10. Push m again, another 10 on top. Then j, that is 3, then k, that is 2. Four values in the stack now."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "The next symbol is *. Which two values come off the stack, what single value replaces them, and what does the stack look like straight after that?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "3 and 2 come off, 3 times 2 is 6, and 6 goes back on. So the stack is 10, 10, 6 with 6 on top."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The symbol after that is -, and here the order of the two values matters. Which two does it take, and how do you apply the subtraction so the answer is correct?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It takes 6 first and then the 10 underneath. 10 minus 6 is 4. So the stack is 10 and 4."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "One symbol left. Finish it and tell me the value p ends up with, plus what the stack holds after the final *."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "10 times 4 is 40. So p is 40 and the stack is just 40."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Now part (b)(ii). That one is a description, not another trace, so put it in general terms: what does the evaluator do when it reads a number, and what does it do when it reads an operator?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Numbers get pushed onto the stack. When an operator comes, it pops the top two, does the operation on them, and pushes the answer back on."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Add what has to be true at the very end, when every symbol has been read and only one value remains. Then for part (c): two other uses of a stack, not expression evaluation. Think of somewhere that things must be undone or returned to in the opposite order they were stored. What comes to mind?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Interrupts, because the current state has to be saved and restored. And subroutine return addresses, they come back in reverse order. Reversing a string or a list would work too."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You spotted the ordering fault in your own draft and rebuilt the string as j k + j k - /. You traced m m j k * - * one symbol at a time, kept the operands in the right order for the subtraction and reached p = 40 with a single value left at the end. You then described the push and pop behaviour and what that last remaining value means, and you named interrupt handling and subroutine return addresses as other uses of a stack. This sits in section 15.1 of the 9618 syllabus on processors, parallel processing and virtual machines, where the stack is used during evaluation. Take your answers to question 5 and compare them with the mark scheme yourself, point by point, starting with the rows of your trace."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For part (b)(ii), what does the evaluator do each time it meets a number and each time it meets an operator, and what is on the stack when the expression has been read in full?",
+  "what_a_good_answer_includes": [
+   "numbers are pushed onto the stack as they are read",
+   "an operator pops the top two values, applies it using the second popped value as the left operand, and pushes the single result back",
+   "the two operands are replaced by one result, so the stack never holds more than four items in this trace",
+   "when every symbol has been read the single value left on the stack is the result, 40 for p",
+   "part (b)(i) must show the stack contents after each symbol rather than only the final value"
+  ],
+  "mark_scheme_link": "5(a) 2 marks for the RPN j k + j k - /; 5(b)(i) 4 marks for the changing stack contents at each stage of m m j k * - *; 5(b)(ii) 4 marks for the description of the steps; 5(c) 2 marks for two other uses of a stack.",
+  "common_mistakes": [
+   "putting the / between the two bracket groups because that is where it appears in the original infix expression",
+   "subtracting the wrong way round when the - is reached, giving 6 minus 10 instead of 10 minus 6",
+   "writing only the final stack value instead of the stack after every symbol",
+   "describing what a stack is in general rather than the steps taken to evaluate this expression",
+   "giving a use such as storing data with no reason connected to reverse order behaviour"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_31_q5",
+  "variant": 2
+ }
+}

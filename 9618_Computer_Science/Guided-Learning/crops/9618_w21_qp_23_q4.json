@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2021-on-q34-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_23_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_23.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/21 (c) UCLES 2021 [Turn over 4 A program controls the heating system in a sports hall. Part of the program involves reading a value from a sensor. The sensor produces a numeric value that represents the temperature. The value is an integer, which should be in the range 0 to 40 inclusive. A program function has been written to validate the values from the sensor. (a) A test plan is needed to test the function. Complete the table.",
+  "mark_scheme_excerpt": "4(a) Test Test data value Explanation Expected Outcome 1 23 Normal Data Data is accepted 2 0 Boundary Data Data is accepted 3 40 Boundary Data Data is accepted 4 >= 41 Abnormal Data Data is rejected 5 <= -1 Abnormal Data Data is rejected One mark per row for rows 2 to 5. 4(b) One mark for each label: Temp < 10 (Heaters Off to Heaters On), Temp > 20 (Heaters On to Heaters Off), on BOTH loops (non-contradictory values)",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question wording before writing table entries",
+   "one table row at a time",
+   "name the test data type before choosing the value",
+   "compare the student's draft against the range in the question",
+   "label one transition arrow at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the full completed table for the student",
+   "will not hand over the finished state-transition diagram",
+   "declines non-syllabus requests and returns to question 4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify why rejected values belong in a test plan and why edge values matter, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished table or diagram, so work submitted stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the mark scheme order, boundary then abnormal, with teacher control over pacing in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their own working against the mark scheme, keeping the final judgement with the learner and teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Hi, question 4 part a. Do I just make up four test values for the table?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not made up. Read the sensor description in the question first. What range of integer values is the function supposed to accept?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_23.txt",
+     "reason": "Confirm the exact wording of the valid temperature range and the table layout for question 4",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 says the sensor value is an integer in the range 0 to 40 inclusive. Part (a) table columns: Test, Test data value, Explanation, Expected outcome. Row 1 is 23, Normal data, Data is accepted. Four rows are blank, numbered 2 to 5. Part (b) is a state-transition diagram with Start, Heaters Off and Heaters On."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So integer, 0 to 40 inclusive, four blank rows, and row 1 is 23 as normal data. What would you call test data that sits exactly on 0 and on 40, and what outcome would you expect for those values?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "boundary data, data is accepted. So rows 2 and 3 could be 0 and 40."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Both accepted, since both are still inside the range. Now rows 4 and 5. Why would a test plan include values the function is meant to reject?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "to check the validation actually rejects values that are out of range"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So you need one above 40 and one below 0. Your notes say 41 and -1. Would 55 also be rejected, and does 41 on its own show where rejection begins?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "55 is rejected too. so maybe >= 41 and <= -1, abnormal data, data is rejected, for both rows"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That notation covers every value from the edge outward. Part (a) is shaped now. Part (b): the heaters start off. Which temperature reading switches them on?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "below 10"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "So Temp < 10 labels the arrow from Heaters Off to Heaters On. What goes on the arrow from Heaters On back to Heaters Off, and then on the two loops that keep the system in the same state?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "temp > 20 for on to off. loops... maybe temp >= 10 on the off loop?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have one loop. What range on the Heaters On loop keeps the heaters on and does not contradict the two labels you just wrote?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "temp <= 20"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out that a test plan needs the two in-range edge values 0 and 40 as boundary data, and out-of-range values written as >= 41 and <= -1 as abnormal data that should be rejected. In part (b) you placed Temp < 10 on the off to on arrow, Temp > 20 on the on to off arrow, and chose non-contradictory values for both loops. This sits under syllabus topic 12.3, Program Testing and Maintenance, on exposing and avoiding faults. Now take your table and diagram and check each row and each label against the mark scheme yourself, and note where your wording differs from theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does a test plan for this validation function need both boundary values inside the range and a value just outside each end of the range?",
+  "what_a_good_answer_includes": [
+   "The valid range is integer 0 to 40 inclusive, so 0 and 40 are the boundary values and should be accepted",
+   "Values above the range and below the range are abnormal data and should be rejected",
+   "Writing >= 41 and <= -1 shows the first failing value beyond each end of the range",
+   "Each row needs the data value, an explanation naming the data type, and the expected outcome",
+   "Part (b) needs Temp < 10 on the off to on arrow, Temp > 20 on the on to off arrow, and non-contradictory values on both loops"
+  ],
+  "mark_scheme_link": "4(a) one mark per row for rows 2 to 5, each row needing test data value, explanation and expected outcome; 4(b) one mark for each of the three labels, including values on both loops that do not contradict each other",
+  "common_mistakes": [
+   "Choosing random normal values for all four rows instead of boundary and abnormal data",
+   "Writing 41 and -1 without the >= and <= so the edge of rejection is unclear",
+   "Putting the labels Temp < 10 and Temp > 20 on the wrong arrows or naming them backwards",
+   "Leaving one loop unlabelled or putting contradictory values on a loop"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_23.txt",
+   "Inserts/9618_w21_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

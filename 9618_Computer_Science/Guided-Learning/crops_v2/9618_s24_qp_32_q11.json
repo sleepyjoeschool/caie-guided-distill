@@ -1,0 +1,284 @@
+{
+ "crop_id": "9618_s24_qp_32_q11-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 18,
+  "topic_name": "Artificial Intelligence (AI)",
+  "syllabus_sections": [
+   "18.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how graphs can be used to aid Artificial Intelligence (AI)",
+   "Show understanding of machine learning techniques, including reinforcement learning, within topic 18.1 Artificial Intelligence"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q11",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 11,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "11 Explain what is meant by Reinforcement Learning in relation to Artificial Intelligence.\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n ..........................................................................................................................................................\n .................................................................................................................................................... [3]",
+  "mark_scheme_excerpt": "Reinforcement learning is a machine learning technique based on feedback / rewards / punishment. The agent learns automatically using feedback without any labelled data / specific instructions. … in which an agent learns to behave in an environment by performing the actions and seeing the results of … for each good action, the agent gets positive feedback / reward and each bad action receives negative feedback / punishment. … using feedback to improve its performance at accomplishing similar tasks. One mark per mark point (Max 3)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reuse the student's own dog training picture as an anchor for the feedback loop",
+   "separate the answer into three slots: the technique, the agent in its environment, the feedback",
+   "compare the student's draft against a supervised learning description to expose the labelled data error",
+   "ask the student to name what they are deleting from the draft and why"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full three mark answer for the student",
+   "will not mark a draft as correct or incorrect before the student has checked it against the question wording",
+   "will not answer questions outside 9618 syllabus content, and redirects to topic 18.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft sentence by sentence instead of accepting a model written answer, and must justify deleting the labelled data line."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to mark the draft as finished and keeps the final wording in the student's own words for the exam answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor holds back the mark points, offers one anchor analogy, and leaves the teacher to confirm the final answer against the published scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer and decides which of their sentences to keep or delete."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've pasted my draft for question 11, can you mark it? \"Reinforcement learning is a type of AI where the computer is given a big set of labelled examples and it is rewarded when its output matches the label. It is used in self driving cars.\" That should be 3 marks I think."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Read the exact wording and marks of question 11 before responding to the student's draft",
+     "section_hint": "Question 11"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 11 on 9618/32/M/J/24 reads: 'Explain what is meant by Reinforcement Learning in relation to Artificial Intelligence.' It is worth 3 marks and has five answer lines. No insert or diagram is used with this question."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I won't mark it yet. Start with the word 'reinforcement' in the question. What everyday situation does that word make you picture?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Like training a dog? You don't read it the rules, you just give it a treat when it sits."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That picture works. In that scene, does the dog get a list of correct moves before it starts, and what would the treat stand for in an AI system?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "No list, it just tries things and finds out. So the treat is the reward signal. That means my labelled examples line is the supervised learning one, not this. But if nobody labels anything, how does the computer know which of its actions was good?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Follow the order of events. Something happens, then a result comes back. What name would you give the thing that takes the action, and the situation it acts inside?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The agent, maybe? And the environment, like a game board or a road."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Build one sentence for three marks using machine learning technique, an agent acting in an environment, and feedback. Also tell me which sentence of your draft you are deleting and why."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "\"Reinforcement learning is a machine learning technique where an agent acts in an environment and learns from feedback, so good actions get a reward and bad actions get a punishment.\" I deleted the labelled examples sentence because that was describing supervised learning."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You have the technique, the agent, the environment and the feedback. One more idea the examiner often rewards: how does this differ from learning with labelled data? What does your sentence say about that right now?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It says nothing about it. I'll add that the agent learns automatically from the feedback, without any labelled data or step by step instructions."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out that reinforcement learning sits under machine learning, that an agent acts in an environment and receives rewards or punishment for its actions, and that the learning comes from that feedback rather than from labelled examples. That is topic 18.1, Artificial Intelligence, in the 9618 syllabus, and it is AO1 knowledge of the concept. Now check your final version against the published mark scheme for 9618/32/M/J/24 question 11 and see whether each of your points matches a mark point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain what is meant by Reinforcement Learning in relation to Artificial Intelligence. [3]",
+  "what_a_good_answer_includes": [
+   "states that reinforcement learning is a machine learning technique based on feedback, reward or punishment",
+   "describes an agent learning to behave in an environment by performing actions and seeing the results of those actions",
+   "explains that good actions receive positive feedback or reward and bad actions receive negative feedback or punishment",
+   "notes that the agent learns automatically from feedback without labelled data or specific instructions",
+   "may add that the feedback is used to adjust node weightings or to improve performance on similar tasks"
+  ],
+  "mark_scheme_link": "9618/32/M/J/24 mark scheme, question 11, one mark per mark point, maximum of 3 marks",
+  "common_mistakes": [
+   "confusing reinforcement learning with supervised learning and claiming the system is trained on labelled examples",
+   "describing a human programmer manually correcting the AI after every move rather than the agent learning from its own feedback",
+   "offering only one idea, such as rewards, when three separate mark points are needed",
+   "confusing reinforcement learning with unsupervised clustering or with a rule based expert system"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_32_q11",
+  "variant": 2
+ }
+}

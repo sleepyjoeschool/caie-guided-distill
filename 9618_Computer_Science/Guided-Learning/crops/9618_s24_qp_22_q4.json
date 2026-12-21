@@ -1,0 +1,319 @@
+{
+ "crop_id": "9618-2024-mj-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "11.2",
+   "11.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/24\n© UCLES 2024\n4\nA triangle has sides of length A, B and C.\n\nC\nA\nB\n\nIn this example, A is the length of the longest side.\n\nThis triangle is said to be right‑angled if the following equation is true:\n\nA × A = (B × B) + (C × C)",
+  "mark_scheme_excerpt": "4 \nPseudocode example \nSelection \nIteration \nInput/Output \nFOR Index 1 TO 10 \n   Data[Index] 0 \n \n \nNEXT Index \nWRITEFILE ThisFile, \n \n \n\"****\" \n \n \nUNTIL Level > 25 \n \n \nIF Mark > 74 THEN \n   READFILE OldFile, \n \n \nData \nENDIF \n \nOne mark per row.",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the procedure specification in the student's own words",
+   "spot the line in the wording that changes the problem",
+   "plan in words before pseudocode",
+   "write one fragment at a time",
+   "compare each fragment against the bullet points in the question"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "If asked for the full procedure, redirect to writing only the swap fragment first",
+   "If asked for the whole answer at once, ask which of the three bullet points is still unfinished",
+   "If the question is outside the 9618 syllabus, decline and point back to topic 11.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished procedure and makes the student build the ordering step and the test themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a submission-ready answer and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the question wording and mark scheme rows rather than a generic right-angled triangle script."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final pseudocode and the decision about what counts as a suitable message."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 4, the right angled triangle procedure. Where do I even start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the specification, not the code. Read the three bullets under IsRA() and tell me in your own words what goes into the procedure and what it sends back."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+     "reason": "Need the exact wording of question 4 and its procedure specification before guiding the student",
+     "section_hint": "Question 4, page 9"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "9618_s24_qp_22.txt, Paper 2, May/June 2024, Question 4. A triangle has sides A, B and C, and in the example A is the longest side. It is right-angled if A x A = (B x B) + (C x C). The procedure IsRA() must prompt and input three integer values for the three lengths, test whether they form a right-angled triangle, and output a suitable message. The wording also says the lengths are input in any sequence and the longest side may not be the first value input. Worth 5 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now the line that changes the problem: the lengths will be input in any sequence. What does that mean for the equation A x A = (B x B) + (C x C)?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "That A might not be the longest side?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. Now picture a student who skips that line. They input A, B and C and go straight to the test. When does their procedure give the wrong message?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Only when the biggest number is not typed in first. If the longest one is B, the test fails even though it is a right angled triangle."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s24_qp_22_q4",
+     "part": "4"
+    }
+   }
+  },
+  {
+   "turn": 10,
+   "role": "tool",
+   "text": "Mark scheme summary, 9618/22 May/June 2024, question 4, total 5 marks. It gives a pseudocode example and states one mark per row. The rows relate to the tasks named in the question: prompting and inputting the three integer lengths, doing the test so the longest side is the one squared on its own, and outputting a suitable message. Selection and input/output statements are credited as listed in the general pseudocode table."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Back to your own plan then. Before the test can run, what must be true about A?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A has to hold the longest of the three lengths."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Say it in words, no pseudocode yet. You have three values in A, B and C. How do you get the largest one into A?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Compare A with B and if B is bigger then swap them. Then compare A with C and swap again if C is bigger."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Write just the first swap, A and B, in pseudocode. Three or four lines is enough, and remember the temporary variable."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "TEMP <- A\nIF A < B THEN\n   A <- B\n   B <- TEMP\nENDIF"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That covers A and B. What is still missing before the test, and what condition will you test once the ordering is finished?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Still need A and C compared. Then IF A*A = (B*B) + (C*C) THEN OUTPUT \"Right-angled\" ELSE OUTPUT \"Not right-angled\" ENDIF. Can I try a similar one on my own after this?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Before you do, here is what you worked out yourself: the input sequence line is the trap, so the longest side must be placed in A before you square it; the swap needs a temporary variable; the comparisons come before the IF; and both outcomes need an output. That is topic 11.3, Structured Programming, defining and using a procedure with input and selection. Write your full procedure out, then put it beside the mark scheme for question 4 and check each line against it, especially the order of the comparisons."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the procedure IsRA() that prompts and inputs three integer lengths, tests whether they form a right-angled triangle, and outputs a suitable message.",
+  "what_a_good_answer_includes": [
+   "A procedure heading and a matching end",
+   "Prompt and input of three integer values",
+   "Ordering so that the longest of the three lengths is used in the test, for example comparisons with a temporary variable",
+   "The comparison A x A = (B x B) + (C x C)",
+   "Selection that outputs a suitable message for both outcomes"
+  ],
+  "mark_scheme_link": "Question 4 is worth 5 marks and the mark scheme states one mark per row against its pseudocode example, so check each of your lines against a row of the example.",
+  "common_mistakes": [
+   "Assuming the first value input is the longest side",
+   "Going straight to the test with no ordering of the three lengths",
+   "Swapping values without a temporary variable and losing one of them",
+   "Comparing only A with B and forgetting A with C",
+   "No output for the false outcome"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "Inserts/9618_s24_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "crop_id": "9618-2023-on-q12-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/23\n© UCLES 2023\n[Turn over\n2\n(a) An algorithm is expressed as follows:\n•\ninput 100 numbers, one at a time\n•\nkeep a total of all numbers input that have a value between 30 and 70 inclusive and\noutput this total after the last number has been input.\n\n\nOutline, using stepwise refinement, the five steps for this algorithm which could be used to\nproduce pseudocode.",
+  "mark_scheme_excerpt": "2(a) \nMax 5 marks \n5 \n \nMP1 Set total to zero \nMP2 Input a number \nMP3 Check if number greater than 29 and less than 71 \nMP4 ... if check is true - add number to total \nMP5 Repeat from step 2 99 times // for a total of 100 iterations \nMP6 Output the total \n2(b) \nMP1 An iterative construct // a (count-controlled) loop \n2 \nMP2 A selection construct // an IF statement",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the bullet points aloud before writing anything",
+   "one action per step, written in plain words",
+   "count the steps against the number of answer lines",
+   "boundary values tested with 30 and 70",
+   "construct names recalled from the student's own description"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to supply the finished five steps or a model answer",
+   "Declines to write pseudocode when the question forbids it",
+   "Redirects non-educational or off-topic requests back to the algorithm task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test boundary values and count their own steps rather than accept a supplied list."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the finished answer and tells the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher keeps control of pacing and can replace the scaffold with direct instruction in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the wording of each step and for deciding which five lines to keep."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "sir what does stepwise refinement mean? it says outline five steps and do not use pseudocode, so what am i meant to write instead?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Put the wording to one side for a moment and look at the two bullet points under part (a). In your own words, what does this algorithm have to do from start to finish?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+     "reason": "Need the exact wording of question 2 before questioning the student",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "File opened: 9618_w23_qp_21.txt, Paper 2, October/November 2023. Question 2(a) is worth 5 marks and asks for five numbered steps, with the instruction not to use pseudocode statements. The bullets say: input 100 numbers one at a time; keep a total of the numbers with a value between 30 and 70 inclusive; output this total after the last number is input. Question 2(b) is worth 2 marks and asks for two constructs other than sequence. The insert for this paper lists string and character functions and is not needed here."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So no pseudocode, each step has to be a plain description of an action. Something has to exist before the input starts. What value do you need to keep track of while the numbers are coming in?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "the total? but i don't know what it starts as"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You decide that. Before any number has been added to it, what should the total be? Write that as step 1."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "set total to zero. then step 2 is input a number"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Fine. Now the range. A value of 30 and a value of 70 both have to be counted. How would you word the test so that both ends are included, still without pseudocode?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "between 30 and 70 inclusive? or do i have to say greater than or equal to 30 and less than or equal to 70"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Those two wordings say the same thing and either would be accepted. Now split the outcome of the test. What happens when the test is true, and what happens when it is false?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "if it's true add the number to the total. if it's false nothing happens, we just skip it"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Skipped, yes. So what is the part that repeats, and how many times does it repeat? Put that as another step in words."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "repeat the input and the check 100 times? and where does the output go, inside or after?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Read the second bullet again. It says output the total after the last number has been input. So does the output sit inside the repetition or outside it?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "outside then, after the loop. ok draft: step1 set total to zero, step2 input a number, step3 check the number is between 30 and 70, step4 add the number to the total, step5 repeat steps 2 to 4 one hundred times. i haven't got output in there yet"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w23_qp_21_q2",
+     "part": "2(a)"
+    }
+   }
+  },
+  {
+   "turn": 18,
+   "role": "tool",
+   "text": "Mark scheme part 2(a): maximum 5 marks for 5 answer lines, with more acceptable marking points listed than there are marks, so a sensible set of five steps covers the whole algorithm. Steps are credited in prose only, not pseudocode. Part 2(b): 2 marks, one mark per named construct."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "More acceptable points are listed than there are marks, so a sensible five will score. Compare your draft with the bullet points and tell me which part of the algorithm has no step of its own yet."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "printing the total at the end. so one step has to be output the total. but that makes six steps and i only have five lines"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Then look for two of your lines that describe one action together. Which line could hold the repetition and the steps it covers in a single step?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "the repeat line. so step 5 says repeat steps 2 to 4 for 100 numbers, and then output the total is the last step. that gives me five"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Good, you have five lines now. Part (b) asks for two constructs other than sequence. You have just described something repeating and something being tested. What are those two constructs called?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "iteration for the loop? and selection for the if"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Iteration, or a count-controlled loop, and selection. One last check on your step 3 before we stop. What would go wrong if you wrote greater than 30 and less than 70 instead?"
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "then 30 and 70 themselves would never be added to the total. the question says inclusive so they have to count"
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out the shape of the algorithm yourself: start the total at zero, take one number at a time, test it against a range that includes both 30 and 70, add it only when the test is true, repeat the input and test for all 100 numbers, then output the total once at the end. You also named the two constructs as iteration and selection. That sits under 9618 topic 9, Algorithm Design and Problem-solving, in the stepwise refinement part of 9.2. Now go through the mark scheme for question 2 with your own five steps beside it and see which of your wordings match an acceptable point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Outline the five stepwise refinement steps for the algorithm in 2(a) without using pseudocode, and name the two constructs needed for 2(b).",
+  "what_a_good_answer_includes": [
+   "a step that sets the total to zero before any input",
+   "a step that inputs a single number",
+   "a step that checks the number is within 30 to 70 inclusive, for example greater than 29 and less than 71",
+   "a step that adds the number to the total only when the check is true",
+   "a step that repeats the input and check to give 100 numbers in total",
+   "a step that outputs the total after the last number has been input",
+   "part (b): iteration, a count-controlled loop, and selection, an IF statement"
+  ],
+  "mark_scheme_link": "9618/21/O/N/23 mark scheme, question 2(a) MP1 to MP6 with maximum 5 marks, and question 2(b) MP1 to MP2",
+  "common_mistakes": [
+   "writing pseudocode statements when the question forbids it",
+   "leaving out the initialisation of the total",
+   "using greater than 30 and less than 70 so the boundary values are lost",
+   "placing the output inside the repetition",
+   "writing repeat 100 times without saying which steps repeat",
+   "naming sequence again in part (b) instead of iteration"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt",
+   "Inserts/9618_w23_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

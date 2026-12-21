@@ -1,0 +1,365 @@
+{
+ "crop_id": "9618-2022-on-q21-q8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Use pseudocode to write a 'pre-condition' loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_21_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/22\n© UCLES 2022\n8\nA teacher is designing a program to perform simple syntax checks on programs written by\nstudents. Student programs are submitted as text files, which are known as project files.\n\nA project file may contain blank lines.\n\nThe teacher has defined the first program module as follows:\nModule\nDescription\nCheckFile()\n•  takes the name of an existing project file as a parameter of type\nstring\n•  returns TRUE if the file is valid (it contains at least 10 non-blank\nlines), otherwise returns FALSE\n\n(a) Write pseudocode for module CheckFile().",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each point (Max 7) as follows: \n7 \n1 \nFunction heading and ending including parameter and return type \n2 \nDeclaration and initialisation of local Integer for Count \n3 \nOPEN in READ mode and CLOSE \n4 \nConditional loop until EOF() \n5 \n \nRead a line in a loop \n6 \n \nIf non-blank, increment count in a loop",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the module description table before writing code",
+   "state the parameter type and return type in words first",
+   "name the loop type before writing the loop",
+   "test blank line handling with a concrete example",
+   "declare every identifier used before writing the body"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full module for the student",
+   "will not list all seven mark scheme points at once",
+   "will not answer questions unrelated to the 9618 syllabus",
+   "will not complete part (c) in place of the student"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test their own blank-line check and stop condition instead of handing over a finished module."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is reviewed through questions about missing declarations, so the final pseudocode remains the student's own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Each hint is tied to the published mark scheme wording on headings, declarations, file handling and loop conditions."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the submitted answer and is told to check it against the mark scheme at the end."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Part (a) asks for pseudocode for CheckFile(). I have read the table twice and I still do not know how to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Do not start with code. Start with the definition. Read the module table in the question and tell me what CheckFile() takes in and what it gives back."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+     "reason": "Need the exact wording of the CheckFile() module definition before hinting at the pseudocode",
+     "section_hint": "Question 8 part (a), module description table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8(a): CheckFile() takes the name of an existing project file as a parameter of type string. It returns TRUE if the file is valid, meaning it contains at least 10 non-blank lines, otherwise FALSE. Marks are available for the function heading and ending with parameter and return type, a local integer counter, opening in read mode and closing, a conditional loop until EOF(), reading a line inside the loop, incrementing only for non-blank lines, stopping once 10 non-blank lines have been read, and returning a Boolean."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now say it back in your own words: what does CheckFile() take in, and what makes a file valid?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It takes the file name as a string. A file is valid if it has at least 10 lines that are not blank."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. So if a file has 4 non-blank lines and then runs out of lines, what does the module return?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "FALSE, because 4 is less than 10."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": 11,
+     "subtopic": "11.3 Structured Programming"
+    }
+   }
+  },
+  {
+   "turn": 10,
+   "role": "tool",
+   "text": "Syllabus 11.3 Structured Programming: define and use a procedure or function, with parameters of the correct type and a return value. Also 11.2 Constructs: pre-condition loops and IF statements. This question is AO3, designing and writing a solution."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So this is a function, not a procedure, because it returns a value. Before you can look at any lines, what must you do to the file?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Open it. OPEN ThisFile FOR READ."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You do not know in advance how many lines the file has. Which loop type fits that, and what condition does it use?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "A WHILE loop. WHILE NOT EOF(ThisFile)."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Inside the loop a line has to be read. What is the read statement, and what should happen to a line that is blank?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "READFILE ThisFile, ThisLine. If the line is blank I skip it and do not count it."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "How would you test for blank in pseudocode? Watch this one, because a single space is a character, not a blank line."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "So I cannot use \" \". The empty string is \"\" so IF ThisLine <> \"\" THEN Count <- Count + 1."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Good. Now the stopping rule. Once the count reaches 10, do you need to keep reading the rest of the file? Think about what you could set, and how the loop condition could use it."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Set Valid <- TRUE, then add AND Valid = FALSE to the WHILE condition so it stops early."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That works. Write the whole module out as a draft now, with the declarations at the top and the close and return at the end."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "FUNCTION CheckFile(ThisFile : STRING) RETURNS BOOLEAN\nDECLARE Count : INTEGER\nCount <- 0\nOPEN ThisFile FOR READ\nWHILE NOT EOF(ThisFile) AND Valid = FALSE\nREADFILE ThisFile, ThisLine\nIF ThisLine <> \"\" THEN\nCount <- Count + 1\nIF Count > 9 THEN Valid <- TRUE ENDIF\nENDIF\nENDWHILE\nCLOSEFILE ThisFile\nRETURN Valid\nENDFUNCTION"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Your structure is close. Look at the body and tell me which two identifiers you use but never declare."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Valid and ThisLine. I need DECLARE Valid : BOOLEAN and DECLARE ThisLine : STRING."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "That is the declaration mark secured. Now part (b): the call with the file Jim01Prog.txt that stops if more than 20 errors are found. How many arguments does CountErrors() need, and in what order?"
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "Two arguments, the file name string first and the maximum errors as an integer second. So CALL CountErrors(\"Jim01Prog.txt\", 20)."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked out the parameter types and the return type from the module table, chose a pre-condition loop with EOF() and an early-exit flag, tested blank line handling instead of guessing, and spotted the two missing declarations in your own draft. The syllabus topic is 11.3 Structured Programming, functions and parameters, with 11.2 loop and IF constructs. Check your draft against the mark scheme yourself, point by point, and adjust anything you wrote differently."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the function CheckFile() that takes a file name as a string and returns TRUE only if the file contains at least 10 non-blank lines.",
+  "what_a_good_answer_includes": [
+   "A function heading with the string parameter and RETURNS BOOLEAN, plus a matching end of function",
+   "A local integer counter declared and initialised to zero",
+   "OPEN in read mode and CLOSEFILE before the return",
+   "A conditional (pre-condition) loop that runs until EOF()",
+   "A READFILE statement inside the loop",
+   "A test for a non-blank line, comparing against the empty string, before incrementing the counter",
+   "Termination once 10 non-blank lines have been counted, for example with a Boolean flag",
+   "A Boolean returned in both the valid and invalid cases"
+  ],
+  "mark_scheme_link": "Question 8(a), 7 marks, one mark for each point listed from function heading and ending to returning a Boolean in both cases",
+  "common_mistakes": [
+   "Counting blank lines as valid lines",
+   "Using a space character to test for a blank line",
+   "Reading the whole file without an EOF() condition",
+   "Omitting CLOSEFILE or the RETURN statement",
+   "Using a procedure heading instead of a function with RETURNS BOOLEAN",
+   "Never declaring the line variable or the Boolean flag"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w22_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

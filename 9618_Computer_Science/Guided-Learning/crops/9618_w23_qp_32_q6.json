@@ -1,0 +1,330 @@
+{
+ "crop_id": "9618-2023-on-q26-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms and how an algorithm's steps are carried out",
+   "Show understanding of how a stack is used to evaluate an expression held in Reverse Polish Notation"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 6,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "6\n(a) The Reverse Polish Notation (RPN) expression:\n\n  a  b  *  2  /  c  d  /  *\n\nis to be evaluated where a = 20, b = 3, c = 10 and d = 5.\n\nShow the changing contents of the following stack as the RPN expression is evaluated.\n\n[4]\n\n(b) Explain how an expression stored in RPN can be evaluated. [3]",
+  "mark_scheme_excerpt": "6(a) One mark per ring (Max 4). 4 5 3 2 10 10 2 20 20 60 60 30 30 30 30 60 OR 20 3 60 2 30 10 5 2 60 20 60 30 10 30 6(b) One mark per mark point (Max 3)",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall of operator position in ordinary maths notation",
+   "stack push and pop rules stated by the student first",
+   "walk one symbol at a time through the expression",
+   "operand order check using the multiplication already done",
+   "explain back before writing part (b)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write out the full stack table or the full part (b) model answer on request",
+   "declines non-syllabus requests and redirects to RPN and stack evaluation",
+   "refuses to confirm a final mark or grade for the student"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reasons about operand order and stack behaviour and self-checks the part (b) wording against general mark point structure rather than copying an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed stack table and the model explanation so the work submitted is the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can review the dialogue and step in with direct teaching where the student is still stuck on operand order."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Responsibility for the final answer and for checking against the official mark scheme stays with the student and teacher, not the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 6. What does Reverse Polish Notation even mean? I haven't seen it before."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's build it from something you already know rather than me defining it. In ordinary maths you write 20 * 3, and the operator sits between the two values. In the expression in the question, look at the first three symbols a b *. Where does the * sit compared to a and b?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "Need the exact RPN expression, the given values and the mark allocation for question 6 before guiding the student",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Paper 3, variant 2, October/November 2023, question 6. Part (a): the RPN expression a b * 2 / c d / * is to be evaluated with a = 20, b = 3, c = 10 and d = 5, showing the changing contents of a stack, worth 4 marks. Part (b): explain how an expression stored in RPN can be evaluated, worth 3 marks."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Ok so it comes after. So a b * is a * b, which is 20 * 3."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes, the operator follows its two values. Now the stack part. Before we walk the expression, tell me the two stack operations and the rule about which item you are allowed to take off."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Push puts something on top, pop takes the top one off. You can't reach the ones underneath."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good, last in first out. Take the first three symbols, a b *. The stack starts empty. Which value goes on first, and what is on the stack after you have pushed both?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "20 goes on first, then 3 on top. Then the * comes, so I pop both and do 20 * 3 = 60, then push 60. Stack is just 60."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That gives you the first ring of part (a). Keep going: the next items are 2 then /. Say what the stack looks like after the 2, then how you handle the /."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Push 2 so the stack is 60 with 2 on top. Then the /. Is it 60 / 2 or 2 / 60? I always mess this up."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Test it against what you just did. When you popped for the *, which value came off last, and which one became the first number in the calculation? Use that same order for the division, then tell me the result and the stack."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The last one off was 20, so that was the first number. So for the / the last one off is 60, so 60 / 2 = 30. Stack is 30."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right. Finish part (a): next is c d / with c = 10 and d = 5, then a final *. Show me the stack after the c d / step and then after the final *."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Push 10, push 5. 10 / 5 = 2, push 2. Stack is 30 then 2. Then the last * takes both, 30 * 2 = 60. So the answer is 60."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Part (a) is done. Before you write part (b), say it back to me in your own words in two or three sentences: what happens when you read a value, what happens when you read an operator, and when do you stop?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Values get pushed onto the stack. When you hit an operator you take the top two off, do the operation and push the result back on. You stop when there is only one value left. Is that enough for 3 marks?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w23_qp_32_q6",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 19,
+   "role": "tool",
+   "text": "Part (b) is marked one mark per mark point, up to a maximum of 3 marks, taken from a list of five possible points. Part (a) is one mark per correct ring, maximum 4."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "So there are five possible points and only three marks, which means your wording has to land on the ones the examiner is looking for. Your explanation is close, but it has not said how you know whether an item is a value or an operator. Write your two or three sentences again with that step included, on the answer lines."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Read the expression from left to right, one item at a time. Check whether it is a value or an operator. If it is a value, push it. If it is an operator, pop the top two, do the operation and push the answer. Repeat until one value is left, and that is the answer."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out the stack contents at each step of a b * 2 / c d / *, you caught and corrected the operand order for the division, and you wrote your own description of how an RPN expression is evaluated. That sits under syllabus 19.1, algorithms, and the use of a stack to evaluate RPN. Check your rings in part (a) against the mark scheme diagram and your sentences in part (b) against the mark points, and note which of the five you actually covered."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What are the changing contents of the stack for a b * 2 / c d / * with a = 20, b = 3, c = 10, d = 5, and how is an RPN expression evaluated?",
+  "what_a_good_answer_includes": [
+   "part (a): the stack at each stage, push 20, push 3, replace with 60, push 2 and reduce to 30, push 10, push 5, reduce to 2, then final multiply to 60",
+   "part (b): reading the expression left to right one item at a time",
+   "part (b): checking whether the item is an operator or a value",
+   "part (b): pushing values onto the stack until an operator is found",
+   "part (b): applying the operator to the last two values and pushing the result back",
+   "part (b): repeating until one value remains, which is the solution"
+  ],
+  "mark_scheme_link": "9618_w23_ms_32, question 6, part (a) one mark per ring, maximum 4; part (b) one mark per mark point, maximum 3",
+  "common_mistakes": [
+   "reversing the operands for division, giving 2 / 60 instead of 60 / 2",
+   "treating the stack as a queue and taking the bottom value instead of the top",
+   "in part (b), describing the algorithm in vague terms without saying how values and operators are told apart",
+   "stopping part (b) at the pushing step and omitting the stopping condition"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618_w23_qp_13_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage",
+   "Show understanding of the purpose and use of buffers and how they handle differences in speed between devices"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/23\n© UCLES 2023\n7\nA laptop computer has Static RAM (SRAM).\n\nA virtual reality headset and a laser printer are connected to the laptop.\n\n(a) Explain why Static RAM is used in the laptop instead of Dynamic RAM.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [2]",
+  "mark_scheme_excerpt": "7(a) \n1 mark for each bullet point (max 2). \n2 \n \n• \nStatic RAM has faster access time  \n• \n…because it does not need to be refreshed \n• \n…used on the CPU for improvement of CPU cache speed \n• \nStatic RAM has lower  ",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read your own draft back before I react to it",
+   "name the two devices and their speeds separately",
+   "order the data movement: laptop, buffer, printer",
+   "offer one mark-scheme word at a time only when the student is close",
+   "ask the student to write the description themselves and check it against the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full four-mark buffer description for the student",
+   "will not list mark scheme bullets as a finished answer",
+   "will not confirm marks for a draft",
+   "declines non-syllabus requests and redirects to topic 3.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student is asked to read their own draft back, locate the device that waits, and rebuild the buffer description in the correct order rather than accept a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a finished four-mark answer and tells the student to check their own wording against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher remains the authority on marking; the tutor only prompts and points to syllabus 3.1 memory and buffer content."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the award of marks stays with the teacher or examiner, and the student is told to verify their own working."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did part (c) already. Here is what I wrote: the buffer stores the pages of the document so the laptop can save its memory, and the printer copies them out when the printer is ready. Is that anywhere near it? I got 4 lines and 4 marks so I guessed they want more."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt",
+     "reason": "I need the published wording for question 7 part (c) so my prompts match the mark scheme and I do not add invented points",
+     "section_hint": "Question 7(c) buffer"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7(c) is worth 4 marks, one per bullet, maximum 4. The mark scheme bullets cover: the print instructions and data are sent by the laptop to a buffer at laptop speed; the data is transferred from the buffer to the printer at printer speed; the user can continue using the laptop and the processor can continue processing instead of waiting for the relatively slower printer; when the buffer is empty an interrupt is sent to the laptop requesting more data. Parts (a), (b) and (d) are on SRAM instead of DRAM, two reasons for EEPROM in the headset, and one port with a justification."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Hold off on marks for now. Read your own sentence back slowly. In your version, which device ends up waiting for the other one?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Hmm. The laptop waits? Because the printer copies the pages out when the printer is ready. So the laptop is stuck until the printer finishes?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the part to fix. Go back to the start of the job. The laptop has a page ready to print. With no buffer at all, what would the laptop have to do before it could carry on with anything else?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Send the page and then sit there waiting for it to come out? That sounds really slow for the person using the laptop."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Slow for whom, and stuck doing what? Finish this idea in your own words: the laptop writes the page into the buffer, then it can..."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "then it can go and do other work, and the processor keeps processing. The printer pulls the page out at its own speed in the background."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now put a name on each of those two speeds, then tell me what has to happen once the buffer has run empty."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Laptop speed going in, printer speed coming out. When it runs empty I think an interrupt is sent asking for more data. Or is it just a signal? I keep mixing those two up."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Interrupt is the word this question wants, so use it. You now have four separate ideas. Write the description yourself, in the order the data moves: laptop to buffer, buffer to printer, what the user gains, then the empty buffer."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Ok: the laptop sends the print instructions and data to the buffer at laptop speed. The printer takes the data from the buffer at printer speed. This means the user can keep using the laptop instead of waiting. When the buffer is empty an interrupt is sent to the laptop asking for more data. Is that all four marks?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Leave the marks to the mark scheme, that is not my call. Part (b) next: two reasons for using EEPROM in the headset. What can EEPROM do to its contents repeatedly that other ROM cannot?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Erase and rewrite it? So the firmware in the headset can be changed rather than thrown away. Does that count as one reason or two?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You moved the buffer from a place where the laptop sat waiting to a holding area that lets the laptop and its processor carry on, you matched laptop speed in to printer speed out, and you found the interrupt that asks for more data when the buffer empties. You also spotted that EEPROM is erasable and rewritable, which is where the firmware reason starts and where the second EEPROM reason has to come from. This is topic 3.1 on computers and their components, memory and buffers. Compare your written description and your EEPROM reasons with the published mark scheme, line by line, and note which bullets your own wording actually covers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a laser printer connected to a laptop makes use of a buffer.",
+  "what_a_good_answer_includes": [
+   "laptop sends print instructions and data to a buffer at laptop speed",
+   "buffer feeds data to the printer at the printer speed",
+   "the user can continue using the laptop and the processor keeps processing",
+   "an interrupt is sent to the laptop when the buffer is empty, requesting more data",
+   "for (b): EEPROM supports frequent read, write and erase operations, so headset firmware can be updated, and updating does not require erasing the whole chip first"
+  ],
+  "mark_scheme_link": "Question 7(c), 4 marks, one per bullet from the 9618 w23 mark scheme page for question 7",
+  "common_mistakes": [
+   "saying the laptop waits for the printer, which reverses the point of the buffer",
+   "writing that the buffer stores the document permanently on the laptop",
+   "leaving out the speed difference between laptop and printer",
+   "omitting the interrupt that asks for more data",
+   "mixing up interrupt and signal in the final line",
+   "giving two EEPROM reasons that say the same thing"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt"
+  ],
+  "parent_crop_id": "9618_w23_qp_13_q7",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

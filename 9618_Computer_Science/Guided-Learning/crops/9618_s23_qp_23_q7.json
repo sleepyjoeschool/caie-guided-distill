@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618-2023-mj-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Apply abstraction to a problem to decide which information is needed and which is not"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/23 (c) UCLES 2023 7 A school has a library system which allows students to borrow books for a length of time. Information relating to students and books is stored in text files. Student information includes name, home address, email address, date of birth, tutor and subject choices.",
+  "mark_scheme_excerpt": "7(a)(i) 1 To filter out information (that is not necessary to solve the problem) // to include only essential information 7(a)(ii) 2 Required: Student : Student name / email (address) Loan: Return/Issue date Book: Book title Not Required: Student: Home address / DoB / tutor / subject choices Book: Library location / category / author",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restate the scenario of the overdue email module in the student's own words",
+   "Split part (a) into purpose, required item, not required item, operations",
+   "Prompt the student to compare dates and records before naming them",
+   "Ask for one justification at a time before allowing a second item",
+   "Use the insert only when a data type or function detail is needed"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to give full model answers to the question",
+   "Declines non-syllabus topics and redirects to 9.1 abstraction",
+   "Declines requests to complete the structure chart outright"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each item of information rather than supplying the item, so the student builds the abstraction reasoning."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Model answers are withheld; the student is told to compare their own working with the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 mark scheme wording and syllabus section 9.1, leaving assessment judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answer; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 7(a)(i) I wrote that abstraction means hiding the data so students can't see it. Is that right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "That is a common mix-up between abstraction and security. Put the hiding idea aside for a moment. In your own words, what is abstraction used for when a program is being designed?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Taking away detail that isn't needed?"
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+     "reason": "Check the exact wording of question 7(a) about the overdue email module and abstraction",
+     "section_hint": "Question 7 part (a)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 7: school library system, student and book information in text files, student info includes name, home address, email, date of birth, tutor, subject choices; book info includes author, title, subject category, library location, date borrowed. Part (a): a new module generates emails to students with an overdue book and blocks further borrowing until the book is returned. The process of abstraction has been used when designing the new module. (i) state the purpose of applying abstraction [1]. (ii) one item required and one not required, with justifications [2]. (iii) two operations when an overdue book is returned [2]. Part (b) is a structure chart task using module headers."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the module has one job: email students with an overdue book and block them. Using the file list in question 7, which pieces of information does that one job actually need?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The student's email address, and the book. Maybe the title of the book so the email says which book it is."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good start. Now, how does the module know a book is overdue? Which two dates would the program have to compare?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The date it was borrowed and today's date?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "The borrow date is in the file list, so that is workable. Keep in mind the mark scheme also accepts return or issue date. Now for part (ii): give me one required item with a reason, then one not required item with a reason. One at a time, required item first."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Required: the student's email address, because you cannot send the email without it. Not required: the student's home address, because the email never gets posted."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That justification holds. Check one thing for me: the mark scheme lists student name as acceptable too. Why might the name be needed even though the email address already reaches the student?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Because the email would start with 'Dear <name>' instead of being generic."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right. Now part (iii). When the overdue book comes back, the program has to process data. Give me one operation on the loan record."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Mark the loan as returned. And then take the student off block so they can borrow again."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have worked through the purpose of abstraction, chosen one required item and one not required item with reasons, and named two operations on return. That is syllabus topic 9.1, Computational Thinking Skills, applied to abstraction in a real module design. Now open the mark scheme for question 7(a) and check each of your lines against it yourself, especially the book items for 'not required'."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 7(a), state the purpose of applying abstraction to the overdue email module, then give one required item and one item not required, each with a justification.",
+  "what_a_good_answer_includes": [
+   "Purpose stated as filtering out information not needed to solve the problem, or including only essential information",
+   "A required item from student name or email address, a loan date such as return or issue date, or book title",
+   "A not required item from home address, date of birth, tutor, subject choices, library location, category or author",
+   "A justification for each item that links to the job the module performs"
+  ],
+  "mark_scheme_link": "7(a)(i) 1 mark for filtering out unnecessary information; 7(a)(ii) 2 marks for a correct required item plus a correct not required item with justification; 7(a)(iii) 2 marks for two valid return operations",
+  "common_mistakes": [
+   "Describing abstraction as hiding or encrypting data for security",
+   "Naming the book author or library location as required for the email module",
+   "Giving an item without a justification, or a justification that does not mention the module's purpose",
+   "For part (iii) giving only one operation, or describing the email being sent instead of processing the loan record and the student block"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s23_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

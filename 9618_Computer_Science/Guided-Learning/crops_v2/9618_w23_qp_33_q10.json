@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_w23_qp_33_q10-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Apply algorithm design and data structure knowledge to complete pseudocode for stack and queue ADTs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "10\n9618/33/O/N/23\n© UCLES 2023\n10 A stack is to be set up using the information in the table.\nIdentifier\nData type\nDescription\nBasePointer\nINTEGER\npoints to the bottom of the stack\nTopPointer\nINTEGER\npoints to the top of the stack\nStack\nREAL\n1D array to implement the stack\n\nA constant, with identifier Capacity, limits the size of the stack to 25 items.",
+  "mark_scheme_excerpt": "10(a) \nOne mark per mark point (Max 3) \n3 \nMP1 \nCorrect constant declaration \nMP2 \nTwo correct variable declarations  \nMP3 \nCorrect array declaration \n \nExample answer: \nCONSTANT Capacity = 25 \nDECLARE BasePointer : INTEGER \nDECLARE TopPointer : INTEGER \nDECLARE Stack : ARRAY[1:25] OF REAL  \n10(b) \nOne mark for each correctly completed line (Max 5) \n5 \n \n// popping an item from the stack \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "paper trace of the student's own draft with a single item on the stack",
+   "split part (b) into header, condition, assignment, pointer update, return line",
+   "concrete shop queue image before naming FIFO and LIFO",
+   "ask student to restate the correction in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the completed Pop function or the declarations for the student",
+   "declines to mark the draft for them and instead asks them to run it on paper",
+   "declines to paste mark scheme wording before the student has produced their own attempt",
+   "redirects off-syllabus or non-computer-science requests back to topic 19.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor refuses to mark the pasted draft and instead has the student trace it with a one item stack so the error surfaces from their own reasoning."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No completed function or comparison answer is produced; the student is sent back to the mark scheme to check their own written response."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme structure for 10(b) and 10(c) but leaves the judgement of correctness and the awarding of marks with the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the final pseudocode and the queue and stack comparison; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "here's my part (b) draft, can you check it:\n\nFUNCTION Pop()\nDECLARE Item : REAL\nItem <- 0\nIF TopPointer > BasePointer THEN\nItem <- Stack[TopPointer]\nTopPointer <- TopPointer + 1\nELSE\nOUTPUT \"The stack is empty\"\nENDIF\nRETURN Item\nENDFUNCTION"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I won't mark it for you, because the fixing is the useful part. Run it on paper first. The stack has exactly one item on it, so TopPointer is 1 and BasePointer is 1. Which branch of your IF does that take?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Confirm the exact skeleton and blank lines given in part (b) before giving feedback on the student's draft",
+     "section_hint": "Question 10(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 10(b) prints a function skeleton with five blanks to complete: the FUNCTION header line, the condition that compares TopPointer with BasePointer, the assignment of Item, the update of TopPointer, and the line just before ENDFUNCTION. The mark scheme gives one mark per correctly completed line, maximum five."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "There are five lines to fill, one mark each. Back to my trace. One item on the stack, TopPointer is 1, BasePointer is 1. Read your IF line out and tell me what your function does next."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "it drops into the else and prints the empty error. but there's an item in there? so it says empty when it isn't empty. that's broken isn't it"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, that trace shows the problem. So your comparison is rejecting a stack that still has a valid item. When exactly one item is left, what is true about TopPointer compared with BasePointer? Which comparison symbol would let that last item through?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "top equals base when there's only one left. so i need greater than or equal to, not just greater than?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That's the condition sorted. Now look at the line after Item <- Stack[TopPointer]. Pushing an item moves TopPointer up by one. Popping takes an item away, so what should happen to TopPointer, and where should it point once the item is gone?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "it's going the wrong way. should be TopPointer <- TopPointer - 1 so it sits on the item underneath, which is the new top"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Leave (b) there and read part (c). It is worth two marks and it asks you to compare a queue with a stack. Before you write anything, give me one similarity and one difference in your own words."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "a queue is FIFO and a stack is LIFO. and i think both of them you only get items in and out at one end"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Keep the FIFO and LIFO half, that part is sound. Now picture a queue at a bus stop. Where does a new person join, and which person gets on first?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "oh, you join at the back and get served from the front. so a queue works at two different ends. a stack only ever uses the top"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have three things now. You found that your condition was throwing out a stack holding one item and changed it so the last item is still popped. You turned the pointer update round so it drops back to the item below. You also separated the one ended stack from the two ended queue. That is topic 19.1, algorithms, and the stack and queue ADTs. Write your final answers, then take your own working to the mark scheme and check it line by line, including the line just before ENDFUNCTION."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the empty check inside Pop must allow TopPointer to equal BasePointer, and state one difference between a queue and a stack.",
+  "what_a_good_answer_includes": [
+   "the function header declares a return type of REAL because the popped item is returned",
+   "the condition uses >= so the last remaining item, where TopPointer equals BasePointer, is still popped",
+   "Item receives the value at Stack[TopPointer] before the pointer changes",
+   "TopPointer is decreased by one so it points to the item below the one removed",
+   "the popped value is returned to the calling program",
+   "a queue is FIFO and a stack is LIFO",
+   "items are added and removed at opposite ends of a queue but at the same end of a stack"
+  ],
+  "mark_scheme_link": "10(b) awards one mark per correctly completed line, including the condition line and the TopPointer update line; 10(c) MP1 covers FIFO against LIFO and MP3 covers the two accessible ends of a queue against the single accessible end of a stack.",
+  "common_mistakes": [
+   "using > instead of >= so a stack with one item is reported as empty",
+   "increasing TopPointer on a pop instead of decreasing it",
+   "omitting RETURN Item or declaring no return type in the header",
+   "saying a stack is FIFO or that both ADTs have only one accessible end"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_33_q10",
+  "variant": 2
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618-2023-on-q15-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/23\n© UCLES 2023\n5\nAn algorithm is designed to find the smallest numeric value from an input sequence and count\nhow many numeric values have been input.\n\nAn example of an input sequence is:\n\n23, AB56, 17, 23ZW, 4, 10, END\n\nNumeric input values are all integers and non-numeric input is ignored, except for the string \"END\"\nwhich is used to terminate the sequence.",
+  "mark_scheme_excerpt": "5(a) \n3 \nMP2 Count & 1 should be Count + 1 \nMP3 NextInput  \"END\" should be NextInput = \"END\" \n5(b)(i) \nMP1 If all the numeric input values are greater than 999 // If there are no \n2 \nnumeric values in the sequence \nMP2 then the minimum will be given as 999 (and not one of the input values) \n5(b)(ii) \nMany possible correct answers, for example: \n2 \n \nMP1 \nMixture non-numeric and numeric with 3 or 4 values - with all numerics \ngreater than 999 \nExamples: \n1325, DOG, 7868, 7615",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read each pseudocode line in order and name the operator on it",
+   "trace the start value of Min through one loop iteration",
+   "separate the three operator errors in 5(a) from the logic fault in 5(b)(i)",
+   "design test data with a boundary or special value",
+   "check a draft test sequence by tracing it before accepting it",
+   "use mark scheme wording as a checklist after attempting the answer"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not provide a complete worked answer or full code solution",
+   "redirects off-topic or non-educational requests back to syllabus topic 12.3",
+   "asks the student to attempt or explain a step before confirming it",
+   "will not list all mark scheme points in one reply"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to inspect each operator and predict its effect on Min and Count before confirming any correction."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply completed corrections or a finished test sequence; the student writes the answers and checks them against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions are sequenced around 9618 pseudocode conventions, the insert function list and the marking points for syllabus 12.3."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answer and for evaluating their own draft test data."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you just tell me the three errors for 5(a)? I've been staring at it for ages."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not yet. First look between REPEAT and UNTIL and tell me which lines contain operators rather than keywords. Name them in order."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+     "reason": "Need the exact Question 5 pseudocode lines so the student can inspect the operators in order",
+     "section_hint": "Question 5, part (a) pseudocode"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Loaded 9618_w23_qp_21.txt, Question 5. The pseudocode sets Min <- 999 and Count <- 0, then REPEAT, INPUT NextInput, IF IS_NUM(NextInput) = TRUE, Num <- STR_TO_NUM(NextInput), IF Num > Min, Count <- Count & 1, UNTIL NextInput <- \"END\". Mark scheme part (a) awards 3 marks, one per operator error. The insert lists IS_NUM and STR_TO_NUM as valid functions."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The three operator lines inside the loop are the IF that compares Num with Min, the Count assignment, and the UNTIL test. Start with the comparison. Min begins at 999 and the first real number is 4. Which direction should the comparison go if Min is meant to hold the smallest value?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Num < Min? Because 4 is smaller than 999, so it gets replaced."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the direction you want. The paper prints Num > Min. Describe what happens to Min when 4 arrives under the printed version, and then when 189 arrives."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "With 4 nothing happens, Min stays 999. Then 189 comes and Min becomes 189. So Min ends up as the largest number. That's backwards."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Error one found. Next line is Count <- Count & 1. What is the & operator for in 9618 pseudocode, and is that what counting needs?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Isn't & concatenation? So it joins Count and 1 as text. Count is an integer, so it should add 1 with + instead."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Error two. Now the UNTIL line also uses <-. What is <- used for, and what should that line actually test to stop the loop on END?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Fine, <- assigns. So it should be testing equality, UNTIL NextInput = \"END\"."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "All three operator errors are done. Part (b)(i) is a different kind of fault, a logic one. The test run with 18, 4, ONE, 27, 189, ERIC, 3, 65, END gives a minimum of 3. What would the output be if every numeric value entered was bigger than 999, say 1325 and then 7868?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Then Min never changes, so it prints 999. But 999 was never one of the inputs, so the output is nonsense."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is the problem worth two marks. Say it in one clear sentence for (b)(i), then design a sequence of four values for (b)(ii). It must mix numbers with non-numeric values, keep every number above 999, and you need to check how the loop finishes. Draft it and read it back to me."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Okay, how about 4, DOG, 7868, END?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Trace that draft with Min starting at 999. What does Min become when 4 arrives, and would the final output still look wrong?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Min becomes 4, so the minimum comes out correct and the problem is hidden. I need every number above 999, more like 1325, DOG, 7868, 7615, and then END so the loop stops."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out all three operator corrections yourself, you named the comparison that had to be reversed, the & that had to become +, and the assignment that had to become an equality test. Then you found the logic fault: the fixed 999 start fails whenever no input is smaller than 999. You also rejected your own test draft because it contained a small number. This is syllabus 12.3, program testing, exposing faults with well chosen test data. Write your answers now and check them line by line against the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In 5(b)(ii), how would you justify a sequence such as 1325, DOG, 7868, 7615 as a suitable test for this algorithm?",
+  "what_a_good_answer_includes": [
+   "a mixture of non-numeric and numeric input values",
+   "all the numeric values are greater than 999, so Min is never updated",
+   "the sequence is terminated correctly with END so the REPEAT loop stops",
+   "links the test data to the faulty output of 999 rather than a real input value"
+  ],
+  "mark_scheme_link": "5(b)(ii) MP1 mixture of numeric and non-numeric values where all numerics are greater than 999; MP2 the final value is END",
+  "common_mistakes": [
+   "thinking & means addition so the line looks correct",
+   "giving a correction for the UNTIL line that still uses <- instead of =",
+   "saying the fault is that non-numeric values are not ignored, when IS_NUM already filters them",
+   "offering test data that includes a value below 999, which hides the fault",
+   "leaving out END so the loop would never terminate"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

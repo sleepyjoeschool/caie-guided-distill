@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618-2023-on-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/23\n© UCLES 2023\n[Turn over\n2\n(a) Describe the impact of increasing the image resolution on the quality of a bitmap graphic.\n ...................................................................................................................................................\n ...................................................................................................................................................\n(b) Calculate the file size of a bitmap image using the following information: image resolution of 2048 pixels wide and 1024 pixels high, bit depth of 16 bits.",
+  "mark_scheme_excerpt": "2(a) \n1 mark for each bullet point: \n2 \n \n• \nmore pixels can be stored / are available \n• \nthe image is sharper / less pixelated   \n2(b) \n1 mark for answer. 1 mark for working \n2 \n \nAnswer: 4096 kibibytes \n \nWorking: \nFile size = (2048 × 1024 × 16) / (8 × 1024)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the command word before writing",
+   "split a 2 mark answer into two separate points",
+   "link pixel count to what the eye sees",
+   "work in bits first, convert units last",
+   "separate binary prefixes from decimal prefixes"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write a full model answer for the student",
+   "declines to give the final numeric answer before the student has done the conversion",
+   "declines off-topic requests and redirects to bitmap images and file size",
+   "declines to quote mark allocations in place of the student's own reasoning"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the common 'more pixels means blurrier' belief and to justify the link between pixel count and sharpness."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts part (a) and does the part (b) arithmetic themselves; the tutor gives shape and hints, not a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme structure of one point on pixels and one on sharpness, and the bits to bytes to kibibytes chain, while leaving the final value to the student and the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor tells the student to check their own working against the mark scheme rather than treating the chat as the authority."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 2 in front of me. Part (a) says describe the impact of increasing image resolution on the quality of a bitmap graphic. I don't know what to write for it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Take it one part at a time. Re-read (a) and tell me what the command word is asking you to do, and which two things it wants you to link."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+     "reason": "Need the exact wording and mark allocation for question 2 parts (a) and (b) before prompting the student",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2 has two parts, each worth 2 marks. Part (a): describe the impact of increasing the image resolution on the quality of a bitmap graphic. Part (b): calculate the file size of a bitmap image with an image resolution of 2048 pixels wide and 1024 pixels high and a bit depth of 16 bits, give the answer in kibibytes and show your working."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So (a) is 2 marks, which usually means two separate points. In a bitmap image, what is resolution actually counting?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The number of pixels? Like how many there are across and down."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now imagine the same photo stored with more pixels. For a fixed size on screen, does each pixel end up bigger or smaller, and what happens to the jagged steps along a curve?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Smaller pixels I suppose. But doesn't that make it look blurry? That's what I always thought happens."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the belief worth testing. If each pixel covers a smaller area, is a curve built from smaller steps or bigger steps?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Smaller steps. So it looks smoother, sharper, less blocky."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now write (a) as two short points in your own words, one about how many pixels are available and one about how the image looks."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "More pixels can be stored, and the image is sharper and less pixelated."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the right shape: one point on pixel count, one on sharpness. Keep it. Now part (b): which three numbers are you given, and what would you multiply together to get the total number of bits?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "2048 wide, 1024 high and 16 bits. So pixels times bit depth. Also, is a kibibyte the same as a kilobyte?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Not quite. A kibibyte is 1024 bytes and a kilobyte is 1000 bytes, so the binary prefix matters here. Work out the bits first. What do you get for 2048 times 1024 times 16?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "2048 times 1024 is 2097152, then times 16 gives 33554432 bits."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now the units. You are in bits and the answer wants kibibytes. Which number do you divide by to get bytes, and which to get kibibytes?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Divide by 8 for bytes, that gives 4194304 bytes. Then divide by 1024 as well?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Yes, that second division is your last step. Finish it, then compare your answer and your working with the mark scheme yourself. What you worked out on your own: in part (a) you linked a higher pixel count with a sharper, less pixelated image as two separate points, and in part (b) you built the file size from width times height times bit depth, then converted bits to bytes and bytes to kibibytes. This is topic 1 Information representation, section 1.2 Multimedia Graphics for bitmap images, with the binary prefix work from section 1.1. Check the mark scheme against your own working before you move on to part (b) of the next question."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A bitmap image is 2048 pixels wide and 1024 pixels high with a bit depth of 16 bits. Explain what happens to the sharpness when the image resolution is increased, and state the file size in kibibytes showing your working.",
+  "what_a_good_answer_includes": [
+   "part (a): a point that more pixels are available or can be stored",
+   "part (a): a point that the image is sharper or less pixelated",
+   "part (b): working as 2048 × 1024 × 16 divided by 8 and by 1024",
+   "part (b): an answer in kibibytes, with the units stated",
+   "clear separation of the two parts, each worth 2 marks"
+  ],
+  "mark_scheme_link": "9618/13/O/N/23 mark scheme question 2: 1 mark per bullet for (a); 1 mark for answer and 1 mark for working in (b)",
+  "common_mistakes": [
+   "saying more pixels make the image blurrier because the pixels are smaller",
+   "writing only one point for a 2 mark describe question",
+   "multiplying width by height by bit depth and giving the result in bits without converting",
+   "using 1000 instead of 1024 for the kibibyte conversion",
+   "forgetting to show the working and only writing the final number"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_13.txt"
+  ],
+  "validation_flags": [
+   "diagram_field_in_record_describes_a_logic_circuit_not_this_question_so_diagram_not_used"
+  ]
+ }
+}

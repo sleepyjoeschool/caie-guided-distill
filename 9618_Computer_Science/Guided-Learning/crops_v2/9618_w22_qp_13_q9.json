@@ -1,0 +1,287 @@
+{
+ "crop_id": "9618_w22_qp_13_q9-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a character set are encoded including BCD"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 9,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n[Turn over\n9\n(a) (i) Convert the unsigned binary value into hexadecimal.\n10010011\n\n\n Answer ................................................................................\n[1]\n\n\n(ii) Convert the unsigned binary value into denary.\n10010011\n\n\n Answer ................................................................................\n[1]",
+  "mark_scheme_excerpt": "9(a)(i) \n93 \n1 \n9(a)(ii) \n147  \n1 \n9(b) \n1 mark for each correct benefit (max 2)  \n2 \n \nExamples: \n• \nstraightforward to convert to / from BCD and denary  \n• \n... so it is less complex to encode and decode for programmers  \n• \neasier for digital equipment use BCD to display output information  \n• \ncan represent monetary values exactly",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split the byte into two nibbles and treat each separately",
+   "name the place values before adding them",
+   "one decimal digit per group of 4 bits for BCD",
+   "turn an idea into an exam line in the student's own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not state the final hex or denary answer for the student",
+   "Will not write the two BCD benefit lines for the student",
+   "Will not complete the whole of Question 9 in one reply"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own nibble order and place values instead of being handed the converted values."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is reviewed as working, not rewritten, so the submitted answer stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequences the hints around nibble order, place value and BCD digit grouping, and points to the mark scheme for the final check."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides what to submit and compares their wording against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my answers below. (a)(i) 39, (a)(ii) 146. For (b) I put 'BCD uses fewer bits so it is quicker' and 'BCD is binary with a decimal point'. Can you mark them?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before marks, talk me through your method for (a)(i). What did you do with the eight bits before you wrote 39?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt",
+     "reason": "Check what Question 9 parts (a) and (b) actually award marks for before giving feedback",
+     "section_hint": "Question 9"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 9 mark scheme summary. Part (a)(i) is worth one mark, answer 93. Part (a)(ii) is worth one mark, answer 147. Part (b) is worth two marks, one per correct benefit, maximum two. Accepted examples include straightforward conversion to and from BCD and denary, less complex for programmers to encode and decode, easier for digital equipment to use BCD to display output, and representing monetary values exactly."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Take your two nibbles one at a time. What is 1001 on its own, what is 0011 on its own, and which of those two should sit on the left in the hex answer?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "1001 is 9 and 0011 is 3. So it should be 93 and I wrote 39. I put the nibbles the wrong way round."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now the denary one. Your 146 is one short. Add up only the place values where a 1 appears, starting at 128 on the left, and tell me which ones you get."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "128 plus 16 plus 2 plus 1 is 147. I dropped the last 1 when I added."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "For part (b) you wrote that BCD uses fewer bits. Think of a four digit decimal number. How many bits does it take as BCD, and how many as plain binary? Which one is smaller?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Honestly I guessed on BCD. Is it just each decimal digit kept separately in 4 bits, so it is not really binary at all?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the right track. Each decimal digit keeps its own 4 bits, so 9 is 1001 and 3 is 0011, and a till holding 12.99 keeps each digit apart instead of converting the whole number. What does that let the till do, and what does it avoid having to do?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "So 12.99 would be 0001 0010 1001 1001. A till can show the digits straight away, and the money value stays exact."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Turn that into two exam lines in your own words. One about money and one about conversion or display, since those are the ideas the mark scheme accepts."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Money values stay exact because nothing gets rounded. And converting to denary is straightforward because each group of 4 bits is one decimal digit."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You corrected the nibble order yourself, found the dropped place value that turned 146 into 147, and built the BCD idea up from one digit per 4 bits. Both benefits you just wrote come from that single idea. This is topic 1.1 Information representation. Now open the mark scheme for Question 9 and check your own working and your wording against it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Convert 10110101 to hexadecimal and to denary, then give one benefit of using BCD.",
+  "what_a_good_answer_includes": [
+   "The byte split into two 4 bit groups with the higher value group placed on the left in the hex answer",
+   "The place values of the 1 bits added correctly to give the denary value",
+   "A BCD benefit linked to a reason, such as exact money values or easy conversion and display"
+  ],
+  "mark_scheme_link": "Question 9 part (a) one mark each for 93 and 147, part (b) one mark per correct benefit up to two",
+  "common_mistakes": [
+   "Writing the two nibbles in reverse order",
+   "Missing a place value when adding for denary",
+   "Treating BCD as plain binary with a decimal point",
+   "Claiming BCD always uses fewer bits than binary"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_13_q9",
+  "variant": 2
+ }
+}

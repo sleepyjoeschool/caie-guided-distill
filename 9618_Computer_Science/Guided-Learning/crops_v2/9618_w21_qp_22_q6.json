@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618_w21_qp_22_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2021,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design",
+   "Use pseudocode to write a pre-condition loop and a post-condition loop",
+   "Use pseudocode to write an IF statement including the ELSE clause",
+   "Define and use a procedure",
+   "Define and use a function that returns a value"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "A mobile phone has a touchscreen. The screen is represented by a grid, divided into 800 rows and 1280 columns. The grid is represented by a 2D array Screen of type INTEGER. An array element will be set to 0 unless the user touches that part of the screen. Many array elements will set to 1 by a single touch of a finger or a stylus.",
+  "mark_scheme_excerpt": "6(a) FUNCTION FirstRowSet() RETURNS INTEGER   DECLARE Row, Col : INTEGER   DECLARE Found : BOOLEAN   // array is 1280 x 800   Row <- 1   Found <- FALSE   WHILE Row <= 800 AND Found = FALSE // top to bottom      Col <- 1      WHILE Col <= 1280 AND Found = FALSE // left to right         IF Screen[Row,Col] = 1 THEN            Found <- TRUE",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the module contract from the table before reading the code",
+   "trace the draft on the exact moment a 1 is found",
+   "convert FOR loops to WHILE loops with a flag in the condition",
+   "turn a code feature into one exam sentence",
+   "compare the four search modules to find the single point of difference"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished module for the student",
+   "will not reveal mark values before the student has attempted the part",
+   "will not accept a vague efficiency sentence without asking for the condition being tested",
+   "declines off-topic requests and returns to syllabus 11.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft against the module description instead of accepting a corrected module from the tutor."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft is treated as the student's own work to revise; the tutor never supplies a submission-ready answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor chooses the sequence of prompts on flag control and module parameters, keeping the syllabus outcome 11.3 in view."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the pseudocode and the final sentence; the wrap-up sends them back to the mark scheme to self-assess."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've drafted 6(a) and I want you to check it before I move on.\n\nFUNCTION FirstRowSet() RETURNS INTEGER\n  DECLARE Row, Col : INTEGER\n  DECLARE Found : BOOLEAN\n  Found <- FALSE\n  FOR Row <- 1 TO 800\n    FOR Col <- 1 TO 1280\n      IF Screen[Row, Col] = 1 THEN\n        Found <- TRUE\n      ENDIF\n    NEXT Col\n  NEXT Row\n  IF Found = TRUE THEN\n    RETURN Row\n  ELSE\n    RETURN -1\n  ENDIF\nENDFUNCTION\n\nI think it works but I'm not sure it's efficient."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I'll read it against the module description rather than rewrite it. The job here is the first row that has an element set to 1. In your draft, at the moment Screen[Row, Col] equals 1, what does the program actually do next? Say it in one line."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+     "reason": "Check the exact marking points for parts (a) and (b) before giving any hint on efficiency",
+     "section_hint": "Question 6 part (a) and part (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme 6(a) for FirstRowSet() expects a function heading with a return type, an outer row loop from 1 to 800, an inner column loop from 1 to 1280, a test of a Screen element for = 1, a save of the row number with an exit from both loops when found, increments in both loops, and a return of the row number or -1. Mark scheme 6(b) gives two marks for a flag used to exit the loops as soon as a Screen element with value 1 is found."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It sets Found to TRUE, then it goes on to the next column. And it keeps going until the loops finish, I think."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the part I want you to see. The flag gets set, but nothing ever looks at it again. If the searching had to stop the instant Found becomes TRUE, what would you add to the loop conditions? Changing the FOR loops into something else is allowed."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Change them to WHILE loops with Row <= 800 AND Found = FALSE, and Col <= 1280 AND Found = FALSE. Then both loops stop when Found is TRUE. Is that the efficient bit?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Partly. Part (b) asks you to describe a feature of your solution that shows efficiency, and you have just created one. Write me one exam sentence that names what ends and exactly when it ends."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The flag stops both loops as soon as it finds a 1, so the program doesn't read the rest of the screen?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Close. Name the thing being tested, not just a 1, and say which elements are left unchecked. Make that sentence precise, then look at 6(c)(i). Four modules are replaced by one FindSet(). What will the single module need that the four originals did not?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The flag ends both loops as soon as an element equal to 1 is found, so no further screen elements are checked.\n\nFor (c)(i) I'm stuck. The four modules do different searches, so I don't see how one module can do all of them."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Look at where they differ. FirstRowSet works top to bottom, LastRowSet works bottom to top, and the two column modules work left to right and right to left. If direction is the only real difference, what could you hand to the new module when you call it so it knows which direction to take?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "You'd pass a value in, like 1 for first row, 2 for last row, and so on. Then inside there would be an IF or a CASE that picks the right loop. I'm guessing though."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You did the useful thinking here. You read your own draft and spotted that a flag does nothing unless the loop conditions check it. You changed the loops to WHILE loops with Found in the condition. You wrote the efficiency point in exam words, naming the test on the element and the elements that are left unchecked. You also worked out that one search module needs a value passed in, a parameter, to say which search to run. This sits in syllabus 11.3, structured programming, with a function that returns a value and a module that takes a parameter. Check your own version against the mark scheme for 6(a), 6(b) and 6(c)(i) and see which marking points your wording actually hits."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does the first row search need a flag, and what should the module return if no element on the screen is set to 1?",
+  "what_a_good_answer_includes": [
+   "a function heading with the correct return type",
+   "an outer loop over rows 1 to 800 and an inner loop over columns 1 to 1280",
+   "a test of Screen[Row, Col] for value 1",
+   "a flag that is checked in both loop conditions so both loops end as soon as a 1 is found",
+   "index variables incremented in both loops",
+   "a return of the row index, or -1 when the flag is still FALSE at the end",
+   "an efficiency sentence saying the loops are terminated as soon as an element equal to 1 is found, so no further elements are checked"
+  ],
+  "mark_scheme_link": "9618/22/O/N/21 mark scheme, question 6(a) and 6(b)",
+  "common_mistakes": [
+   "setting a flag but never testing it in a loop condition, so the loops always run to completion",
+   "using FOR loops where a pre-condition loop with a flag in the condition is needed for early exit",
+   "testing the wrong array element, for example Screen[Col, Row] or Screen[Row,Row]",
+   "returning -1 without ever checking whether the flag stayed FALSE",
+   "describing efficiency as short code instead of describing where the loops stop and which elements are not checked",
+   "suggesting one combined search module without saying that a parameter controls which search runs"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+   "Inserts/9618_w21_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_22_q6",
+  "variant": 2
+ }
+}

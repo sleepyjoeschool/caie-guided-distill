@@ -1,0 +1,280 @@
+{
+ "crop_id": "9618_w23_qp_23_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.4"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an ADT is a collection of data and a set of operations on those data",
+   "Apply queue operations in an array-based implementation with pointer variables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/23\n© UCLES 2023\n3\nThe diagram represents a queue Abstract Data Type (ADT).\n\nThe organisation of this queue may be summarised as follows:\n•\nThe FrontOfQueue pointer points to the next data item to be removed.\n•\nThe EndOfQueue pointer points to the last data item added.\nQueue\nD3\n← FrontOfQueue\nD4\nD1\nD2\nD5\n← EndOfQueue\n\nThe queue is implemented using three variables and a 1D array of eight elements as shown. The",
+  "mark_scheme_excerpt": "3(a) \n3 \n \n: \nMP1 D3, D4, D1, D2 and D5 in question order or reversed - in any five \nconsecutive locations \nMP2 FoQ value matches index with D3 \nMP3 EoQ value matches index with D5 \n \nMP1 If NumItems is / = 8 // (queue) full then jump to step 6 \n3(b) \n6  \nMP2 Increment EndOfQueue \nMP3 If EndOfQueue = 9 then set EndOfQueue to 1 \nMP4 Increment NumItems \n \nMP5 Set the Element at the index … \nMP6 stored in EndOfQueue to value/data/item being added",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify pointer roles from the queue description",
+   "separate part (a) array state from part (b) operations",
+   "check one line of a draft at a time",
+   "test the circular wrap after the increment",
+   "prompt for exact wording of the array slot line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not supply the completed six steps as a block",
+   "does not confirm a full answer before the student attempts the gap",
+   "redirects non-syllabus requests back to queue operations"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each draft line against the queue description instead of accepting the draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed steps and directs the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the paper wording and mark scheme structure to choose the next small prompt."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for deciding the final completed steps and checking them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "i tried part b and wrote these steps: 1 if NumItems = 8 then jump to step 6; 2 increment FrontOfQueue; 3 if EndOfQueue = 8 then set EndOfQueue to 1; 4 increment NumItems; 5 set array at EndOfQueue to the value. can you tell me which lines are wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I check line 2, find the three variables in part (a). Which one tells you how many items are stored, and which one marks the last item added?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+     "reason": "Need the exact wording of question 3(b) and the queue pointer description so feedback matches the paper",
+     "section_hint": "Question 3, part (a) variable table and part (b) steps 1 to 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 uses a queue ADT with variables FrontOfQueue, EndOfQueue and NumItems and an array of eight elements. The pointers store indices. Part (b) says the implementation is circular, pointers wrap around to the beginning, and the queue is checked for full before a value is added. Six steps are given for completion."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now use that. When a new value is added, should the front pointer move or the end pointer move? Say which pointer and why in one sentence."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "end pointer moves because the new item goes at the back. so line 2 should increment EndOfQueue not FrontOfQueue."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now test your line 3. The queue is circular over indices 1 to 8. After you increment EndOfQueue, what value would show that it has gone past index 8?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "9? then set it to 1. so the check should be if EndOfQueue = 9, not 8."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Keep that wrap check after the increment. What still has to happen to NumItems, and where does the new value get stored?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "NumItems goes up by 1. the value is stored in the array at the index in EndOfQueue."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now look at the exact gaps in step 5. It says 'Set the ... at the index stored in ... to the ... being added'. Which word names the array item, and which two terms fill the other gaps?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "element. the index stored in EndOfQueue. and the value being added."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You separated adding from removing, moved the end pointer, tested the wrap after the increment, counted the new item, and checked the wording of the array slot line. This is topic 10.4, introduction to abstract data types, with a queue implemented using an array and pointers. Compare your six completed steps with the mark scheme for 3(b) and mark which gaps still need changing."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What condition checks that the queue is full before AddTo runs, and what happens to EndOfQueue when it reaches the end of the circular array?",
+  "what_a_good_answer_includes": [
+   "The full test uses NumItems = 8 before any item is added",
+   "EndOfQueue is incremented first",
+   "The wrap test checks EndOfQueue = 9 and then sets EndOfQueue to 1",
+   "NumItems is incremented after the successful add",
+   "Step 5 sets the array element at the index stored in EndOfQueue to the value being added"
+  ],
+  "mark_scheme_link": "9618_w23_ms_23, question 3(b), steps 1 to 6",
+  "common_mistakes": [
+   "Incrementing FrontOfQueue instead of EndOfQueue",
+   "Testing EndOfQueue = 8 for wrap instead of testing after the increment",
+   "Forgetting to increment NumItems",
+   "Writing 'array' instead of 'element' in step 5"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_23.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_23_q3",
+  "variant": 2
+ }
+}

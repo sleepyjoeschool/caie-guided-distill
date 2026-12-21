@@ -1,0 +1,334 @@
+{
+ "crop_id": "9618-2021-w21-q41-q2-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understand what is meant by a programming paradigm",
+   "Write code to perform file-processing operations",
+   "Use exception handling when working with files",
+   "Apply object-oriented principles including private attributes, constructors, getters and setters"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_41_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/41/O/N/21\n© UCLES 2021\n2\nA program, written using object-oriented programming, stores pictures as objects.\n\nThe program stores the dimensions of the picture (width and height), the colour of the frame (e.g.\nblack), and a description of the picture (e.g. flowers).\n\nThe class has the following attributes and methods.\nPicture\nDescription : STRING\nWidth : INTEGER\nHeight : INTEGER\nFrameColour : STRING",
+  "mark_scheme_excerpt": "2(a)\n1 mark per bullet point\n• class declared (with appropriate close) with identifier Picture\n• correct attribute declarations with Data types (Description, Frame colour = string,  Width, Height = integer.)\n• …as private\n• correct constructor (with appropriate close) with four parameters…\n• …parameters assigned to attributes",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question bullet list aloud before coding",
+   "name each attribute with its data type before writing the class",
+   "one mark-scheme bullet per short question",
+   "structure the file routine as try, open, loop, close, return",
+   "ask the student to explain back before moving to the next part"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a full working solution for parts (a) to (g)",
+   "will not give the answer to a part when the student has not attempted it",
+   "redirects off-syllabus requests back to topic 20 file processing and OOP"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "the tutor asks the student to name attributes, parameter order and exception structure before any code is produced, so the reasoning stays with the student"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "no part of the 5, 3, 2, 1, 8, 2 and 7 mark answers is handed over; the student writes and pastes their own code into the evidence document"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "the dialogue follows the published mark scheme bullet points and the 9618 programming conventions for Python, Java and VB.NET, so the teacher can audit each hint"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "the final turn sends the student back to the mark scheme to check their own working rather than trusting the tutor's version"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 2, the Picture class. Part (a) says declare the class and the constructor. I've written class Picture but I'm stuck after that."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the table in the question, not with code. It lists four attributes with their data types. Name all four and say which data type each one holds."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+     "reason": "Confirm the exact attribute table and constructor wording for question 2(a) before hinting.",
+     "section_hint": "Question 2, part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2(a) asks for the class Picture, closing correctly, with attributes Description (STRING), Width (INTEGER), Height (INTEGER) and FrameColour (STRING), all private, plus a constructor that takes all four values as parameters and assigns them to the attributes. Five marks. The question says do not write any other methods. Python candidates must show attribute declarations as comments."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Description is a string, Width and Height are integers, FrameColour is a string. But how do I make an attribute private?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the concept to pin down first. Private means the attribute can only be reached through the class itself. In the language you are using, what syntax marks an attribute as private? Give me the Python version if that is your language."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Python uses two underscores in front, like __Width. And there are no real declarations, so I put them as comments."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good, that covers the declaration bullet. Now the constructor. The question gives the parameter order in words. What order are the four parameters in, and what does the constructor body do with each one?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Description, frame colour, height, width. So four parameters and each one goes into its attribute. Mine is class Picture: def __init__(self, DescriptionP, FrameColourP, HeightP, WidthP): self.__Description = DescriptionP; self.__FrameColour = FrameColourP. Is that enough for (a)?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Look at your body again against the four attributes you listed. You have assigned two of them. Which two assignments are missing, and what else does a class need so the class block is properly closed?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Oh, I stopped early. Add self.__Height = HeightP and self.__Width = WidthP. And nothing else, because the question says no other methods."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now part (b), the four get methods for 3 marks. A student once told me a get method needs a parameter so it knows which object to read. Test that. Apart from the object reference itself, why does a get method inside the class need nothing passed in?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Because each object already holds its own attribute values, so it just returns its own. The fourth one is GetColour but the attribute is FrameColour, so it returns self.__FrameColour. Are the other three the same shape?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes, same shape with different attribute names. Keep that for later, (f) and (g) depend on those getters. Now the big part, (e) for 8 marks. Do not code yet. The question gives you a bullet list for ReadData. Which two of those jobs are the risky ones?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Opening the file, and reading right through to the end. Plus the exception if the file cannot be found."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "So think structure first. If the exception is about the file not being found, where does the try need to start, and what should the matching catch do? Then tell me how the loop knows it has reached the end, given each picture takes four lines."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The open goes inside the try, and the catch prints something like could not find file. For the loop, I could read the first description before the loop starts, then inside read width, height, colour and the next description."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Then the loop condition tests that first value. Two more pieces: what happens to each new Picture object inside the loop, and what does the function hand back at the end? Include the file closing in your answer."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Put the object in the array at the counter position and add one to the counter. Close the file after the loop before returning the counter. Can I have a quick practice question before I start on (f) and (g)?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Three short ones, no code. If Pictures.txt is missing, what does the program do and what will the counter be? Why does the array have to be passed into the function or declared globally? And in (g), why convert the user's colour input before you compare it?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "It prints the error and the counter stays 0. The array has to be shared so the main program can use the objects afterwards. Convert the colour because they might type SILVER but the file has silver."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You have worked out the private attribute declarations with data types, the constructor with four parameters assigned in the right order, the four get methods returning each object's own attribute including the GetColour naming trap, and the structure of ReadData: try around the open, catch with a message, one line read before the loop, four lines per record, an object per record placed in the array, a counter, close, and the count returned. You also worked out why the array is shared and why the colour is normalised. This sits in 9618 topic 20, Further Programming, sections 20.1 programming paradigms and 20.2 file processing and exception handling. Now check your own code for parts (a), (b), (e), (f) and (g) line by line against the published mark scheme and see which bullets you actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the class Picture with private attributes and a constructor, then describe how ReadData() would open Pictures.txt, handle a missing file, build objects into an array and return how many were read.",
+  "what_a_good_answer_includes": [
+   "class Picture declared and correctly closed",
+   "attributes Description and FrameColour as string, Width and Height as integer, all private",
+   "constructor with four parameters in the given order, each assigned to the matching attribute",
+   "four get methods taking no value parameter and returning the correct attribute",
+   "try around the file open, with a catch that outputs a message",
+   "read one value before the loop and four values per record inside the loop",
+   "new Picture object created per record with the four file values as parameters",
+   "object stored in the next array position and a counter incremented",
+   "file closed after the loop",
+   "counter returned so the main program knows the array limit"
+  ],
+  "mark_scheme_link": "Question 2 parts (a), (b), (e) and (f), 1 mark per bullet point to the stated maximum",
+  "common_mistakes": [
+   "declaring attributes as public or omitting private syntax",
+   "writing a get method that takes a new value as a parameter",
+   "naming the getter GetColour while returning the wrong attribute",
+   "placing the file open outside the try",
+   "forgetting to close the file",
+   "not returning the count, so part (g) has no loop limit",
+   "comparing frame colour without converting case"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_41.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_41.txt"
+  ],
+  "validation_flags": []
+ }
+}

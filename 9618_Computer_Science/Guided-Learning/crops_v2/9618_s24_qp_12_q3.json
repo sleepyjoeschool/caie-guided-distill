@@ -1,0 +1,331 @@
+{
+ "crop_id": "9618_s24_qp_12_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Explain the use of IP addresses in the transmission of data over the internet"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "An assessment board scans exam papers and stores the digitised papers on a server. Exam markers download the digitised papers to mark. The exam markers then upload the mark for each paper. (a) The assessment board needs to make sure the data stored on the server is secure. (i) Authentication methods can help to protect the server against hackers. Identify one other security measure that helps to protect the server from hackers. Describe how the security measure works.",
+  "mark_scheme_excerpt": "3(a)(i) 1 mark for security measure 3 1 mark each to max 2 for how the chosen measure works: Firewall Checks incoming connections ... against criteria Blocks data from entering specific ports Blocks data that does not meet whitelist that meets blacklist Proxy server Prevents devices accessing the web server directly Intercepts any requests Forwards the request using its own IP address Screens returning data before sending it to the user",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reword the table headings of part (b) into a plain question",
+   "separate a characteristic from a benefit",
+   "force each characteristic to name the marking software in the same sentence",
+   "compare router with modem before describing packet forwarding",
+   "list line types before explaining analogue conversion"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the finished table rows or full 2 mark descriptions for the student",
+   "declines off-syllabus requests and redirects to topic 2.1 networking devices",
+   "will not reveal mark allocations before the student has attempted each part"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student has to judge their own draft words 'cheap' and 'fast' against the table headings and reject them without the tutor supplying replacement wording."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never writes table rows or full descriptions, so any answer submitted is the student's own construction from the mark scheme wording they choose to check."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolded hints follow the 9618 mark scheme order for 3(b), 3(c)(i) and 3(c)(ii), leaving sequencing and final wording to the classroom teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for checking their written response against the published mark scheme before submission."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 3(b) I put 'cheap' and 'fast' as my two thin-client characteristics. Can you check that before I start part (c)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Draft feedback first, then. In one line, tell me where the marking software runs and where the digitised exam papers actually sit. We will test your two words against that."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Need the exact table headings and stem for part 3(b) so the feedback matches the printed paper.",
+     "section_hint": "Question 3(b) thin-client table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "3(b) stem: exam markers use software that operates as a thin-client to mark the exam papers. The table asks for two thin-client characteristics and a description of how each is used in this software. Mark scheme: 1 mark for a characteristic, 1 mark for describing its use in the examination software. Accepted characteristics include data not stored on the client, client reliant on access to the server, heavy reliance on network connection, few local resources or memory, and minimal local functions or processes."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The table wants a characteristic of the client plus how it is used in this marking software. Take 'cheap' first. Does that describe what the client is, or a benefit the assessment board gets?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It's a benefit I suppose. So it doesn't belong in the characteristic column?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the test you need to apply to every word. Now replace it with something about what the client holds. If the papers are downloaded from the server, what does that say about storage on the examiner's own device?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It doesn't keep them? Like it has almost no local storage of its own."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now join that to the marking software in one sentence, naming the papers and the examiner's computer."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Exam papers are stored on the server and are not saved permanently on the marker's computer, so the client needs very little storage."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "One row done. Drop 'fast' for the second row and think about the link to the server instead. What happens to the examiner's marking when the network goes down?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "They can't mark anything at all, because the software needs the server. So the client is reliant on access to the server."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now write that row as a full sentence about this software, then move on. For 3(c)(i), what does a router look at inside the data it receives?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The IP address? I wrote 'it finds the shortest route and turns analogue into digital'. Is the analogue bit wrong?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That conversion step belongs to a different device, so put it aside. Keep the IP address idea and tell me what the router does with the packet once it has read that address."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It forwards it towards the destination, using a routing table."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "And where does that routing table come from? Does it ever change? Answer in one line, then we go to 3(c)(ii)."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It gets maintained and updated as the network changes, and it holds the most efficient route."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "For the PSTN, start with the lines themselves. Is it a single type of line, or many different types of communication line?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Many different types I think. So the digital data might need converting into another form, like analogue, to travel over some of them."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That is one point. The mark scheme also rewards direction of transmission and what the data passes through. Which of those can you add?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "It's duplex, so both directions at the same time, and the communication passes through different switching centres or ISPs."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You replaced 'cheap' and 'fast' with characteristics of the client itself and tied each one to the marking software. You moved the analogue step to the right device and described the router reading the destination IP address, forwarding the packet and maintaining the routing table. You also built the PSTN answer from multiple line types, duplex transmission and switching centres. This is 9618 topic 2.1, networks including the internet. Check your written answers against the mark scheme yourself and decide which wording you want to tighten."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In 3(b), why does the mark scheme accept 'few local resources' as a thin-client characteristic but not 'cheap'?",
+  "what_a_good_answer_includes": [
+   "a statement that a characteristic describes the client itself, not a benefit to the purchaser",
+   "a named characteristic linked to the marking software, for example papers stored on the server rather than on the examiner's computer",
+   "a second characteristic linked to the software, for example reliance on server or network access",
+   "router reading the destination IP address and forwarding the packet using a routing table",
+   "PSTN described through multiple line types, conversion to analogue, duplex transmission or switching centres"
+  ],
+  "mark_scheme_link": "3(b) 1 mark for characteristic, 1 mark for description of use in the examination software; 3(c)(i) 1 mark each to max 2 for router packet handling; 3(c)(ii) 1 mark each to max 2 for PSTN features",
+  "common_mistakes": [
+   "giving benefits such as cheap or fast instead of characteristics of the client",
+   "describing a thin-client generally without naming the marking software or the exam papers",
+   "crediting the router with analogue to digital conversion, which belongs to a modem",
+   "writing that the router finds the shortest route without mentioning IP address, forwarding or the routing table",
+   "treating the PSTN as a single cable type or confusing it with the internet itself"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_12_q3",
+  "variant": 2
+ }
+}

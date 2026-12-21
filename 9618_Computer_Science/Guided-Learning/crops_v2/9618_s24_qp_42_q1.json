@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618_s24_qp_42_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Use exception handling in file-processing code",
+   "Apply programming paradigms and structured programming techniques when writing code"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A program outputs a main word. The program asks the user to enter the different words of 3 or\nmore letters that can be made from the letters in the main word. These are called the answers.\n\nThere are 3 files: Easy.txt, Medium.txt and Hard.txt. Each file has the main word on the\nfirst line.  For example, the main word in Easy.txt is house.\n\nThe answers are stored in the file. Each answer is on a new line after the main word.",
+  "mark_scheme_excerpt": "1(a) \n9618/42 \n \n===== PAGE 5 =====\nMay/June 2024 \n \nMarks \nwww.dynamicpapers.com\nDim DataReader As StreamReader = New StreamReader(FileName)",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the bullet list in the question before judging the draft",
+   "Trace a short input sequence to expose the persistent boolean flag",
+   "Separate the five requirements of Play() into single lines the student can place",
+   "Use the later part (c)(ii) to show why empty slots matter",
+   "Convert the percentage into arithmetic before touching code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to write Play() or any part of the program for the student",
+   "Declines to give the mark allocation line by line",
+   "Declines to confirm a full answer is correct before the student has tested it",
+   "Redirects off-syllabus requests back to topic 20.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft with two inputs and finds the persistent Found flag themselves instead of being handed a corrected procedure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to produce Play() or ReadWords() code for the evidence document and keeps the student's own code as the submitted work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 1(c)(i) bullet list and the mark scheme order, so the teacher can see which requirement each turn targets."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for running the program and checking the output against the mark scheme; the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my Play() for 1(c)(i). It runs, but after the first correct word every word I type comes back correct, and I know I have not done the null bit. Can you look?\n\nSub Play()\nDim Answer As String = \"yes\"\nDim Found As Boolean = False\nDim QuantityFound As Integer = 0\nDim Word As String = WordArray(0)\nConsole.WriteLine(\"The word is: \" & Word)\nWhile Answer <> \"no\"\nAnswer = Console.ReadLine()\nIf Answer <> \"no\" Then\nFor x = 0 To NumberWords\nIf Answer = WordArray(x) Then Found = True\nNext\nIf Found = True Then\nQuantityFound = QuantityFound + 1\nConsole.WriteLine(\"Correct\")\nElse\nConsole.WriteLine(\"Sorry that was incorrect\")\nEnd If\nEnd If\nEnd While\nEnd Sub"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I want the exact wording in front of us rather than my memory of it, so I am pulling the question text first. While that loads, tell me which of the bullets in (c)(i) your draft is actually trying to do, and which ones you already know are missing."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_42.txt",
+     "reason": "Need the exact bullet list and requirements for part 1(c)(i) before giving feedback on the student's draft",
+     "section_hint": "Question 1 part (c)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Part 1(c)(i) of 9618/42 May/June 2024 asks Play() to output the main word from the array and the number of answers, take words in a loop until the user enters no, output whether each word is an answer or not an answer, count the answers the user gets correct, and replace each correct answer in the array with a null value. The first line of the file is the main word and sits in WordArray(0); NumberWords holds the number of answers that can be made, not counting the main word."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So five things to do, and one of them is replacing a correct answer with a null value. Back to your draft: find the line Found = False. Where does it sit, and how many times does it run?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It is above the While loop, so it runs once at the start. That should be enough, shouldn't it?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Do not fix it yet. Trace it with me. The user types she first, which is in the array, then out, which is not. What does your program print for out, and why?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It would print Correct for out too, because Found is still True from she. That is the bug, isn't it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is your bug. So where would you move that line so each guess starts fresh, and where does the question ask you to put the null value? Write the two lines the way you think they go."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Found = False goes inside the While, before the For. The null one goes where the answer is matched, so WordArray(x) = \"\" and then QuantityFound = QuantityFound + 1. Also I have not printed the number of answers at all."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "You spotted a missing bullet there. Part (c)(ii) will use those empty slots when the user types no. Explain to me what an empty slot in the array lets you do at that point."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Skip it in the loop, so whatever is left over is a word they never found. Actually, what does null mean here? Is it just an empty string or a real null?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "In these mark schemes a null value is usually an empty string, so assigning an empty string is accepted, and some languages also let you assign a literal null. Now look at your For loop bounds. WordArray(0) holds the main word, so which indexes hold the answers?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "One to NumberWords. So going from 0 to NumberWords would compare the main word too, which is wrong."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Last piece for this part: the paper says ReadWords() calls Play() after the data has been read. Where does that single line go?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "At the end of ReadWords, after the file is closed. Can I have one quick check question on the percentage bit in (c)(ii) before I run it?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Try this one. NumberWords is 14 and the user found 3 answers. Write the expression for the percentage, then tell me what your code would actually print if QuantityFound and NumberWords are both integers."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "3 / 14 * 100, which is about 21.4. If they are integers it might do 3 / 14 first and get 0, so I would need to make one of them a decimal."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is as far as I go. You worked out for yourself that a boolean flag left outside the loop stays true and makes every later guess look correct, that a correct answer gets replaced with an empty string, that the number of answers has to be output before the guessing starts, that the answers sit at index 1 to NumberWords, that Play() belongs at the end of ReadWords, and that the percentage needs care with integer division. The syllabus topic is 20.2 File Processing and Exception Handling in Further Programming, and the procedure changing global array state also leans on 20.1. Run your amended program, then check your own code for 1(c)(i), 1(c)(ii) and 1(d)(i) line by line against the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why Found has to be set back to False before each new word is checked, and what your program does to the array when the user finds a correct answer.",
+  "what_a_good_answer_includes": [
+   "Found is a flag for one guess only, so it is reset inside the loop before the array is searched",
+   "The input is compared against each answer in the array but not against the main word in WordArray(0)",
+   "Found is used after the search to decide whether to print found or not found",
+   "QuantityFound is incremented for each correct answer",
+   "The matching element is replaced with an empty string so it can be treated as a null value later"
+  ],
+  "mark_scheme_link": "1(c)(i) awards marks for looping until the user enters no, comparing the input to each answer, outputting found and not found, counting answers found, and replacing a correct answer with a null value.",
+  "common_mistakes": [
+   "Declaring Found once before the While loop and never resetting it, so all later guesses print as correct",
+   "Looping over the whole array including WordArray(0) and matching the main word",
+   "Forgetting to print the main word and the number of answers before the input loop",
+   "Never replacing correct answers, which then breaks the percentage and missed-words output in part (c)(ii)",
+   "Comparing the input before checking it is not the stop command no"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s24_ms_42.txt",
+   "9618_syllabus_2026_topic20.json",
+   "Australian Framework for Generative AI in Schools (2023)"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_42_q1",
+  "variant": 2
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_s23_qp_13_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the role of the control unit, system clock and buses in transferring data between components",
+   "Show understanding of register transfer notation used in the fetch-execute cycle"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/23\n© UCLES 2023\n7\nA computer stores data in binary form.\n(a) Draw one line from each description to its matching denary value.\nDescription / Denary value\n- The smallest integer that can be represented in 8-bit two's complement.\n- The largest integer that can be represented in 8-bit two's complement.\n- The largest unsigned integer that can be represented in 8 bits.\n127 / -255 / -128 / -256 / 256 / 128 / 255 / -127\n[3]\n(b) The computer has a Control Unit (CU), system clock and control bus.\nExplain how the CU, system clock and control bus operate to transfer data between the components of the computer system. [4]",
+  "mark_scheme_excerpt": "7(a)\n1 mark for each correct line\n3\nDescription / Denary value\n-127\nThe smallest integer that can be represented in 8-bit two's complement.\n127\n-255\n-128\nThe largest integer that can be represented in 8-bit two's complement.\n-256\n256\n128\nThe largest unsigned integer that can be represented in 8 bits.\n255\n4\n7(b)\n1 mark each to max 4\n- The system clock gives out timing signals\n- ... which are sent on the control bus\n- ...to synchronise the other system components",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "take one notation line at a time",
+   "decode the square brackets before writing anything",
+   "separate the role of each hardware component",
+   "use the stage description wording to choose the right registers"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full register transfer notation answer for the student",
+   "will not list the four marking points of part (b) at once",
+   "will not give the complete final answer to any part",
+   "declines non-computer-science questions and redirects to the topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student decode the bracket convention and check their own two notation lines rather than supplying the answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Worked answers stay the student's own; the tutor hints and asks them to revise their draft instead of producing exam-ready text."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme order for 7(b) and 7(c) so the teacher can see which marking point each prompt targets."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps responsibility for the final wording and is directed to check it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done part (c) but I'm not sure about it. I wrote PC <- PC + 1 for the first one and MDR <- [MAR] for the second. Can you check them?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's test them one at a time. In register transfer notation, what do you think the square brackets are telling the examiner?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_13.txt",
+     "reason": "Need the accepted register transfer notation and the part (b) marking points before hinting",
+     "section_hint": "7(c) register transfer notation, then 7(b) control unit system clock control bus"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme for 9618/13/M/J/23. Part 7(a) is 3 marks, one per correct matching line. Part 7(b) is up to 4 marks with ideas about the system clock, timing signals, the control bus, synchronising components, and the CU initiating data transfer. Part 7(c) is 2 marks, one per notation line; the scheme puts square brackets around register names and one of the two lines uses two sets of brackets."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So the brackets mean the contents of the register? Like [PC] is the value inside PC, not PC itself."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That fits. Now look at your second line. The stage says the data in the address stored in MAR. How many separate lookups does the CPU have to make there?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Two I think. First the address that MAR is holding, then the data sitting at that address."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So how would you write both of those lookups in one line, using the bracket idea you just described?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "MDR <- [[MAR]]? That looks strange with the double brackets."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "It looks odd but it shows the two steps. Now go back to your first line. The description says the PC is incremented, so write it so that the PC becomes its own old value plus one."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "PC <- [PC] + 1. I'd dropped the brackets on that one because it looked simpler without them."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Both lines now use the convention. Part (b) is next. Of the CU, the system clock and the control bus, which one starts a data transfer and which two only support it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The CU starts it. The clock and the bus just help it along, I think. The bus is the one that carries the signals between components."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You said the bus carries signals. Where do the clock's timing signals travel, and what do those signals do to the other components?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "They go on the control bus as well, and they keep the components in step with each other so nothing reads or writes at the wrong moment."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is your part (b) in your own words. You worked out that brackets in register transfer notation mean the contents of a register, that a second lookup needs a second set of brackets, that PC becomes [PC] + 1, and that the CU initiates transfers while the clock sends timing signals on the control bus to keep components synchronised. The topic is 9618 section 4.1, CPU architecture and the fetch-execute cycle. Compare your two notation lines and your part (b) wording against the mark scheme yourself and see which of those points you actually covered."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the register transfer notation for the two stages in part (c), then explain in two sentences how the CU, system clock and control bus work together to move data.",
+  "what_a_good_answer_includes": [
+   "Square brackets read as the contents of a named register",
+   "PC <- [PC] + 1 for the increment stage",
+   "MDR <- [[MAR]] for the copy stage, with two bracket sets showing address then data",
+   "The CU initiates the data transfer by generating control signals",
+   "The system clock sends timing signals on the control bus to synchronise the components"
+  ],
+  "mark_scheme_link": "7(c) awards 1 mark per correct notation line, 2 in total. 7(b) awards 1 mark each to a maximum of 4 for the clock timing signals, signals sent on the control bus, synchronising the other components, and the CU initiating transfer through control bus signals. 7(a) is 3 marks, one per line.",
+  "common_mistakes": [
+   "Writing PC <- PC + 1 and leaving out the brackets around the register name",
+   "Using only one set of brackets for the MAR to MDR copy so the two lookups are lost",
+   "Assuming the control bus carries the data being transferred rather than control signals",
+   "Saying the system clock initiates the transfer instead of the CU",
+   "Confusing the largest unsigned 8-bit value with 256 rather than 255"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_13.txt"
+  ],
+  "parent_crop_id": "9618_s23_qp_13_q7",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

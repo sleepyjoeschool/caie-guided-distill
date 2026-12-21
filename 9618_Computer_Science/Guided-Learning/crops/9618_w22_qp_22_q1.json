@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618-2022-w22-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3",
+   "11.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Define and use a procedure",
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/22\n© UCLES 2022\n1\n(a) A programmer is developing an algorithm to solve a problem. Part of the algorithm would be\nappropriate to implement as a subroutine (a procedure or a function).\n\n\n(i) State two reasons why the programmer may decide to use a subroutine.\n1  ........................................................................................................................................\n ...........................................................................................................................................\n2  ........................................................................................................................................\n ...........................................................................................................................................\n\n[2]\n\n\n(ii) A procedure header is shown in pseudocode:\n\n\n PROCEDURE MyProc(Count : INTEGER, Message : STRING)",
+  "mark_scheme_excerpt": "1(a)(i) \nOne mark for each point (Max 2): \n2 \n \n• \nWhen a task which is repeated / reused / performed in several places \n• \nWhen a part of an algorithm performs a specific task \n• \nReduces complexity of program / program is simplified // subroutine \nalready available \n• \nTesting / debugging / maintenance is easier \n1(a)(ii) \nOne mark for each part: \n2 \n \nTerm: Parameter(s) \n \nUse: to pass values / arguments to the procedure",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "work one question part at a time",
+   "use the insert function definitions when needed",
+   "ask for one exam point, then check it",
+   "prompt student to explain back before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give a full answer",
+   "declines non-syllabus requests",
+   "redirects to the student's own working and the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to reason out each part and test a common parameter/argument misconception before accepting an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final wording with the student and asks them to check their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the syllabus outcome and mark scheme wording to guide questions, not to replace teacher judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer; the tutor only prompts and checks understanding."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1. I keep writing the same reason for using a subroutine and I mix up parameters and arguments. Can you walk me through it one part at a time?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+     "reason": "Need exact question wording and insert function definitions for question 1",
+     "section_hint": "Question 1 and insert function definitions"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1 has four parts: (a)(i) two reasons for using a subroutine [2]; (a)(ii) term for Count and Message plus use [2]; (b) additional test stage before sale with description [4]; (c) evaluate three expressions from the identifier table [3]. The insert provides built-in function specifications and examples for string and character functions."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "First, 1(a)(i). In one sentence, what job does a subroutine do in a program?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It's a small section of code that does a specific task, like a procedure or function."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now think of the same task being needed in three places. What goes wrong if you write the code three times instead of using a subroutine?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "You repeat code, so the program is longer and harder to test and maintain."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That gives you two exam reasons. For 1(a)(ii), the header has Count and Message. What is the term for those identifiers, and what do they do? You said you mix them up with arguments."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I thought they were arguments because they are in the header. But maybe they are parameters? They pass values to the procedure."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the key difference. Arguments are the actual values sent at the call. Parameters are the names in the header. Now part (b): after in-house testing, what test stage involves real users, and what do those users do?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Beta testing. A small group of users checks it works in the real world and gives feedback. Is that enough for four marks?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You have the stage and one description point. Add what happens to the feedback before sale. Also start part (c): for MID(CharList, MONTH(FlagDay), 1), what does MONTH(FlagDay) give for 23/04/2004?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Month is 4, so MID(CharList, 4, 1). CharList is ABCDEF, so position 4 is D. For INT(Count / LENGTH(CharList)), 29/6 is 4.833, so INT gives 4. The AND one is TRUE AND FALSE, so FALSE."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out the subroutine reasons, the parameter term and use, the beta testing stage with user feedback, and the three evaluations using the insert functions. This is syllabus 11.3 Structured Programming, with built-in functions from the insert. Check the mark scheme against your own working for question 1 and see where you lose marks."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 1, what is the difference between a parameter and an argument, and how does that affect 1(a)(ii)?",
+  "what_a_good_answer_includes": [
+   "1(a)(i): repeated or reused task; specific task; reduces complexity or simplifies program; easier testing, debugging or maintenance.",
+   "1(a)(ii): term is parameter or parameters; use is to pass values or arguments to the procedure.",
+   "1(b): beta testing; small group of potential users; checks software works as required or in the real world; users give feedback or suggestions; problems are addressed before sale.",
+   "1(c): MID(CharList, MONTH(FlagDay), 1) gives 'D'; INT(Count / LENGTH(CharList)) gives 4; (Count >= 29) AND (DAY(FlagDay) > 23) gives FALSE."
+  ],
+  "mark_scheme_link": "Mark scheme 1(a)(i), 1(a)(ii), 1(b), 1(c)",
+  "common_mistakes": [
+   "Calling header identifiers arguments instead of parameters.",
+   "Giving a general comment such as 'it is easier' without saying what is easier.",
+   "Naming alpha testing instead of beta testing.",
+   "Forgetting the description points for beta testing, especially user feedback and addressing problems.",
+   "Using the wrong position in MID, for example treating April as position 3.",
+   "Treating the AND expression as TRUE because Count >= 29 is TRUE, while ignoring DAY(FlagDay) > 23 being FALSE."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

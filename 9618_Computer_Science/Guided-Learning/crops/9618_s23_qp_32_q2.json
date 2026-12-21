@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618-2023-mj-q22-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the methods of file organisation and select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_32_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/23\n© UCLES 2023\n[Turn over\n2\n(a) Describe how records are organised and accessed in a sequential file.\n ... [3]\n\n(b) A hashing algorithm is used to calculate storage locations for records in a random access file.\nThe algorithm calculates hash values using the function modulus 5.",
+  "mark_scheme_excerpt": "2(a) \nOne mark per mark point (Max 3) \nMP1 \nrecords are stored in a particular order \nMP2 \nthe order is determined based on the value in a key field \nMP3 \nrecords are accessed one after the other \nMP4 \nrecords can be found by searching from the beginning of the file, record by record \n2(b) \nOne mark for each correct hash value (Max 2)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "everyday meaning of the word sequential before technical wording",
+   "school record file as a concrete example of a key field",
+   "one prompt at a time, student writes the phrase back",
+   "worked example 3003 modulus 5 reused as the model for part (b)",
+   "repeated subtraction check instead of calculator decimal answer"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full 3 mark answer for the student",
+   "declines to state the hash values before the student attempts them",
+   "declines to award or estimate marks",
+   "redirects off-topic or non-syllabus requests back to 13.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the model answer and makes the student test their own wording on order, search and remainder before accepting it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the answer in their own words and is told to check their own script against the mark scheme rather than copy a generated response."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the sequence and vocabulary of the supplied paper and mark scheme, and leaves judging the written answer to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answer; the tutor only prompts and confirms partial reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 2 part (a). It says describe how records are organised and accessed in a sequential file. I know what a file is but I don't know what to write for 3 marks."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the word itself. If someone read a book sequentially, what does that tell you about the order they did it in? Answer that first, then we will look at the file."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+     "reason": "Confirm the exact wording of question 2 parts (a) and (b) and the worked modulus example before guiding",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Loaded 9618_s23_qp_32.txt, question 2. Part (a) is a 3 mark describe task on how records are organised and accessed in a sequential file. Part (b) is a 2 mark table using modulus 5 with keys 3003, 1029 and 7630, and the hash value 3 is already given for 3003. Mark scheme 9618_s23_ms_32.txt covers 2(a) with up to five mark points and 2(b) with one mark for each correct hash value."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So sequentially means one after another, in order. Now for the file: what do you think decides the order the records sit in? Picture a student record file in a school."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Alphabetical order? Like by surname."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one possible order, but the mark point is about where the order comes from, not which field you choose. It is the key field value that sets it. Now, if the records sit in that order and you want one particular record, how does the system get to it? It does not jump straight there, so describe the reading."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It starts at the first record and reads each one until it finds the one it wants? Can we do a practice hash question after this, my teacher said we would get one."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is close, and we will come back so you can say it in full. First, part (b). The example says 3003 modulus 5 gives 3. In your own words, what does modulus hand back to you?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The remainder after dividing I think. So for 1029 I divided by 5 and got 205.8, so the hash is 8."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Careful. 205.8 is the quotient written as a decimal, not a remainder. If you keep taking 5 away from 1029, what is left at the end that is smaller than 5? Try 5 times 205 first, then subtract it from 1029."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "5 times 205 is 1025. 1029 minus 1025 is 4. So 1029 gives 4. And 7630, 5 times 1526 is 7630 exactly, so nothing left over. Is that 0 right?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You tell me. If nothing is left over, what does modulus give you? Then try the key 2006 as your practice one before you settle it."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Zero then. And for 2006, 5 times 401 is 2005, remainder 1, so the hash is 1."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that a sequential file stores records in an order set by the key field, and that records are read from the start, one after another, until you reach the one you need. You also corrected yourself on modulus: the hash is the remainder, not the decimal part, and you got 4 for 1029, 0 for 7630 and 1 for your practice key 2006. This sits in syllabus 13.2, file organisation and access. Take your written part (a) and check it yourself against the mark scheme points, and see whether you actually wrote down both the order and the search detail. Then do the same with your two hash values."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In one short sentence each, explain how records are ordered in a sequential file, how one record is found, and what the hash value is for 1029 using modulus 5.",
+  "what_a_good_answer_includes": [
+   "records are stored in a particular order",
+   "the order is set by the value in the key field",
+   "records are accessed one after the other",
+   "searching starts at the beginning of the file, record by record",
+   "the search stops when the record is found or the key field value is passed",
+   "1029 gives remainder 4 after division by 5",
+   "7630 divides exactly by 5, so its hash value is 0"
+  ],
+  "mark_scheme_link": "9618_s23_ms_32.txt, question 2 parts (a) and (b)",
+  "common_mistakes": [
+   "saying the records are in alphabetical order without mentioning the key field",
+   "describing random access or going straight to a record instead of reading one at a time",
+   "reading the decimal part of a division as the remainder, for example giving 8 for 1029",
+   "forgetting that an exact multiple of 5 leaves a remainder of 0",
+   "writing one long sentence that covers order but says nothing about how the record is found"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

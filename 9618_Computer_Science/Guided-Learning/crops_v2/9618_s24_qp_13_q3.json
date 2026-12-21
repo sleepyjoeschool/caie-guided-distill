@@ -1,0 +1,287 @@
+{
+ "crop_id": "9618_s24_qp_13_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n3\nThe following table shows part of the instruction set for a processor. The processor has two\nregisters: the Accumulator (ACC) and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given\naddress to ACC",
+  "mark_scheme_excerpt": "3(a) \n1 mark for each correct answer: \n4 \n \nProgram \nCode \nACC \nNumber \nContent \nLDM #50 \n1 \n50 \nINC ACC \nSUB #1 \nLDI 51 \n2 \n97 \nADD 52 \nLDR #2 \n3 \n48 \nLDX 50 \nDEC ACC \nLDD 52 \n4 \n44 \nSUB 54 \nINC ACC \n \n3(b) \n1 mark for each correct answer: \n3 \n \nInstruction \nInstruction \nACC Content \nNumber \nLSL #2 \n1 \n1111 1100 \nXOR 100 \n2 \n1111 0010 \nAND 103 \n3 \n0011 0111",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "instruction table with opcode and operand meanings",
+   "worked memory table for 3(b)",
+   "trace table row by row",
+   "ask student to restate the bit rule"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for a full worked answer are redirected to the next small step",
+   "Off-syllabus or non-computer-science queries are declined and redirected",
+   "No complete 3(a) or 3(b) table values are provided by the tutor"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to test XOR bit by bit and compare the draft with the traced byte."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds full table values and asks the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses syllabus sections 4.2 and 4.3 and the mark scheme to sequence hints about assembly language and bit manipulation."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student keeps responsibility for finishing the AND 103 line and checking the 3(a) traces."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've pasted my 3(b) draft for feedback. I wrote LSL #2 = 11111100, XOR 100 = 00000001, AND 103 = 00110111. I think my middle line is wrong but I can't see why. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Need the exact Q3(b) memory table and the rule that ACC is reloaded to 11111111 before each instruction",
+     "section_hint": "Question 3(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source extract: for 3(b) the ACC is reloaded with 11111111 before each instruction. Memory addresses 100 to 103 hold 00001101, 10111110, 11110011 and 00110111. The three instructions are LSL #2, XOR 100 and AND 103."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let's test the XOR line first. In XOR, take one pair of bits only. What is 1 XOR 0, and what is 1 XOR 1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "1 XOR 0 is 1, 1 XOR 1 is 0. So it's bit by bit, not comparing the whole byte?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Bit by bit is right. Use ACC 11111111 and memory 100, which is 00001101. Work left to right. What are the first four bits of the result?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "First four: 1 XOR 0 = 1, 1 XOR 0 = 1, 1 XOR 0 = 1, 1 XOR 1 = 0. So 1110."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Carry on with the last four bits, then write the full byte next to your draft 00000001. Which part of your draft does that show was wrong?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Last four give 0010, so full byte is 11110010. My draft 00000001 was wrong. I think I treated XOR like a test for whether the bytes are the same, not a bit by bit operation."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the misconception to drop. Now look at LSL #2. In a logical left shift, where do the new zeros go, and what happens to the two bits that leave the byte on the left?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "New zeros go on the right, and the two left bits fall off. So 11111111 becomes 11111100. That line of my draft looks right."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now AND 103. Use memory 103 = 00110111. AND keeps a 1 only when both bits are 1. Work the left four bits of 11111111 AND 00110111. What do you get so far?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Left four bits: 1 AND 0 is 0, 1 AND 0 is 0, 1 AND 1 is 1, 1 AND 1 is 1, so 0011. Do I finish the right four the same way?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out that XOR is a bit by bit operation and corrected the middle line, that LSL moves zeros in on the right and drops bits off the left, and you started the AND masking. You also spotted that a whole byte comparison is not XOR. This is syllabus topic 4, Processor Fundamentals, with assembly language and bit manipulation. Finish the right four bits of AND 103 yourself, then check your traced values for 3(a) and 3(b) against the mark scheme, including program 3 in 3(a)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Starting ACC at 11111111 each time, state the ACC contents after LSL #2, XOR 100 and AND 103 in 3(b). Also state the final ACC for program 3 in 3(a).",
+  "what_a_good_answer_includes": [
+   "3(b) LSL #2 gives 11111100",
+   "3(b) XOR 100 gives 11110010 because 11111111 XOR 00001101 is done bit by bit",
+   "3(b) AND 103 gives 00110111 because only bit pairs that are both 1 stay as 1",
+   "3(a) program 3 gives 48 because LDR #2 puts 2 in IX, LDX 50 uses address 52, and DEC reduces 49 to 48"
+  ],
+  "mark_scheme_link": "3(a) 1 mark per correct program row; 3(b) 1 mark per correct instruction row",
+  "common_mistakes": [
+   "treating XOR as a whole-byte equality test instead of a bit by bit operation",
+   "placing new zeros on the left in LSL instead of on the right",
+   "using the previous line's ACC in 3(b) instead of reloading 11111111 before each instruction",
+   "forgetting that DEC and INC act on the register named",
+   "treating LDI as a direct load of the address value"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_13_q3",
+  "variant": 2
+ }
+}

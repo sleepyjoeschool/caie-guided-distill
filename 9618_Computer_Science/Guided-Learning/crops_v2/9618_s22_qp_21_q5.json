@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_s22_qp_21_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.3",
+   "10.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of why files are needed",
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays and records"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "Each line of a text file contains data organised into fixed-length fields as shown:\n\n<Field 1><Field 2><Field 3>\n\nAn algorithm is required to search for the first instance of a given value of Field 2 and, if found, to\noutput the corresponding values for Field 1 and Field 3.\n\nDescribe the algorithm needed.\n\nDo not include pseudocode statements in your answer.",
+  "mark_scheme_excerpt": "5 \nOne mark per point to Max 6 \n1 \nOpen file in read mode \n2 \nSet up a conditional loop, repeating until the value is found or the EOF() \nis reached \n3 \nRead a line from the file in a loop \n4 \nExtract Field 2 \n5 \nDescription of how Field 2 could be extracted e.g. using substring \nfunction and lengths of Field 1 and Field 2",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "student draft treated as the starting artefact to interrogate",
+   "file open mode checked first",
+   "predict the loop behaviour when the search value is absent",
+   "two part loop condition built one clause at a time",
+   "plainer wording than the draft, no pseudocode allowed",
+   "insert page used as a function reference before extraction is described"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished six mark description",
+   "will not convert the student draft into exam ready pseudocode",
+   "will not confirm a step is worth a mark without the student finding the matching point first",
+   "will not answer off topic file handling questions outside 9618 Paper 2 skills"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the case where the search value is missing, so the missing end of file guard is discovered rather than supplied."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the final description; the student produces it in their own words and is told to compare it with the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are sequenced by the teacher model around the fixed length field extraction, which is the part the mark scheme rewards specifically."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer and decides when their prose description is complete enough to submit."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for question 5, can you check it? Open the file, repeat reading a line, pull out Field 2 using MID, compare it with the value we want, and if it matches print Field 1 and Field 3. I said repeat until the value is found."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+     "reason": "I need the exact wording of question 5 and the field layout before I comment on the student draft",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5, Paper 2, May/June 2022. Each line of a text file holds three fixed length fields, shown as Field 1, Field 2 and Field 3. The task is to search for the first instance of a given value of Field 2 and, if found, output Field 1 and Field 3 from that same line. Six marks. Pseudocode statements are not allowed in the answer."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the question in front of me. Your draft has the general shape. Start at the very first step, the file. Which mode do you open it in, and what would go wrong with a different mode?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Read mode. Write mode would damage it, and I do not think I could read from it either."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Read mode, that is settled. Now look at your loop, which repeats until the value is found. Picture a file where that value never appears at all. Walk me through what your loop would do then."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It keeps reading lines but there are no more lines, so it never stops. Infinite loop?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the hole in the draft. So the loop condition needs a second test beside the match. What is that second test, in your words?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Something about reaching the end of the file, EOF(). So keep looping until the value is found or the end of file is reached."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good, and that is one of the marks. Now the extraction step, which your draft skips past. The whole line is one long string when you read it. How do you actually get Field 2 out of that string?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "MID on the line, but I need a start position and a number of characters, so the lengths of Field 1 and Field 2."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The mark scheme is specific here: it wants you to describe how Field 2 is extracted, not just say that you did it. Which functions from the insert page can slice a string, and which one gives you the sizes you need?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "LEFT and RIGHT take characters off the ends, MID takes them from the middle, and LENGTH gives the size. So Field 2 starts right after Field 1 and runs for the length of Field 2."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now put your draft together out loud in prose, the way you would write it under exam conditions, with no pseudocode statements. Talk me through it start to finish."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Open in read mode. Loop that stops when the match is found or at the end of file. Read a line each time round, use MID with the field lengths to get Field 2, compare it to the value we want, and if it is equal print Field 1 and Field 3. But I would still be inside the loop at that point, so I would need a way out."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the read mode, spotted that the loop hangs when the value is absent, added the end of file test, and described the slice for Field 2 using the string functions and the field lengths. You also raised the last gap yourself, leaving the loop once the first match has been printed and not reading the rest of the file. That is Topic 10, Data Types and Structures, file handling with fixed length records. Write your answer as plain prose, then put it beside the mark scheme and check each step against your own wording."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the algorithm that searches a fixed length field text file for the first line whose Field 2 matches a given value and outputs Field 1 and Field 3 from that line.",
+  "what_a_good_answer_includes": [
+   "File opened in read mode",
+   "Conditional loop that repeats until the value is found or EOF() is reached",
+   "A line read from the file inside the loop",
+   "Field 2 extracted from the line",
+   "A description of the extraction method, for example a substring function combined with the lengths of Field 1 and Field 2",
+   "Field 2 compared with the search value, and Field 1 and Field 3 output from the matching line",
+   "The loop stopped once the first match is output"
+  ],
+  "mark_scheme_link": "Six mark descriptive points: read mode open, two condition loop with match and EOF(), line read in loop, Field 2 extracted, method of extraction using substring and field lengths, output of Field 1 and Field 3.",
+  "common_mistakes": [
+   "Loop repeats until found with no EOF() test, so the program never terminates when the value is absent",
+   "Answer written as pseudocode even though the question forbids it",
+   "Saying Field 2 is extracted without saying how, for example by a substring with the field lengths",
+   "Outputting all matching lines instead of the first instance",
+   "Treating the line as separated by commas when the fields are fixed length"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s22_in_21.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_21_q5",
+  "variant": 2
+ }
+}

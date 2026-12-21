@@ -1,0 +1,335 @@
+{
+ "crop_id": "9618-2022-mj-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n5\nStudy the following pseudocode. Line numbers are for reference only.\n\n10 PROCEDURE Encode()\n\n11   DECLARE CountA, CountB, ThisNum : INTEGER\n\n12   DECLARE ThisChar : CHAR\n\n13   DECLARE Flag : BOOLEAN\n\n14   CountA\n 0\n\n15   CountB\n 10",
+  "mark_scheme_excerpt": "5(a) \nOne mark for type and one mark for condition: \nIndependent marks \n \nType: pre-condition \nCondition: when the value of ThisNum / the input value is equal to zero \n6 \n5(b) \n \nThisNum \nThisChar \nCountA \nCountB \nFlag \nOUTPUT \n \n \n0 \n10 \nTRUE \n \n12 \n'1' \n1",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask student to locate the loop keyword before naming the loop type",
+   "separate the repeat condition from the stop condition",
+   "trace one input per turn and leave the full table to the student",
+   "ask student to explain back why a branch was skipped",
+   "turn a weak integration testing draft into a two-step description"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not provide a fully completed trace table",
+   "Will not write the final part (a) or part (c) answer for the student",
+   "Refuses off-syllabus requests and redirects to the algorithm design topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test pre-condition against post-condition and to justify each traced row, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student checks their own trace and wording against the official mark scheme; the tutor does not supply a completed trace table."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher can adjust the pace or switch to direct mode; this crop gives guided practice only."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final written answer and uses the mark scheme to confirm it."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on Q5. The pseudocode is long and I do not know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+     "reason": "check the mark scheme structure for question 5 so I can break parts a, b and c into small steps",
+     "section_hint": "Question 5(a), 5(b), 5(c)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Mark scheme structure for question 5: 5(a) has two independent marks, one for loop type and one for loop condition. 5(b) is a 6 mark trace table marked in outlined groups, with a column fallback. 5(c) is 2 marks on integration testing."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with part (a). Look at lines 18 to 40. Which loop keyword do you see, and what has to stay true for the loop to repeat?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "WHILE? I think it is post-condition because the first INPUT is before the loop."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Where is the condition tested: before the loop body runs, or after it has run once?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Before it runs. So pre-condition? And it stops when ThisNum is 0."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Make the stop condition precise from line 18. Then say the loop type in one word."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Type is pre-condition. The repeat condition is ThisNum <> 0, so the stop is ThisNum = 0."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now part (b). Trace one input at a time. First input 12. What does LEFT(NUM_TO_STR(12), 1) return, and which CASE branch runs?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "'1'. Line 22 runs, CountA becomes 1. CountB stays 10 and Flag stays TRUE."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Next input 24 gives '2'. Before you change CountA, check line 23. What is CountB at that point, and is CountB < 10 true?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "CountB is 10 so 10 < 10 is false. It skips CountA + 1. Do I still record 24?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes, record 24 in the ThisNum column. Line 23 has no ELSE, so where does execution go next?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "To line 39, then INPUT ThisNum. Next is 57. LEFT gives '5'. CASE has no '5', so OTHERWISE outputs Ignored. CountA stays 1 and CountB stays 10, I think."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Explain back why input 24 did not add to CountA."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Because CountB starts at 10, and line 23 only adds one when CountB < 10. Can we look at integration testing now? I do not really get that part."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Yes. Part (c) asks for a description, not pseudocode. Modules have already been tested on their own. What do you think happens next when they are joined?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "You test them together to make sure they work as one program?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Write it as two steps: first what happened to the modules before, then what is tested after they are combined."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Draft: 'Integration testing is testing each module separately and then testing the whole program.' Is that right?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Careful, the separate module tests have already happened before integration testing. Revise your draft so the first step says the modules were already tested individually and the second step says they are combined and tested as one."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Integration testing combines modules that have already been tested individually into a single program, then tests the whole program."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "You worked out the loop type and the stop condition for part (a). In the trace you handled input 12, spotted why input 24 skipped the CountA increase, and saw why 57 produced Ignored. You also revised your integration testing draft so it says modules are already tested individually before they are combined and tested as a whole. The topic is 9.1 computational thinking skills within algorithm design and problem solving. Check your full trace table and your part (c) wording against the mark scheme, line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Without writing pseudocode, explain how you would answer 5(a), 5(b) and 5(c) for this procedure.",
+  "what_a_good_answer_includes": [
+   "Part (a): names the loop type as pre-condition and states the stop condition when ThisNum equals zero.",
+   "Part (b): traces every input value in order, updating ThisChar, CountA, CountB, Flag and OUTPUT correctly, including the Ignored and Flip outputs.",
+   "Part (c): describes modules that have already been tested individually being combined into a single program and tested as a whole."
+  ],
+  "mark_scheme_link": "Cambridge International 9618 May/June 2022 Paper 2 variant 2 mark scheme, question 5 parts (a), (b), (c).",
+  "common_mistakes": [
+   "Calling the WHILE loop post-condition instead of pre-condition.",
+   "Giving the repeat condition ThisNum <> 0 as the end condition without saying ThisNum equals zero.",
+   "Treating CountB < 10 as true when CountB is exactly 10, then wrongly adding to CountA for input 24.",
+   "Forgetting that a digit not listed in the CASE, such as '5', goes to OTHERWISE and outputs Ignored.",
+   "Describing integration testing as testing each module separately instead of testing the combined program."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_22.txt"
+  ],
+  "validation_flags": []
+ }
+}

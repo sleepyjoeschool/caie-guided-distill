@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_w21_qp_21_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.4",
+   "10.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an ADT is a collection of data and a set of operations on those data",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21\n© UCLES 2021\n3\n(a) The diagram below represents a queue Abstract Data Type (ADT) that can hold a maximum\nof eight items.\n\n\nThe operation of this queue may be summarised as follows:\n•\nThe front of queue pointer points to the next item to be removed.\n•\nThe end of queue pointer points to the last item added.\n•\nThe queue is circular so that empty storage elements can be reused.\n0\nFrog\n Front of queue pointer\n1\nCat\n2\nFish\n3\nElk\n End of queue pointer\n4\n5\n6\n7\n\n\n(i) Describe how “Octopus” is added to the given queue.\n",
+  "mark_scheme_excerpt": "3(a)(i) \nOne mark per point: \n2 \n \n• \nEoQ pointer will move to point to location 4 // incremented EoQ (by 1) \n• \nData value \"Octopus\" will be stored in location pointed to be EoQ / \nlocation 4 \n3(a)(ii) \nOne mark for each bullet \n2 \n \n• \nValue \"Frog\" // value pointed to by FoQ / location 0 is assigned to variable \nAnimalName  \n• \nFoQ pointer will move to point to location 1 / point to \"Cat\" // incremented \nFoQ (by 1) \n",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the slot numbers in the diagram",
+   "say what the next end position would be",
+   "test a nearly full queue",
+   "trace the wrap from slot 7 to slot 0",
+   "explain the order of full check and store"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot give you the full model answer",
+   "I will not write the final algorithm for you",
+   "Ask me a narrower question about one step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test a draft against a nearly full queue instead of accepting it as correct."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final algorithm for the student to write and points back to the mark scheme for checking."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays within topic 10.4 and uses the question diagram and mark scheme wording to guide the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final answer, with the tutor checking reasoning rather than replacing it."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've drafted this for 3(c): if end = 7 then end = 0 else end = end + 1; if end = front then print \"queue full\". Is that enough for the marks? I always lose marks on these circular things."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the draft, tell me which part you want me to check first: the full check, the increment, or the wrap-around. Also, in one sentence, what do you think \"circular\" means here?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "I want the wrap-around checked. Circular to me means when the end pointer hits 7 it goes back to 0 so we reuse empty slots."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "Need the exact 3(c) wording and the eight-slot queue diagram before giving feedback on the draft.",
+     "section_hint": "Question 3(c) and part (a) queue diagram"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 3(c) asks for an algorithm that modifies the end of queue pointer when adding an item and that detects potential error conditions. The queue holds a maximum of eight items in a 1D array using slots 0 to 7. In the part (a) diagram, the front of queue pointer is at slot 0 holding Frog and the end of queue pointer is at slot 3 holding Elk."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Your draft changes the end pointer on wrap. Look at the diagram: if the end pointer is at slot 7 and you add one more item, which slot should hold the new item, and what should happen to the end pointer? Answer using slot numbers."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The new item goes in slot 0, so the end pointer becomes 0."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now test your draft on a queue that is almost full. Suppose front is at slot 1 and end is at slot 7. You want to add one item. What does your draft do, and does it check the right thing before the item is stored?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "My draft sets end to 0, then checks if end = front. 0 isn't 1, so it says not full. But slot 0 is free then. If front was 0, it would say full."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So with front at 0 your check catches the full case. Now think about the order: should the full check happen before or after the end pointer moves, and before or after the value is stored? The 3(c) mark scheme links the full condition to the incremented end pointer. Which slot would the incremented end pointer point to in a full queue?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "If full, the incremented end pointer would equal front. But then I've already moved end before knowing there's no space. Is that allowed?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the tension to resolve. The mark scheme accepts comparing the incremented end pointer with front to detect full, but the item should only be stored when there is space. Say back to me in your own words what your algorithm should check first, then what it should do to the pointer, then how it handles slot 7."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "So first work out the next end position, maybe using wrap. If the next end equals front then output queue full and do not store. Otherwise set end to the next end and store in that slot."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is your own version of the full test, the pointer move and the wrap from slot 7 back to slot 0. You also spotted that the store should not happen when the queue is full. This is topic 10.4, ADTs, applied to a circular queue stored in a 1D array. Check your final wording against the 3(c) mark scheme points and see which of your sentences matches each point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How should the end of queue pointer be updated when adding an item to a circular queue in a 1D array, including the full check?",
+  "what_a_good_answer_includes": [
+   "Work out the incremented end of queue position with wrap from 7 to 0",
+   "Compare the incremented end of queue pointer with the front of queue pointer",
+   "If they are equal, report an error that the queue is full",
+   "Increment the end of queue pointer only when there is space",
+   "Store the new item in the slot now pointed to by the end of queue pointer"
+  ],
+  "mark_scheme_link": "3(c) mark points: full condition using incremented EoQ, increment EoQ, manage wrap-around. 3(b) also checks data values and pointer positions.",
+  "common_mistakes": [
+   "Checking full only after storing the item",
+   "Resetting the front pointer when the end pointer wraps",
+   "Forgetting the wrap from slot 7 to slot 0",
+   "Thinking the queue is full when the end pointer is at slot 7",
+   "Updating the end pointer without testing the incremented position"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": [
+   "variant_2",
+   "tool_call_before_explanation",
+   "no_full_answer_in_dialogue"
+  ],
+  "parent_crop_id": "9618_w21_qp_21_q3",
+  "variant": 2
+ }
+}

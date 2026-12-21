@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s21_qp_31_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of algorithms",
+   "Show understanding of linear and binary searching methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_31_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/21\n© UCLES 2021\n4\n(a)  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of\nexpressions.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................",
+  "mark_scheme_excerpt": "4(a)(i) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nReverse Polish Notation provides an unambiguous method of \nrepresenting an expression \n• \n… reading from left to right \n• \n…without the need to use brackets  \n• \n…with no need for rules of precedence / BODMAS  \n© UCLES 2021 \nPage 5 of 10",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Ask for the stack contents after each token instead of the final value",
+   "Force a structure line before any numbers are substituted",
+   "Shrink the problem to a two-token expression like 8 2 - to test operand order",
+   "Work part (c) left to right and name the sub-expression that finishes first"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write out the final (d) value for the student",
+   "Will not list all four parts of question 4 in one turn",
+   "Will not confirm a draft answer without the student showing the stack steps",
+   "Declines off topic requests and returns to RPN and stack evaluation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own 80 against a small two-token test rather than accepting a corrected number, and has to justify the pop order themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No final value or full answer is supplied; the tutor asks for the structure and substitution lines so the student's own work is what gets checked against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor sequences the RPN to infix work and holds back the mark scheme wording until the student has committed to an operand order."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final lines of working; the tutor only prompts and points to where the check must happen."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (d) and got 80. I pushed 17 and 3 and added them to get 20, then for c d / I did 12 divided by 48 which is 0.25, and 20 divided by 0.25 is 80. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will check the steps, not just the number. Take only the first two tokens, a then b. Tell me what is on the stack after each push, and what the + does to it."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Push 17, stack has 17. Push 3, so the stack has 17 with 3 on top. The + pops both and pushes 20."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_31.txt",
+     "reason": "Need the exact mark scheme wording for question 4(d) so I can prompt about the order of operands without giving the answer",
+     "section_hint": "Question 4(d)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 4(d) mark scheme: 1 mark for correct structure, 1 mark for correct substitution. The structure is given as (a + b) / (c / d) and the substitution as (17 + 3) / (48 / 12). Part (c) answer line in the mark scheme is a / b * 4 - (a + b)."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Your first two steps are fine. The marks for (d) come from a structure line and a substitution line, so the order inside each bracket matters. Go back to your c d / step. When that / pops its two values, which one comes off the stack first, c or d?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "d comes off first because I pushed c then d, so d is on top. So the divide is d over c? That gives 12 / 48. Is that what I did?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the trap you fell into. In RPN the operator uses the two values under it, and the first value popped becomes the right hand operand, not the left. Test it on something tiny: 8 2 - . Which subtraction do you get, 8 - 2 or 2 - 8?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Pop 2 first, then 8. So it is 8 - 2 = 6, the value that comes out second goes on the left. So c d / is c / d = 48 / 12 = 4. Then 20 / 4 = 5, not 80."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now write the two lines the mark scheme wants. Structure first with the brackets, then the same line with the numbers in, and put the final value at the end."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Structure: (a + b) / (c / d). Substitution: (17 + 3) / (48 / 12) = 20 / 4 = 5."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Leave (d) there. Part (c) goes the other way: a b / 4 * a b + - . Work left to right and tell me which small expression is finished first, before you touch the 4."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "a b / makes a / b. Then 4 * multiplies it, so a / b * 4 so far. Then a b + is (a + b)."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have three pieces on the table now. The final - is the last operator, so say which piece it acts on and which piece gets taken away, then write the whole infix line."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The - takes (a + b) away from a / b * 4, so a / b * 4 - (a + b)."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You sorted the operand order yourself: the first value popped is the right hand operand, which turned c d / into c / d and changed your 80 into 5. You also produced a structure line and a substitution line for part (d), and you built part (c) left to right into a / b * 4 - (a + b). This sits in topic 19.1, algorithms, in the part on Reverse Polish Notation and stack evaluation. Check your own lines against the mark scheme for 4(c) and 4(d) and decide which marks your working would pick up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In an RPN expression, when an operator such as / or - is applied, in what order are the two popped values used? Then apply that to a b + c d / / with a = 17, b = 3, c = 48, d = 12 and write the structure line and the substitution line.",
+  "what_a_good_answer_includes": [
+   "The first value popped is the right hand operand and the second value popped is the left hand operand",
+   "A structure line of (a + b) / (c / d)",
+   "A substitution line of (17 + 3) / (48 / 12)",
+   "A final value of 5 with the two division and addition steps shown"
+  ],
+  "mark_scheme_link": "Question 4(d): 1 mark for correct structure, 1 mark for correct substitution; the mark scheme shows (a + b) / (c / d) and (17 + 3) / (48 / 12). Question 4(c) answer line is a / b * 4 - (a + b).",
+  "common_mistakes": [
+   "Treating c d / as d / c, which gives 0.25 and then a wrong answer of 80",
+   "Writing only the final number with no structure or substitution line, which loses the structure mark",
+   "Working part (c) right to left and pairing the final - with the wrong pair of operands",
+   "Dropping the brackets when converting to infix, so the subtraction and division order is lost"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_31_q4",
+  "variant": 2
+ }
+}

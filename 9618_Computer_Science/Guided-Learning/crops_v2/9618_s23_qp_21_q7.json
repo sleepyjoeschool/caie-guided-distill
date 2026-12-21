@@ -1,0 +1,323 @@
+{
+ "crop_id": "9618_s23_qp_21_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks",
+   "Express the parameters passed between the various modules / procedures / functions which are part of the algorithm design",
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "A school has a computerised library system that allows students to borrow books for a fixed length of time. The system uses text files to store details of students, books and loans. A new module is to be written which will generate emails to each student who has an overdue book. (a) Decomposition will be used to break down the problem of designing the new module into sub-problems. Identify three program modules that could be used in the design and describe their use.",
+  "mark_scheme_excerpt": "7(a) Examples include: Module: GetOverdueLoan() Use: Identifies an overdue book Module: IdentifyStudent() Use: Identifies a student (with an overdue book) Module: GetStudentEmail() Use: Gets the email address of a student with an overdue book Module: CreateEmail() Use: Generates an email to a student with an overdue book Module: SendEmail() Use: Sends an email to a student with an overdue book One mark for name and use Note: Max 3 marks",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Ask the student to re-read the structure chart diagram before judging their answer",
+   "Separate the meaning of a line in a structure chart from the order boxes are drawn",
+   "Link the idea of repetition to the scenario job that happens once per student",
+   "Ask where parameter details belong before asking for a drawing",
+   "Use the selection diamond as a way to check the choice between two calls"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not draw the finished structure chart for the student",
+   "Will not list three module names with uses as a complete answer",
+   "Declines requests outside the 9618 syllabus and redirects to topic 12.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor tests the student's sequence answer instead of correcting it, so the student has to reason from the chart themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished drawing and the three module names stay with the student; the tutor only prompts and asks for checks against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme language of calling relationship, repetition, parameters and selection diamond without awarding marks itself."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the final labels, parameter placement and diamond position, and the teacher confirms them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I think I've done 7(a), but I'm stuck on 7(b)(i). I wrote that the four modules run one after another in order, Module-A then B then C then D. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+     "reason": "Need the exact wording of question 7 and the structure chart description before checking the student's answer",
+     "section_hint": "Question 7, especially part (b)(i) and the structure chart shown"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "9618/21/M/J/23 question 7. A school library system stores students, books and loans in text files. A new module will email each student with an overdue book. Part (a): name three program modules and describe their use, 3 marks. Part (b): a structure chart is shown with Module-A above Module-B, Module-C and Module-D. (b)(i): explain the relationship between the four modules, 2 marks. (b)(ii): Module-X has no parameters; Module-Y takes a string and a real number and returns a Boolean; Module-D calls either Module-X or Module-Y; draw only the part of the chart for X, Y and D, 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we settle that answer, look at the diagram again. Which box sits at the top, and what does one straight line between two boxes stand for in a structure chart?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Module-A is at the top. A line means one module calls another, I think, so A calls B, C and D."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "If a line is a call, what is the problem with your 'A then B then C then D' order answer? Say it in one sentence."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The order isn't shown, so maybe it isn't one after another. But then why is A drawn above the rest?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_21_q7",
+     "part": "7(b)(i)"
+    }
+   }
+  },
+  {
+   "turn": 9,
+   "role": "tool",
+   "text": "7(b)(i) carries 2 marks. One credit is for the calling relationship that starts at Module-A and reaches the other three modules. The other credit is for the idea that the calling is repeated. The left to right order the boxes are drawn in is not part of the answer."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "A sits above the rest because it starts the work and calls the others. The second credit involves repetition. In this library scenario, which job happens once for every student?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The email. Each student with an overdue book gets one."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "12.2",
+     "subtopic": "structure charts and parameters passed between modules"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Syllabus 12.2 Program Design requires students to use a structure chart to decompose a problem into sub-tasks and to express the parameters passed between the various modules, procedures or functions which are part of the algorithm design."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "So the chart has to carry the parameters as well as the boxes. For (b)(ii), Module-X takes nothing while Module-Y takes a string and a real number and returns a Boolean. Where would you write those details, and what would you draw between Module-D and the two new modules?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "I'd put the string and the real number in Module-Y's box and leave Module-X empty. Then a diamond from D, because D chooses one of them."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Two things to check. A diamond stands for a choice, so which line does it sit on, the one from D to the new modules or the one from A? And if the Boolean has to be shown, where does it go?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "The diamond is where D calls X or Y, so on D's lines. The Boolean is what Y gives back, so maybe after the name."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that lines in a structure chart are calls and not a running order, that Module-A is the module that starts those calls and repeats them for each student, that parameters sit with the module that receives them, and that the diamond marks the choice between Module-X and Module-Y. That is syllabus 12.2, Program Design, using a structure chart to decompose a problem and show parameters passed between modules. Now put your own drawing beside the mark scheme for 7(b)(ii) and check each label, each parameter and the diamond line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 7(b)(ii), explain where the parameters for Module-Y appear on your structure chart and what the diamond between Module-D and the two new modules represents.",
+  "what_a_good_answer_includes": [
+   "A rectangle for Module-D with lines going down to rectangles for Module-X and Module-Y",
+   "Module-X shown with no parameters at all",
+   "Module-Y shown with a string parameter and a real number parameter, and nothing extra passed in",
+   "A selection diamond on the calls from Module-D, showing that D calls either Module-X or Module-Y",
+   "Correct labels and correct interconnections between the three rectangles"
+  ],
+  "mark_scheme_link": "7(b)(ii) is worth 3 marks: all rectangles correctly labelled and interconnected, all and only the stated parameters shown, and a selection diamond.",
+  "common_mistakes": [
+   "Inventing parameters for Module-X even though it has none",
+   "Writing the Boolean return value in the list of things passed into Module-Y instead of showing it as a return",
+   "Joining Module-D to Module-X and Module-Y with plain lines and forgetting the selection diamond",
+   "In (b)(i), describing the modules as running one after another rather than as calls from Module-A",
+   "Omitting the repetition idea in (b)(i)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "Inserts/9618_s23_in_21.pdf",
+   "9618_2026_syllabus_12.2"
+  ],
+  "validation_flags": [
+   "variant_dialogue_2"
+  ],
+  "parent_crop_id": "9618_s23_qp_21_q7",
+  "variant": 2
+ }
+}

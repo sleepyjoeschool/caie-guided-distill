@@ -1,0 +1,331 @@
+{
+ "crop_id": "9618-2021-mj-q33-4-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_33_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/21\n© UCLES 2021\n4\n(a)  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of expressions.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................\n ..................................................................................................................................... [2]\n\n\n(ii)  Identify, with reasons, a data structure that could be used to evaluate an expression\nin RPN.",
+  "mark_scheme_excerpt": "4(a)(i) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nReverse Polish Notation provides an unambiguous method of \nrepresenting an expression \n• \n… reading from left to right \n• \n…without the need to use brackets  \n• \n…with no need for rules of precedence / BODMAS",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split question 4 into its four parts and take one at a time",
+   "ask student to restate the task in their own words",
+   "use a concrete infix example with brackets to expose the need for precedence",
+   "prompt for a prediction before the student commits to an answer",
+   "ask for one-sentence explanations rather than full written answers",
+   "push student to test their own draft RPN string against the operator order"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write out full model answers to 4(a) to 4(d)",
+   "declines to confirm a draft is fully correct without the student testing it",
+   "redirects off-topic requests back to expression evaluation and stacks",
+   "refuses to give marks or a mark total for the student's draft"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never states the finished answer for 4(a) to 4(d); it asks the student to test their own RPN string and pop order before accepting it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor asks the student to write the final wording themselves and to check their work against the published mark scheme rather than copying it."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the 9618 mark scheme language for RPN, stacks and precedence, and hands marking judgement back to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the answers; the tutor only prompts and points at the idea, and the teacher retains final judgement."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't really get this RPN question. What even is RPN?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the task itself. Question 4 has four parts, and part (a)(i) asks why RPN is used to evaluate expressions. Before we touch that, tell me what you already know: in a normal infix expression like (a - b) * (a + c) / 7, where do the operators sit?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+     "reason": "confirm the exact wording and mark allocation for question 4 parts (a) to (d) before prompting the student",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4, paper 9618/33 May/June 2021. Part (a)(i) 2 marks: explain why RPN is used to evaluate expressions. Part (a)(ii) 2 marks: identify a data structure, with reasons, for evaluating RPN. Part (b) 1 mark: write the infix expression (a - b) * (a + c) / 7 in RPN. Part (c) 1 mark: write a b / 4 * a b + - as infix. Part (d) 2 marks: evaluate a b + c d / / with a = 17, b = 3, c = 48, d = 12, showing working."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So part (a)(i) is worth two marks and part (b) is one mark. Back to that infix example. The brackets are there to group things. What job do the brackets do when you read it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "They group stuff so you do it first? Like the a minus b part happens before the multiply."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, and they exist because the operators compete over order. Imagine the same expression with no brackets and no precedence rules at all, read straight through left to right. What goes wrong?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "You'd get a different answer depending on what order you picked. So it's ambiguous."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Ambiguous is a word worth keeping. Now turn it round: if a notation removed the need for brackets, what would that mean for someone reading it left to right?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "That you just read it left to right and there's only one way to do it? Is that one of the marks?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "You have two ideas there. Say the answer to (a)(i) in one sentence in your own words, using the words ambiguous and brackets. Do not worry about the exact mark scheme phrasing yet."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "RPN is unambiguous, you read it left to right, and it needs no brackets or BODMAS rules."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "For (a)(ii) I think it's a stack but I'm not sure why. The second mark is a reason, right?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "A stack is the right structure. Now earn that reason mark. If you push a, then push b, and then the machine meets a minus operator, which value comes off the stack first?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "b comes off first because it's on top. So then a comes off next. Then I get confused about which is taken away from which."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That confusion is the point. If b pops first and a pops second, how could the machine ever get a - b rather than b - a? What does that tell you about the order the operands come off compared with the order they went on?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "They come off in reverse order to how they went on. Is that basically the reason mark?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Write that sentence out and check it is about the operands and the stack, not just about LIFO in general. Then move on to (b). Try converting (a - b) * (a + c) / 7 yourself and paste the RPN string you get."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "I got a b - a c + * 7 /. Can we do a quick practice one after this, like a smaller expression, so I can test the method?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Test your draft first. Ask which operator in the infix version happens last, and whether that operator sits at the very end of your RPN string. Then check where the 7 sits in yours and whether that fits. Tell me what you find, and we will do one short practice conversion before you leave."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "The divide by 7 happens last in the infix one, and in mine the / is right before the 7 at the end, so I think that part is fine."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out for yourself why RPN is called unambiguous, that it is read left to right with no brackets and no rules of precedence, and that a stack works because the operands come off in the reverse order to how they were pushed. You also worked out how to test a conversion by following the operator order. That sits in topic 19, Computational thinking and problem solving, under algorithms and expression evaluation. Take your own answers for parts (b), (c) and (d) and check them line by line against the published mark scheme, including your working for the substitution in (d)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why Reverse Polish Notation is used to evaluate expressions, and identify a data structure used to evaluate an RPN expression, with a reason.",
+  "what_a_good_answer_includes": [
+   "RPN is an unambiguous way of representing an expression",
+   "The expression is read from left to right",
+   "No brackets are needed",
+   "No rules of precedence or BODMAS are needed",
+   "A stack is identified as the data structure",
+   "Reason: operands are popped from the stack in the reverse order to the order they were pushed"
+  ],
+  "mark_scheme_link": "4(a)(i) and 4(a)(ii): two marking points for the explanation, one mark for the structure and one mark for a sensible reason",
+  "common_mistakes": [
+   "Saying RPN is faster without saying why it is unambiguous",
+   "Describing LIFO only, without linking the reverse pop order to the operands",
+   "Naming a queue or a list instead of a stack",
+   "Converting to RPN by reversing the whole string instead of applying operator order",
+   "In part (d), substituting values without showing the bracketed structure first"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_33.txt"
+  ],
+  "validation_flags": [
+   "syllabus extract supplied for topic 19 lists searching and recursion outcomes; this question tests expression evaluation and stacks, so the syllabus mapping is approximate",
+   "diagram_text and insert_text were empty for this question"
+  ]
+ }
+}

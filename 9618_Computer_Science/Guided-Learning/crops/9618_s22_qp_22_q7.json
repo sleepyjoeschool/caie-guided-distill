@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618-2022-mj-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n7\nA programming language has string functions equivalent to those given in the insert.\n\nThe language includes a LEFT() and a RIGHT() function, but it does not have a MID() function.\n\n(a) Write pseudocode for an algorithm to implement your own version of the MID() function\nwhich will operate in the same way as that shown in the insert.\n\n\nDo not use the MID() function giv",
+  "mark_scheme_excerpt": "7(a) \n             RETURNS STRING \n   DECLARE MidString : STRING \n   DECLARE InStringLen : INTEGER \n \n   InStringLen  LENGTH(InString) \n \n   // solution for RIGHT() then LEFT() \n   MidString  RIGHT(InString, InStringLen - Start + 1) \n   MidString  LEFT(MidString, Num) \n \n   // alternative solution for LEFT() then RIGHT() \n   MidString  LEFT(InString, Start + Num - 1) \n   MidString  RIGHT(MidString, Num) \n   \n   \n   RETURN MidString \nENDFUNCTION \n \nMarks as follows: \n1 \nFunction heading and ending including parameters and return type \n2",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Insert function reference for LEFT, RIGHT, MID and LENGTH",
+   "small worked example using a short string",
+   "step from one substring function to a sequence of two",
+   "draft function then test with sample values",
+   "separate part b into validation checks"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not give the full worked answer",
+   "Will not write assessed work for the student",
+   "Redirects off-topic requests back to syllabus topic 9.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests a draft MID implementation with sample values and explains why the two substring calls work."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the complete answer and tells the student to compare their own attempt with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the insert definitions and mark scheme structure to prompt targeted questions, not a generic solution."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for writing and checking the pseudocode; tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on Q7a. It says write pseudocode for MID but we are not allowed to use MID. I do not know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+     "reason": "Need the exact Q7 wording and insert definitions for LEFT, RIGHT and LENGTH before prompting the student.",
+     "section_hint": "Question 7 and insert string functions"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Q7 asks for pseudocode for your own MID function without using MID; other insert string functions are allowed. The insert defines MID(ThisString, x, y) as returning a string of length y starting at position x; example MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". It defines LEFT(ThisString, x) as leftmost x characters and RIGHT(ThisString, x) as rightmost x characters, and LENGTH(ThisString) as the length of the string."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Look at the MID example in the insert. If MID(\"ABCDEFGH\", 2, 3) returns \"BCD\", what does the 2 control and what does the 3 control?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The 2 is the start position and the 3 is how many characters to take. So from B take three."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. You can use LEFT and RIGHT but not MID. Which one takes characters from the left end of a string, and which from the right end?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "LEFT from the left, RIGHT from the right. But I still do not see how that gets a middle bit."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Try the same short string. To end up with \"BCD\" from \"ABCDEFGH\", could you first remove the \"A\" by taking the rightmost part? What second value would RIGHT need so that it keeps BCDEFGH?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "RIGHT(\"ABCDEFGH\", 7) gives \"BCDEFGH\". Then LEFT(..., 3) gives \"BCD\". Is that the idea?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, that is one valid order. Now draft the function heading using parameters InString, Start and Num, then one RETURN line. Use LENGTH so it works for any correct values, and do not use MID."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FUNCTION MyMid(InString : STRING, Start : INTEGER, Num : INTEGER) RETURNS STRING\nRETURN LEFT(RIGHT(InString, LENGTH(InString) - Start + 1), Num)\nENDFUNCTION\nIs the LENGTH part right?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Test it with InString \"ABCDEFGH\", Start 2 and Num 3. LENGTH is 8, so what does 8 - 2 + 1 give, and what does RIGHT return with that value?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "That gives 7, so RIGHT returns \"BCDEFGH\". Then LEFT with 3 gives \"BCD\". Okay. For part b, would Start >= 1 and leaving enough characters for Num be checks?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the MID idea, the order of two substring calls, a draft function with a RETURN, and two validation checks to word precisely. This is syllabus topic 9.2 Algorithms, specifically string manipulation in pseudocode and validation of parameter values. Check your final wording against the mark scheme line by line and compare it with your own working; do not copy mine."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What must a correct answer to Q7a and Q7b contain?",
+  "what_a_good_answer_includes": [
+   "a function heading and matching end with parameters InString, Start and Num and a STRING return type",
+   "one substring function used correctly to isolate the relevant part of the string",
+   "both LEFT and RIGHT used in a sequence that produces the middle substring",
+   "the required substring returned with a reasonable attempt at the expression",
+   "two validation checks for part b: Start and/or Num are at least 1, and the length of InString is sufficient for the requested operation"
+  ],
+  "mark_scheme_link": "9618/22/M/J/22 Q7(a) and Q7(b) mark scheme lines",
+  "common_mistakes": [
+   "using MID when the question forbids it",
+   "using LEFT and RIGHT in the wrong order",
+   "forgetting to return the substring",
+   "using Start without accounting for LENGTH of the input string",
+   "giving data type checks instead of value checks in part b"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s22_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

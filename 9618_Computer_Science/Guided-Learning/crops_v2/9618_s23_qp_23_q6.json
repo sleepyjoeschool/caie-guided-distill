@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618_s23_qp_23_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Define and use a procedure",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write an IF statement"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/23\n© UCLES 2023\n6\nA procedure Select() will:\n\n1.\ntake two integer values as parameters representing start and end values where both values\nare greater than 9 and the end value is greater than the start value\n\n2.\noutput each integer value between the start and the end value (not including the start and\nend values), where the sum of the last two digits is 6, for example, 142.\n\n(a) Write pseudocode for procedure Select().\n\n\nParameter validation is not required.",
+  "mark_scheme_excerpt": "6(a) \nMax 7 marks \n \nPROCEDURE Select(Start, End : INTEGER) \n  DECLARE ThisNum, Total: INTEGER \n  DECLARE ThisString : STRING \n  DECLARE Char1, Char2 : CHAR  \n \n  FOR ThisNum  Start+1 TO End-1 \n     ThisString  NUM_TO_STR(ThisNum) \n     Char1  RIGHT(ThisString, 1) \n     Char2  LEFT(RIGHT(ThisString, 2), 1) \n     Total  STR_TO_NUM(Char1) + STR_TO_NUM(Char2) \n     IF Total = 6 THEN \n        OUTPUT ThisString  \n     ENDIF \n  NEXT ThisNum \n \nENDPROCEDURE \n \nMP1 \nProcedure heading",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Separate 6(b) into interface and advantages",
+   "Match each part of the wording to one part of the function",
+   "Check parameter names and types one at a time",
+   "Test the student's advantages against reuse and maintenance"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the complete pseudocode for 6(a)",
+   "Will not give a full model answer for 6(b)",
+   "Will not award marks or say how many marks a draft would get",
+   "Will not answer non Computer Science requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test whether faster and less memory are real advantages of modularity before accepting them."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student corrects their own interface line and builds the advantages explanation instead of receiving a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue keeps the teacher in control of the sequence of hints and points the student back to the mark scheme for checking."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answer and for checking it against the official scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 6(a) but got stuck on 6(b). I wrote CheckNum(Number, Total : INTEGER) RETURNS BOOLEAN but I do not know if that is what interface means. My advantages are that it is faster and uses less memory."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let us separate the two jobs. Before I say anything about your line, what do you think the word interface is asking you to describe here?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+     "reason": "Read question 6(b) wording so the interface and advantage hints stay tied to the paper.",
+     "section_hint": "Question 6(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6(b) says CheckNum() must allow the required sum to be specified, not just 6. It must check one number and return an appropriate value. The task asks for the interface and two advantages of this modular approach."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper gives three jobs for the function. If another part of the program calls CheckNum, what two pieces of information must it hand to the function each time?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The number I want checked and the total I want it to add up to? So Number and Total, but Total might be 6 or something else."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now the return part. Should the function give back the sum itself, the number, or a yes or no answer? Think about what the calling code needs to decide."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A yes or no answer, because the code only needs to know whether to output the number. So Boolean makes sense."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Read your own heading again. You typed Total as INTEGER, but what happened to Number? Rewrite just the heading so both parameters have a type."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "CheckNum(Number : INTEGER, Total : INTEGER) RETURNS BOOLEAN. Is that the interface done?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That heading is one part of the interface. In one sentence, say what Number represents and what Total represents, using the wording from 6(b)."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Number is the one number being checked. Total is the required sum, so it can be not just 6."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now test your advantages. The paper says the check is needed at several places in the program. What does that let you avoid doing again and again?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "You only design and test it once, then call it many times. And if you change the rule you only change it in one place."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That is closer than faster or less memory. Write one advantage in a full sentence about repeated calls, then one about maintenance."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Advantage 1: the function can be called repeatedly whenever the check is needed. Advantage 2: if the check needs changing, you only edit the function once."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out that the interface must show two typed inputs, the number and the required total, and that it returns a Boolean. You also replaced speed and memory with reuse and single update as the advantages. That is the structured programming topic, specifically modularity with a function. Check your final wording against the mark scheme and see which of your own points match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 6(b), describe the interface of CheckNum() and give two advantages of using this function instead of repeating the check in several places.",
+  "what_a_good_answer_includes": [
+   "Function heading with two integer parameters: the number and the required total",
+   "Return type shown as Boolean",
+   "Clear statement that the function checks one number against a specified total",
+   "Advantage about being called repeatedly when needed",
+   "Advantage about design and testing once, or changing the function in one place only"
+  ],
+  "mark_scheme_link": "6(b) MP1 and MP2 cover the two integer parameters and the Boolean return. MP3 to MP5 cover repeated calls, design and test once, and easier maintenance or modification.",
+  "common_mistakes": [
+   "Saying the advantage is that the program runs faster",
+   "Saying the advantage is that it uses less memory",
+   "Forgetting to type both parameters or forgetting the Boolean return",
+   "Returning the sum instead of a yes or no value",
+   "Describing only the inputs and not what the function returns"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_23.txt"
+  ],
+  "validation_flags": [
+   "variant_of_existing_crop"
+  ],
+  "parent_crop_id": "9618_s23_qp_23_q6",
+  "variant": 2
+ }
+}

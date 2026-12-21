@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618-2024-mj-q23-8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Write pseudocode to implement a solution from a given design",
+   "Use IF statements including nested IF statements",
+   "Use a pre-condition loop to process data until a condition is met",
+   "Define and use a function that takes a parameter and returns a value",
+   "Use string handling functions including LEFT, RIGHT, LENGTH and TO_UPPER"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/24\n© UCLES 2024\n8\nA teacher is designing a program to process pseudocode projects written by her students.\n\nThe program analyses a student project and extracts information about each module that is defined (each procedure or function). This information is stored in a global 2D array ModInfo of type string.",
+  "mark_scheme_excerpt": "8(a) \nExample: \n7 \n \nFUNCTION Header(Line : STRING) RETURNS STRING \n     \n   IF LENGTH(Line) >= 13 THEN \n      IF TO_UPPER(LEFT(Line, 9)) = \"FUNCTION \" THEN \n         RETURN \"F\" & RIGHT(Line, LENGTH(Line) - 9) \n      ENDIF \n \n      IF TO_UPPER(LEFT(Line, 10)) = \"PROCEDURE \" THEN \n         RETURN \"P\" & RIGHT(Line, LENGTH(Line) - 10)",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the validity rules for a module header",
+   "name only the string functions listed on the insert",
+   "build the code one branch at a time",
+   "give a sample header line to trace",
+   "ask the student to explain their own draft back"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to write the finished 7-mark answer for the student",
+   "Declines to give part (b) solution before part (a) reasoning is secure",
+   "Redirects off-topic or non-syllabus requests back to string handling in pseudocode"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the model answer and asks the student to justify each check (length, keyword, case) before accepting it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the pseudocode themselves; the tutor only points at missing parts of their own draft and tells them to compare with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions follow the mark scheme order (heading, length guard, keyword extraction, case conversion, concatenation, return) so the teacher can see where the student stalls."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final judgement about the student's code stays with the teacher; the tutor only asks the student to self-check against the published scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 8 part (a). I get what Header() has to return but I have no idea how to start the pseudocode."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's keep it on part (a) only. The module takes one line of pseudocode and returns a string. Before any IF or loop, what is the first thing the module must check about that line, going by the validity rules on the paper?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_23.txt",
+     "reason": "Need the exact list of string and character functions the student is allowed to use for this pseudocode answer",
+     "section_hint": "Page 2, String and character functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/23 page 2 lists the permitted functions: LEFT, RIGHT, MID, LENGTH, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM, ASC. LEFT and RIGHT take a STRING and an INTEGER and return a STRING. LENGTH takes a STRING and returns an INTEGER. TO_UPPER takes a CHAR or STRING and returns the same datatype in upper case."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You have the function list now. Which of those functions lets you test the length of the line, and which lets you look at only the beginning of it? Say what each one returns."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "LENGTH(Line) >= 13 for the length. And LEFT(Line, 9) or LEFT(Line, 10) to look at the start."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Those two numbers match the two keywords plus the space after them. Before you commit to 9 and 10, what is the rule about upper and lower case that you still have to handle?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The keyword can be any mix of cases. So my comparison would fail if it was written in lower case. Is that what TO_UPPER is for?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Put TO_UPPER on whichever part you are comparing, then the comparison works whatever case was typed. Now a check on the rule: the keyword must be followed by a space. How many characters is that including the space, and what happens if the line is only 11 characters long?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Nine for FUNCTION and ten for PROCEDURE with the space included. If the line is 11 characters the length test fails, so it should go straight to returning an empty string."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good, that is why the length test sits outside the keyword tests. Now the return value. The description is the header minus the keyword. Which function gives you the rest of the line, and how many characters do you pass to it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Here is what I have so far:\nIF LENGTH(Line) >= 13 THEN\n   IF TO_UPPER(LEFT(Line, 9)) = \"FUNCTION \" THEN\n      RETURN \"F\" & RIGHT(Line, LENGTH(Line) - 9)\n   ENDIF\nENDIF"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That draft covers the length guard, one keyword test and one return value. Two things are still missing: the PROCEDURE branch, and what the module does when neither test matches. Also, since it returns a value, what does the module heading itself need?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It needs to be a FUNCTION with the parameter Line : STRING and RETURNS STRING. And I put RETURN \"\" after the outer ENDIF for when nothing matched. The PROCEDURE branch is the same but with LEFT 10 and a P."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Quick practice before we finish. Take the line \"function zap(x : integer) returns char\". Walk me through your code on that line and tell me exactly what it returns and why."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Length is way over 13, so it passes. TO_UPPER(LEFT(Line, 9)) turns \"function \" into \"FUNCTION \" and it matches the literal. Then RIGHT with length minus 9 is \"zap(x : integer) returns char\", so it returns \"Fzap(x : integer) returns char\". The P branch never runs because the FUNCTION test already returned."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the order yourself: length guard first, then a case-insensitive keyword test for each of the two keywords, then slicing the rest of the line and joining it to a single letter, with an empty string as the fallback, all inside a FUNCTION that returns a STRING. That is the 9618 topic 11 Programming work, section 11.3 structured programming plus the string handling functions on the insert. Compare your written code line by line with the mark scheme for 8(a) and see which of your steps line up."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for module Header(), which takes a line of pseudocode and returns \"P\" or \"F\" joined to the module description, or an empty string if the line is not a valid header.",
+  "what_a_good_answer_includes": [
+   "A FUNCTION heading with a STRING parameter, RETURNS STRING and a matching end",
+   "A length test of at least 13 characters before any extraction, with an empty string returned if it fails",
+   "Extraction and comparison of 9 characters for FUNCTION and 10 for PROCEDURE, each including the trailing space",
+   "TO_UPPER applied to the extracted part so any mix of case is accepted",
+   "RIGHT with LENGTH(Line) minus 9 or minus 10 to get the description, concatenated with \"F\" or \"P\"",
+   "A final RETURN of an empty string for the case where neither keyword matches"
+  ],
+  "mark_scheme_link": "9618/23/M/J/24 mark scheme question 8(a), 7 marks",
+  "common_mistakes": [
+   "Comparing keywords without allowing for upper, lower or mixed case",
+   "Forgetting the space in the comparison string or using the wrong number of characters",
+   "Using LEFT or MID to get the rest of the line instead of RIGHT with LENGTH minus the keyword length",
+   "Omitting the empty string return when the line is not a valid header",
+   "Writing the module as a PROCEDURE so no value can be returned",
+   "Doing the keyword test without the at least 13 character guard"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618-2023-w23-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Interpret and write Boolean expressions for logic circuits"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_12_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/23\n© UCLES 2023\n[Turn over\n4\n(a) Write the Boolean expression that corresponds to the following logic circuit.\nA\nB\nC\nX\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) Complete the truth table for the logic expression:\nX = A XOR (B AND (A NAND B) AND NOT C)",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each bullet point \n3 \n \n• \nA NAND B \n• \nNOT(B XOR C) \n• \nFinal NAND \n \nX = A NAND B NAND (NOT(B XOR C)) \n4(b) \n1 mark for each set of rows (shaded) \n2 \n \nA \nB \nC \nX",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "name each gate and its inputs",
+   "label intermediate outputs",
+   "translate the gate sequence into Boolean operators",
+   "use a working column for each subexpression",
+   "test one truth-table row at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not give the final Boolean expression in one line",
+   "Will not fill the truth table for the student",
+   "Will not answer non-syllabus requests and redirects to 3.2 Logic Gates and Logic Circuits"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student names gates, checks wiring, tests a draft and evaluates a truth-table row, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the final expression and table values; the student compares their own work with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme split for 4(a) and the row grouping for 4(b) to guide without replacing teacher judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written expression and truth table; the tutor only prompts and checks process."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 4a. I can see a circuit with A, B, C and X, but I do not know how to turn it into a Boolean expression. Can you just give me the expression?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I prompt you, look at the diagram from left to right. Name each gate you can see and say which inputs feed it. What is the first gate, and what does it take in?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "First one is NAND with A and B. The middle looks like XOR, maybe with B and C. The last is another NAND."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+     "reason": "Need the exact circuit diagram and part b expression before prompting",
+     "section_hint": "Question 4(a) and 4(b)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 4(a) is worth 3 marks and asks for a Boolean expression from a logic circuit with inputs A, B, C and output X. Part 4(b) is worth 2 marks and gives X = A XOR (B AND (A NAND B) AND NOT C) with a full 8-row truth table."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. Now look closely at the middle gate output. Is there a small circle on the output before the wire reaches the final NAND? What does that circle add to the expression for that part?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Oh yes, there is a bubble after the XOR. So the middle part is NOT(B XOR C), not just B XOR C."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Write that middle part as one label. Then look at the first NAND output and the middle label going into the final gate. How should you group them? Draft it with brackets, but do not hide the wires."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I think X = A NAND (B NAND NOT(B XOR C)). Is that it? The brackets feel wrong."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Trace the wire from the first NAND. Does that output go straight into the final gate as one input, or does B feed into it again? Redraw the two labels and check your grouping. After that, use part b row A=0, B=0, C=1. What is A NAND B, and what is B AND (A NAND B)?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A NAND B is 1. B is 0, so B AND 1 is 0. With NOT C = 1 the bracket is 0. Then X = A XOR 0 = 0. Also, why is XOR different from OR? I keep mixing them."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "For that row, the AND with B forces the bracket to 0, so A XOR 0 gives 0. XOR is 1 only when the two inputs are different; OR is 1 when at least one input is 1. Test A=1, B=1. What does OR give, and what does XOR give?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "OR gives 1 and XOR gives 0. So for 4a, the first NAND and the NOT part both go into the final NAND, so I need (A NAND B) NAND NOT(B XOR C)? I still need to write it neatly."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the gate order, spotted the bubble on the XOR, realised the first NAND must stay separate, tested one row of the truth table, and separated XOR from OR. The syllabus topic is 3.2 Logic Gates and Logic Circuits. Check your bracketed expression against the circuit, then compare your full table with the mark scheme using your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Use row A=1, B=0, C=1 for X = A XOR (B AND (A NAND B) AND NOT C). What is X, and which subexpression do you evaluate first?",
+  "what_a_good_answer_includes": [
+   "A NAND B = 1",
+   "B AND (A NAND B) = 0 because B is 0",
+   "NOT C = 0, so the whole bracket is 0",
+   "A XOR 0 = 1",
+   "shows working in the working space rather than only writing the X column",
+   "for 4(a), keeps the first NAND term separate and puts NOT on the XOR term"
+  ],
+  "mark_scheme_link": "4(a) three mark bullets: A NAND B, NOT(B XOR C), final NAND. 4(b) one mark per set of shaded rows.",
+  "common_mistakes": [
+   "writing B XOR C without the NOT bubble",
+   "grouping B with the middle term instead of keeping the first NAND output separate",
+   "treating NAND as AND and ignoring the final inversion",
+   "using OR rules for XOR",
+   "leaving the working space blank and losing track of subexpressions"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_12.txt",
+   "D:/Crops/9618_Computer_Science/Syllabus/9618_2026_syllabus.txt"
+  ],
+  "validation_flags": []
+ }
+}

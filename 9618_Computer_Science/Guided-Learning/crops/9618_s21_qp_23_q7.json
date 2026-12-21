@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618-2021-mj-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a pre-condition loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n7\nA program is needed to take a string containing a full name and produce a new string of initials.\n\nSome words in the full name will be ignored. For example, \"the\", \"and\", \"of\", \"for\" and \"to\" may all\nbe ignored.\n\nEach letter of the abbreviated string must be upper case.\n\nFor example:\nFull name\nInitials\nIntegrated Development Environment\nIDE\nThe American Standard Code for Information Interchange\nASCII\n\nThe programmer has decided to use a global variable FNString of type STRING to store the full\nname.\n\nIt is assumed that:\n•\nwords in the full name string are separated by a single space character\n•\nspace characters will not occur at the beginning or the end of the full name string\n•\nthe full name string contains at least one word.\n\nThe programmer has started to define program modules as follows:\nModule\nDescription\nGetStart()",
+  "mark_scheme_excerpt": "7(a) \nFUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER \n  DECLARE Index, ThisPos, NumFound : INTEGER \n  DECLARE ThisChar : Char \n \n  CONSTANT SPACECHAR = ' ' \n \n  Index ← -1 \n  Numfound ← 0 \n  ThisPos ← 1 \n \n  IF WordNum = 1 THEN  // if looking for word 1... \n     Index ← 1        // Word 1 always starts at index  \n                      // position 1 \n  ELSE \n                       // Otherwise start counting spaces... \n     WHILE ThisPos <= LENGTH(FNString) AND Index = -1 \n        ThisChar ← MID(FNString, ThisPos, 1) \n        IF ThisChar = SPACECHAR THEN \n           NumFound ← NumFound + 1 \n           IF NumFound = WordNum - 1 THEN \n              Index ← ThisPos + 1",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace positions in the example string hot and cold",
+   "prompt for loop condition using LENGTH",
+   "prompt for MID character extraction one character at a time",
+   "sentence stems for algorithm steps",
+   "checklist for special case WordNum = 1"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "request for full answer: restate the next small step and ask the student to attempt it",
+   "request to skip checking: redirect to the mark scheme extract and the student's own draft",
+   "non-syllabus query: decline and return to topic 11 pseudocode"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to predict, trace and justify each step instead of supplying the module code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full answer and directs the student to compare their own draft with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the 9618 mark scheme wording and syllabus constructs to shape short prompts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the pseudocode, with the tutor only giving one hint at a time."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 7(a), I don't understand how GetStart(3) gets 9 for \"hot and cold\". I thought it would return 3 because it is the third word."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "I need the exact GetStart wording and the example before prompting the student.",
+     "section_hint": "Question 7(a) GetStart and the hot and cold example"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source confirms: GetStart is called with an INTEGER word number, returns the character start position of that word in FNString or -1 if the word does not exist. If FNString contains \"hot and cold\", GetStart(3) returns 9. The insert lists MID(ThisString, x, y) and LENGTH(ThisString) among the available STRING functions."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "You said third word, but the parameter is the word number, not a character position. In \"hot and cold\", what separates word 2 from word 3, and where does word 3 actually begin?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The spaces separate them. Word 3 starts after the second space. I counted the second space at position 8, so cold starts at 9? But I don't know how to write that in pseudocode."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. If you are looking for word 3, how many spaces must you pass before you reach the space just before word 3? Tie that count to WordNum."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Word 3 needs two spaces, so WordNum minus 1? For word 1 there are no spaces."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now two small pieces. In a loop over FNString, which insert function gets one character, and which function stops you running past the end?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "MID(FNString, ThisPos, 1) gets one character. LENGTH(FNString) stops the loop."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Paste a short draft. Just the function heading, the loop condition and the space check, not the whole answer."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "FUNCTION GetStart(WordNum : INTEGER) RETURNS INTEGER\nDECLARE Index, ThisPos, NumFound : INTEGER\nIndex <- -1\nThisPos <- 1\nWHILE ThisPos <= LENGTH(FNString) AND Index = -1\nThisChar <- MID(FNString, ThisPos, 1)\nIF ThisChar = ' ' THEN\nIs this on the right track? I haven't done word 1."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Your loop and MID line are on track. You have not said what happens inside the IF when ThisChar is a space, and you have not handled WordNum = 1. What should you change inside the IF, and why is word 1 different?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Inside the IF I count spaces. If NumFound = WordNum - 1 then Index <- ThisPos + 1. For word 1 I could set Index <- 1 before the loop."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the shape. One more check: what should the function return if the requested word does not exist, and where does that value need to be set?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Return -1. Set Index to -1 at the start, then return Index at the end. Can I have a practice prompt for part (b) after this?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Before we switch to part (b), say back in one sentence why GetStart counts spaces instead of words. Then I will give you one short practice prompt for the AddWord description."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Because spaces mark the gaps between words, and the start of a word comes after the space before it. Counting spaces tells you how many word boundaries you have passed."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that GetStart counts spaces up to WordNum - 1, sets the index to the position after that space, needs the word 1 special case, and returns -1 when no word exists. You also linked the loop to MID and LENGTH. This is syllabus 11.1 and 11.2, writing pseudocode and using loops and selection. Check your own draft against the 7(a) mark scheme, especially the function heading, loop, space check, count and return. For part (b), your practice prompt is to describe AddWord in plain English: how you find a free element, how you check for a duplicate, and what you return in each case. Do not write pseudocode."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In GetStart(WordNum), what should you count to locate the start of word 3 in FNString, what should happen for WordNum = 1, and what should be returned when the word does not exist?",
+  "what_a_good_answer_includes": [
+   "A function heading with WordNum as INTEGER and a return type of INTEGER",
+   "A loop that stays within the length of FNString",
+   "Extracting one character at a time with MID",
+   "Comparing the character with a space",
+   "Counting spaces and comparing the count with WordNum - 1",
+   "Setting the start index to the position after the required space",
+   "Returning -1 when no word exists",
+   "Handling the special case when WordNum is 1"
+  ],
+  "mark_scheme_link": "7(a) mark scheme: function heading and end, loop counting spaces until word found or end of FNString, MID character extraction, comparison with space, count comparison, setting index to ThisPos + 1, return of Index, and special case for word 1.",
+  "common_mistakes": [
+   "Counting words instead of spaces",
+   "Using the word number as a character position",
+   "Forgetting to return -1 when the word does not exist",
+   "Not stopping the loop at the end of FNString",
+   "Setting the start position to the space rather than the character after it",
+   "Leaving out the WordNum = 1 special case"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

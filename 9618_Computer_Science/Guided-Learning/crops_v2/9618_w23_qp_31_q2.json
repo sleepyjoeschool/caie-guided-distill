@@ -1,0 +1,281 @@
+{
+ "crop_id": "9618_w23_qp_31_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 14,
+  "topic_name": "Communication and internet",
+  "syllabus_sections": [
+   "14.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why a protocol is essential for communication between computers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "2\n(a) Draw one line to connect each protocol to its most appropriate use.\n\n\nProtocol\nUse\nHTTP\nto provide peer-to-peer file sharing\nwhen retrieving email messages from a\nmail server over a TCP/IP connection\nwhen transmitting hypertext documents\nto map MAC addresses onto IP addresses\nwhen sending email messages towards\nthe intended destination\nBitTorrent\nSMTP\nIMAP\n\n[4]",
+  "mark_scheme_excerpt": "2(a) \nOne mark for each correct line connecting a protocol to its most appropriate \n4 \ndescription (Max 4). \n \n        Protocol                                                          Use \n \n \nto provide peer-to-peer file sharing \n \nHTTP \n \n \n \nwhen retrieving email messages from a \n \nmail server over a TCP/IP connection",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "local printer scenario to separate MAC from IP",
+   "draft rewrite one mark point at a time",
+   "short packet versus frame comparison",
+   "prompt student to phrase a purpose rather than a detail"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "writing the finished answer for question 2(b)",
+   "naming all four protocol matches in one go",
+   "answering non-computer-science requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests their own draft against a same-network scenario instead of accepting the wording they pasted."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on the draft but never supplies the finished two-mark answer, so the student's submitted work stays their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the mark scheme points on the Link layer and leaves the final judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student is told to check their own sentences against the mark scheme and to accept the teacher's verdict on the wording."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my draft for 2b: 'The Link layer makes sure the data gets to the right computer by looking at the IP address. It also checks the data for errors.' Will that get two marks or is it too vague?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "student pasted a draft and I need the exact wording and mark allocation of question 2 before I comment",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2(b) reads: 'Outline the purpose of the Link layer in the TCP / IP protocol suite.' It is worth 2 marks. Part (a) of the same question is a matching task worth 4 marks covering HTTP, BitTorrent, SMTP and IMAP. No insert is used."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Two marks means two separate mark points, so your two sentences have the right shape. But your first sentence looks at the IP address. Test that on something small: your laptop prints to a printer in the same room. Which address gets the data from the laptop to that printer, and which address covers the whole journey across the internet?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So the printer is on the same network, so that bit uses the MAC address. The IP address is more for the long trip."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. So keep your first point about what the Link layer does with addresses, and name both kinds. Write that as an action, not as 'makes sure data gets there'."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The Link layer maps IP addresses to MAC addresses so the data reaches the right device on the local network."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one point settled. Now your second sentence about error checking is not one of the mark scheme points, so it will not score. What does the Link layer have to do to the data before it can travel on the cable or the wifi?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It puts it into frames? I always muddle packets and frames up."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Short version: the unit arriving from the layer above is a packet, and the Link layer wraps that into the unit the physical medium carries. That unit is the frame. How would you word the second point now?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Formats the data into frames for transmission."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Two points down. The mark scheme also allows one more idea, and most people miss it. The Link layer is the bottom layer of the suite. What does it give to the layers sitting above it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It lets them actually reach the cable or the wifi. Like it is the doorway to the physical medium."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You moved your draft a long way. You worked out by yourself that the local address is the MAC and that IP covers the wider journey, you turned that into a mapping statement, you separated a packet from a frame and used frames in your second point, and then you described the Link layer as the way the upper layers reach the physical medium. That sits under topic 14.1, protocols and the TCP / IP suite. Now put your own sentences next to the mark scheme for question 2(b) and see which of your lines match the printed points."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What are the two mark points the mark scheme credits for outlining the purpose of the Link layer?",
+  "what_a_good_answer_includes": [
+   "an answer that formats data into frames for transmission",
+   "an answer that maps IP addresses to MAC or physical addresses",
+   "an answer that says it lets the upper layers access the physical medium or connect to the network"
+  ],
+  "mark_scheme_link": "9618/31 October/November 2023, question 2(b), mark points MP1 to MP5, any two for two marks",
+  "common_mistakes": [
+   "thinking the Link layer reads IP addresses to route across networks",
+   "calling the unit a packet rather than a frame",
+   "writing about error checking, which is not credited here",
+   "saying the Link layer maps MAC addresses to IP addresses instead of the other way round"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_31_q2",
+  "variant": 2
+ }
+}

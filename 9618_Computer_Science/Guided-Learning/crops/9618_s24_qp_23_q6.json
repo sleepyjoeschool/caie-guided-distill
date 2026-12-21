@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2024-mj-q36-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a CASE structure",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/24\n© UCLES 2024\n6\nA program displays a progress bar to inform the user of the progress of tasks that take a significant\ntime to complete, such as those involving file transfer operations.\n\nTask progress is divided into 11 steps. Each step represents the amount of progress as a\npercentage. An image is associated with each step and each image is stored in a different file.\n\nDifferent progress bar images may be selected. For a given image, files all have the same filename",
+  "mark_scheme_excerpt": "6(a) \nExample Solutions: \n6 \n \nPROCEDURE Progress(Percent : INTEGER, Root : STRING) \n   DECLARE StepValue : INTEGER \n   DECLARE Filename : STRING \n \n   StepValue  (Percent DIV 10) + 1 // INT(Percent / 10) \n                + 1 \n   FileName  Root & \"-\" & NUM_TO_STR(StepValue) & \n               \".bmp\" \n   CALL Display(Filename) \nENDPROCEDURE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the procedure inputs and outputs",
+   "use the step table to test one percentage",
+   "prompt for the integer division adjustment",
+   "check the filename conversion and concatenation",
+   "separate FUNCTION header from PROCEDURE header",
+   "ask for the benefit of more steps in the student's own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot write the full pseudocode for you, but I can help you test your own version",
+   "I will not give the complete answer, but we can check one line at a time",
+   "I cannot mark your work as an examiner, but you can compare your attempt with the mark scheme after you finish"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the step mapping, spot the integer division mismatch at 100 and check their own filename line instead of accepting a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is guided to produce and revise their own pseudocode, then compare it with the mark scheme, not to submit a generated final answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning within the 9618 pseudocode conventions, especially procedure headers, typed parameters, NUM_TO_STR and string concatenation."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written pseudocode and for checking it against the mark scheme, with the tutor only prompting the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 6a. It wants pseudocode for Progress. Do I have to use an IF, or can I just divide the percentage?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the task, not the structure. What two values is Progress called with, and what must it produce before it calls Display()? Use the wording in the question."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+     "reason": "Need the exact wording of the Progress requirements and the 11 step table before coaching the pseudocode.",
+     "section_hint": "Question 6(a) and the step image table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary from the question paper: Progress() is called with an integer percentage from 0 to 100 inclusive and a string image filename root. It generates a full image filename, then calls Display() with that filename as its parameter. The table has 11 steps. For root BargraphA, step 1 is below 10, step 10 is at least 90 and below 100, and step 11 is 100."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. Test the table with a number. For a percentage of 37 and root BargraphA, which step number and filename should Progress() produce?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "37 is between 30 and 40, so step 4? That gives BargraphA-4.bmp. But if I divide 100 by 10 I get 10, and the table says 100 is step 11. That is why I thought I needed an IF."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That mismatch is worth checking. If Percent DIV 10 gives 3 for 37, what small adjustment makes 37 become 4, and what does that adjustment do at 100 and at 0?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Add 1? 37 DIV 10 is 3, plus 1 is 4. 100 DIV 10 is 10, plus 1 is 11. For 0 it gives 1. So StepValue = Percent DIV 10 + 1."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now keep the procedure marks in view. What does the header line need, including the types, and what must happen at the very end of the procedure?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I wrote this: PROCEDURE Progress(Percent : INTEGER, Root : STRING), then DECLARE StepValue : INTEGER, DECLARE Filename : STRING, StepValue = Percent DIV 10 + 1, Filename = Root + \"-\" + StepValue + \".bmp\", CALL Display(Filename), ENDPROCEDURE. Does it get all 6 marks?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Your header and step calculation are in place. Check the filename line: StepValue is an integer and the filename is a string. Which function in the insert converts the integer part before you join it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "NUM_TO_STR(StepValue). So it is Root & \"-\" & NUM_TO_STR(StepValue) & \".bmp\". Do I use & instead of + in 9618 pseudocode?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes, use & for string concatenation in this pseudocode. Now look at part b(i). Progress2 changes two things: an extra integer parameter and a returned filename. Which module keyword replaces PROCEDURE, and what must the header add after the parameter list?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "FUNCTION? FUNCTION Progress2(Percent, Steps : INTEGER, Root : STRING) RETURNS STRING. Is that right? And for b(ii), is the benefit just that it looks better?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That header is close. What are the three parameter types, and where exactly does RETURNS STRING go? Then answer b(ii) separately: more steps means what about how often the display updates and how accurate it is?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Percent : INTEGER, Steps : INTEGER, Root : STRING. RETURNS STRING goes after the closing bracket. Benefit: it updates more often, so it shows the progress more accurately. Is that the idea?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out how the percentage bands map to the 11 step numbers, why integer division plus one is needed, and how NUM_TO_STR plus & builds the filename. You also worked out the FUNCTION header with three typed parameters and RETURNS STRING, and why more steps give a more accurate progress display. This is topic 11, Programming, with procedures, parameters and return types. Check the mark scheme against your own working before you write the final pseudocode."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a percentage of 67 and root BargraphA, which step value and filename should Progress() produce, and why must the filename line use NUM_TO_STR()?",
+  "what_a_good_answer_includes": [
+   "67 DIV 10 gives 6, then plus 1 gives step 7",
+   "The filename is BargraphA-7.bmp",
+   "NUM_TO_STR converts the integer step value to a string before concatenation",
+   "The filename is built with the root, a hyphen, the converted step number and the .bmp suffix",
+   "Display() is called with the completed filename as its parameter"
+  ],
+  "mark_scheme_link": "6(a) mark points 1 to 6 covering procedure header, StepValue calculation, adding 1, NUM_TO_STR, concatenation and calling Display()",
+  "common_mistakes": [
+   "Forgetting to add 1 after integer division",
+   "Using normal division and keeping a decimal step number",
+   "Joining an integer directly to a string without NUM_TO_STR",
+   "Forgetting the hyphen or the .bmp suffix",
+   "Calling Display() without passing the generated filename",
+   "Using PROCEDURE instead of FUNCTION for Progress2 or omitting RETURNS STRING"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

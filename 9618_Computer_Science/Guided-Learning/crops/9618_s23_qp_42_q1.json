@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2023-s23-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of algorithms and algorithmic thinking",
+   "Apply algorithm design to a practical sorting task"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/42/M/J/23\n© UCLES 2023\n1\nA 1D array needs to store the names of 10 animals.\n\n(a) Write program code to declare the global string array Animals to store 10 items.\nSave your program as Question1_J2023.\nCopy and paste the program code into part 1(a) in the evidence document.\n\n[2]\n\n(b) The main program needs to store the following animals in the array:",
+  "mark_scheme_excerpt": "… in the correct order and all in lower case  \n        Animals(7) = \"elephant\" \n        Animals(8) = \"kangaroo\" \n        Animals(2) = \"rabbit\" \nStoring all 10 items in the array …  \n        Animals(0) = \"horse\" \n        Animals(3) = \"mouse\" \n        Animals(6) = \"whale\" \n        Animals(9) = \"tiger\" \n        Animals(1) = \"lion\" \n        Animals(4) = \"bird\" \n        Animals(5) = \"deer\"",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace one pass by hand before filling gaps",
+   "link the inner loop bound to fixed items after each pass",
+   "check the three-line swap in the order written",
+   "use MID and LENGTH definitions from the question",
+   "confirm the sorted output with the screenshot evidence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Do not write the complete working program for the student",
+   "Do not reveal all four gap answers in one turn",
+   "Redirect requests for a full solution to a trace or a gap check"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace a pass, predict swaps and test the descending order rule instead of copying code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes and tests their own program and compares it with the mark scheme, with no complete answer supplied."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme boundaries for 1(c) and the Paper 4 practical context to choose prompts and hints."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor leaves the final code and screenshot judgement to the student and teacher, and keeps the final answer out of the dialogue."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 1, Paper 4, May 2023. It wants a bubble sort for animal names, but I don't know what to do with the gaps in the pseudocode."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "First put the task in your own words. What is SortDescending meant to do to the Animals array, and which part of each name is it comparing?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_42.txt",
+     "reason": "Need the exact question text and pseudocode gaps for Q1(c) before prompting the student.",
+     "section_hint": "Question 1(c) SortDescending procedure"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(c) contains a pseudocode bubble sort with four incomplete statements. It sorts Animals into descending alphabetical order using only the first character of each name. LENGTH(DataArray) returns the number of elements. MID(String, Start, Quantity) returns characters from Start, and the first character is index 0. The gaps are in the inner loop start, the comparison index, the Temp assignment, and the final assignment."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Trace one comparison before touching the gaps. The first two names are horse and lion. If the procedure swaps when the left first character is smaller than the right one, what should happen to those two names on the first comparison?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Horse and lion swap? Because h is smaller than l, so lion goes before horse."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You said h is smaller, so the left item is smaller. The procedure swaps when left is smaller. What does that tell you about the order it is building: ascending or descending?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Descending, because bigger letters move left. But I don't get why the inner loop is ArrayLength - X - 1. My draft has Temp = Animals[Y]; Animals[Y] = Animals[Y + 1]; Animals[Y + 1] = Temp. Is that the right swap?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s23_qp_42_q1",
+     "part": "1(c)"
+    }
+   }
+  },
+  {
+   "turn": 10,
+   "role": "tool",
+   "text": "Mark scheme 1(c) awards 1 mark for each completed statement, up to 4, and further marks for the remainder being correct. It checks the ArrayLength assignment, both FOR loop bounds, the IF comparison using MID with the two neighbouring indexes, and the three-line swap using Temp. It does not require one particular programming language."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Take the inner loop first. After X passes of a bubble sort, how many items at the end of the array are already in their final place, and what does that let the inner loop do?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "After X passes, X items are fixed at the end. So the inner loop can stop earlier. Is that why it is ArrayLength - X - 1?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes, that is the reason for the shortening bound. Now check your swap draft in order. Which value does Temp hold before Animals[Y] is overwritten, and where is that value put back?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Temp holds the old Animals[Y], then Animals[Y] gets Animals[Y+1], then Animals[Y+1] gets Temp. So the pair swaps. Can I try a quick practice question about the first pass?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Try this: after the first pass only, write the first three animal names you expect in the array, and say why each one is there. Do not sort the whole list."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "I think lion, rabbit, mouse. Lion moved left because h was smaller. Then rabbit and mouse? I'm not sure if bird and deer affect the start."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have worked out that the procedure builds descending order by swapping when the left first character is smaller, that the inner loop shortens because later passes fix items at the end, and that the three-line swap uses Temp to keep the old value. This is topic 19.1 algorithms, a bubble sort in a Paper 4 practical. Check your own code and trace against the mark scheme for 1(c), gap by gap, and use your 1(d)(ii) screenshot to confirm the final output."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the bubble sort procedure, why does the inner loop bound change with X, and what does the three-line swap achieve?",
+  "what_a_good_answer_includes": [
+   "The inner loop shortens because after X passes the last X elements are in their final position.",
+   "The comparison uses MID(Animals[Y],0,1) and MID(Animals[Y+1],0,1) to compare only the first characters.",
+   "The swap uses Temp to hold the old Animals[Y] before overwriting it, then copies Animals[Y+1] into Animals[Y] and Temp into Animals[Y+1].",
+   "The code follows the pseudocode gaps and uses the given LENGTH and MID functions.",
+   "Descending order means a swap happens when the left first character is less than the right first character."
+  ],
+  "mark_scheme_link": "9618/42/M/J/23 Question 1(c): 1 mark for each completed statement to max 4, remainder correct for 6 marks.",
+  "common_mistakes": [
+   "Starting the inner loop at 1 so Animals[0] is never compared.",
+   "Using Animals[Y] after it has been overwritten instead of using Temp.",
+   "Sorting ascending rather than descending.",
+   "Comparing whole animal names instead of only the first character."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s23_ms_42.txt"
+  ],
+  "validation_flags": []
+ }
+}

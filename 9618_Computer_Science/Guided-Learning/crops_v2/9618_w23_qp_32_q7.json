@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618_w23_qp_32_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of Boolean algebra and De Morgan's laws",
+   "Produce truth tables for logic circuits including half adders and full adders",
+   "Simplify Boolean expressions using Boolean algebra and show the stages of the simplification"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n7\n(a) This logic circuit represents the Boolean expression: X = A + B + C\nA\nB\nX\nC\n\n\nComplete this truth table for the given logic circuit.\nA\nB\nC\nX\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1\n1\n1\n0\n1\n1\n1\n\n[1]\n\n(b) Apply De Morgan's laws to the expression: X = A + B + C\nX =",
+  "mark_scheme_excerpt": "7(a) \n1 \nA \nB \nC \nX \n0 \n0 \n0 \n1 \n0 \n0 \n1 \n0 \n0 \n1 \n0 \n0 \n0 \n1 \n1 \n0 \n1 \n0 \n0 \n0 \n1 \n0 \n1 \n0 \n1 \n1 \n0 \n0 \n1 \n1 \n1 \n0 \n7(b) \nX= A.B.C \n1",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to name the law used on each line before moving on",
+   "prompt comparison of the student's line with a named law pattern",
+   "ask the student to list which variables differ between two OR-ed terms",
+   "hold back the final line and ask the student to check it against the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the completed simplification",
+   "will not confirm a final answer without the student checking each stage law",
+   "will not answer non-syllabus or off-topic requests and redirects to Boolean algebra"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must test each line against a named Boolean law instead of accepting the draft as finished."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the completed simplification and asks the student to write and check their own staged working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme law sequence for 7(c) so the student practices the exam's expected structure."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides which law applies at each stage and owns the final check against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (c) and want you to check it. I wrote T = X.Y.Z + X.Y.Z' + X' and then the first two terms cancel because they have the same letters, so T = X'. The ' marks are the bars from the paper. Where is it wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt",
+     "reason": "Need the 7(c) mark scheme stages and the law names credited at each stage before giving any feedback",
+     "section_hint": "Question 7(c)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Mark scheme 7(c): 3 marks. Up to 2 marks for correct working at the stages shown, and one mark for the correct final answer. The printed stages are labelled with law names in this order: distributive law, complement law, identity law, redundancy law (to get final answer)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft has three lines but none of them carries a law name, and the first step is not a Boolean law at all. Before we touch the algebra, tell me what you mean when you say the first two terms cancel."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I thought if two terms use the same variables then one of them just disappears. That is how I have always done it."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That rule does not exist in Boolean algebra, so drop it. Take only the first two terms, X.Y.Z and X.Y.Z'. List the variables in each and tell me which one is different between them."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "X and Z are the same in both. Y is different because one of them has a bar on it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So Y is the only thing changing. Which named law lets you pull the shared X and Z outside a bracket and leave Y inside? Write that line and put the law name beside it."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Distributive law. So the line is X.Z.(Y + Y') + X'?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the distributive stage and you have named it, so that line is worth something. Inside the bracket, what does Y + Y' come to, and which named law covers that?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Y + Y' is 1, that is the complement law. Then X.Z.1 + X', and the identity law knocks out the 1, so X.Z + X'. That is four laws used and I still have a Z left over. What do I do with X.Z + X'?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Redundancy law is usually written as A + A'.B = A + B. Put your line X.Z + X' next to that pattern and tell me which letter is playing the part of A and which letters are playing the part of B."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "A would be X' and B would be Z, because X.Z is A' multiplied by B. So the Z term stays and the X.Z collapses into it, and the last line is X' + Z? I think that is it but I am not sure."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You found for yourself that cancelling identical terms is not a law, then worked the stages in order: distributive to factor out the shared variables, complement to turn Y + Y' into 1, identity to remove the 1, and redundancy to shape the last line. This sits in 9618 topic 15.2, Boolean algebra and logic circuits, and the worked stage lines are what the marks are attached to. Write your stages out cleanly with the law named on each line and check them, in your own time, against the 7(c) mark scheme before you decide about that last line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the simplification of T = X.Y.Z + X.Y.Z' + X', which named law gets you from X.Z.(Y + Y') + X' to X.Z + X', and what does the redundancy law then allow you to write?",
+  "what_a_good_answer_includes": [
+   "the complement law gives Y + Y' = 1",
+   "the identity law removes the multiplying 1 to leave X.Z + X'",
+   "the redundancy law is matched to the pattern A + A'.B = A + B with A as X' and B as Z",
+   "each stage line is shown with the law that justifies it, and the final line is stated once"
+  ],
+  "mark_scheme_link": "9618/32/O/N/23 mark scheme question 7(c): up to 2 marks for correct working at the labelled law stages and 1 mark for the correct final answer",
+  "common_mistakes": [
+   "treating two terms with the same variables as cancelling each other out",
+   "writing stage lines without naming the law used",
+   "saying Y + Y' = 0 instead of 1",
+   "applying redundancy law with the wrong variable as A, which reverses the final line",
+   "losing the bars when copying the expression from the paper"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_32_q7",
+  "variant": 2
+ }
+}

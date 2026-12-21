@@ -1,0 +1,351 @@
+{
+ "crop_id": "9618-2022-on-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 2,
+  "topic_name": "Communication",
+  "syllabus_sections": [
+   "2.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose and benefits of networking devices",
+   "Explain the use of IP addresses in the transmission of data over the internet",
+   "Use of subnetting in a network",
+   "How an IP address is associated with a device on a network"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n7\n(a) The diagram shows the hardware and software used to retrieve files stored on the cloud.\nLaptop\nInternet\nService\nProvider\nA\nX\nB\nFirewall\n\n\nComplete the following table by writing the answer for each row.\nAnswer\nThe name of device A that allows the\nlaptop to connect to the internet\nA type of cloud, X\nAn example of an application, B, that\ncan run on the cloud\n\n[3]",
+  "mark_scheme_excerpt": "7(a) \n1 mark for each correct answer: \n3 \n \n \nAnswer \nThe name of device A that allows \nRouter \nthe laptop to connect to the internet \nA type of cloud, X \nPublic (cloud) \nAn example of an application, B, \nEmail / Graphics / Word processor / \nthat can run on the cloud, \nSpreadsheet / Game / Database, etc. \n7(b) \n1 mark for a correct advantage: \n3",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question parts in paper order",
+   "recall the purpose of each networking device before naming it",
+   "prompt with the signal path for satellite links",
+   "line up the four octets before masking",
+   "ask the student to state one part back in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the complete table or final marks in one turn",
+   "declines non-syllabus requests and redirects to topic 2.1 networks",
+   "declines to write the student's answer for them; asks them to attempt the wording first"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds each table entry and asks the student to reason from the diagram and from the purpose of the device before naming it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The wrap-up sends the student back to the published mark scheme to compare their own wording rather than accepting tutor wording as the answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the part order and mark allocations of the published paper and steps in only where the student's reasoning stalls."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the one who writes and checks the final answers; the tutor only prompts and confirms partial reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 7, especially the last bit with the subnet mask. Can we go through the whole question?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We'll take question 7 in the order the paper asks it. Part (a) is a table with three blanks. Tell me which rows you have already filled in and which ones are still empty."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Need the exact wording and structure of question 7 parts (a) to (c) before guiding the student through it.",
+     "section_hint": "Question 7, pages 15 and 16"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "File 9618_w22_qp_13.txt, question 7. Part (a): a diagram of laptop, internet, service provider, device A, cloud X, application B and firewall, with a three row table to complete, worth 3 marks. Part (b): one advantage and two disadvantages of transmitting data using satellites instead of copper cables, worth 3 marks. Part (c)(i): two benefits of dividing a LAN into subnetworks by subnetting, worth 2 marks. Part (c)(ii): give the network ID for 10.10.12.1 with mask 255.0.0.0 and the host ID for 192.168.12.4 with mask 255.255.255.0, worth 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Start with the first blank. Something sits between the laptop and the internet and lets the laptop connect. What is that device?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A switch?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "A switch moves frames around inside one network. Which device joins two different networks, keeps a routing table and sends packets out toward the service provider?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Router."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That's the first row. Second row is cloud type X, and the user reaches the provider's service over the internet from anywhere. Which type of cloud is that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Private cloud? Because the provider owns the servers."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "A private cloud is set up for one organisation's own users. Here anyone with an account can reach the service over the internet. So which type fits the diagram?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Public then. And for B, an application, could I put email?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Email counts, and so does a word processor or a spreadsheet. Now part (b). Give me one advantage of satellites instead of copper cables. What does a satellite link not need?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Cables. So it can work in places where there are no cables, like rural areas."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That's the advantage. Now two disadvantages. Think about the path the signal takes up to the satellite and back down, and what it travels through on the way."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It's slower because of the distance? And bad weather messes with it."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Both of those are on the mark scheme. Let's move to (c)(i). In your own words, what is a subnetwork?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "A smaller network that's been split off from a bigger one?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Right. So what improves when you split a LAN into subnetworks? Think about traffic on the network and about who can reach which part."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Less congestion. And security, because you can keep some parts away from others."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Good. Now (c)(ii). Write 10.10.12.1 under 255.0.0.0 so the four octets line up. Which octets of the mask are 255?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Just the first one."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "So the network ID keeps the octets where the mask is 255 and turns the rest into zeros. What does that give you for this device?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "10.0.0.0?"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Yes. Now the other device, 192.168.12.4 with mask 255.255.255.0. The mask is 255 in the first three octets, so which octet is left to hold the host ID?"
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "The last one. So the host ID is 4?"
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked through the device that connects the laptop to the internet, the cloud type, an example cloud application, one satellite advantage with two disadvantages, two benefits of subnetting, and both the network ID and the host ID from the mask. That is all topic 2.1, networks including the internet, with subnetting and transmission media in the second half. Take your written answers and check each one against the mark scheme for question 7, comparing your wording with theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the device with IP address 192.168.12.4 and subnet mask 255.255.255.0, which part of the address is the network ID and which part is the host ID, and how does the mask tell you?",
+  "what_a_good_answer_includes": [
+   "states that the octets where the mask is 255 belong to the network ID",
+   "states that the remaining octets belong to the host ID",
+   "applies it to the example to give the network ID and the host ID",
+   "refers to the mask being 255 in the first three octets",
+   "links the split to separating devices into different subnetworks"
+  ],
+  "mark_scheme_link": "7(c)(ii): 1 mark for the network ID 10 and 1 mark for the host ID 4",
+  "common_mistakes": [
+   "naming a switch as the device that connects a laptop to the internet",
+   "calling the cloud private when the service is reached over the internet",
+   "giving only one disadvantage in part (b)",
+   "confusing the host ID with the full IP address",
+   "reading the mask octets in the wrong order"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

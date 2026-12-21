@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618-2023-mj-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.3",
+   "10.4"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of why files are needed",
+   "Show understanding that an ADT is a collection of data and a set of operations on those data"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "A program processes data using a stack. The data is copied to a text file before the program ends.\n\n(a) The following diagram shows the current state of the stack.\n\n\nThe operation of this stack may be summarised as follows:\n•\nThe TopOfStack pointer points to the last item added to the stack.\n•\nThe BottomOfStack pointer points to the first item on the stack.\n•\nThe stack grows upwards when items are added.",
+  "mark_scheme_excerpt": "3(a)(i) \n6 \n1 \n4 \n3(a)(ii) \n \nOne mark for: \nMP1 \nValues 'BBB' and 'AAA' \nMP2 \nValues 'XXX' to 'PPP' (unchanged) \nMP3 \nBoth pointers and labelled22 \nMP4 \nValues of both variables",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the stack diagram from bottom to top",
+   "trace each operation one at a time",
+   "track TopOfStack and BottomOfStack separately",
+   "separate file handling steps into open, check, pop, write, repeat"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "off-topic requests are redirected to the stack and file storage question",
+   "requests for the full answer are met with a prompt to trace the operations first"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace POP and PUSH operations and justify each pointer move rather than copying a final diagram."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete worked answer and sends the student back to the mark scheme after their own attempt."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording, stack diagram and mark scheme structure to sequence the prompts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing the final stack state, advantage and five steps, then checking them against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I get the stack diagram but I do not know what they want for part (a)(i). Do I count the pointers or the values?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what a POP does. If TopOfStack points at the last item, what has to be true before another POP is allowed? Then look at how many items are actually on the stack in the diagram."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+     "reason": "Need the exact stack diagram and wording for Question 3 parts (a) and (b)",
+     "section_hint": "Question 3, stack diagram and part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source file summary: the stack has values PPP at 500, NNN at 501, ZZZ at 502, XXX at 503, YYY at 504 and WWW at 505. TopOfStack is 505 and BottomOfStack is 500; location 506 is empty. Part (a)(ii) gives these operations: POP to Data1, POP to Data2, PUSH AAA, PUSH BBB, POP and discard, POP to Data2."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The source shows six values from PPP at 500 up to WWW at 505, and 506 is empty. If each successful POP removes the top item, how many successful POPs can happen before TopOfStack goes below BottomOfStack?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Six? Because there are six values. But if it pops the last one, does it error on the seventh or on the sixth?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good, you are testing the edge case. After the last value is removed, where is TopOfStack compared with BottomOfStack? The next POP after that is the one that errors. Now move to (a)(ii). Which operation changes TopOfStack first, and what value does Data1 get?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "First POP goes to WWW so Data1 is WWW. Then Data2 is YYY. Then push AAA and BBB. I lose track after the discard."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Do it in small steps. After the two PUSHes, what are the top two memory locations and their values? Then the discard POP removes one of them. Which one is left on top?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Top is BBB at 505, below AAA at 504. Discard removes BBB, so AAA is top. Then last POP puts AAA into Data2. So final stack is old values up to XXX, pointers? Data1 WWW, Data2 AAA? Is that right?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "You have traced it yourself. Check the pointer positions too: after the last POP, which memory location holds the top value, which locations are empty, and where is BottomOfStack still pointing? Now part (b)(i): why save the stack to a text file before the program ends?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "So the data is not lost when the program closes? It can be read next time."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the idea. Put it into one sentence using the words recovered or restored. For (b)(ii), you need five steps for SaveStack(). Before writing any pseudocode, what should Step 1 do to the file, and how do you know when to stop popping?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Open the file in write mode. Then maybe check if the stack is empty? Then pop, write, repeat. But that is only four steps."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You are close. Separate the check and the pop so each step does one job, and make Step 5 loop back to Step 2. What exact condition would you check at Step 2?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "If TopOfStack >= BottomOfStack? Then loop. Is that enough?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have worked through the POP limit, traced the pushes and pops into the variables and pointers, connected file storage to data recovery, and shaped the five steps for SaveStack(). This is syllabus 10.3 Files and 10.4 Abstract Data Types, stack operations. Now compare your own written answer with the mark scheme and check each step against it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the stack data is copied to a text file before the program ends, then outline five steps for SaveStack().",
+  "what_a_good_answer_includes": [
+   "a(i) a maximum of six consecutive POP operations before the empty-stack error",
+   "a(ii) the remaining stack values and both pointers correctly placed, with Data1 and Data2 values shown",
+   "b(i) data can be recovered or restored, or data is not lost when the program terminates",
+   "b(ii) open the file in WRITE mode, check there is a value on the stack, POP the value, write the value to the file, repeat from the check step"
+  ],
+  "mark_scheme_link": "Question 3 mark scheme: 3(a)(i), 3(a)(ii), 3(b)(i), 3(b)(ii)",
+  "common_mistakes": [
+   "counting the empty memory location as a stack item",
+   "confusing the discard POP with the final POP into Data2",
+   "forgetting to update TopOfStack after POP or PUSH",
+   "writing all values in one step instead of looping through the stack",
+   "opening the file in read mode instead of write mode"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

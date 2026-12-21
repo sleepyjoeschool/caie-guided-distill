@@ -1,0 +1,318 @@
+{
+ "crop_id": "9618-2021-mj-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of why files are needed"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n3\n(a) A concert venue uses a program to calculate admission prices and store information about\nticket sales.\n\n\nA number of arrays are used to store data. The computer is switched off overnight and data\nhas to be input again at the start of each day before any tickets can be sold. This process is\nvery time consuming.",
+  "mark_scheme_excerpt": "3(a)(i) \nOne mark per bullet point: \n \n• \nData from the arrays is written to the files at the end of the day / before the \nprogram is terminated / computer is switched off \n• \nData can then be read from the files at the start of the next day and written to \n/ stored in the arrays \n• \nNo need to (re-)enter the data manually // only need to enter data once \n \nNote: Max 2 marks",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to separate end of day from start of next day",
+   "prompt for the storage property of files",
+   "ask how booking fields are kept together on one line",
+   "ask for the empty-file check before the loop",
+   "ask for the loop condition and EOF check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "student asks for completed pseudocode to copy",
+   "student asks for a non-syllabus or unrelated task"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to connect arrays, memory loss and file storage instead of giving the explanation."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full mark scheme wording and asks the student to produce and check their own answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the 9618 mark scheme and syllabus 10.3 to sequence hints and questions."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps the student as the author of the pseudocode and points them to the mark scheme for final checking."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 3(a)(i). Why would text files speed up the start of the day? I know the arrays already hold the data."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start by separating two moments: the end of the day and the start of the next day. At the end of the day the arrays are in memory. What happens to them when the computer is switched off?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "Check the exact wording of Question 3 before guiding the student.",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 part (a) is about arrays being lost overnight and using text files. Part (b) asks for a Preview() procedure with a filename parameter, an empty-file warning, and up to five lines. The mark scheme checks opening and closing the file, an EOF check, a conditional loop, and reading and outputting each line."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The question says data has to be input again each day. If the program saves the arrays to a text file before closing, what could it do at the start of the next day?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Read the file back into the arrays? So you don't type it all again."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, that is the link. Now for part (a)(ii): what property of a text file lets it keep that data overnight?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Because it's saved on disk? It doesn't disappear when power goes off."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Careful: the file is storage, not memory. What word does the mark scheme use for storage that keeps data when the power is off?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Non-volatile?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the idea. For part (a)(iii), a booking has name, group size and event type. If each booking is one line, how can the program tell where one field ends and the next begins?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Put a comma between them? Or maybe make each field the same length."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Both are workable. If you use a comma, what must you do about a name that contains a comma?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Use a different separator? Maybe a special character."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now part (b). Preview takes a filename. What should happen first with the file, and what is the very first check?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Open it for read. Then check if it's empty?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Good. If the file is empty, what does the procedure output? If it is not empty, how many lines can it output at most, and what loop condition stops early at end of file?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Output a warning if it's empty. Otherwise up to five lines, and stop if EOF comes before five."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Yes. If it were three lines instead of five, which number in your loop condition would change, and why?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Change 6 to 4? Because LineNum < 4."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out why saving arrays to a file helps at the start of the next day, that files keep data when power is off, that a booking can be stored as one line with separators, and the main checks for Preview. That is topic 10.3 Files. Compare your own wording with the mark scheme for question 3, especially the loop condition you were unsure about."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What should a complete answer to Q3 include?",
+  "what_a_good_answer_includes": [
+   "Part (a)(i): write array data to a text file at the end of the day before the program closes, then read it back into the arrays at the start of the next day so data is not entered manually again.",
+   "Part (a)(ii): text files keep data after the program terminates, so they are non-volatile storage.",
+   "Part (a)(iii): store each booking as one line with fields joined, using a separator character or fixed field lengths; convert numeric data such as group size to a string if needed.",
+   "Part (b): procedure heading with filename parameter and ENDPROCEDURE, OPENFILE FOR READ and CLOSEFILE, empty-file check with warning, conditional loop for up to five lines with EOF check, read and output each line."
+  ],
+  "mark_scheme_link": "9618/23/M/J/21 Question 3(a)(i) to 3(b)",
+  "common_mistakes": [
+   "saying files are faster than arrays without mentioning saving and reloading",
+   "confusing RAM with file storage",
+   "forgetting to close the file",
+   "using a loop with no EOF check",
+   "outputting exactly five lines even when the file is shorter",
+   "not testing for an empty file before reading"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "Inserts/9618_s21_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618-2022-mj-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n4\n(a) A procedure LastLines() will:\n• take the name of a text file as a parameter\n• output the last three lines from that file, in the same order as they appear in the file.\n\nNote:\n• Use local variables LineX, LineY and LineZ to store the three lines from the file.\n• You may assume the file exists and contains at least three lines.\n\nWrite pseudocode for the procedure LastLines().",
+  "mark_scheme_excerpt": "4(a) DECLARE ThisLine, LineX, LineY, LineZ : STRING. OPENFILE ThisFile FOR READ. WHILE NOT EOF(ThisFile). READFILE Thisfile, ThisLine. LineX <- LineY. LineY <- LineZ. LineZ <- ThisLine. ENDWHILE. CLOSEFILE ThisFile. OUTPUT LineX OUTPUT LineY OUTPUT LineZ. ENDPROCEDURE. Marks as follows to Max 6: 1 Procedure heading (including parameter) and ending 2 Declaration of local variables",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "list the fixed parts of the question before writing anything",
+   "name the 9618 file handling commands",
+   "split the algorithm into open, read loop, shuffle, output",
+   "test the shuffle against a file with exactly three lines",
+   "use part (b) to move from fixed variables to an array"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write the full pseudocode answer for the student",
+   "does not quote mark scheme wording back as an answer",
+   "declines off-syllabus requests and redirects to topic 9.2 Algorithms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own shuffle order against a three line file instead of being handed the finished algorithm."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never produces the pseudocode answer; student writes it and checks it against the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher can see the reasoning steps in the dialogue and decide which scaffold to repeat in class."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the algorithm and the person who judges whether it meets the question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Part (a) says write pseudocode for LastLines(). I get that it outputs the last three lines but I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what the question fixes for you. It says the procedure takes the name of a text file as a parameter. What would your PROCEDURE heading look like, and what type would that parameter be?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+     "reason": "Check the exact wording of question 4 and the note about local variables before prompting the student",
+     "section_hint": "Question 4"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4(a): procedure LastLines() takes the name of a text file as a parameter and outputs the last three lines in the same order they appear in the file. Local variables LineX, LineY and LineZ must hold the three lines. The file exists and has at least three lines. Six marks. Part (b): the calling program also passes the number of lines to output, any value from 1 to 30, and you outline three changes. Three marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The note already names LineX, LineY and LineZ, so leave those alone. Before you can read anything, which 9618 file commands open a file for reading and close it at the end?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "OPENFILE and CLOSEFILE. And READFILE to get a line. But what does EOF actually mean?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "EOF(ThisFile) is true when there is nothing left to read, so NOT EOF keeps the loop going while lines remain. Now the key question: if you read one line at a time and only ever want the last three, how many lines do you have to hold on to, and what happens to the oldest one when a new line arrives?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Three. So a new line pushes the oldest one out. I think I have to move them along each time round the loop."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Say that shuffle in words first. A new line arrives in a temporary variable, then the three variables shift. Which variable takes the new line last, and which assignment must happen first so nothing is overwritten? Write the three assignment lines in order."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "LineX <- LineY, then LineY <- LineZ, then LineZ <- ThisLine. Is that right? Do I need to set the three to empty before the loop?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test it before you decide. Take a file with exactly three lines and run your loop in your head. What ends up in LineX, LineY and LineZ when the loop finishes, and in what order would you OUTPUT them?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "LineX would be the first line, LineY the second, LineZ the third. So output LineX, then LineY, then LineZ after CLOSEFILE. For part (b) though, three changes for 1 to 30 lines. I'd guess an array, but I'm stuck on the other two."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "If the count can be anything up to 30, can three fixed variables cope? What has to change in the procedure heading, what replaces the fixed three variable shuffle, and how do the output lines change?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Add a parameter for the number of lines. Use an array instead of LineX, LineY, LineZ. And output in a loop instead of three OUTPUT lines. Is that enough for three marks?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked the structure out yourself: a procedure heading with the file name parameter, local variables, OPENFILE in READ mode, a loop that reads until EOF, the shuffle that keeps only the last three lines, and OUTPUT in file order after CLOSEFILE. For part (b) you added a count parameter, an array, and a loop for the output. This is topic 9.2 Algorithms in Algorithm Design and Problem-solving, assessed at AO3. Now check your own pseudocode and your three changes against the mark scheme, line by line, and see which of the marking points your working actually hits."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain, in your own words, why the procedure must read the whole file even though it only outputs three lines, and how the three variables end up holding the last three lines in the right order.",
+  "what_a_good_answer_includes": [
+   "Procedure heading with the file name as a STRING parameter and an ENDPROCEDURE",
+   "Local declarations for ThisLine, LineX, LineY and LineZ as STRING",
+   "OPENFILE in READ mode and CLOSEFILE after the loop",
+   "A WHILE NOT EOF(ThisFile) loop that READFILEs one line per pass",
+   "A shuffle inside the loop that moves LineX <- LineY, LineY <- LineZ, LineZ <- ThisLine",
+   "OUTPUT of LineX, LineY then LineZ in that order",
+   "For part (b): a numeric parameter for the number of lines, an array instead of three named variables, and output inside a loop"
+  ],
+  "mark_scheme_link": "9618/22 May/June 2022 mark scheme, question 4(a) and 4(b), marking points 1 to 7 and 1 to 5",
+  "common_mistakes": [
+   "Reading the file three times or guessing there is a direct command for the last line",
+   "Assigning the new line before shifting, which overwrites a value that is still needed",
+   "Outputting the variables in the wrong order, or outputting before CLOSEFILE",
+   "Forgetting the procedure heading parameter, or declaring variables globally",
+   "In part (b), keeping three fixed variables while only adding the new parameter"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "Inserts/9618_s22_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

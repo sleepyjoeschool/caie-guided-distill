@@ -1,0 +1,284 @@
+{
+ "crop_id": "9618-2024-s24-q32-1-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n1\n(a) Describe the effect of changing the allocation of bits used for the mantissa and for the\nexponent in a floating-point number with a fixed total number of bits.\n ...................................................................................................................................................",
+  "mark_scheme_excerpt": "1(a) \n1(b)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "prompt for mantissa and exponent roles",
+   "step-by-step binary conversion",
+   "normalisation sign-bit check",
+   "two's complement exponent check",
+   "bit-count check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the final 12-bit mantissa and 4-bit exponent for the student",
+   "will not complete the calculation without the student's working",
+   "will not answer non-syllabus requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student separates precision and range, then checks the normalisation rule instead of accepting a final bit pattern."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the final answer and asks the student to verify their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The prompts follow the 9618 ideas of mantissa and exponent trade-off and two's complement normalisation."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the written answer, bit count and final check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you help me with this floating point question? I can do part (a) a bit but part (b) with 54.8125 and 12 mantissa bits lost me."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "First clarify the two parts. In a floating-point number, what does the mantissa store and what does the exponent store? Answer in your own words."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Need the exact wording of Q1 and the 12-bit mantissa and 4-bit exponent detail",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "The source file shows Q1(a) asks for the effect of changing the bit allocation between mantissa and exponent when total bits are fixed [2]. Q1(b) gives 12 mantissa bits, 4 exponent bits, two's complement for both, and asks for the normalised representation of +54.8125 with working [3]. The mark scheme extract in this file only labels 1(a) and 1(b); it does not include detailed point markings."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Mantissa stores the significant digits and exponent moves the point. So more mantissa bits means more detail? More exponent bits means bigger numbers?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Keep those two ideas separate. With a fixed total number of bits, if you give more bits to the mantissa, what must happen to the exponent bits, and what happens to precision and range? Give both effects."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "More mantissa bits means fewer exponent bits, so better precision but smaller range. More exponent bits means fewer mantissa bits, so larger range but less precision."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That covers the trade-off. For part (b), what is the first job before you can use the 12 and 4 bit slots? Start with 54.8125."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I need to turn 54.8125 into binary. 54 is 110110 and .8125 is .1101, so 110110.1101."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now check normalisation. In two's complement normalised form, what must be true of the sign bit and the bit after the point for a positive number, and how many places must the point move for 110110.1101?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "I thought the point goes after the sign bit, but I am not sure. Is it five places left? I keep mixing up the shift count."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Test it against the rule. For a positive two's complement normalised mantissa, the sign bit is 0 and the next bit must be 1, so the value starts 0.1. Put the point before the first 1 of 110110.1101 and count the places. What shift count do you get?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Putting the point before the first 1 gives six places, so exponent is +6, which is 0110 in 4-bit two's complement. For the mantissa I need sign bit plus 11 bits after the point. I am not sure how many zeros to pad. Can you check my method?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out the part (a) trade-off between precision and range, converted 54.8125 to binary, applied the normalised two's complement rule, and corrected the shift to six for the exponent. That is the floating-point representation topic, syllabus 13.3. Now count the mantissa bits yourself and check every line of your working against the mark scheme for Q1(a) and Q1(b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What changes when you move bits from exponent to mantissa in a fixed-width floating-point format, and what checks are needed before writing a normalised two's complement mantissa?",
+  "what_a_good_answer_includes": [
+   "states more mantissa bits give greater precision and fewer exponent bits reduce range",
+   "states more exponent bits give greater range and fewer mantissa bits reduce precision",
+   "converts +54.8125 to binary",
+   "normalises by shifting the point until sign bit and next bit differ",
+   "records the shift as the exponent in 4-bit two's complement",
+   "pads or truncates the mantissa to exactly 12 bits with sign bit plus 11 fractional bits"
+  ],
+  "mark_scheme_link": "Q1(a) 2 marks for effect of allocation; Q1(b) 3 marks for normalised representation with working",
+  "common_mistakes": [
+   "confusing precision with range",
+   "moving the point the wrong number of places",
+   "using sign-and-magnitude instead of two's complement",
+   "forgetting to pad the mantissa to 12 bits",
+   "writing the exponent without two's complement form"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

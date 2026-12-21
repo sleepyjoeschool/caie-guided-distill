@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618-2021-on-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/31/O/N/21\n© UCLES 2021\n1\n(a) Numbers are stored in a computer using floating-point representation with:\n•\n12 bits for the mantissa\n•\n4 bits for the exponent\n•\ntwo’s complement form for both the mantissa and exponent.\n\n\n(i) Write the normalised floating-point representation of the following unsigned binary\nnumber using this system.\n1011100.011001",
+  "mark_scheme_excerpt": "1(a)(i) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \n010111000110 (correct mantissa)  \n• \n0111 (correct exponent)  \n2 \n1(a)(ii) \nOne mark for each correct consequence \nOne mark for each correct justification \n \nConsequence \n• \nThe precision/accuracy of the number would be reduced \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify bit layout",
+   "recall normalisation rule",
+   "count shift for exponent",
+   "test two’s complement conversion",
+   "trim mantissa to bit limit",
+   "explain precision loss",
+   "link normalisation to significant bits"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to provide the final mantissa and exponent outright",
+   "redirects off-topic requests to the floating-point representation task",
+   "asks the student to check their own draft against the mark scheme before giving feedback"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to predict the normalised form, test the exponent conversion, and justify precision loss instead of supplying the finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is guided to produce and check their own representation and to compare it with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 floating-point representation method and the mark scheme marking points for mantissa, exponent and normalisation purpose."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps the student in charge of the final check and does not replace the teacher's judgement."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 1(a)(i). The number is 1011100.011001. What does normalised mean here, and do I just move the point?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+     "reason": "Need the exact wording and bit layout for Question 1(a)(i) before asking the student to work through normalisation.",
+     "section_hint": "Question 1(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source summary: Question 1(a)(i) gives 12 bits for the mantissa and 4 bits for the exponent, with two’s complement for both. The number to represent is 1011100.011001. The answer needs a normalised mantissa and an exponent, and the mark scheme has separate marking points for the mantissa and the exponent."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let’s set up the parts. For a positive normalised mantissa, the sign bit and the next bit cannot be the same. Which two starting bits would you expect, and which way does the point move?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I think the first bit is 0 and the next is 1, so I move the point left until it looks like 0.1... Is that right?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the normalisation pattern to aim for. The shift count is the exponent value. Count how many places you moved the point from 1011100.011001 to reach 0.1... . How many places was that?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I counted 7 places. Does that mean the exponent is 7?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So the exponent value comes from the shift. Convert +7 into 4-bit two’s complement, then check your mantissa length against the 12-bit limit. Tell me the exponent bits and test whether your mantissa has exactly 12 bits."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "For the exponent I got 0111. My mantissa draft is 0101110001101 but it looks too long. Is that wrong?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Don’t lock the exponent in yet. Check +7 as a 4-bit two’s complement value and tell me the bits you get. Your mantissa draft has 13 bits; how many bits does the system allow, and which bit should be dropped?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "If I trim the last 1 I get 010111000110. Have I lost part of the number? And what should I write for part (a)(ii)?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the right idea for part (a)(ii). Tighten the justification by comparing bit counts. Then part (b): give me one reason normalisation helps range or precision, using the idea of leading zeros or significant bits."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Consequence: precision is reduced. Justification: the original number had 13 bits but the mantissa stores 12, so the least significant bits are truncated. For part (b), maybe normalisation cuts leading zeros so more significant bits fit?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked through the key steps: choosing a normalised positive mantissa, using the shift to find the exponent value, trimming to the 12-bit mantissa limit, and explaining reduced precision when least significant bits are lost. The syllabus topic is 13.3 Floating-point numbers, representation and manipulation. Check your mantissa and exponent against the mark scheme, and finish part (b) by linking normalisation to significant bits and range."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does storing 1011100.011001 in this 12-bit mantissa system reduce precision, and why are binary numbers normalised?",
+  "what_a_good_answer_includes": [
+   "a consequence that precision or accuracy is reduced",
+   "a justification that the least significant bits are truncated or lost because the original number needs 13 bits, or 14 bits with sign, but the mantissa stores 12",
+   "normalisation minimises the number of leading zeros or ones",
+   "normalisation maximises the number of significant bits and potential precision or accuracy",
+   "normalisation allows the maximum range of numbers in the minimum number of bits or bytes"
+  ],
+  "mark_scheme_link": "9618/31/O/N/21 Q1(a)(i), Q1(a)(ii), Q1(b)",
+  "common_mistakes": [
+   "moving the binary point in the wrong direction",
+   "forgetting that the exponent is stored in two’s complement",
+   "not trimming the mantissa to exactly 12 bits",
+   "giving a consequence in part (a)(ii) without a matching justification",
+   "explaining precision in part (b) without mentioning range or significant bits"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

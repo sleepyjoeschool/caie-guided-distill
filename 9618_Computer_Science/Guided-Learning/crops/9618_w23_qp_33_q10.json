@@ -1,0 +1,290 @@
+{
+ "crop_id": "9618-2023-w23-q3310-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2023,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the use of abstract data types, including stack and queue, within algorithms",
+   "Apply knowledge of declaration, push and pop operations to written pseudocode"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_33_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "10 A stack is to be set up using the information in the table.\nIdentifier\nData type\nDescription\nBasePointer\nINTEGER\npoints to the bottom of the stack\nTopPointer\nINTEGER\npoints to the top of the stack\nStack\nREAL\n1D array to implement the stack\n\nA constant, with identifier Capacity, limits the size of the stack to 25 items.\n\n(a) Write the pseudocode for the required declarations.",
+  "mark_scheme_excerpt": "10(a) \nOne mark per mark point (Max 3) \n3 \nMP1 \nCorrect constant declaration \nMP2 \nTwo correct variable declarations  \nMP3 \nCorrect array declaration \n \nExample answer: \nCONSTANT Capacity = 25 \nDECLARE BasePointer : INTEGER \nDECLARE TopPointer : INTEGER \nDECLARE Stack : ARRAY[1:25] OF REAL",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split the question into its three parts and take each part separately",
+   "recall of declaration syntax before writing code",
+   "worked comparison of one-item stack state to test the comparison operator",
+   "prompt to explain back in own words before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write the full answer or full pseudocode block for the student",
+   "does not confirm a completed answer line by line; asks the student to justify each line",
+   "declines non-syllabus requests and redirects to stacks and queues"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests the >= against > condition themselves using a one-item stack instead of being told which is right."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to hand over the finished declarations and asks for the student's own attempt each time."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning stays on the mark-scheme points for parts (a), (b) and (c) while the teacher keeps control of pacing and correction."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their own work against the mark scheme, so the final judgement stays with the learner and teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you just write out the declarations for 10a? I lost my notes and I want to check I have it right."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I won't write them for you, because part (a) is yours to produce and the checking comes after. Let's split it first. Part (a) carries three marks: one for the constant declaration, one for the two variable declarations, one for the array. Look at the table. Which identifier holds the size limit, and is that value fixed for the whole program or does it change?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+     "reason": "Need the exact wording of question 10 and the identifier table before questioning the student",
+     "section_hint": "Question 10"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 10 on 9618/33/O/N/23. A stack is set up from a table: BasePointer is INTEGER and points to the bottom of the stack, TopPointer is INTEGER and points to the top, Stack is a REAL 1D array that implements the stack. A constant Capacity limits the stack to 25 items. Part (a) asks for the declarations and is worth 3 marks. Part (b) asks the student to complete the function Pop and is worth 5 marks. Part (c) asks to compare and contrast the queue and stack ADTs and is worth 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now write me the first line only. Capacity is the size limit and it never changes, so what keyword goes in front of it in 9618 pseudocode, and what value do you assign?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "CONSTANT Capacity = 25. Then DECLARE BasePointer : INTEGER and DECLARE TopPointer : INTEGER. For the array I put DECLARE Stack : ARRAY[25] OF REAL, is that ok?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Two things to tighten. In a declaration, what punctuation sits between the identifier and its data type? And a 1D array in 9618 is written with two bounds, a lower and an upper. The stack holds 25 items and indexing starts at 1, so what are those two bounds?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "So DECLARE Stack : ARRAY[1:25] OF REAL. That looks better. Can we move to the Pop function now?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Part (b) is five marks, one for each correctly completed line, so each line counts. Start with the header. Pop takes nothing in as a parameter. What does it send back out, and what data type is that, judging by the Stack column in the table?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It sends back the item it popped, so FUNCTION Pop() RETURNS REAL. The IF line though, do I use >= or just >?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Picture the stack with exactly one item on it. What are TopPointer and BasePointer at that moment? If your condition were only >, would that last item ever get popped? Now, inside the IF when it is true, you need two statements: one reads the item, one moves the pointer. Which array element do you read, and which direction does the pointer move?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Item ← Stack[TopPointer] then TopPointer ← TopPointer - 1. But where does RETURN Item actually go?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Think about the empty case. If the stack is already empty when Pop is called, what does the function still have to hand back to the caller? So does RETURN belong inside the IF branch, or after ENDIF? Then part (c): in one word each, how does a queue give data back compared with a stack?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Queue is FIFO and stack is LIFO. For the similarity, both can change size I think, they aren't fixed length."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. You worked out that Capacity is a constant of 25, that both pointers are INTEGER, and that the array runs from index 1 to 25 holding REAL values. You worked out that Pop must return a REAL, that the condition has to be >= because the one-item stack sits with TopPointer equal to BasePointer, that you read Stack[TopPointer] before you decrease the pointer, and that RETURN goes after ENDIF so the empty case still returns something. You also worked out the FIFO and LIFO difference and that both ADTs can vary in size. This sits under topic 19, computational thinking and problem-solving, on stack and queue ADTs. Go back through your written lines with the mark scheme open and check each one against it, especially the array bounds and where RETURN sits."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why Pop uses TopPointer >= BasePointer rather than >, and give one similarity and one difference between a stack and a queue.",
+  "what_a_good_answer_includes": [
+   "a stack with a single item has TopPointer equal to BasePointer, so >= is needed or that item is never removed",
+   "reading the top item before the pointer is decreased",
+   "the function returns a value of type REAL, including when the stack is empty",
+   "a queue is FIFO and a stack is LIFO",
+   "both are ADTs of variable or indeterminate length",
+   "a stack has one accessible end and one moveable pointer, a queue has two accessible ends"
+  ],
+  "mark_scheme_link": "Question 10 parts (a), (b) and (c) mark points: constant, variables, array, function header, condition, item assignment, pointer update, return statement, FIFO versus LIFO, similarities and pointer differences.",
+  "common_mistakes": [
+   "writing ARRAY[25] OF REAL and dropping the lower bound",
+   "using a colon incorrectly or omitting it in the variable declarations",
+   "leaving out RETURNS REAL in the function header",
+   "using > instead of >= so the final item is never popped",
+   "putting RETURN inside the IF branch so nothing is returned when the stack is empty",
+   "giving only differences in part (c) and forgetting a similarity"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

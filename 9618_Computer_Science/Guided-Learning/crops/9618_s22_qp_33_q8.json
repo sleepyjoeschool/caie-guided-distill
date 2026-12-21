@@ -1,0 +1,330 @@
+{
+ "crop_id": "9618-2022-mj-q38-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "Show understanding of encryption, encryption protocols and digital certificates"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_33_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/22\n© UCLES 2022\n8\nA message is to be sent securely. Software uses a key to encrypt the message before it is sent.\n\n(a) (i) Give two reasons for using key cryptography.\n\n(ii) Give two methods of key cryptography that can be used.\n\n(b) When there is a secure exchange of key(s), the message is sent.\nThe use of quantum cryptography is being considered for the secure exchange.\n\n(b)(i) State two possible benefits of using quantum cryptography.",
+  "mark_scheme_excerpt": "8(b)(ii) \n8(a)(ii) \n8(a)(i) \n8(b)(i) \n9618/33",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the command word before answering",
+   "one reason per mark, not a rewording",
+   "name the method before describing it",
+   "contrast benefit and drawback pairs",
+   "say the answer back in exam wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full four-part answer",
+   "will not list all mark scheme points at once",
+   "will not answer a non-syllabus question, redirects to topic 17.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to separate two distinct reasons for encryption rather than accept a rewording, and to predict a benefit and drawback of quantum key exchange before naming them."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor frames draft answers as drafts and sends the student to the official mark scheme at the end instead of confirming marks itself."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to short prompts that a teacher would use in class and leaves the judgement of correct wording to the teacher and the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for writing and checking the answer; the tutor only asks questions and never supplies the finished response."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Small single-part steps keep the load low, and a student who is stuck is offered a short recall quiz rather than a long explanation."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor only reads the named question paper and mark scheme files for this paper and declines unrelated requests."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 8 of the security paper. Part (a)(i) says give two reasons for using key cryptography. I do not really know what it is asking for."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the words. The question says a message is encrypted with a key before it is sent. In your own words, what do you already understand a key to be here? One sentence is enough."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Is it like a password that scrambles the message?"
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+     "reason": "Need the exact wording of question 8 parts before guiding the student",
+     "section_hint": "8"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "File 9618_s22_qp_33.txt, Paper 3 variant 3, May/June 2022, question 8. Four parts, each worth 2 marks. (a)(i) give two reasons for using key cryptography. (a)(ii) give two methods of key cryptography. (b)(i) state two possible benefits of using quantum cryptography for the secure exchange of key(s). (b)(ii) state two possible drawbacks. No insert and no diagram for this question."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is close enough for a start. Take (a)(i) on its own. It wants two reasons, and two marks means two different ideas. Why would anyone bother encrypting a message at all? Give me one reason."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "So nobody else can read it while it is travelling."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is one idea, secrecy of the contents. The second mark needs a different idea, not the same one reworded. Think about what the receiver may want to know about the message apart from what is inside it. What else can the key help them check?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Maybe that it actually came from the person it says it came from? Or that nobody changed it on the way?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Keep both of those in mind. Now say your two reasons back to me the way you would write them in the answer booklet, one short line each."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "1. It keeps the message confidential. 2. It proves the sender is who they say they are."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That draft is workable. Move to (a)(ii), which asks for two methods of key cryptography. Before you name anything, what does the word symmetric mean when two people are using keys?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Same key on both sides?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Yes. So the methods you name will contrast a shared key with something else. If one key is made public and the matching key is kept private by the owner, what would that method be called?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Asymmetric? And the other one is just symmetric, so those are my two methods."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Write those two names into your draft for (a)(ii). Now part (b) switches to quantum cryptography for exchanging the key. Predict one benefit: which weakness of ordinary key exchange would quantum methods address?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "I am not sure. Can you give me a quick practice quiz on this instead?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Short quiz then, answer from memory. One, name one method of key cryptography. Two, give one reason to encrypt a message. Three, guess one drawback of quantum cryptography: think about what the equipment itself needs and what that means for a school or a small company."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Method: asymmetric. Reason: keeps it private. Drawback: it needs special hardware and that costs a lot?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Also for the drawbacks, maybe it only works over short distances?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You have done the useful work here yourself. You picked apart a four-part question on key cryptography and quantum key exchange, separated two distinct reasons for encrypting a message, named a shared-key method and a public and private key method, and started predicting benefits and drawbacks of quantum methods rather than guessing. That sits in topic 17.1, encryption, encryption protocols and digital certificates. Now open the mark scheme for 9618/33 question 8 and check your own lines against each part, and rewrite any line where your wording does not match the idea in the scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "State two reasons for using key cryptography and two methods of key cryptography.",
+  "what_a_good_answer_includes": [
+   "Two distinct reasons, one per mark, not the same reason worded twice",
+   "Reasons linked to what encryption achieves for the message, such as keeping contents secret and letting the receiver trust who sent it or that it was not altered",
+   "Two named methods of key cryptography, correctly contrasted as a shared key method and a public and private key method",
+   "Correct spelling of the method names so the examiner can credit them"
+  ],
+  "mark_scheme_link": "9618/33 May/June 2022 question 8, parts (a)(i) and (a)(ii), 2 marks each; parts (b)(i) and (b)(ii) also 2 marks each",
+  "common_mistakes": [
+   "Giving the same reason twice in different words and losing the second mark",
+   "Describing how encryption works instead of giving a reason for using it",
+   "Writing a description of a method instead of naming the method",
+   "Mixing up benefits and drawbacks in part (b), for example giving a benefit where a drawback is asked for",
+   "Leaving a two mark part with only one point"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_33.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_extract_limited_to_part_headings"
+  ]
+ }
+}

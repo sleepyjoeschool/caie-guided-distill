@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618_w22_qp_21_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a CASE structure",
+   "Define and use a procedure",
+   "Define and use a function"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/22\n© UCLES 2022\n7\nA simple arithmetic expression is stored as a string in the format:\n\n\n<Value1><Operator><Value2>\n\nAn operator character is one of the following: ' + '  ' − '  ' * '  ' / '\n\nExample arithmetic expression strings:\n\n\n\"803+1904\"\n\n\"34/7\"\n\n(a) A procedure Calculate() will:\n•\ntake an arithmetic expression string as a parameter\n•\nevaluate the expression\n•\noutput the result.",
+  "mark_scheme_excerpt": "7(a)(i) \nOne mark per point (Max 7) as follows: \n7 \n \n1 \nDeclaration of local variables for Par1 Par2 and Par3 \n2 \nLoop to end of (parameter) string // until operator is found \n3 \n \nExtract a character in a loop... \n4 \n \nAttempt at extraction of three parts of expression using substring \nfunctions \n5 \n \nCompletely correct extraction of all three parts of expression \n6. \nConvert string to Integer using STR_TO_NUM(<something \nsensible>) \n7 \nAttempt to interpret at least two operators (Par2): + - * / \n8 \nCorresponding correct calculation (all operators) and final Output of \nresult",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question stem back to the student",
+   "point to the insert function table",
+   "test one line of the student's draft on the worked example string",
+   "ask student to justify a declared data type",
+   "ask student to state a reason in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the complete procedure for the student",
+   "will not state the full mark scheme answer",
+   "will not give the function header and the (b) answer together in one turn",
+   "declines non-syllabus requests and points back to topic 11"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never approves a whole draft; it asks the student to test each line against the supplied string functions and the example expression before accepting it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The draft stays the student's own work, and the tutor asks for the reasoning behind each change rather than handing over corrected code to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme order and the insert function definitions, so the teacher can see which mark points the student reached unaided."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the declared data types, the header and the (b) example, and the wrap-up asks them to check their own working against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for 7(a)(i), can you check it? PROCEDURE Calculate(Expression : STRING) DECLARE Par1, Par2, Par3 : STRING DECLARE Val1, Val2, Result : INTEGER FOR Index <- 1 TO LENGTH(Expression) ThisChar <- MID(Expression, Index, 1) IF IS_NUM(ThisChar) = FALSE THEN Par1 <- LEFT(Expression, Index - 1) Par2 <- ThisChar Par3 <- RIGHT(Expression, Index) ENDIF NEXT Index Val1 <- STR_TO_NUM(Par1) Val2 <- STR_TO_NUM(Par3) CASE OF Par2 PLUS : Result <- Val1 + Val2 MINUS : Result <- Val1 - Val2 MULTIPLY : Result <- Val1 * Val2 DIVIDE : Result <- Val1 / Val2 ENDCASE OUTPUT Result ENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I have read the whole draft and I am not marking it yet. Start with the line that sets Par3. In your own words, what does RIGHT need as its second argument, a number of characters or a position in the string?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_w22_in_21.txt",
+     "reason": "Need the exact string function signatures and worked examples before commenting on the student's substring lines",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618/21/O/N/22, page 2, String and Character Functions. LEFT(ThisString : STRING, x : INTEGER) RETURNS STRING returns the leftmost x characters, example LEFT(\"ABCDEFGH\", 3) returns \"ABC\". RIGHT(ThisString : STRING, x : INTEGER) RETURNS STRING returns the rightmost x characters, example RIGHT(\"ABCDEFGH\", 3) returns \"FGH\". MID(ThisString : STRING, x : INTEGER, y : INTEGER) RETURNS STRING returns a string of length y starting at position x, example MID(\"ABCDEFGH\", 2, 3) returns \"BCD\". LENGTH returns an integer length. IS_NUM returns TRUE if the value is a valid numeric value. STR_TO_NUM returns a numeric representation of a string."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The insert says RIGHT takes a count of characters, not a position. Test your line on the example in the question, \"803+1904\". The plus sign sits at position 4, so your code passes 4. How many characters does RIGHT hand back there, and what should Par3 actually hold?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It gives me the last 4 characters, so \"+190\". That is wrong, I want \"1904\". So the second argument has to be LENGTH(Expression) - Index instead of Index."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That fixes the split. Now go to your DECLARE lines. You have Val1, Val2 and Result as INTEGER. Take the DIVIDE line and work it out: what does 803 / 2 give, and can an INTEGER variable hold that value?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "803/2 is 401.5. So no, INTEGER cannot hold it. Does that mean Result should be declared REAL?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is your decision to make, but look ahead to part (a)(ii). The header there uses the word RETURNS and the mark scheme gives it a return type. Which type would you put after RETURNS, and does that agree with the DECLARE line you just questioned?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "REAL, because a division can give a decimal. So FUNCTION Calculate(Expression : STRING) RETURNS REAL. Is the whole header just that?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the header, and part (a)(ii) is only one mark. Leave it there and move to part (b). Give me one string that is in the correct format, digits then a single operator then digits, but still cannot be evaluated."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Would \"23/0\" count?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "It fits the format, yes. Now explain it without copying the mark scheme. What actually goes wrong inside the program when it reaches that operator and that second value?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "You are dividing by zero, so the result is undefined and the program crashes."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out three things yourself: Par3 needed LENGTH(Expression) - Index because RIGHT counts characters, Result needed a type that can hold a decimal after division, and the function header carries a return type. You also produced a correctly formatted expression that fails at run time and gave a reason in your own words. That sits in 9618 topic 11, Programming, mainly 11.3 Structured Programming with the CASE structure from 11.2. Go through the mark scheme for 7(a)(i) and 7(b) line by line against your own draft and see which points your wording already earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the expression string \"803+1904\", explain why Par3 must be RIGHT(Expression, LENGTH(Expression) - Index) and not RIGHT(Expression, Index).",
+  "what_a_good_answer_includes": [
+   "RIGHT takes a count of characters, not a position",
+   "the operator position is 4, so RIGHT with 4 would give \"+190\" which includes the operator",
+   "the characters after the operator number 4 here, and LENGTH - Index gives that count in general",
+   "LEFT with Index - 1 correctly gives the digits before the operator",
+   "the three parts Par1, Par2, Par3 then feed STR_TO_NUM and the CASE structure"
+  ],
+  "mark_scheme_link": "7(a)(i) points 4 and 5: attempt at extraction of three parts using substring functions, and completely correct extraction of all three parts",
+  "common_mistakes": [
+   "passing the operator position as the count to RIGHT",
+   "declaring Result as INTEGER so a division result is lost",
+   "using LENGTH - Index + 1 or Index - 1 in the wrong place",
+   "converting Par1 and Par3 to numbers before the split is done",
+   "writing the function header without the RETURNS type, or returning an INTEGER",
+   "giving a (b) example that is not in the required digits-operator-digits format"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_in_21.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_21_q7",
+  "variant": 2
+ }
+}

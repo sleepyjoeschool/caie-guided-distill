@@ -1,0 +1,398 @@
+{
+ "crop_id": "9618-2024-mj-q116-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables, including SELECT ... FROM, GROUP BY, COUNT"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/24\n© UCLES 2024\n[Turn over\n6\nA company is developing a website that will allow users to create an account and then play a quiz every day. The data about the users and the quizzes are stored in a database.\n\nA user must select a unique username and enter a valid email address to create an account. All users must be over the age of 16. A new quiz is given to the users every day. Each quiz is stored in its own text file.",
+  "mark_scheme_excerpt": "6(a) \n1 mark each: \n6 \n \n \nUser table with the username as the Primary Key \n \n… containing at least email address, date of birth / age and rating \n \nQuiz table with Quiz ID or date or file name as the Primary Key. \n \n… containing at least the other field(s) not used as the PK \n \nA joining table with an appropriate name including at least fields for user identification, quiz identification and score",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the scenario in the student's own words",
+   "name the entities before naming any fields",
+   "one table at a time, key first then fields",
+   "ask the student to justify a key choice out loud",
+   "compare a draft against the wording of the question, not against the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write out the full three-table answer for the student",
+   "will not give the finished SQL scripts as a block to copy",
+   "declines off-topic requests and returns to the database topic",
+   "will not guess exam wording that is not in the source file"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test their own table design against the scenario wording before any marking language is used."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished 3NF design and the SQL scripts are never written out by the tutor; the student produces and defends their own draft."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme order of key, fields, then relationships, so a teacher can pick up the lesson from any turn."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor ends by sending the student to the mark scheme to check their own working, keeping the judgement with the student and teacher."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Small steps and short turns keep the load low, and wrong answers are treated as something to test rather than a failure."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the supplied question, mark scheme and syllabus extracts are used, and off-topic input is redirected rather than answered."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have this database question and I do not really know where to start. It says make a 3-table design but I can only see users and quizzes."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Two things first. What exactly is part (a) asking you to produce, and in what written format? Read the instruction under the question and tell me that back to me."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+     "reason": "Need the exact wording of question 6 part (a) and the scenario details before asking the student to name entities",
+     "section_hint": "Question 6, part (a) and the opening scenario"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6, paper 1 variant 1. Part (a) asks for a 3-table design normalised to Third Normal Form, given in the format TableName(PrimaryKey, Field1, Field2, ...) and is worth 6 marks. Scenario facts: unique username, valid email address, users over 16, one new quiz each day, each quiz stored in its own text file, the database stores the filename of each quiz and the date it can be played, a user gets a score for each quiz they complete and scores give a rating such as Gold."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. Now forget tables for a moment. From that scenario, what things is the system keeping data about? List them in your own words and tell me how many you get."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The users, the quizzes, and the scores. Is the rating a separate thing?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Say a bit more about the rating. Is a rating its own item the company keeps, or does it belong to something else already in your list? Explain which one and why."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "I think the rating belongs to the user, because each user gets one rating. So it is a field in the user table."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is worth testing before you move on. Where were you planning to put the score, and what happens to your design if two different users complete the same quiz?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I was going to put the score in the quiz table. Then both users would share one score, which is wrong because they could get different scores."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So the score needs a home of its own. What does one row of that third table actually represent, and what would you use as its key? Answer in a sentence."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "One row is one user doing one quiz, with their score. The key... maybe a new number? Or the username and quiz together?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Hold that and go back to the user table. The question says the username must be unique. Does that change which field you would choose as the key, and does it change what you do about the 'over 16' rule?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Yes, Username can be the key instead of a new ID. For the age rule I could store DateOfBirth. So USER(Username, Email, DateOfBirth, Rating)."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That draft looks reasonable. Before you write the quiz table, tell me what the question says is stored about each quiz, so you pick the right key."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It says the filename and the date it can be played. So QUIZ(QuizID, Date, Filename)? I added a QuizID because it needs a key."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Which of your three fields could work as the primary key, and which one is exactly duplicated by every quiz that has no separate ID? Think about which field can never repeat."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "The Date can never repeat because there is one quiz per day. So Date works and the filename is the thing stored about the quiz. I am stuck on part (b) though, what actually is a logical schema? Is it the same as the data dictionary?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Good question, take them one at a time. A data dictionary is data about the data. Looking at your three tables, what sort of things would go into it for one field, say Email?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "The field name, the data type, maybe a validation rule that it must contain an @. And that it belongs to the USER table."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That is the metadata idea. Now the logical schema. If I asked two students to design this database, one on MySQL and one on a different DBMS, what would their logical schemas have in common and where would they start to differ?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "They would both have the same tables and links but not the same SQL code. So the logical schema is the design itself, before you pick the system."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "Then say where an E-R diagram or the entities fit into that. One sentence, and use the word design in it."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "The E-R diagram is part of the logical schema because it shows the design of the entities and relationships without being tied to a platform."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Now part (c). In the FARMING database the EVENT table already exists. Which SQL statement changes an existing table definition rather than creating a new one? Name the statement, then tell me what clause you would add to it."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "ALTER TABLE. Then ADD something... I am not sure of the exact keywords for a foreign key."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "Put it in two pieces. What keyword names the field as a foreign key, and what keyword tells the DBMS which table and field it points to? Write only those two keywords plus the brackets for now."
+  },
+  {
+   "turn": 28,
+   "role": "student",
+   "text": "FOREIGN KEY(PlayerID) and REFERENCES PLAYER(PlayerID). So ALTER TABLE EVENT ADD FOREIGN KEY(PlayerID) REFERENCES PLAYER(PlayerID);"
+  },
+  {
+   "turn": 29,
+   "role": "tutor",
+   "text": "Keep that. Last part: you need the number of events each player has completed. Which clauses does a count-per-group query need, and which field goes inside COUNT? Try it as a practice run first, do not worry if it is wrong."
+  },
+  {
+   "turn": 30,
+   "role": "student",
+   "text": "SELECT PlayerID, COUNT(EventID) FROM EVENT ... then I get stuck. Do I need GROUP BY? And should it be COUNT(EventID) or COUNT(*)? And do I need ORDER BY?"
+  },
+  {
+   "turn": 31,
+   "role": "tutor",
+   "text": "Two of those calls are close and one is not needed here. You want a count for each player, so which clause makes the rows split per player, and does ORDER BY change the number you get or only how it is shown?"
+  },
+  {
+   "turn": 32,
+   "role": "student",
+   "text": "GROUP BY PlayerID splits it per player. ORDER BY only sorts the output, it does not change the count, so I can leave it out."
+  },
+  {
+   "turn": 33,
+   "role": "tutor",
+   "text": "Good. That is where you stop and check yourself. You worked out that the scenario has three things to store, that a rating belongs inside the user entity, that a score belongs to one user plus one quiz so it needs its own linking table, and that Username and Date can both carry a key. You also separated data dictionary metadata from the platform independent logical schema, and you built the ALTER TABLE FOREIGN KEY statement and the count per player query yourself. This is topic 8, Databases, sections 8.1, 8.2 and 8.3: database concepts, DBMS features and DDL and DML. Now put your own three tables, your two definitions and your two SQL scripts next to the mark scheme and check them line by line, including which field you used as the key in each table."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A company stores users, quizzes and scores in a database. Each user has a unique username, and each quiz is stored in its own file with a playable date. Explain how you would design the three tables to Third Normal Form and what the score field depends on.",
+  "what_a_good_answer_includes": [
+   "A user table whose primary key is the username, holding at least email, date of birth or age, and rating",
+   "A quiz table whose primary key is the quiz date or quiz ID or filename, holding the remaining quiz fields",
+   "A linking table holding user identification, quiz identification and score, with its own key and foreign keys matching the other two primary keys",
+   "A data dictionary described as data about the data such as field names, data types, validation rules and keys, with an example",
+   "A logical schema described as a platform independent conceptual design such as entities, an E-R diagram or views",
+   "ALTER TABLE EVENT with ADD FOREIGN KEY(PlayerID) REFERENCES PLAYER(PlayerID)",
+   "SELECT PlayerID and COUNT of EventID from EVENT, grouped by PlayerID"
+  ],
+  "mark_scheme_link": "9618/11/M/J/24 question 6 mark scheme, parts (a) 6 marks, (b) 4 marks, (c)(i) 2 marks, (c)(ii) 3 marks",
+  "common_mistakes": [
+   "Putting the score inside the quiz table so all users of one quiz share a score",
+   "Choosing a made-up ID when the question already says the username is unique",
+   "Forgetting the foreign keys in the linking table",
+   "Describing the logical schema as the data dictionary, or giving no example for either feature",
+   "Leaving Date in the quiz table but also using a separate ID without saying which is the key",
+   "Using ORDER BY instead of GROUP BY in the count query",
+   "Putting the wrong field inside COUNT, or counting rows that were never grouped"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

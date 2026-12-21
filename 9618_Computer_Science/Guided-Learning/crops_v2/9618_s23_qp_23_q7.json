@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618_s23_qp_23_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/23\n© UCLES 2023\n7\nA school has a library system which allows students to borrow books for a length of time.\nInformation relating to students and books is stored in text files. Student information includes\nname, home address, email address, date of birth, tutor and subject choices. Book information\nincludes author, title, subject category, library location and the date that the book was borrowed.\n\nA program helps the staff to manage the borrowing of books.\n\n(a) A new module needs to be written to generate emails to students who have an overdue book. Students who are sent an email are prevented from borrowing any more books until the overdue book is returned.",
+  "mark_scheme_excerpt": "7(a)(i) \n1 \nTo filter out information (that is not necessary to solve the problem) // \nto include only essential information \n© UCLES 2023 \nPage 6 of 10 \n\n===== PAGE 7 =====\n9618/23 \nCambridge International AS & A Level - Mark Scheme \nMay/June 2023\nPUBLISHED \n\n7(a)(ii) \nRequired: \nStudent : Student name / email (address) \nLoan: Return/Issue date \nBook: Book title",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question stem back to the student before judging their draft",
+   "list the data fields the question gives, then test each field against the module's job",
+   "one sentence limit for the purpose of abstraction",
+   "counterexample question to separate abstraction from deletion or hiding",
+   "prompt the student to connect the borrowing block to the return operation"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer to 7(a)(i), 7(a)(ii) or 7(a)(iii)",
+   "will not confirm a draft as correct or give the mark breakdown",
+   "will not do the structure chart for 7(b) for the student",
+   "will not answer non-computer-science requests, redirects to topic 9.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft item against the module's stated job instead of being told which entry earns the mark."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a model answer and sends the student to the mark scheme to compare their own wording."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning is staged so the class teacher can still review the reasoning and intervene where the student stalls."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the judgement about which data field the module needs, and the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 7(a)(ii). I put required: book title, because we need to know which book is late. Not required: student name, because the module only sends an email so the name doesn't matter. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+     "reason": "Check the exact data fields listed in question 7 and what the new module is asked to do, so the draft can be tested against the question wording",
+     "section_hint": "Question 7(a)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7 states that student information includes name, home address, email address, date of birth, tutor and subject choices. Book information includes author, title, subject category, library location and the date the book was borrowed. The new module generates emails to students who have an overdue book, and students who are sent an email are prevented from borrowing any more books until the overdue book is returned. Part (a)(ii) asks for one item required and one item not required, each with a justification."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Read the module's job again from that list. It has to reach a student with an overdue book. What does the program actually need in order to deliver that email, and does the student's name help it do that?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It needs the email address, otherwise it has nowhere to send it. The name doesn't really help, you can't post an email to a name."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Keep the email address as your required item and let go of the name. Now pick the other half: which field from the student record would you say is not required, and give me the reason in one line?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Home address. The module never posts anything, it only emails, so the address is no use to it."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That reason is doing the work the mark needs, so hold on to it. Now move up to 7(a)(i). One sentence, your own words: what is abstraction for when a module like this is being designed? Try to avoid the words delete and hide."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It means picking out only the details this module needs and leaving the rest of the record out of the design."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "A classmate tells you abstraction means the unused data gets deleted from the text files. If that were true, what would happen to the library's stored home address for that student once the module had run?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It would be gone. Then staff couldn't post a letter home or check anything later, so that can't be what abstraction does."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So the file keeps everything and the module simply ignores what it does not need. That gap is where marks are usually lost. Now to 7(a)(iii): the overdue book comes back. Give me one operation the program must carry out on the loan data."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Mark the loan as returned, or update the loan record so it isn't overdue any more. I'm stuck on the second one."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Go back to the module's job in the question stem. Something happened to that student while the book was out. What was stopped, and what has to be undone now?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "They were blocked from borrowing. So operation two is to take them off the block so they can borrow again."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You corrected your required item to the email address, chose the home address as not required and justified it from the module's job, put the purpose of abstraction into your own words, and separated it from deleting data before naming two operations on return. That is syllabus 9.1, Computational Thinking Skills, using abstraction, applied to Paper 2 question 7(a). Take your written answers and compare them with the mark scheme wording yourself, especially the justification lines, and see which of your points match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 7(a)(i) and 7(a)(ii): state the purpose of abstraction in this library module in one sentence, then give one item the module needs and one item it does not need, with a justification for each.",
+  "what_a_good_answer_includes": [
+   "purpose of abstraction given as filtering out or including only the information essential to this problem, not hiding data and not deleting it",
+   "required item taken from student name or email address, the loan return or issue date, or the book title, with a justification tied to sending the overdue email",
+   "not required item taken from student home address, date of birth, tutor or subject choices, or book library location, category or author, with a justification saying why this module does not use it"
+  ],
+  "mark_scheme_link": "9618/23 May/June 2023 mark scheme, question 7(a)(i) worth 1 mark and 7(a)(ii) worth 2 marks",
+  "common_mistakes": [
+   "describing abstraction as hiding data or as a security measure",
+   "claiming abstraction deletes the unused fields from the text files",
+   "naming a not required item that the module actually needs, such as the student email address",
+   "writing a justification that only repeats the item name instead of saying why the module does not use it"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s23_in_23.pdf"
+  ],
+  "parent_crop_id": "9618_s23_qp_23_q7",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

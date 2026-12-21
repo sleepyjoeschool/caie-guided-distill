@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2022-mj-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/22\n© UCLES 2022\n[Turn over\n3\nThe table shows part of the instruction set for a processor. The processor has one general purpose\nregister, the Accumulator (ACC).\nInstruction\nExplanation\nOpcode\nOperand\nAND\n#n\nBitwise AND operation of the contents of ACC with the operand\nAND\n<address>\nBitwise AND operation of the contents of ACC with the contents\nof <address>\nXOR\n#n\nBitwise XOR operation of the contents of ACC with the operand\nXOR\n<address>\nBitwise XOR operation of the contents of ACC with the contents\nof <address>",
+  "mark_scheme_excerpt": "3(a) \n1 mark for correct opcode and 1 mark for corresponding operand \n2 \n \nOR #255 // OR #154 // XOR #154  \n \ne.g. \n \nOR... \n \n... #255 \n3(b) \n1 mark for correct opcode and 1 mark for corresponding operand \n2 \n \nXOR #255  \n \ne.g. \n \nXOR... \n \n... #255 \n3(c) \n7E \n1 \n3(d) \n11110000 \n1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "opcode table recall",
+   "bit by bit comparison",
+   "8-bit mask width",
+   "two's complement place value",
+   "part by part mark scheme check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "If asked for the final answer, ask the student to check one part against the mark scheme.",
+   "If asked to solve the whole question, break it into one part at a time.",
+   "If asked about non-syllabus content, redirect to 4.2 or 4.3."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test AND against XOR instead of stating the rule."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student checks their own draft against the mark scheme and does not copy a full answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Guidance stays tied to the 9618 instruction table and the mark scheme wording."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing and checking each part."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 3. What does bitwise mean here?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "Need the exact instruction table and ACC values before guiding question 3.",
+     "section_hint": "Question 3 instruction set and parts (a) to (e)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source check: Question 3 lists AND, XOR and OR with #n or <address> operands. ACC holds 01100101 in parts (a) and (b). Part (a) target is 11111111. Part (b) target is 10011010. Parts (c) to (e) cover hex conversion, a three-place logical left shift, and 12 - 127 in 8-bit binary."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Look at the table first. ACC starts as 01100101 in (a) and (b). In (a), what changes between that start value and 11111111?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Every bit becomes 1. So I need to set bits."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Which opcode sets a bit to 1 when one input is 1? And what does #n mean in the table?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "OR? But I'm not sure what denary number to put after #."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "ACC is 8 bits. What denary value do you get from eight 1s? Work it out from 2^8 minus 1."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I got eight ones, but I keep mixing up the power of two. For (b) I thought XOR with all ones, but my friend said AND."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Test the AND idea. If you AND 01100101 with 11111111, what happens to each bit? Does that match 10011010?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "AND keeps the original bits, so no. XOR flips them."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So for (b), should the operand be a denary number or an address? Check the # note."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Denary operand. For (e) I wrote 127 = 01111111 and 12 = 00001100, then 01111111 - 00001100 = 01110011. Is that right?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Check the order. 12 minus 127 should be negative. What method do you know for negative 8-bit binary?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Two's complement. Can I have a quick practice on masks?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Try one quick practice. ACC holds 00001111. Which opcode and mask would clear the lower four bits to zero?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "AND with 11110000? That clears the low bits."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out how to match the target bits to an opcode and operand, and you tested the AND versus XOR idea. You also spotted that 12 minus 127 needs two's complement and practised a mask example. This is syllabus 4.2 Assembly Language and 4.3 Bit manipulation. Check your own working for 3(a) to 3(e) against the mark scheme, part by part."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How do you choose an opcode and operand for a bit manipulation instruction?",
+  "what_a_good_answer_includes": [
+   "Match the target bit change to AND, OR or XOR",
+   "Use #n when the operand is a denary value",
+   "Use an address operand when the value is held in memory",
+   "For an 8-bit ACC, use an 8-bit mask and check each bit",
+   "For subtraction, convert to two's complement and keep 8 bits"
+  ],
+  "mark_scheme_link": "9618_s22_ms_12 question 3(a) to 3(e): opcode and operand marks, hex conversion, logical shift result and two's complement working",
+  "common_mistakes": [
+   "Using AND when the target needs bits flipped",
+   "Forgetting the # before a denary operand",
+   "Losing the 8-bit width in two's complement",
+   "Shifting in zeros from the wrong side for a logical left shift"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

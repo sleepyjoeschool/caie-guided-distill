@@ -1,0 +1,328 @@
+{
+ "crop_id": "9618_s22_qp_43_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement a circular queue using a 1D array",
+   "Use head pointer, tail pointer and number of items to manage queue state and wrap-around",
+   "Write program code for enqueue and dequeue operations on an abstract data type"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_43_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+  "question_number": 3,
+  "paper": 4,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/43/M/J/22\n© UCLES 2022\n3\nA program uses a circular queue to store strings. The queue is created as a 1D array, QueueArray,\nwith 10 string items.\n\nThe following data is stored about the queue:\n•\nthe head pointer initialised to 0\n•\nthe tail pointer initialised to 0\n•\nthe number of items in the queue initialised to 0.\n\n(a) Declare the array, head pointer, tail pointer and number of items.",
+  "mark_scheme_excerpt": "3(a)\n9618/43\nMay/June 2022\nMarks\nFUNCTION Enqueue(BYREF QueueArray[] : STRING, BYREF HeadPointer : Integer, BYREF\nTailPointer : Integer, NumberItems : INTEGER, DataToAdd : STRING) RETURNS\nBOOLEAN\n1 mark for function heading and end, dealing with ByRef\n1 mark per complete statement (5)\nIF NumberItems = 10 THEN\nRETURN FALSE\nQueueArray[TailPointer] <- DataToAdd\nIF TailPointer >= 9 THEN\nTailPointer <- 0\nELSE\nTailPointer <- TailPointer + 1\nNumberItems <- NumberItems + 1\nRETURN TRUE",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace of the queue state after each Enqueue call",
+   "prompt to decide which variable actually tracks fullness",
+   "blank pseudocode skeleton kept on screen",
+   "mark scheme summary used as a checklist, not an answer key"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the completed Enqueue or Dequeue function for the student",
+   "will not list the mark points as a finished model answer",
+   "declines requests that are not about the 9618 syllabus or this question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft against the queue state and finds the off-by-one full check before any correction is offered."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor prompts and hints only; the final code stays with the student so submitted evidence is their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the published mark points for 3(b) and 3(c) and keeps the questioning inside the 9618 outcome 19.1."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the program and decides what to change; the tutor never supplies the finished function."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my part (b) draft. I store the string, then add one to NumberItems, and I check IF NumberItems = 9 THEN RETURN FALSE. It runs, but when I put 11 items in, the 11th one still gets stored instead of being rejected. What is wrong with it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I point at anything, tell me two things from the setup: how many string slots QueueArray has, and what NumberItems is actually counting."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+     "reason": "Need the exact wording of part (b) blanks and the initial pointer values so the hint matches the paper",
+     "section_hint": "Question 3 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary of the question paper: QueueArray is a 1D array of 10 string items. HeadPointer, TailPointer and NumberItems all start at 0. Part (b) has a five-blank Enqueue function: a full check on NumberItems, a FALSE return, the array index for the new item, a tail wrap when TailPointer >= 9, and an increase to NumberItems."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The summary says the full check is made on NumberItems, not on the tail position. So which value of NumberItems means the queue is genuinely full, and why is TailPointer the wrong thing to test?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It has to be 10, because the array holds 10 strings. TailPointer just shows where I write next. If I had dequeued some items the tail could be at 9 while the queue is not full."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test your own draft now. It checks NumberItems = 9. After nine successful adds NumberItems is 9. What does your code do with the tenth string you try to add?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It says the queue is full and returns FALSE. So it throws away the tenth item, and the eleventh one too, but my test showed the eleventh got stored."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Trace it once more with the count going up only on success. If the tenth is rejected, what is NumberItems on the eleventh call, and what does your test do then? That explains the behaviour you saw."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "On the eleventh call NumberItems is still 9, so my check passes and it stores it. My boundary is one too low."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now fix the boundary in words only. Which line stores the new string, which pointer moves after the store, and when does that pointer go back to 0?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "QueueArray[TailPointer] gets the data. Then if TailPointer >= 9 I set it to 0, otherwise I add 1. And NumberItems goes up by one after that."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Keep that order. Move to part (c). Before Dequeue reads QueueArray[HeadPointer], what condition tells you there is nothing to return, and what should the function return in that case?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "NumberItems = 0 means empty. Then it returns \"FALSE\"."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s22_qp_43_q3",
+     "part": "3(c)"
+    }
+   }
+  },
+  {
+   "turn": 16,
+   "role": "tool",
+   "text": "Mark scheme summary for 3(c): the mark points are function heading and end, a check that the queue is empty, returning FALSE when empty, accessing the item at the head, incrementing the head, setting the head to 0 on the wrap, decreasing NumberItems, and returning the value. Maximum 6 marks."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have the empty check. From that list, what two changes happen after you read the item, and what wrap test is used on the head?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "HeadPointer = HeadPointer + 1, then NumberItems = NumberItems - 1. And if HeadPointer >= 9 after the increment, HeadPointer becomes 0. Then return the value I read."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Explain back the whole Dequeue in your own words, then tell me how part (d) has to use it: how many inputs, what message after each Enqueue call, and how many Dequeue calls."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Dequeue checks empty and returns FALSE, otherwise reads the head item, moves the head with the wrap, lowers the count and returns the item. In (d) I loop 11 times taking a string, call Enqueue and print successful or unsuccessful, then call Dequeue twice and print each returned value."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out the full check by count instead of tail position, the off-by-one in your own draft, the order of store then tail wrap then count increase, the empty test, the head move with its wrap and the count decrease, and the shape of the main loop for 11 inputs with two Dequeue calls. That is syllabus topic 19.1, algorithms and abstract data types, with a circular queue on a 1D array. Now check your own saved code line by line against the mark scheme for 3(b) and 3(c) and see which mark points your working already hits."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a circular queue held in a 10-slot array, how do the full check and the tail wrap work, and what must Dequeue test before reading the head item?",
+  "what_a_good_answer_includes": [
+   "the queue is full when NumberItems reaches 10, not when TailPointer reaches 9",
+   "Enqueue returns FALSE without storing when full, and returns TRUE after a successful add",
+   "the new item goes into QueueArray[TailPointer], then TailPointer wraps to 0 when it is at 9, otherwise it increases by 1",
+   "NumberItems increases by 1 after a successful add",
+   "Dequeue returns FALSE when NumberItems is 0",
+   "otherwise Dequeue reads QueueArray[HeadPointer], increments the head, wraps it to 0 when needed, decreases NumberItems and returns the item"
+  ],
+  "mark_scheme_link": "9618/43 May/June 2022 mark scheme, question 3(b) and 3(c)",
+  "common_mistakes": [
+   "testing TailPointer instead of NumberItems for a full queue",
+   "using NumberItems = 9 as the full condition, so the tenth item is rejected and the eleventh is accepted",
+   "increasing NumberItems before checking whether the add was allowed",
+   "forgetting the tail or head wrap back to 0",
+   "reading the head item before testing whether the queue is empty"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s22_ms_43.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_43_q3",
+  "variant": 2
+ }
+}

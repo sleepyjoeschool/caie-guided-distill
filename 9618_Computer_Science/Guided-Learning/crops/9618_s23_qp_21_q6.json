@@ -1,0 +1,329 @@
+{
+ "crop_id": "9618-2023-mj-q16-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as structured English",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write an IF statement",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q6",
+  "source_file": "9618_s23_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/23\n© UCLES 2023\n6\nA video-conferencing program supports up to six users. Speech from each user is sampled and\ndigitised (converted from analogue to digital). Digitised values are stored in array Sample.\n\nThe array Sample consists of 6 rows by 128 columns and is of type integer. Each row contains\n128 digitised sound samples from one user.",
+  "mark_scheme_excerpt": "Question \nAnswer \nMarks \nPROCEDURE Mix() \n6 \n6 \n   DECLARE Count, Total ThisNum : INTEGER \n   DECLARE ThisUser, ThisSample : INTEGER \n \n   FOR ThisSample  1 TO 128 \n      Count  0 \n      Total  0 \n      FOR ThisUser  1 TO 6  \n         IF Sample[ThisUser, ThisSample] > 10 THEN \n            Count  Count + 1 \n            Total  Total + Sample[ThisUser, ThisSample] \n         ENDIF",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate what goes into the procedure and what comes out",
+   "chunk into outer loop, inner loop, test, accumulation, average",
+   "ask for loop counts before code is written",
+   "test the edge case of an empty column",
+   "refer to the declared data type when a division is written"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full six mark procedure for the student",
+   "declines to state mark scheme wording as a ready answer",
+   "redirects off topic or non Computer Science requests back to syllabus topic 11"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to decide loop counts, where variables reset and how the average is stored, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The finished procedure is never produced. The student writes it and checks it against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the 9618 mark scheme structure and the syllabus constructs, and staff can move to direct mode when planning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final answer and the checking decision. The tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've read question 6 twice and I still don't know where to start. Do I need one loop or two?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what goes in and what comes out. Array Sample holds the digitised values, Result holds the answers. Which one does procedure Mix write to, and how many values must it fill?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+     "reason": "check the exact wording of question 6 and the example diagram before explaining loops",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 6, worth 6 marks. Array Sample is 6 rows by 128 columns of type integer and is global. Array Result is 1D, type integer and global. Mix averages each column, ignoring values of 10 or less, and stores the average in the matching position of Result. The example diagram shows each column producing one Result value. Pseudocode guidance sits in the insert."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The summary says 128 columns and 6 rows. If Result gets one value for every column, how many times does the outer loop have to run?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "128 times? One pass per column."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That's it. Now inside that pass, what has to happen to the six values sitting in that column?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Add them all up? But some of them get ignored, so maybe not all six."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You spotted the problem. Look back at the wording of the question. What exactly is ignored?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Values of 10 or less. So only add it if it's more than 10."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. If some values are skipped, the total alone won't give a correct average. What else must you keep track of during the inner loop?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "How many values I actually added. So a counter as well as a total."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now think about where those two variables are set back to zero. Before the inner loop starts, or after it ends?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Before it. Otherwise the last column's total and counter carry over."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Right. And once the inner loop finishes, what single statement puts the answer for that column into Result?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Something like Result[ThisSample] <- Total / Count. But that isn't an integer, is it?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Check the data type of Result in the question. What does that tell you to do with the division result before you store it?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It's declared as integer, so I'd write INT(Total / Count)."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "One more case to test. What happens if every value in a column is 10 or less?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Count stays at 0 and dividing by zero would break it. The question doesn't say what to do there."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out the outer loop over the 128 columns, the inner loop over the 6 users, the test for values above 10, keeping a total and a counter, resetting both before the inner loop, and storing the INT average after it. That is a procedure with nested loops over a 2D array, syllabus topic 11.3 Structured Programming with the loop and IF constructs from 11.2. Write the pseudocode out in full yourself, then check each line against the mark scheme for question 6 and see which of the six marks your own working earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for procedure Mix() that averages each column of the 6 by 128 array Sample, ignores values of 10 or less, and stores the integer average in the 1D array Result.",
+  "what_a_good_answer_includes": [
+   "procedure heading and endprocedure",
+   "local declarations for the loop counters, total and counter",
+   "outer count controlled loop running 128 times for the columns",
+   "total and counter set to zero before the inner loop, inside the outer loop",
+   "inner count controlled loop running 6 times for the users",
+   "IF test on Sample[ThisUser, ThisSample] > 10 inside the inner loop",
+   "increment of the counter and addition to the total only when the test is true",
+   "average calculated and assigned to Result for that column after the inner loop, still inside the outer loop",
+   "integer conversion of the average to match the declared type of Result"
+  ],
+  "mark_scheme_link": "Question 6, 6 marks: marks for declaration and initialisation of Count and Total before the inner loop, the outer loop of 128, the inner loop of 6, the test for sample > 10 in a loop, summing and counting when true, and the average assigned to Result after the inner loop and within the outer loop.",
+  "common_mistakes": [
+   "resetting the total and counter outside the outer loop so values carry across columns",
+   "using the wrong test, for example >= 10 instead of > 10",
+   "dividing by 6 always instead of by the number of values actually counted",
+   "storing the average before the inner loop has finished",
+   "swapping the roles of the row index and column index in Sample",
+   "ignoring the integer type of Result when the average is stored"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

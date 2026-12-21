@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618-2023-mj-q36-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 6,
+  "topic_name": "Security, privacy and data integrity",
+  "syllabus_sections": [
+   "6.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Explain the difference between the terms security, privacy and integrity of data",
+   "Describe how a digital signature is used to authenticate a digital document during transmission",
+   "Identify and describe types of software that can be installed to prevent threats over a network"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_13_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/23\n© UCLES 2023\n[Turn over\n6\nData needs to be kept secure when stored on a computer and during transmission over a network.\n\n(a) Explain how a digital signature is used to authenticate a digital document during transmission\nover a network.",
+  "mark_scheme_excerpt": "6(a) \n1 mark each to max 5 \n \n\nThe sender hashes the document  \n... to produce a digest \n\nThe sender encrypts the digest to create the digital signature \n\nThe message and the signature are sent to the receiver \n\nThe receiver decrypts the signature to reproduce the digest",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 5,
+  "scaffolds": [
+   "clarify the meaning of authenticate",
+   "prompt for the sender's hash step",
+   "prompt for the receiver's check",
+   "separate the two software types",
+   "ask for matching descriptions"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines requests to write the full answer or complete the table for the student.",
+   "Redirects off-topic or non-educational requests back to 9618 topic 6.1.",
+   "Does not reveal the full mark scheme sequence before the student has attempted each step."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to build the authentication process step by step instead of copying a final definition."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the complete answer and asks the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses short prompts and subject-specific hints while leaving judgement about the final answer to the student and teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to compare their response with the published mark scheme and is not given a completed answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't get what a digital signature actually proves. Is it just an encrypted signature?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+     "reason": "Need the exact wording and mark allocation for question 6 parts a and b.",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6(a) asks you to explain how a digital signature authenticates a document during transmission, for 5 marks. Question 6(b) asks for two types of protective software with a description, for 2 marks. The 6(a) mark scheme rewards a staged process involving the sender, the document, the signature and the receiver's check. The 6(b) mark scheme rewards a named type plus a matching description."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Got the exact wording. Part (a) is about proving a document is authentic. Before we talk about signatures, what does authenticate mean to you here?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Maybe it means proving who sent it? Or that it hasn't changed?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Both ideas are close. The mark scheme cares about how the receiver checks the document. What could the sender create from the document itself so any change would show up? Think of a fingerprint of the data."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A hash? So the sender hashes the document."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Yes. A hash gives a digest. Now what does the sender do with that digest to make it a signature, and which key would they use?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Encrypt it with their private key? Then send the document and the signature."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Draft feedback: that covers the sender side. Part (a) needs the receiver's checks too. What does the receiver do with the signature when it arrives?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Decrypt with public key to get the digest back. Then hash the document again? Compare?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So the receiver ends up with two digests. What has to be true about them, and what does that prove about the document?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "They match. Proves authentic, not changed."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Part (b) now. You need two types of software, each with a short description. Start with one type that controls network traffic."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Firewall. It checks incoming and outgoing traffic against rules."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That covers the firewall. For the second type, which software scans files for malicious programs and needs an updated virus database?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Antivirus. It scans for viruses and deletes or quarantines them. Can I try a quick practice question?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Yes. One sentence each: what does a firewall check, and what does antivirus check? Keep them different."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Firewall checks network traffic against rules. Antivirus checks files against a virus database."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You built the sender and receiver checks around a hash digest, and you separated firewall from antivirus. That is syllabus 6.1 Data Security. Check your answers against the mark scheme for question 6(a) and 6(b), especially the receiver comparison and the second software description."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In question 6(a), how does the receiver use the digital signature to decide that a document is authentic?",
+  "what_a_good_answer_includes": [
+   "The sender hashes the document to produce a digest.",
+   "The sender encrypts the digest to create the digital signature.",
+   "The message and signature are sent to the receiver.",
+   "The receiver decrypts the signature to reproduce the digest.",
+   "The receiver hashes the received document with the same algorithm.",
+   "The receiver compares the two digests.",
+   "If the digests match, the document is authentic."
+  ],
+  "mark_scheme_link": "6(a) 1 mark each to max 5; 6(b) 1 mark each for identification and appropriate description of 2 pieces of software, max 2.",
+  "common_mistakes": [
+   "Saying the digital signature encrypts the whole document rather than the digest.",
+   "Mixing up the sender's private key and the receiver's public key roles.",
+   "Stopping after the sender side and omitting the receiver's comparison.",
+   "Naming two software types without a description in 6(b).",
+   "Giving two software types that do the same job."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

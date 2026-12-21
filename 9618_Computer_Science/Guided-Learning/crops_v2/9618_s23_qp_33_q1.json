@@ -1,0 +1,317 @@
+{
+ "crop_id": "9618_s23_qp_33_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Show understanding of normalisation and the effect of mantissa and exponent field sizes"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_33_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 3,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/23\n© UCLES 2023\n1\nNumbers are stored in two different computer systems by using floating-point representation.\n\nSystem 1 uses:\n•\n10 bits for the mantissa\n•\n6 bits for the exponent\n•\ntwo’s complement form for both the mantissa and the exponent.\n\nSystem 2 uses:\n•\n8 bits for the mantissa\n•\n8 bits for the exponent\n•\ntwo’s complement form for both the mantissa and the exponent.",
+  "mark_scheme_excerpt": "1(a) \nOne mark per mark point (Max 4) \n4 \n conversion of 113.75 to binary seen 1110001.11 \n exponent for normalisation 7 converted to binary 111 // evidence of binary \npoint moved 7 places // evidence of finding exponent = 7 \n system 1 answer \n system 2 answer showing correct version from system 1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the field sizes straight from the question bullets",
+   "keep the binary conversion and the point movement on one visible working line",
+   "two-bit normalisation test for a two's complement mantissa",
+   "place-value check on the mantissa bits",
+   "compare what an exponent bit buys against what a mantissa bit buys"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not confirm the final System 2 bit pattern for the student",
+   "will not read out the part (b) mark scheme wording",
+   "will not mark the whole question in one reply",
+   "declines non-syllabus or non-educational requests and redirects to 13.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft against the field sizes and the two-bit normalisation rule instead of accepting a supplied bit pattern."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished answer and the wrap-up sends the student to the mark scheme to compare with their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the four mark points in 1(a) and the two mark points in 1(b) without exposing them."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides the mantissa and exponent bits and who signs off the final answer."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one hint at a time keep a stuck student from being overloaded."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Off-topic input is declined and redirected to floating-point representation."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 1(a) already. System 1 I got mantissa 0111000111 and exponent 000111. For System 2 I put the same mantissa because it is the same number, and exponent 00000111. For (b) I wrote that nothing really went wrong, System 2 just has a bigger range. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+     "reason": "need the exact field sizes and part wording before responding to the student's draft",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "File fetched: 9618_s23_qp_33.txt, Question 1. System 1: 10 bits mantissa, 6 bits exponent. System 2: 8 bits mantissa, 8 bits exponent. Both fields use two's complement. Part (a) is worth 4 marks and asks for the normalised representation of 113.75 in both systems with working. Part (b) is worth 2 marks and asks for the problem that occurred in part (a) for System 2."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the wording in front of me now. Before we touch your bits, read the System 2 bullets again and tell me how many bits its mantissa field actually has."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "8 bits. But 113.75 is the same number in both systems so I assumed the ten bits would just fit."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have ten mantissa bits and a field of eight. Look at your mantissa 0111000111. Which end of it holds the smallest place value, the left or the right?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The right end. The bits on the left are worth the most, so the right ones are the tiny fractions."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So if two bits have to go, which two would an examiner expect to lose, and what part of the original 113.75 do they carry?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Then I keep 01110001 and the last two bits go, which were the .11 part. So the stored value is 113, not 113.75."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is a different number from your draft, and the change came from your own place-value reasoning. Now the exponent side. You wrote 00000111 for System 2. Why eight bits when 7 fits in three?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Because the exponent field is eight bits. I fill the left with zeros since 7 is positive in two's complement."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Leading zeros on the left for the exponent. Now a check on the mantissa side. In a normalised two's complement mantissa, what value must the bit straight after the sign bit have for a positive number, and does 0111000111 pass that test?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It has to be 1. Mine starts 0 then 1, so it passes. Good."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Back to your part (b) sentence. Forget the words bigger range for a moment. What does adding one extra exponent bit buy you, and what does adding one extra mantissa bit buy you?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Exponent bits give range, mantissa bits give precision. Oh. So System 2 has more range but I lost precision with the short mantissa."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Now say why precision is lost for this particular number, not in general. Use the bit counts from the question."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "113.75 needs ten mantissa bits and System 2 only has eight. The mantissa has nowhere to put the whole binary number, so the number is truncated and precision is lost."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You began with a System 2 answer copied from System 1 and an explanation that said nothing went wrong. From there you corrected the mantissa length by looking at the field sizes, kept the sign bit inside the mantissa, padded the positive exponent on the left in two's complement, and argued from bits to truncation and lost precision. That is syllabus 13.3, floating-point representation and manipulation. Go through your final mantissas and exponents and your two part (b) sentences against the mark scheme yourself, and check your working shows the binary conversion and the exponent before the answers."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why System 2 cannot store 113.75 exactly, and what effect that has on the stored value.",
+  "what_a_good_answer_includes": [
+   "working that shows 113.75 converted to 1110001.11",
+   "evidence that the binary point moved seven places, giving exponent 7 and its binary form",
+   "System 1: normalised 10-bit two's complement mantissa 0111000111 with 6-bit exponent 000111",
+   "System 2: the same value truncated to an 8-bit mantissa 01110001 with 8-bit exponent 00000111",
+   "part (b): the System 2 mantissa has only 8 bits where 10 are needed, so the number is truncated and precision is lost"
+  ],
+  "mark_scheme_link": "9618/33/M/J/23 question 1(a) 4 marks, 1(b) 2 marks",
+  "common_mistakes": [
+   "copying the 10-bit System 1 mantissa straight into the 8-bit System 2 field",
+   "assuming a wider exponent field means better precision",
+   "padding the mantissa with trailing zeros instead of dropping the least significant bits",
+   "treating the sign bit as an extra bit outside the mantissa field",
+   "leaving the mantissa unnormalised after moving the point"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_33_q1",
+  "variant": 2
+ }
+}

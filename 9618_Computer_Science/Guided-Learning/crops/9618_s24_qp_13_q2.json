@@ -1,0 +1,358 @@
+{
+ "crop_id": "9618-2024-mj-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n[Turn over\n2\nA photograph is stored as a bitmap image.\n\n(a) The photograph has a resolution of 4000 pixels wide by 3000 pixels high. The bit depth is\n4 bytes.\n\n\nCalculate an estimate for the file size of the photograph in megabytes.\n\n\nShow your working.\nWorking  ...............................................................................................................................",
+  "mark_scheme_excerpt": "2(a) \n1 mark for working: \n2 \n \n4000 * 3000 * 4 \n \n1 mark for correct answer: \n \n48MB \n2(b)(i) \n1 mark each to max 3: \n3 \n \nThe file takes less storage space on the web server than if lossless \ncompression was used \nThe file is faster to upload/download to/from the server than if lossless \ncompression was used",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the given values and units before any arithmetic",
+   "one multiplication step at a time with units named aloud",
+   "separate the working line from the answer line",
+   "distinguish lossy from lossless by what happens to the removed data",
+   "turn one benefit into three genuinely different consequences",
+   "describe RLE as colour or pattern plus a repeat count",
+   "reduce file size by naming image properties, not vague ideas"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the final numeric answer or full written response",
+   "declines requests to write the whole answer for the student",
+   "redirects off-syllabus or non-educational requests back to bitmap image encoding and compression",
+   "refuses to guess exam content that is not in the supplied question or mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the final value and makes the student justify each unit conversion and each separate benefit themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to check their own working against the mark scheme rather than copying a model answer into the exam practice."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme structure for parts (a) to (c) but leaves the judgement of correctness to the teacher and student."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays in charge of the final written lines; the tutor only prompts and flags overlaps in a draft."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns stay short and the student is told to pause between parts so the task does not become one long block."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the supplied question, mark scheme and syllabus extract are used, and file fetches are limited to those paths."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 2a. I did 4000 times 3000 times 4 and got 48 000 000. The answer line wants megabytes so is my number wrong?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Read the exact wording and given values for question 2 before scaffolding the calculation",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2 stem confirmed: a photograph stored as a bitmap image. Part (a) gives resolution 4000 pixels wide by 3000 pixels high and bit depth 4 bytes, and asks for an estimate of file size in megabytes with working shown. Part (a) is worth 2 marks. Part (b)(i) ask for three benefits of lossy compression over lossless and is worth 3 marks. Part (b)(ii) asks how run-length encoding compresses the photograph and is worth 2 marks. Part (c) asks for two elements of a bitmap image that can be changed to reduce file size and is worth 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Put your number to one side for now. The stem says the bit depth is 4 bytes. In your own words, what does bit depth tell you about a single pixel?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It's how many bits are used to store each pixel's colour I think. But it says bytes here, so 4 bytes per pixel, which is 32 bits."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right, so each pixel costs 4 bytes. What two quantities do you multiply to get the total store for the whole image, and what unit comes out of that multiplication?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Total pixels first, so 4000 times 3000 is 12 million pixels. Then 12 million times 4 bytes is 48 million bytes. That's why I thought I'd finished."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Your figure is in bytes and the line on the paper says megabytes. What conversion takes bytes to megabytes, and which number will you divide by?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I'd divide by 1 000 000. But I've seen 1024 used in other questions, that's the bit that confused me."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Keep the working line and the answer line separate, so the examiner can see the units change. Part (a) gives 1 mark for working and 1 for the answer. Before you finish it, part (b)(i): which is smaller, a lossy file or a lossless one, and why?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Lossy is smaller I think. Honestly I always mix these two up. Can you explain the difference first?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "One of them can rebuild the original exactly and the other cannot. What has to happen to the data for that to be true?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Some data gets thrown away. So lossless keeps everything, and lossy drops some of it permanently and can't get it back."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Then the file for a lossy version ends up smaller. Now for part (b)(i) you need three benefits of that for a photograph going onto a web server. Try three, and make sure they are not the same point said three times."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "My draft is: 1 it takes up less space, 2 the file is smaller so it uses less storage on the server, 3 it is quicker to upload and download."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Read your 1 and 2 back to back. Are those two separate benefits or one benefit written twice? Rework them so each one could earn its own mark."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "1 less storage on the web server, 2 faster upload and download to and from the server, 3 less bandwidth used to transmit it. And maybe 4 less data allowance for the user."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Three is what the question asks and the fourth is a genuinely different consequence. Now part (b)(ii) on run-length encoding. What pattern is RLE hunting for in the image data?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Repeated pixels? I know it looks for repeats but I'm not sure what it actually stores."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Picture a row of pixels that are all the same colour. Instead of writing that colour out many times, what two pieces of information would be enough to rebuild the row?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "The colour and how many times it repeats. But does that work on a photo, since a photo has so many different colours?"
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Good question to test. Where in a photograph would long runs of the same colour actually show up, and what does that mean for how much RLE saves on a photo?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Plain areas like sky or a flat background. So the busy detailed parts don't shrink much at all."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Last part, (c). You need two elements of a bitmap image that can be changed to reduce its file size. What properties of the image decide how much data gets stored for it?"
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Resolution, so fewer pixels across and down. And colour depth, so fewer bits per pixel."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "Wrap up on your side. You set up the calculation by multiplying total pixels by bytes per pixel and then converting units, you separated the working line from the answer line, you pulled lossy apart from lossless by what happens to the discarded data, you rewrote your benefits so each one stood alone, you described RLE as the colour or pattern plus a repeat count and judged it weak on busy photo areas, and you named resolution and colour depth as the two things to change. That sits in 9618 topic 1, information representation, under multimedia graphics and compression. Go through the published mark scheme for question 2 and check each of your written lines against it yourself, including whether your megabytes figure matches theirs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 9618/13/M/J/24 question 2, how do you work through parts (a) to (c) and what does each part reward?",
+  "what_a_good_answer_includes": [
+   "Part (a): a working line showing total pixels multiplied by the number of bytes per pixel, then a conversion from bytes to megabytes, plus a final value on the answer line",
+   "Part (b)(i): three distinct consequences of a smaller lossy file, such as storage on the server, upload and download speed, bandwidth, and data allowance",
+   "Part (b)(ii): RLE identifies runs of consecutive pixels of the same colour and stores the colour or pattern together with a count of how many times it repeats",
+   "Part (c): resolution and colour or bit depth as the two image elements that reduce file size",
+   "Units named at every step, so bytes and megabytes are not mixed up"
+  ],
+  "mark_scheme_link": "2(a) 1 mark for working 4000 * 3000 * 4 and 1 mark for the correct answer in MB; 2(b)(i) 1 mark each to max 3 on storage, upload/download speed, bandwidth and data allowance compared with lossless; 2(b)(ii) 1 mark for identifying consecutive repeating pixels of the same colour and 1 mark for storing the colour or pattern and the number of repeats; 2(c) 1 mark each to max 2 for colour or bit depth and image resolution.",
+  "common_mistakes": [
+   "Stopping at a total in bytes and never converting to megabytes",
+   "Using 1024 instead of 1 000 000 for a question that expects an estimate in MB",
+   "Giving three benefits that all restate less storage space",
+   "Describing RLE as general squeezing of repeated data without naming the colour or pattern and the repeat count",
+   "Naming file format or metadata in part (c) instead of resolution and colour depth"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

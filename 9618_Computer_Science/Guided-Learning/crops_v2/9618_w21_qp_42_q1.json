@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_w21_qp_42_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding of recursion",
+   "Show understanding of linear and binary searching methods",
+   "Apply computational thinking to rewrite a recursive routine as an iterative routine"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_42_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/42/O/N/21\n© UCLES 2021\n1\nStudy the following pseudocode for a recursive function.\n\nFUNCTION Unknown(BYVAL X, BYVAL Y : INTEGER) RETURNS INTEGER\n\n  IF X < Y THEN\n\n    OUTPUT X + Y\n\n    RETURN (Unknown(X + 1, Y) * 2)\n\n  ELSE\n\n    IF X = Y THEN\n\n      RETURN 1\n\n    ELSE\n\n      OUTPUT X + Y\n\n      RETURN (Unknown(X - 1, Y) DIV 2)\n\n    ENDIF\n\n  ENDIF\n\nENDFUNCTION",
+  "mark_scheme_excerpt": "1(a) \n1 mark per bullet point \n• \nfunction with correct name and parameters \n• \ncorrect Div operator (or equivalent) used \n• \ncode matches pseudocode \n \nExample program code: \n \nPython \ndef Unknown(X, Y): \n    if X < Y: \n        print(str(X + Y)) \n        return Unknown(X + 1, Y) * 2 \n    elif X == Y: \n        return 1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to trace their own draft on a named set of parameters",
+   "use the mark scheme bullets as a checklist the student applies to their own code",
+   "separate the loop condition, the accumulator and the output into three checks",
+   "compare recursive return values with iterative accumulator values"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete IterativeUnknown function for the student to copy",
+   "will not write the evidence document entries or produce screenshots",
+   "declines off-topic requests and returns to the recursion and iteration outcomes"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft against the recursive pseudocode and finds the failing branch rather than accepting a supplied function."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The dialogue never produces the finished program code; the student's submitted work stays their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The mark scheme bullets for 1(c) are used as a checklist but the teacher keeps control of when and how they are applied."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for running the program and checking outputs against the mark scheme example output."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Part (c) is broken into small checks so a seven mark rewrite does not become one overwhelming task."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The student is asked to paste only code relevant to the question and to keep personal details out of the chat."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote the iterative version for part (c) in Python: Total = 1, while X < Y, print(X + Y), X = X + 1, Total = Total * 2, then return Total. It printed 32 for Unknown(10, 15) so I think it is done. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I read the draft, tell me which of the three calls from part (b) you actually ran it on, and what you expect the other two calls to give. Run both before you answer."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_42.txt",
+     "reason": "Need the part (c) mark scheme bullets so the student can check their own iterative draft without being handed the answer",
+     "section_hint": "1(c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Mark scheme 1(c) gives 7 marks, one per bullet: an iterative function taking 2 parameters; starting the return value (Total) at 1; looping while X <> Y and returning when X = Y; outputting X + Y correctly within each loop for both X < Y and Y < X; each time X < Y, Total * 2 and X++; each time Y < X, Total DIV 2 and X--; returning Total after the calculations. The example Python uses while X != Y with an if/else inside and int(...) for the halving."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Seven separate bullets there, so a draft can be half right and still lose marks. Your version does start Total at 1 and does double it while X climbs. Now run your draft on Unknown(15, 10) and tell me what the loop body does there."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "15 is not less than 10, so the while X < Y loop body never runs. It returns Total straight away, which is 1. But the pseudocode for 15 and 10 outputs 25, 24, 23, 22, 21 and then returns 0."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You have found the gap yourself. So X < Y cannot be the loop test. What condition keeps the loop running in both directions, and in the branch you are missing, what should happen to X and to Total?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "while X != Y. And in the other branch X goes down by one each pass, and Total gets divided by 2."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Add that branch to the draft. Then check the climb: how many times is the multiplier applied before X reaches Y in the 10, 15 call, and what does that make the accumulator when the loop stops?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "X goes 10, 11, 12, 13, 14, 15 so it multiplies five times, and 1 times 2 five times is 32. That matches. Also my friend used / 2 instead of DIV 2, does that matter?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Work it out rather than asking me. Start at 1 and halve it five times using ordinary division. What number would you return for 15 and 10, and would that fit the integer return type?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "0.5, then 0.25, 0.125, 0.0625, 0.03125. That is not an integer and the paper's output for 15 and 10 is 0, so I need the integer division, so int(Total / 2)."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Last three checks on the draft. Where exactly does your print of X + Y sit relative to the loop, does the function still take two parameters, and what does your version do for the 10, 10 call? Answer all three, then trace the three calls on paper."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The print is inside the loop, so it prints on every pass. The parameters are still X and Y. For 10, 10 the loop never runs because X != Y is false, so it returns Total = 1 and prints nothing, which matches the output."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have done the whole rewrite through your own traces: the loop must run until X equals Y rather than only while X is smaller, the accumulator starts at 1 and is doubled going up and halved going down, integer division keeps the result an integer, and the output of X + Y sits inside the loop so it appears on every pass except the X = Y case. This is syllabus 19.2 Recursion, sitting inside 19.1 Algorithms, and the skill here is converting a recursive routine into an iterative one using an accumulator. For part (d) the main program repeats the pattern you already wrote in (b)(i) with the new function name; test it yourself and then check every bullet and the sample outputs in the mark scheme against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For IterativeUnknown(15, 10), how many times does the loop body run, what does it output each time, and what value is finally returned?",
+  "what_a_good_answer_includes": [
+   "the loop runs five times because X moves from 15 down to 10 before X equals Y",
+   "each pass outputs X + Y, giving 25, 24, 23, 22, 21",
+   "Total starts at 1 and is halved with integer division five times, ending at 0",
+   "the function returns 0 with no output on the final X = Y pass"
+  ],
+  "mark_scheme_link": "1(c) bullets on looping while X <> Y, outputting X + Y for both directions, Total DIV 2 with X-- when Y < X, and returning Total",
+  "common_mistakes": [
+   "using while X < Y so the downward calls never enter the loop",
+   "using ordinary division so the return value becomes a decimal instead of an integer",
+   "starting Total at 0 instead of 1",
+   "placing the print of X + Y outside the loop so it only prints once",
+   "forgetting to decrease X in the HALF branch and looping forever"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_qp_42.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_w21_ms_42.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_42_q1",
+  "variant": 2
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "crop_id": "9618_w21_qp_22_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem and its solution",
+   "Define a record structure and its fields for a given problem",
+   "Use the technical terms associated with arrays",
+   "Declare a 1D array of a record type and process its elements with a loop"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/21\n© UCLES 2021\n3\nA programmer is writing a program to help manage clubs in a school.\n\nData will be stored about each student in the school and each student may join up to three clubs.\n\nThe data will be held in a record structure of type Student.\n\nThe programmer has started to define the fields that will be needed as shown in the following\ntable.",
+  "mark_scheme_excerpt": "3(a)(i) \nPseudocode: \n \nTYPE Student \n   DECLARE StudentID : STRING \n   DECLARE Email : STRING \n   DECLARE Club_1 : INTEGER \n   DECLARE Club_2 : INTEGER \n   DECLARE Club_3 : INTEGER \nENDTYPE \n \nMark as follows: \n• One mark for TYPE and ENDTYPE \n• One mark for StudentID and Email fields as STRING \n• One mark for all Club fields as INTEGER",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Restating the three bullet requirements of GetIDs() before touching code",
+   "Comparing the student draft line by line with the question wording",
+   "One structured prompt at a time: input placement, condition, count output",
+   "Prompting for a prediction of what the code would print before fixing it",
+   "Separating the array from the record it holds"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Declines to write the finished pseudocode or the full procedure",
+   "Declines to give the number of marks for a line the student has just written",
+   "Declines to confirm a draft as correct before the student has tested it against the question",
+   "Redirects off syllabus requests back to record and array declarations"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished procedure and makes the student predict what their own draft would print, then repair it from the question wording."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No complete answer is produced; the student is sent to the published mark scheme to mark their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The hint order follows the mark scheme steps for 3(b) and the 10.1 and 10.2 outcomes, so a teacher can review or adjust the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student and their teacher stay responsible for the final written answer and for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote this for 3(b), can you check it? PROCEDURE GetIDs() DECLARE Index : INTEGER DECLARE Count : INTEGER Count <- 0 FOR Index <- 1 TO 3000 INPUT ThisClub IF Membership[Index].Club_1 = ThisClub THEN OUTPUT Membership[Index].StudentID Count <- Count + 1 OUTPUT Count ENDIF NEXT Index ENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not mark it for you yet. Read the three bullets the question gives for GetIDs(), then look at your Student record. How many club fields does one Student actually hold?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+     "reason": "Need the exact wording of question 3(b) and the Student record fields so the prompts match the paper.",
+     "section_hint": "Question 3(b) procedure GetIDs()"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3(b) asks for a procedure GetIDs() that prompts and inputs a club number, outputs the StudentID of all students who are members of that club, and outputs a count of all students in the given club. The 1D array Membership holds 3000 elements of type Student. The Student record fields are StudentID, Email, Club_1, Club_2 and Club_3. The mark scheme allocates its 7 marks to separate steps, including where the input sits, the loop range, the comparison, the output of StudentID with a count increment, and the final output of the count."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at where your INPUT ThisClub sits, inside the FOR loop. If the loop runs 3000 times, how many times is the user asked for a club number?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Oh. 3000 times. That is not what it should do at all, so the input has to go before the loop."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is one fix. Now your condition. You only test Club_1. Which students would your version leave out of the count?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Anyone in that club who is stored in Club_2 or Club_3 instead. So my count is too small."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So write the full IF line for me now, all three club fields compared with the input number, with the logical operator you need between them."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "IF Membership[Index].Club_1 = ThisClub OR Membership[Index].Club_2 = ThisClub OR Membership[Index].Clu3 = ThisClub THEN"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Close, but check the spelling of the third field name against the record. Then look at your OUTPUT Count line. It sits inside the IF. If five students match the club, what does the user see on screen?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Five numbers, one after each match. So the count output belongs after NEXT Index, printed once."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Quick check on the structures, because your draft swaps them about. In Membership[Index].Club_1, what is Membership and what does one single element of it hold?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Membership is the 1D array of 3000 elements. Each element is one whole Student record, so it holds the StudentID, the Email and the three club fields."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now imagine a student joins only one club. What would you store in Club_2, and what does your new OR condition do with that value?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Something outside 1 to 99, so 0 or 100. Then Club_2 = ThisClub can never be true because the input is 1 to 99, so it does not count them twice. Can you give me one more to try on my own?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Try this one. Write the counting part of a different procedure that counts how many students have an empty StudentID, using the same Membership array. Tell me which field you test and what the test looks like."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "I would loop Index from 1 to 3000 and do IF Membership[Index].StudentID = \"\" THEN Count <- Count + 1 ENDIF, then output Count after the loop. Is that what you meant?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that the club number is input before the loop, that all three club fields must be compared, that the count is printed once after the loop, and how an unused club field avoids a false match. You also separated the array from the record each element holds. This is syllabus 10.1 Data Types and Records with the array side of 10.2. Now check your full part (b) answer, and your declarations in part (a), against the mark scheme line by line and see which marks your own working earns."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for GetIDs(): what happens before the loop, what the loop does for each of the 3000 elements, and where the count output goes?",
+  "what_a_good_answer_includes": [
+   "PROCEDURE GetIDs() heading with a matching ENDPROCEDURE",
+   "Index and Count declared, with Count set to 0 before the loop",
+   "club number prompted and input before the FOR loop starts",
+   "a loop covering all 3000 elements of Membership",
+   "all three club fields compared with the input number, joined with OR",
+   "inside the IF, the StudentID output and Count incremented",
+   "one output of Count after the loop has finished",
+   "an unused club field indicated by a value outside the range 1 to 99"
+  ],
+  "mark_scheme_link": "9618/22/O/N/21 mark scheme, question 3(b), 7 marks, with 3(a) parts on record and array declaration",
+  "common_mistakes": [
+   "putting the INPUT inside the FOR loop so the user is prompted 3000 times",
+   "comparing only Club_1 and ignoring Club_2 and Club_3",
+   "using AND instead of OR between the club field comparisons",
+   "printing Count inside the IF so a running total is shown instead of one final value",
+   "looping from 0 to 3000 or 1 to 2999 when the array is declared [1:3000]",
+   "missing the initialisation of Count before the loop",
+   "writing the third field name incorrectly as Clu3 or Club3"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w21_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_22_q3",
+  "variant": 2
+ }
+}

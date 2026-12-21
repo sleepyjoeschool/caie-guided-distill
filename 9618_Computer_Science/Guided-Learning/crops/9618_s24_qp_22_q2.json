@@ -1,0 +1,329 @@
+{
+ "crop_id": "9618-2024-mj-q22-q2-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "A program is being developed. (a) An algorithm for part of the program will: input three numeric values and assign them to identifiers Num1, Num2 and Num3; assign the largest value to variable Ans; output a message giving the largest value and the average of the three numeric values. Assume the values are all different and are input in no particular order. Complete the program flowchart on page 5 to represent the algorithm.",
+  "mark_scheme_excerpt": "2(a) Mark points 1 Condition for selecting one of the input numbers as largest value 2 ... and assign to Ans 3 Condition for selecting largest number for all three number input and assigning to Ans 4 Average calculated using Num1, Num2 and Num3 and stored in a variable. Reject use of DIV 5 Output of Ans and average in output symbol / parallelogram",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recap of flowchart symbols before planning",
+   "compare two numbers first, then extend to three",
+   "separate the largest-value part from the average part",
+   "prompt to name the output symbol",
+   "ask student to trace their own flowchart with sample values"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full flowchart or full pseudocode for the student",
+   "declines off-topic requests and redirects to algorithm design",
+   "does not reveal mark points as a list",
+   "does not confirm a final answer without the student tracing it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student must decide the selection logic and justify it by tracing with their own test values rather than being handed the flowchart."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the completed flowchart or pseudocode, so submitted work remains the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor keeps to short prompts and defers final judgement of the answer to the teacher and the published mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student is told to check their own working against the mark scheme and remains accountable for the final answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have question 2(a) here about three numbers and a flowchart. I do not really know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+     "reason": "Need the exact wording and flowchart frame for question 2(a) before prompting the student",
+     "section_hint": "Question 2(a)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded question 2(a). The task lists three bullet steps: input three numeric values as Num1, Num2, Num3; assign the largest value to Ans; output a message giving the largest value and the average of the three values. The flowchart frame on page 5 shows START, END, an INPUT Num1, Num2, Num3 symbol, and Yes/No branches. It is worth 5 marks. The values are all different and in no particular order."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we plan anything, tell me what the three bullet points are asking the program to do. Put them in your own words, one line each."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "First it reads three numbers. Then it works out which one is biggest and puts it in Ans. Then it prints the biggest one and the average of all three."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. So there are three separate jobs. Which job is the hardest for a flowchart, and why?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The biggest one I think. Because the computer cannot see all three at once, it can only compare two things at a time."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the key idea. Suppose you have only two numbers, Num1 and Num2. Write the decision you would make and what you would do in each branch."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "If Num1 > Num2 then Ans = Num1 else Ans = Num2. Is that a whole mark?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That handles two of the three numbers. Now bring Num3 in. Where does the comparison with Num3 go, and what are you comparing it against?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "After the first bit? So compare Ans with Num3 and if Num3 is bigger then Ans = Num3. Do I need an else there?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Think about what Ans already holds at that point. If Num3 is not bigger, what should happen to Ans? You decide and tell me why."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Then Ans stays as it is, so no else needed. But do I have to use the same variable names as the question?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Use the identifiers the question gives you so the marker can follow it. Now the second job: the average. What expression gives the average of the three values, and where does it get stored?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Average = (Num1 + Num2 + Num3) / 3. I could store it in a variable called Avg. Someone told me to use DIV, is that ok?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Check what DIV does compared with a normal division. What would DIV throw away, and would that still be an average of three numeric values?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "DIV gives a whole number only, so it loses the decimal part. The question says numeric values, so that would be wrong."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Right. Last piece: the output. Which flowchart symbol do you use for output, and what shape is it?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "A parallelogram. Inside it I would put the message, Ans and the average."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Trace your own flowchart with Num1 = 7, Num2 = 2, Num3 = 9. Walk me through what Ans and the average hold at the end, and say if anything breaks."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "7 > 2 so Ans = 7, then 9 > 7 so Ans = 9. Average is 18 / 3 which is 6. It works."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That is your planning done. Now go and draw it in the frame on page 5, then compare your symbols and conditions with the mark scheme for 2(a) and tell me which mark point you are least sure about."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the algorithm for 2(a), explain why the comparison with Num3 must come after Ans has been set from Num1 and Num2, and why a division rather than DIV is used for the average.",
+  "what_a_good_answer_includes": [
+   "a comparison of two inputs that sets Ans to the larger value",
+   "a second comparison using Num3 against the current value in Ans, updating Ans only when Num3 is larger",
+   "the average calculated as the sum of all three identifiers divided by 3, stored in a variable",
+   "output shown in a parallelogram containing the message, Ans and the average",
+   "justification that DIV discards the fractional part so it does not give a true average"
+  ],
+  "mark_scheme_link": "Mark points 1 to 5 for 2(a): selection condition, assignment to Ans, selection covering all three inputs, average stored in a variable with DIV rejected, output of Ans and average in an output symbol",
+  "common_mistakes": [
+   "only comparing Num1 and Num2 and never checking Num3",
+   "comparing Num3 with Num1 or Num2 instead of with the current Ans",
+   "using DIV for the average and losing the decimal part",
+   "putting the output in a process rectangle instead of a parallelogram",
+   "no variable holding the average, printing the expression directly with no named identifier"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "Inserts/9618_s24_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

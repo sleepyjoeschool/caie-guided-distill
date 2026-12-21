@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618-2021-w21-q36-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_13_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/21\n© UCLES 2021\n[Turn over\n6\n(a) There are two errors in the following register transfer notation for the fetch‑execute cycle.\n\n\n\n1\nMAR\n[PC]\n\n\n\n2\nPC\n [PC] − 1\n\n\n\n3\nMDR\n [MAR]\n\n\n\n4\nCIR\n [MDR]\n\n\nComplete the following table by:\n•\nidentifying the line number of each error\n•\ndescribing the error\n•\nwriting the correct statement.",
+  "mark_scheme_excerpt": "6(a) \n1 mark for identification of line and description of error \n4 \n1 mark for the correct statement \n \nLine \nDescription of the error \nCorrect statement \nnumber \n2 \nProgram Counter should be incremented, \nPC ← [PC] + 1 \nnot decremented \n3 \nIt should be the contents of the address in \nMDR ← [[MAR]]",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall register roles in the fetch stage",
+   "compare address held in MAR with data at that address",
+   "test each register transfer line one at a time",
+   "recall that # means denary",
+   "apply bitwise operations bit by bit",
+   "predict where zeros enter during a logical shift"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not complete the table for you",
+   "ask for your own attempt before giving a hint",
+   "decline non-syllabus requests and return to CPU architecture"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test each register transfer line and each bitwise row instead of accepting a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is directed to compare their own draft with the Q6 mark scheme after attempting each part."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts are chosen from the 9618 syllabus outcomes and the supplied mark scheme, not from general guesses."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final table entries and for checking their working against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on Q6. Part a has the register transfer lines and part b has the bit operations. Can we start with the fetch cycle errors?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before we look at each line, recall the fetch stage. Which register holds the address of the next instruction, and which register receives that address first?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+     "reason": "Need the exact wording for Q6 part a and part b before prompting the student on the register transfer lines.",
+     "section_hint": "Question 6 part a"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Q6 part a shows four numbered register transfer lines and asks for two line numbers, error descriptions and correct statements, worth 4 marks. Part b gives an instruction set and memory contents, then asks for the new ACC contents for OR 101, XOR #15, LSR #2 and AND 104, worth 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The wording confirms part a wants two error lines. Look at line 2. What should the PC do after an instruction is fetched?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It should go up, not down. So line 2 is wrong because it subtracts 1. Correct is PC ← [PC] + 1. I thought line 1 was wrong at first because MAR gets the PC."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Test that thought. Does MAR hold an address, or does it hold the data stored at that address?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "MAR holds an address. So line 1 is fine. Then line 3 says MDR ← [MAR], but [MAR] is just the address. It should get the data at that address, like MDR ← [[MAR]]."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You have line 2 and the double brackets idea for line 3. Now check line 4. CIR ← [MDR]. Does CIR need the instruction, and does that match what MDR holds after the fetch?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Yes, CIR gets the instruction, so line 4 looks fine. My draft says errors are lines 2 and 3. For part b, what does #15 mean in XOR #15? Is it just fifteen in binary?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "# means denary, so #15 is 15. For the bitwise operations, do you compare bit by bit using the binary pattern, or do you treat the whole byte as one number?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Bit by bit I think. I tried XOR #15: 00000000 XOR 00001111 gives all ones, so 00001111. Is that right?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You used bit-by-bit XOR for that row. Before you finish the rest, what happens to the two left-hand bits when the ACC contents are shifted right by two places?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "They move right two places and zeros fill the left. So 10101010 becomes 00101010? I always mix up which end gets the zeros."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out why line 2 cannot decrement the PC, why line 3 needs the contents of the address held in the MAR, and you tested XOR bit by bit. You also started the logical shift by deciding where the zeros go. This is 9618 topic 4, Processor Fundamentals, with 4.1 CPU architecture and 4.3 bit manipulation. Check your own table against the Q6 mark scheme for parts a and b, especially the wording for line 3 and each ACC row."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For Q6, explain how you would check two errors in the fetch cycle register transfer notation and then complete the ACC table for OR, XOR, LSR and AND.",
+  "what_a_good_answer_includes": [
+   "Line 2 is the decrement error, so the correct statement increments the PC",
+   "Line 3 should load the contents of the address held in MAR, using double brackets",
+   "Line 4 is not an error because CIR receives the instruction from MDR",
+   "# means denary, so #15 is 00001111 in the 8-bit pattern",
+   "Bitwise operations are applied bit by bit, not by treating the byte as one denary value",
+   "LSR #2 shifts bits right and introduces zeros on the left",
+   "AND 104 uses the data stored at address 104, not the address itself"
+  ],
+  "mark_scheme_link": "Q6 mark scheme: part a gives marks for line number plus error description and for the correct statement; part b gives 1 mark for each correct ACC row.",
+  "common_mistakes": [
+   "Thinking MAR holds the data rather than an address",
+   "Changing line 1 when it is already correct",
+   "Forgetting double brackets for the data at the address in MAR",
+   "Treating #15 as binary 15 rather than denary fifteen",
+   "Using address 104 as the operand instead of the data at address 104",
+   "Filling logical shift gaps with ones instead of zeros"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

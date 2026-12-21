@@ -1,0 +1,326 @@
+{
+ "crop_id": "9618-2023-on-q31q8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Write code to perform file-processing operations",
+   "Understand exception handling in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "8\n9618/31/O/N/23\n© UCLES 2023\n8\n(a)  A pseudocode algorithm finds a customer account record in a random file and outputs it. The\nrecords are stored using the user-defined data type TAccount.\n\n\nTYPE TAccount\n\n\n    DECLARE AccountNumber : INTEGER\n\n\n    DECLARE LastName : STRING\n\n\n    DECLARE FirstName : STRING\n\n\n    DECLARE Address : STRING\n\n\n    DECLARE ContactNumber : STRING",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correctly completed line (Max 5) \n5 \n \n \nDECLARE Customer : TAccount \n \nDECLARE Location : INTEGER \n \nDECLARE AccountFile : STRING \nAccountFile  \"AccountRecords.dat\" \n \n \nOPENFILE AccountFile FOR RANDOM \n \nOUTPUT \"Please enter an account number\" \n \nINPUT Customer.AccountNumber \nLocation  Hash(Customer.AccountNumber) \n \n \nSEEK AccountFile, Location \n \nGETRECORD AccountFile, Customer",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall of random versus sequential file access",
+   "prompting for the operands each statement needs",
+   "linking each blank to a statement the student already knows",
+   "asking the student to restate a definition in examiner language",
+   "misconception test on causes of exceptions"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the full completed pseudocode block",
+   "declines to write the final definition verbatim for the student",
+   "declines non-syllabus requests and redirects to topic 20.2 file processing and exception handling"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each blank against the algorithm logic and judges whether a suggested line is a cause or an example."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the completed five mark answer, so the student writes their own response and checks it against the mark scheme afterwards."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme wording for exception handling and the file access statements taught for Paper 3."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answer and the checking step is handed back to them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I got 2 out of 5 on 8(a). It is the file handling pseudocode with all the blanks. Where do I even start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what the code is already doing. Read the lines that are given and tell me which value decides where the record sits in the file."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "The Hash function? It returns Location, and then the code seeks there."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Need the exact blank positions in Question 8 so the guidance matches the printed lines",
+     "section_hint": "Question 8, parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "File 9618_w23_qp_31.txt, Question 8. Part (a) is 5 marks and completes pseudocode that opens a random file of TAccount records, seeks to a hashed location and outputs one record. The blanks are the filename assignment, the OPENFILE mode, the argument given to Hash, the SEEK operands, and the statement that reads the record. Part (b) is 1 mark, define exception handling. Part (c) is 2 marks, state two possible causes of an exception. No insert and no diagram."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the record is found by jumping straight to a position. Which OPENFILE mode gives that kind of access, and what goes on the filename line above it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "AccountFile \"AccountRecords.dat\" and then OPENFILE AccountFile FOR RANDOM?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Two lines settled. Now SEEK. It takes the file plus the position. What are those two operands in this code?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "AccountFile and Location. So SEEK AccountFile, Location."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now the Hash line. Which value is being hashed at that point in the program?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The account number the user typed, so Customer.AccountNumber."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Last blank in part (a). The record still has to be copied out of the file into the variable Customer. Which statement does that?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "GETRECORD AccountFile, Customer."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Part (b) is one mark and it is a definition. Give me one sentence in your own words: what is exception handling?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Catching errors so the program does not crash?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have the effect but not the trigger. The examiner wants two ideas: what kind of event is being responded to, and what must not happen to the program. Say it again with both."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Responding to an unexpected event while the program is running so it does not halt unexpectedly."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That is the shape of it, and you built it yourself. Now part (c), two causes. Keep them as general categories, not one specific error. Give me two."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Dividing by zero and a missing file?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Test those against each other. Are they two different categories of cause, or are they both examples of the same category from your notes?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Probably both programming errors, since the code did not check them. So I should give categories like programming errors, user errors and hardware failure."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out the file handling sequence yourself: the filename assignment, opening for random access, seeking to the hashed location, passing the account number to Hash and reading the record in. You also rebuilt the definition of exception handling around an unexpected event during a run, and you moved from single examples to general causes. That sits in 9618 topic 20, Further Programming, subtopic 20.2 File Processing and Exception Handling. Now take your written answers and compare them line by line with the mark scheme, one mark for each correct line in part (a) and the mark points in parts (b) and (c), and decide for yourself which of your lines earned credit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Complete the random file pseudocode in 9618/31/O/N/23 Question 8(a), define exception handling in 8(b) and state two causes in 8(c).",
+  "what_a_good_answer_includes": [
+   "assigning the filename AccountRecords.dat to AccountFile",
+   "opening the file in the mode that allows direct access",
+   "passing the account number field to Hash",
+   "seeking with the file identifier and the calculated location",
+   "reading the record into the variable Customer",
+   "a definition that mentions responding to an unexpected event while running so the program does not halt",
+   "two general causes such as programming errors, user errors, hardware failure or runtime errors"
+  ],
+  "mark_scheme_link": "8(a) one mark per correctly completed line, max 5. 8(b) one mark for the definition. 8(c) one mark per cause, max 2.",
+  "common_mistakes": [
+   "opening the file for sequential read when the access is direct",
+   "reversing the order of the SEEK operands",
+   "giving Hash a variable name instead of the record field",
+   "defining exception handling only as stopping errors, without the unexpected event",
+   "offering two causes that are both examples of the same category"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

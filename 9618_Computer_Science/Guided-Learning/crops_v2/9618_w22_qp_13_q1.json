@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618_w22_qp_13_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how sound is represented and encoded"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n[Turn over\n1\nA digital audio message needs to be recorded.\n\n(a) Tick () one box in each row to identify the effect of each action on the accuracy of the\nrecording.\nAction\nAccuracy\nincreases\nAccuracy\ndecreases\nAccuracy does\nnot change\nChange the sampling rate from 40 kHz\nto 60 kHz.\nChange the duration of the recording\nfrom 20 minutes to 40 minutes.",
+  "mark_scheme_excerpt": "1(a) \n1 mark for one or two correct ticks, 2 marks for three correct ticks. \n2 \n \nAccuracy \nAccuracy \nAccuracy \nAction \nincreases \ndecreases \ndoes not \nchange \nChange the sampling rate from \n✓ \n \n \n40 kHz to 60 kHz. \nChange the duration of the recording from 20 minutes to 40 \nminutes. \n \n \nChange the sampling resolution \n✓ \n \n \nfrom 24 bits to 16 bits.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "identify the given values",
+   "check units before multiplying",
+   "keep a conversion chain visible",
+   "prompt for a buffer example",
+   "ask student to explain back"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not confirm the final numeric answer; finish your own working and compare it with the mark scheme.",
+   "I will not write the buffer explanation for you; give it in your own words with one example."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the pasted 2 MB working by checking units and conversion steps rather than accepting the value."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to confirm the final value and requires the student to complete and compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The prompts follow the mark scheme split between working and answer and the syllabus outcome for sound encoding."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final calculation and buffer explanation; the tutor only scaffolds the steps."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (b) and got 2 megabytes. My working is 50 kHz × 20 minutes × 16 bits = 16,000,000 bits. Divide by 8 = 2,000,000 bytes. Divide by 1,000,000 = 2 MB. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Student has pasted a worked answer for part (b); the exact wording and given values are needed before responding.",
+     "section_hint": "Question 1(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source summary: Question 1(b) gives a sampling rate of 50 kHz, a sampling resolution of 16 bits, and a duration of 20 minutes. It asks for the file size in megabytes with working. The mark scheme gives one mark for working and one mark for the answer."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your arithmetic follows your own line, but the line uses mismatched units. What does 50 kHz mean in samples per second?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "50 kHz means 50,000 samples every second."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You multiplied by 20. What is 20 in your line, and what should it be to match samples per second?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "20 is minutes. It should be seconds, so 20 × 60 = 1200 seconds."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Rewrite just the multiplication with 50,000, 1200 and 16. What unit does the result have before you convert anything?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "50,000 × 1200 × 16 = 960,000,000 bits. It is in bits."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now convert bits to bytes. What operation do you use and what do you get?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Divide by 8, so 120,000,000 bytes. Then megabytes is divide by 1,000,000. I am not sure whether to use 1,048,576."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The question asks for megabytes and the mark scheme rewards the working as well as the value. Keep the chain visible and do the final division yourself. For part (c), what does a buffer do while the audio is playing?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Stores data temporarily so playback does not stop if data arrives slower?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Tie it to speed differences. Give one other example of a buffer and what it holds. Also say why the buffer lets the two devices work at different speeds."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "A printer buffer holds documents until the printer is ready, so the computer does not have to wait for the printer."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that minutes had to become seconds, that the multiplication should stay in bits until you convert, and that bits to bytes is division by 8. You also reached the byte value and asked about the megabyte conversion, so finish that division and compare it with the mark scheme. For the buffer you said temporary storage, tied it to devices working at different speeds, and gave a printer buffer example. This is Topic 1.2 Multimedia, sound representation and file size. Check your own working and final value against the mark scheme, and check the buffer purpose and example against the part 1(c) mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a 25 kHz, 8 bit recording lasting 10 minutes, what steps would you use to find the file size in megabytes? Why does changing the sampling resolution from 24 bits to 16 bits reduce accuracy? What does a buffer do and give one example?",
+  "what_a_good_answer_includes": [
+   "converts minutes to seconds before multiplying",
+   "multiplies sampling rate by duration in seconds by sampling resolution",
+   "keeps the working in bits before converting to bytes",
+   "converts bits to bytes then bytes to megabytes",
+   "explains fewer bits mean fewer levels so less accurate",
+   "states that a buffer is temporary storage before use",
+   "gives one valid buffer example such as printer, video or keyboard",
+   "links the buffer to devices or processes working at different speeds"
+  ],
+  "mark_scheme_link": "1(b): one mark for working and one mark for answer. 1(c): up to two marks for buffer purpose and one mark for one example.",
+  "common_mistakes": [
+   "multiplying by 20 minutes without converting to seconds",
+   "confusing bits with bytes in the conversion chain",
+   "using 1,048,576 bytes for a decimal megabyte when the question expects the decimal value",
+   "describing a buffer as permanent storage",
+   "giving a buffer purpose but no example in part (c)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_13_q1",
+  "variant": 2
+ }
+}

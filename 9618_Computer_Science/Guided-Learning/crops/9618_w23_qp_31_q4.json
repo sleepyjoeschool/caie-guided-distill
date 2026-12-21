@@ -1,0 +1,316 @@
+{
+ "crop_id": "9618-2023-w23-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the methods of file organisation and select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 4,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "4\n4\n(a) Describe sequential and random methods of file organisation.\nSequential file organisation .......................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\nRandom file organisation  ..........................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n\n[4]\n\n(b) Outline the process of sequential access for serial and sequential files.",
+  "mark_scheme_excerpt": "4(a) \nOne mark per mark point - sequential (Max 2) \nMP1 \nRecords (in the file) are ordered  \nMP2 \n...based on the key field \nMP3 \nA new version (of the file) has to be created to update the file \n \nOne mark per mark point - random (Max 2) \nMP4 \nRecords are stored in no particular order within the file // There is no \nsequencing in the placement of the records",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split part (a) into the sequential half then the random half",
+   "ask for one mark point at a time in the student's own words",
+   "use a small everyday example like student IDs in a register",
+   "prompt the student to compare the two methods before moving to part (b)",
+   "push the student to re-read part (b) to spot that it names two file types"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not write the full answer or a model paragraph",
+   "does not quote the mark scheme wording directly during the dialogue",
+   "declines off-topic requests and redirects to syllabus section 13.2",
+   "does not give marks one by one before the student has attempted a point"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student separate the two methods and justify each mark point rather than copying wording."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply the final answer and sends the student back to their own working before checking the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the mark scheme points for 4(a) and 4(b) without publishing them, so the teacher keeps control of the final answer."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the written answer and the checking step at the end."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 4 about file organisation. Can you just give me the answer so I can move on?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I won't write it for you, but we can build it together. Before I pull the paper up, tell me what you already remember about how records sit inside a file."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Need the exact wording of question 4 so hints match the paper.",
+     "section_hint": "Question 4, parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary of source. Question 4 has two parts. Part (a) asks you to describe sequential and random methods of file organisation and is worth 4 marks. Part (b) asks you to outline the process of sequential access for serial and sequential files and is worth 2 marks. The mark scheme for part (a) gives separate mark points for sequential (maximum 2) and for random (maximum 2)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Read part (a). What is it asking you to describe, and how many marks is each method worth?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It says describe sequential and random file organisation. 4 marks, so 2 each. What's a key field though?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "The key field is the field that identifies a record, like a student ID in a school register. Now, for a sequential file, what does it mean for the records to be ordered? Ordered on what?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Sorted by the key field? So the IDs go in order, 1, 2, 3."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That's one mark point. Now suppose a record in the middle needs updating. Why is that awkward for a sequential file?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Because you'd have to shuffle everything? Or rewrite the file?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Push that into one clean sentence the examiner would accept. Then for random. Some students say a random file has no order at all and no way to find a record. What's wrong with that?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "There must be a way to find it. Maybe you use the key to work out where it's stored? Like hashing?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You've got the link between the key and the location. What does that mean for updating a record? Give me one line in your own words."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "You can update it straight away, no rewriting the whole file."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That's part (a) covered in your own words. Now part (b). Outline sequential access for serial and sequential files. Where does the search start?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "At the beginning of the file? Then check each record one by one until you get the one you want."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "What happens if you reach the end without finding it? Would it be worth mentioning that? Have a go at both parts in full, then read the mark scheme against what you wrote."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Does it matter that one is a serial file and one is a sequential file? They both start at the start, don't they?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Both are read the same way in this question, from the first record onwards, checking linearly until the record is found or the end of file is reached. You worked out that sequential files are ordered on the key field and need a new version to update, that random files link the key to the location and can be updated directly, and that sequential access means starting at the beginning and checking records in turn. That sits in syllabus section 13.2, File organisation and access. Now check your written answer against the mark scheme yourself, point by point, and see which ones you already have."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe sequential and random methods of file organisation, then outline the process of sequential access for serial and sequential files.",
+  "what_a_good_answer_includes": [
+   "Sequential: records ordered in the file",
+   "Sequential: ordering based on the key field",
+   "Sequential: a new version of the file must be created to update it",
+   "Random: records stored in no particular order in the file",
+   "Random: relationship between the record key and its location, for example a hashing algorithm",
+   "Random: updates can be made directly",
+   "Sequential access: start at the beginning of the file",
+   "Sequential access: check records linearly until the record is found, or until end of file"
+  ],
+  "mark_scheme_link": "4(a) MP1 to MP6 with a maximum of 2 for sequential and 2 for random; 4(b) MP1 to MP3 with a maximum of 2",
+  "common_mistakes": [
+   "Saying a random file has no way of locating a record",
+   "Describing sequential order without mentioning the key field",
+   "Forgetting that updates to a sequential file need a new version of the file",
+   "Assuming sequential access only applies to serial files",
+   "Writing about access methods when part (a) asks about organisation"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": [
+   "no_final_answer_revealed",
+   "tool_call_before_first_explanation",
+   "student_turns_varied"
+  ]
+ }
+}

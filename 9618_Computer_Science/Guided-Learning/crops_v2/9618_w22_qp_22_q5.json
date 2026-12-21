@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618_w22_qp_22_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.2",
+   "11.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use pseudocode to write an ‘IF’ statement including the ‘ELSE’ clause and nested IF statements",
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/22\n© UCLES 2022\n5\nExamine the following pseudocode.\n\n\nIF A = TRUE THEN\n\n\n   IF B = TRUE THEN\n\n\n      IF C = TRUE THEN\n\n\n         CALL Sub1()\n\n      ELSE\n\n         CALL Sub2()\n\n      ENDIF\n\n   ENDIF\n\nELSE\n\n   IF B = TRUE THEN\n\n      IF C = TRUE THEN\n\n        CALL Sub4()\n\n      ELSE\n\n        CALL Sub3()\n\n      ENDIF\n\n   ELSE\n\n      IF C = FALSE THEN\n\n        CALL Sub3()\n\n      ELSE\n\n        CALL Sub4()\n\n      ENDIF\n\n   ENDIF\n\nENDIF",
+  "mark_scheme_excerpt": "5 \n \n1 \nOpen file in APPEND mode (and subsequent Close) \n2 \nPrompt and Input a student name and mark \n3 \nIf mark greater than or equal to 20 jump to step 5 \n4 \nWrite only the name to the file  \n5 \nRepeat from Step 2 for 35 times / the number of students \n2(a)(ii) \nData in a file is saved after the computer is switched off / stored \n1 \npermanently // no need to re-enter the data when the program is re-run",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to trace one input row against the original code",
+   "ask the student to trace the same row against their own draft",
+   "narrow the branch before touching the logic expression",
+   "ask which variable actually changes the result on that path",
+   "ask the student to paste one amended statement at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not produce the four amended IF statements for the student",
+   "will not mark the draft as a whole before the student tests at least one row",
+   "will redirect off-syllabus requests back to selection constructs in 11.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces each input row against both the original nested code and their own draft, so the error is found by testing rather than being handed over."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to mark the pasted draft as a finished answer and keeps asking the student to produce and justify each amended statement."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the mark scheme order: one correct IF statement with a single CALL and a simplified condition per line, with the no-call path excluded."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Checking the four lines against the published mark scheme stays with the student and their teacher, not with the tutor."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for question 5, four lines: IF A = TRUE AND B = TRUE AND C = TRUE THEN CALL Sub1(); IF A = TRUE AND B = TRUE AND C = FALSE THEN CALL Sub2(); IF A = FALSE AND B = TRUE AND C = TRUE THEN CALL Sub4(); IF A = FALSE AND B = TRUE AND C = FALSE THEN CALL Sub3(). Is that the four marks?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+     "reason": "Need the exact nested IF pseudocode for question 5 so I can check the student's draft against every path instead of guessing.",
+     "section_hint": "Question 5, the nested IF block with Sub1 to Sub4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5 is a nested IF block on three Boolean variables A, B and C. It calls one of four subroutines Sub1, Sub2, Sub3, Sub4, and some paths call nothing at all because the inner IF has no ELSE. The task asks the candidate to rewrite it as four separate IF...THEN...ENDIF statements, each with a single CALL and a single simplified logic expression as its condition. The question is worth 4 marks. The insert for this paper contains function definitions only and is not needed for this question."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the source in front of me. I am not marking the draft as a whole yet. Test one row first: A false, B false, C true. What does the original nested code call there, and what does your draft do with that same row?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Original goes A false, then takes the ELSE, B is false so it goes to the inner ELSE, C true so it calls Sub4. My draft has nothing for that row, no line matches it."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So one row already has no home in your four lines. Stay in the A false half and compare A false, B true, C true with the row you just traced."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "That one calls Sub4 as well. So when A is false, B makes no difference. Can I just write IF C = TRUE THEN CALL Sub4() and leave B out?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Answer that by testing it. If you used only C = TRUE for Sub4, which row would that statement wrongly catch?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "A true, B true, C true. The original calls Sub1 there, but C = TRUE alone would send it to Sub4. So that line breaks another row."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Right. One condition has to describe what that path depends on and nothing more. For the two A false paths, which variables decide between Sub3 and Sub4, and which one keeps the A true rows out of those statements?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A and C. A = FALSE keeps the other half out, and C decides Sub4 when it is true and Sub3 when it is false. So IF A = FALSE AND C = TRUE THEN CALL Sub4() ENDIF, and IF A = FALSE AND C = FALSE THEN CALL Sub3() ENDIF."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Those two hold up. Now the other half. What happens in the original code when A is true and B is false?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Nothing gets called. The inner IF on B has no ELSE, so that row reaches no subroutine, so it needs no statement. The other A true rows need A, B and C because B has to be true before C decides between Sub1 and Sub2."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You did the work here, so I will only recap what you found. You traced your draft row by row, saw that the A false with B false cases were missing, showed that B stops mattering once A is false, wrote the two A false statements with one AND condition each, and spotted that A true with B false reaches no CALL at all so it gets no statement. That is 9618 syllabus 11.2, selection constructs and simplified Boolean logic in pseudocode. Now compare your four lines with the mark scheme yourself and see which paths you covered correctly."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does the original code produce no amended IF statement for the path where A is true and B is false, and why do the two A false statements not need B?",
+  "what_a_good_answer_includes": [
+   "a trace of the paths showing that A true with B false falls through the inner IF and reaches no CALL, because that inner IF has no ELSE",
+   "a comparison of A false with B true and A false with B false showing that both reach the same subroutine once C is fixed, so B does not affect the result on that side",
+   "four separate IF...THEN...ENDIF statements, each holding exactly one CALL",
+   "each condition written as a single simplified expression using only the variables that matter on that path, joined with AND or negated",
+   "the conditions written in the pseudocode style used in the paper, with ENDIF closing each statement"
+  ],
+  "mark_scheme_link": "Question 5 carries 4 marks, one for each correctly rewritten IF...THEN...ENDIF statement containing a single CALL with a simplified logic expression as its condition. The published mark scheme for this part should be checked directly for the accepted forms.",
+  "common_mistakes": [
+   "putting B into the A false conditions when B does not change the subroutine reached",
+   "treating every one of the eight input combinations as needing its own statement, including the path that calls nothing",
+   "using C = TRUE alone for Sub4, which fires on an A true row as well",
+   "writing nested IFs again instead of four flat statements each with one CALL",
+   "mis-ordering the A false cases so that C = FALSE goes to Sub4 instead of Sub3",
+   "leaving out ENDIF or the THEN on one of the four statements"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+   "Inserts/9618_w22_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_22_q5",
+  "variant": 2
+ }
+}

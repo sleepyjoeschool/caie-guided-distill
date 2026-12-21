@@ -1,0 +1,336 @@
+{
+ "crop_id": "9618-2021-mj-q23-6-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.4",
+   "10.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an ADT is a collection of data and a set of operations on those data",
+   "Show understanding of how an ADT (linked list) can be represented using arrays and variables",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "The following diagram represents an Abstract Data Type (ADT) for a linked list.\n\nA\nThe free list is as follows:\nC\nD\nE\nØ\nØ\n\n(a) Explain how a node containing data value B is added to the list in alphabetic sequence.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n",
+  "mark_scheme_excerpt": "6(a) \nOne mark per point: \n \n1 \nCheck for a free node \n2 \nSearch for correct insertion point \n3 \nAssign data value B to first node in free list / node pointed to by start \npointer of free list \n4 \nPointer from A will be changed to point to node containing B (instead of \nC) \n5 \nPointer from B will be changed to point to node containing C \n6 \nStart pointer in free list moved to point to next free node",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recap of node structure (data field plus pointer field)",
+   "free list treated as a separate chain with its own start pointer",
+   "step-by-step ordering of the insertion operation",
+   "pairing the two-array implementation with the two tracking variables",
+   "end-of-list null pointer as a marker"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full four-mark explanation for part (a) as a paragraph to copy",
+   "will not give the two part (b) marks as a finished answer before the student attempts it",
+   "declines off-topic requests and returns to linked list insertion or array implementation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished answer and makes the student order the insertion steps and test their own pointer changes."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts part (a) and part (b) in their own words and is told to check the mark scheme against that working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor's hints follow the mark scheme sequence used by the teacher, and a teacher can switch to direct mode for planning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stays on the 9618 topic 10 outcomes and leaves the judgement of the final answer to the student and their teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have question 6 in front of me and the diagram makes no sense. Where do I even start with part (a)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+     "reason": "Need the exact wording and diagram description for question 6 before guiding the student",
+     "section_hint": "Question 6, page 17"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Q6 part (a) shows a linked list drawn as nodes, each node with a data field and a pointer field. The list starts at A and A's pointer currently points to the node holding C, and the chain ends with a null pointer. A separate free list is shown with its own start pointer and a chain of available nodes, also ending in null pointers. Part (a) asks how a node with data B is added so the list stays in alphabetic order [4]. Part (b) asks how that list may be implemented using variables and arrays [2]. The insert file for this paper only holds string and numeric function reference pages, nothing used by Q6."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "The diagram is a linked list. Look at one node: it is split into two parts. What is stored in each part, and what do you think the free list is for?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The data and a pointer to the next node? And the free list is the spare nodes that are not being used."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is right. In the diagram, A's pointer points to C. If B has to sit in alphabetic order, where does it belong, and which pointer would you change first?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Between A and C. So I change the pointer from C so it points back to B?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Test that idea. If A's pointer still points to C, how would anything ever reach B?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It wouldn't. So A has to point to B, and then B points to C."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Two pointer changes then. Now write part (a) as a short numbered list in the order the program would do it. Show me your draft, even if it is rough."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "1 put B into the first free node 2 search for where B goes 3 change A's pointer to B 4 change B's pointer to C 5 move the free list start to the next free node"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Steps 3, 4 and 5 look sound. Look again at steps 1 and 2. What has to be true before you put B into that free node, and what should come first?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Check there is a free node first, then search for the insertion point. If the free list is empty you cannot add anything at all."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good, part (a) is sorted. Now part (b): each node holds two pieces of information. What would you need to store that whole list using arrays? Give me your first idea."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "One array for the data, and a second array for the pointers? Plus something for the start."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s21_qp_23_q6",
+     "part": "b"
+    }
+   }
+  },
+  {
+   "turn": 17,
+   "role": "tool",
+   "text": "Part (b) carries 2 marks. The mark scheme credits a description of where the data and the pointers are stored, plus the variables that track the list. An alternative answer that declares a record type holding a data element and a pointer, then uses a 1D array of that type, is also accepted."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You are heading in the mark scheme direction. One mark is for how the data and pointers are stored, the other is for the variables. You named the start variable. Which other variable does the free list need, and what sits in the pointer array for the last node in the list?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "A next free pointer variable. And the last node's pointer is null, or 0, or -1. Can I try one more example quickly?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Yes. Answer this in two sentences: if a node with data F were added at the end of the list, which pointer changes and where would the free list start move to?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "The pointer from the last node, E, changes to point to F, and F's pointer is null. The free list start moves on to the next free node."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That is the same operation again, so it is sticking. You worked out that a node holds data plus a next pointer, that inserting B needs a free node taken first, then the insertion point found, then the pointers from A and from B updated, and then the free list start moved on. For part (b) you worked out a data array and a pointer array, a start variable and a next free variable, with a null marker at the end. This sits in 9618 topic 10, Data Types and Structures, sections 10.4 on abstract data types and 10.2 on arrays. Check your numbered steps and your part (b) description against the published mark scheme yourself and see which marking points your wording actually hit."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a node containing data value B is added to the linked list in alphabetic sequence, then describe how the whole linked list may be implemented using variables and arrays.",
+  "what_a_good_answer_includes": [
+   "a check that a free node exists before insertion is attempted",
+   "a search through the list to find the correct insertion point between A and C",
+   "assigning data value B to the first node in the free list",
+   "changing the pointer from A so it points to the node holding B instead of C",
+   "changing the pointer from B so it points to the node holding C",
+   "moving the free list start pointer to the next free node",
+   "a 1D array for the data and a second 1D array for the pointers, or a 1D array of a record type holding data and pointer",
+   "an integer variable for the start pointer and an integer variable for the next free pointer"
+  ],
+  "mark_scheme_link": "UCLES 9618/23 May/June 2021 mark scheme, question 6 parts (a) and (b), pages 11 and 12",
+  "common_mistakes": [
+   "changing the pointer from C so it points back to B instead of updating A's pointer",
+   "writing the data into the node before checking that a free node exists",
+   "forgetting to move the free list start pointer, so the node is still treated as free",
+   "describing only one array for data and forgetting the pointer array",
+   "omitting the variables that track the start of the list and the next free position"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s21_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

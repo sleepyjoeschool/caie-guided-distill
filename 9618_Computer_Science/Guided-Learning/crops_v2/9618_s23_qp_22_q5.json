@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_s23_qp_22_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n5\nA programmer has produced the following pseudocode to output the square root of the numbers from 1 to 10.\n\nLine numbers are for reference only.\n\n10  DECLARE Num : REAL\n\n11  Num ← 1.0\n\n40  REPEAT\n41     CALL DisplaySqrt(Num)\n42     Num ← Num + 1.0\n43  UNTIL Num > 10\n\n50  PROCEDURE DisplaySqrt(BYREF ThisNum : REAL)\n51     OUTPUT ThisNum\n52     ThisNum ← SQRT(ThisNum)",
+  "mark_scheme_excerpt": "5(a)\nOne mark per point:\nparameter / Num has been passed by reference // should have been passed by value\nso when the value / ThisNum is modified (in procedure DisplaySqrt())\nthe new value will be used in the loop (lines 40-43) // Num will be changed to modified value\n5(b)\n1\nThe rules of the language have not been broken // there are no syntax errors\n5(c)\nCould use an IDE to:\nSet a breakpoint to stop the program at a certain line / statement / point",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Split question 5 into its four parts and name the marks for each so the student paces the work",
+   "Anchor every hint in a quoted line number from the pseudocode",
+   "Use the wording of the question stem to settle whether the fault is a compile error or a design error",
+   "Convert the student's own draft sentence into a question they can test themselves",
+   "Collect the three pieces of part (c) as three short spoken points before writing"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full (a) to (d) answers for the student",
+   "Will not state how many marks a draft would score",
+   "Will not supply a finished IDE description to be copied",
+   "Will not answer non-syllabus requests; redirects to topic 12.3 testing and maintenance"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student test their own draft against the question stem instead of accepting it, so the reasoning stays with the learner."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never produces a model answer to copy and sends the student to the mark scheme to compare against their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme wording for the IDE tools but leaves the phrasing and the final wording of answers to the student and their teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps responsibility for deciding which debugger tool fits each part and for checking the result against the published scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (c) of question 5 and wrote this: 'The IDE finds the error and tells you which line is wrong, then you press run again'. Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "We can check it, but not by guessing. Start with one fact from the question stem: does this program fail to compile, or does it compile and then give odd output? Read the sentence about the program code and tell me which it is."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+     "reason": "Need the exact wording of question 5 parts (a) to (d) to ground feedback on the student's part (c) draft",
+     "section_hint": "Question 5, parts (a) to (d), including the pseudocode lines 10 to 54"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 pseudocode: line 10 DECLARE Num : REAL, line 11 Num ← 1.0, lines 40 to 43 a REPEAT loop calling DisplaySqrt(Num) and adding 1.0 until Num > 10, line 50 PROCEDURE DisplaySqrt(BYREF ThisNum : REAL) which outputs ThisNum, then line 52 replaces ThisNum with SQRT(ThisNum). The stem states the code compiles without errors but gives unexpected results caused by a design error. Marks: (a) 3, (b) 1, (c) 3, (d) 1. Part (b) asks why the compiler does not identify the error. Part (c) asks how a typical IDE could be used to identify it. Part (d) asks how a complex statement can be kept but ignored by the compiler."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You have the stem in front of you now. It compiles cleanly, so read your own draft again and point out the phrase that assumes the IDE does the detective work for you."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "'Finds the error', I suppose. But it must notice something, otherwise what is the IDE even for?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That doubt is worth chasing, because part (b) sits right behind it. A compiler checks the rules of the language, nothing more. So if no tool flags the fault automatically, what has to happen instead before the wrong value gets spotted?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Someone has to look at it while it runs. So you stop the program at line 52 with a breakpoint and then check Num?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the right instinct. Once it is paused at line 52, which debugger control lets you move on one statement at a time so you can see values changing?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Step into, I think. Or step over. And there is a watch window where you add Num and it shows the value change."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "The mark scheme accepts stepping through line by line, so either name is fine. Give me your three points for part (c) back to me as three short sentences."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Set a breakpoint to stop at line 52. Step through the program a line at a time. Watch the value of Num in a watch window or report."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is part (c) shaped. Now part (d): the programmer keeps the complex statement but wants the compiler to ignore it. Think of two routes, one where the line stops being code, one where the text is kept but its type changes. What are they?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Change it into a comment so the compiler skips it. Or make the statement a string and assign it to a variable, which I think still counts."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You decided for yourself that the compiler only checks the rules of the language and cannot report a wrong answer, so the hunt needs tools: a breakpoint at line 52, stepping line by line, and a watch window on Num. You also sorted out that a statement can be kept yet skipped by turning it into a comment or into a string value. That is topic 12.3, Program Testing and Maintenance, on exposing and avoiding faults. Part (a) is still yours to write, so now compare your own sentences with the published mark scheme for 5(a) to 5(d) before your teacher sees them."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How would a typical IDE help a programmer identify a design error that the compiler does not report?",
+  "what_a_good_answer_includes": [
+   "Setting a breakpoint to stop the program at a chosen line or statement",
+   "Stepping through the program line by line or statement by statement",
+   "Checking the value of the variable Num using a report or watch window",
+   "Recognising that the compiler only reports broken language rules, not wrong results",
+   "Knowing a statement can be kept but ignored by commenting it, or by holding it as a string value"
+  ],
+  "mark_scheme_link": "5(b): the rules of the language have not been broken, there are no syntax errors. 5(c): set a breakpoint, step through line by line, check the value of num using a report or watch window. 5(d): change the statement into a comment, or change it to a string literal assigned to a variable or output.",
+  "common_mistakes": [
+   "Claiming the IDE or compiler detects the design error on its own and reports the wrong line",
+   "Confusing a design error with a syntax error that stops compilation",
+   "Naming a breakpoint but not saying what is done once the program is paused",
+   "Confusing a watch window with an error message list"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt",
+   "Inserts/9618_s23_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_22_q5",
+  "variant": 2
+ }
+}

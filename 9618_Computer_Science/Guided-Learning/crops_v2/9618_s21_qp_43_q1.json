@@ -1,0 +1,314 @@
+{
+ "crop_id": "9618_s21_qp_43_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Write code to perform file-processing operations",
+   "Apply programming constructs to implement and traverse a linked list stored in a 1D array of records"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_43_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_43.txt",
+  "question_number": 1,
+  "paper": 4,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "An unordered linked list uses a 1D array to store the data.\n\nEach item in the linked list is of a record type, node, with a field data and a field nextNode.\n\nThe current contents of the linked list are:\nstartPointer\n0\nIndex\ndata\nnextNode\n0\n1\n1\nemptyList\n5\n1\n5\n4\n2\n6\n7\n3\n7\n-1\n4\n2\n2\n5\n0\n6\n6\n0\n8\n7\n56\n3\n8\n0\n9\n9\n0\n-1",
+  "mark_scheme_excerpt": "1(a)\nDeclaring array namedwith data typelinkedListnode\nAssigning all nodes correctly as record/object nodes ...\ndeclaringas 0,as 5startPointeremptyList\nDim startPointer As Integer = 0\nDim emptyList As Integer = 5\nDim linkedList(9) As node\n...with correct values stored\nlinkedList(7).data = 56\nlinkedList(0).data = 1\nlinkedList(1).data = 5",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the wording of the part before discussing code",
+   "compare storage order with list order",
+   "follow one pointer chain by hand",
+   "separate output step from pointer update step",
+   "decide parameter passing by asking whether the value is written back"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete working program for question 1",
+   "will not produce the evidence document screenshot on the student's behalf",
+   "will not confirm marks for a draft",
+   "will not answer non-syllabus requests, redirects to linked list traversal"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student is asked to compare a storage-order loop with a pointer-following traversal and to justify the order of the statements inside the loop."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback on one procedure and never supplies the finished question 1 program or the screenshot required by the paper."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the guidance inside the 1(c)(i) mark scheme bullets and leaves the judgement of the final code to the student and their teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the code and checks their own program against the published mark scheme before any marks are assumed."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 1(c)(i) at home. I wrote a FOR loop from 0 to 9 that prints linkedList(i).data. It runs and gives me ten numbers so I think it works, but can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I react to that draft I want the exact wording of 1(c)(i) in front of us. While I fetch it, tell me in one line what you think the procedure is supposed to put on the screen."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_43.txt",
+     "reason": "Need the exact wording of part 1(c)(i) to check the student's draft against what the procedure must do",
+     "section_hint": "Question 1(c)(i)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(c)(i), 6 marks. The procedure outputNodes() takes the array and startPointer as parameters and outputs the data from the linked list by following the nextNode values. Mark scheme bullets: procedure outputNodes declared; takes the linked list and start pointer as parameters; loops until the nextNode or pointer is -1; outputs the node data in the correct order by following pointers; updates the pointer to the current node's nextNode; uses the correct record fields throughout."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The paper says it outputs the data by following the nextNode values. Your loop walks the array in index order instead. Say what order your ten numbers came out in, then what order the list itself runs in from the table."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Mine came out 1, 5, 6, 7, 2, 0, 0, 56, 0, 0. The list order should be 1, 5, 2, 6, 7, 56 from the table. So my output is wrong even though it runs."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You have found the gap yourself. Storage order is not list order. Look at index 0: data is 1 and nextNode is 1. What is that nextNode value telling the program to do next?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "That the next item lives at index 1? So from index 0 you jump to index 1 rather than just stepping to index 1 anyway."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, the jump is driven by the stored value, not by counting. Two things are still open. Which value gives you the first position to look at, and how do you know when there are no more nodes?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The first position is startPointer, which is 0 here. Is the end when nextNode is -1? Or is -1 some kind of error code left in the table?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Test it on the table. Index 3 holds data 7 with nextNode -1. Is there a node after that one, and what does that make -1 in this list?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Nothing comes after it, so -1 means end of list. So the loop runs while the pointer is not -1."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Your loop condition is settled. Now the body of the loop, which has two jobs: show the data and move on. Which happens first, and what would break if you swapped them?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Show the data first, then move. If I moved first I would print the next node before the current one, so the first node would never be printed."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Write the two statements of the loop body in your language, then give me the procedure header. The question fixes which parameters you must have, so watch the types."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Sub outputNodes(ByRef linkedList() As node, ByVal currentPointer As Integer). I guessed ByVal for the pointer but I could not say why."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Decide it by asking one thing: does the procedure ever assign a new value back into the parameter the caller passed as the second one? Answer that and ByRef or ByVal follows."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It never writes back to it, it only reads it and then moves a local copy along the chain. So ByVal is right, and inside I do currentPointer = linkedList(currentPointer).nextNode."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You moved from a loop over array indices to a traversal that starts at startPointer and follows nextNode, stopped at -1, printed the data before advancing the pointer, and settled the parameter question by asking whether the procedure writes back. That is the linked list work in topic 20, Further Programming, and the parts you reasoned out yourself were the traversal order, the stop condition and the passing mode for procedure outputNodes(). Run your program and compare your code line by line with the 1(c)(i) mark scheme bullets rather than taking my word for it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, why must outputNodes() follow nextNode values instead of stepping through all ten array indices?",
+  "what_a_good_answer_includes": [
+   "the array slots include empty list nodes that are not part of the list",
+   "the order of the list is held in the nextNode values, not in the index order",
+   "the traversal begins at startPointer and ends when a nextNode of -1 is reached",
+   "the pointer must be updated to linkedList(currentPointer).nextNode after the data is output",
+   "the array and the start pointer are passed as parameters to the procedure"
+  ],
+  "mark_scheme_link": "1(c)(i) bullets: procedure outputNodes declared; takes linked list and start pointer as parameters; loops until nextNode or pointer is -1; outputs node data in the correct order by following pointers; updates the pointer to the current node's nextNode; correct record fields used throughout",
+  "common_mistakes": [
+   "stepping through indices 0 to 9 so empty list nodes are printed",
+   "printing or updating the pointer in the wrong order inside the loop",
+   "ending the loop on startPointer rather than on a nextNode of -1",
+   "passing the start pointer ByRef when the procedure never writes to it",
+   "writing nextNode as a local variable instead of a field of the record"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s21_ms_43.txt"
+  ],
+  "parent_crop_id": "9618_s21_qp_43_q1",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

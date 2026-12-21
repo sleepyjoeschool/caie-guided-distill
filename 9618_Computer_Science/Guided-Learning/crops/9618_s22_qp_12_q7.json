@@ -1,0 +1,322 @@
+{
+ "crop_id": "9618-2022-mj-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Understand and apply the truth tables of the standard logic gates",
+   "Complete a truth table for a given logic expression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "7\nComplete the truth table for the following logic expression:\nX = (A XOR B) AND NOT C\nA\nB\nC\nWorking space\nX\n0\n0\n0\n0\n0\n1\n0\n1\n0\n0\n1\n1\n1\n0\n0\n1\n0\n1\n1\n1\n0\n1\n1\n1\n\n[2]",
+  "mark_scheme_excerpt": "7 \n1 mark for first 4 rows, 1 mark for second 4 rows (shaded) \n2 \n \nA \nB \nC \nWorking space \nX",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "recall the truth table of each gate separately",
+   "split the expression into A XOR B and NOT C",
+   "work one row at a time and say each step aloud",
+   "check a suspect row step by step instead of giving the value"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print the completed X column",
+   "will not answer a request for the full table in one go",
+   "declines off-topic or non-syllabus requests and returns to logic gates"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student breaks the expression into parts and checks each row rather than copying a finished table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never gives the completed X column, so submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The sequence follows the mark scheme split of two halves of four rows and the syllabus 3.2 gate outcomes, leaving judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final table and is told to check it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 7. What do I do with that XOR?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's unpack the task first. Read question 7 again and tell me what you have to produce and how many rows the table has."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "Need the exact wording and table layout of question 7 before guiding the student",
+     "section_hint": "Question 7 truth table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7, Paper 1 variant 2, May/June 2022. Students complete a truth table of 8 rows, with inputs A, B, C running from 000 to 111, a working space column and a final column X. The expression is X = (A XOR B) AND NOT C. Total 2 marks. The mark scheme gives 1 mark for the first 4 rows and 1 mark for the second 4 rows."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now start with the gate you are unsure about. What does XOR output when the two inputs are different, and what does it output when they are the same?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Different gives 1. Same gives 0, even when both are 1."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Look at X = (A XOR B) AND NOT C. Which two parts do you need to work out before the final AND?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A XOR B, and NOT C."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Predict a row before writing anything. Take A = 0, B = 1, C = 0. What is A XOR B, and what is NOT C?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A XOR B is 1. C is 0 so NOT C is 1. Then 1 AND 1 is 1, so X is 1."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Careful check before we move on. What does AND give when one input is 1 and the other is 0? Some students say 1 because one input is already 1."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "No, that is OR. AND only gives 1 when both are 1. I was mixing them up."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Good. Work down the table now and give me the X values for the first four rows only."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "0, 0, 1, 0."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "That half looks right. The question is worth 2 marks in total. Finish the second four rows, and check the row A = 1, B = 1, C = 0 slowly, one step at a time."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Second four I have got 1, 0, 1, 0."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Stay on A = 1, B = 1, C = 0. What is 1 XOR 1?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "0. NOT 0 is 1. So 0 AND 1 is 0. I had a 1 there, so that row is wrong."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Fix that row, then check the last row A = 1, B = 1, C = 1 the same way. After that, tell me how you think the two marks are split across the table."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Maybe one mark for the first four rows and one for the last four?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out that XOR gives 1 only when the inputs differ, that NOT flips a single value, and that AND needs both inputs at 1. You also split the expression into A XOR B and NOT C before the final AND, and you caught your own slip on the row with A = 1, B = 1, C = 0. This is syllabus 3.2, Logic Gates and Logic Circuits. Check your finished table against the mark scheme yourself and see whether both halves of the table match your working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Complete the truth table for X = (A XOR B) AND NOT C.",
+  "what_a_good_answer_includes": [
+   "X values in row order 000 to 111: 0, 0, 1, 0, 1, 0, 0, 0",
+   "Evidence of working, showing A XOR B and NOT C before the final AND",
+   "Correct handling of XOR when both inputs are 1, giving 0",
+   "Applying NOT to C only, not to the whole expression",
+   "Both halves of four rows correct, matching the 1 mark plus 1 mark split"
+  ],
+  "mark_scheme_link": "Mark scheme question 7: 1 mark for the first 4 rows, 1 mark for the second 4 rows (shaded)",
+  "common_mistakes": [
+   "Treating XOR as OR, so 1 XOR 1 is written as 1",
+   "Applying NOT to the whole expression instead of only C",
+   "Doing the AND before the XOR",
+   "Mixing up AND and OR, giving 1 when only one input is 1",
+   "Filling the X column with input values or leaving rows blank",
+   "Getting one half of the table right but losing the second mark on the shaded rows"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt",
+   "9618 syllabus 3.2 Logic Gates and Logic Circuits"
+  ],
+  "validation_flags": []
+ }
+}

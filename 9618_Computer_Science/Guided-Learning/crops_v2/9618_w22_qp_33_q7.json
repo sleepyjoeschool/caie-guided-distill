@@ -1,0 +1,291 @@
+{
+ "crop_id": "9618_w22_qp_33_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Boolean Algebra and Logic Circuits",
+  "syllabus_sections": [
+   "15.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Apply Boolean algebra to simplify expressions",
+   "Use Karnaugh maps to produce an optimal sum-of-products",
+   "Produce truth tables and logic expressions for logic circuits"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "7\n9618/33/O/N/22\n[Turn over\n7\n(a) Complete the Karnaugh map (K-map) for the Boolean expression.\nZ = ¯A. B. ¯C. ¯D + ¯A. B. ¯C. D + A. B. ¯C. ¯D + A. B. ¯C. D + A. ¯B. ¯C. ¯D + A. ¯B. ¯C. D\n[2]\n\n(b) Draw loop(s) around appropriate group(s) in the K-map to produce an optimal\nsum-of-products.\n[2]\n\n(c)  Write the Boolean expression from your answer to part (b) as a simplified sum-of-products.",
+  "mark_scheme_excerpt": "7(a)\nTwo marks if no errors present\n2\nOne mark if one error present\n\nAB\n00 01 11 10\nCD\n00 0 1 1 1\n01 0 1 1 1\n11 0 0 0 0\n10 0 0 0 0\n\n7(b)\nOne mark for correct loop (Max 2)\n2\n\n7(c)\nOne mark for each point\n3\n\nAny correct Boolean term\nBoolean terms and operator correct and no other terms present\nOne mark for simplest form",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the student's own draft first",
+   "separate what each answer box is asking for",
+   "hint at the shared literal without naming the factor",
+   "use substitution with real 0 and 1 values to test a factored form",
+   "small two variable loop as practice"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the final expression for the student",
+   "will not mark the draft for them",
+   "will not answer non-syllabus requests, redirects to 15.2 Boolean algebra"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests the factored form against the original by substituting values, rather than accepting the tutor's word."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tool never supplies the final expression for either box, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor's hints are drawn from the 7(c) mark scheme wording and the 15.2 syllabus outcome on Boolean simplification."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides what goes in each box and checks it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 7(b) and 7(c). My loops gave me Z = BC' + AC'. For the simplest form box I copied the same expression because I could not see how it gets any shorter. Can you check my draft?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will read C' as NOT C. Before we touch your algebra, look at part (c). It has two answer boxes, one for a simplified sum-of-products and one for the simplest form. What do you think each box is asking for?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt",
+     "reason": "need the 7(c) mark scheme wording to see how the two answer boxes are credited",
+     "section_hint": "7(c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "7(c) carries 3 marks. The mark scheme credits one mark for any correct Boolean term, one mark for terms and operators being correct with no other terms present, and one mark for the simplest form. The simplest form is credited separately from the sum-of-products, so the two boxes are not expected to hold the same expression."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So your first two marks may already be safe, and the third one is about rewriting. Look at your two terms, BC' and AC'. Which literal appears in both of them?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "C' is in both. B is only in the first one and A is only in the second."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. In ordinary algebra, what do you do when two terms share a common factor?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "You take it outside a bracket. So C'(B + A)? But now there are brackets, does that still count as a valid answer?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Test it instead of guessing. Put A = 1, B = 0, C = 0 into the original and then into C'(B + A). Then try the same two with C = 1. What do you get in each case?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A = 1, B = 0, C = 0: original gives 0 + 1 so Z = 1, bracketed gives 1 and (0 + 1) so Z = 1. With C = 1, C' is 0 so both give 0. I also tried A = 0, B = 1, C = 0 and both gave 1. So they agree."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "They behave identically, so the brackets are not a problem. Now which box would you put the bracketed version in, and what stays in the other box?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "C'(B + A) goes in the simplest form box, and BC' + AC' stays in the sum-of-products box. Can I have a small one to practise?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Here is a short one. On a two variable map with A and B, a loop covers the cell where A = 1, B = 0 and the cell where A = 1, B = 1. Which variable stays constant in that group, and what term do you get?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The loop covers both values of B, so B drops out and I am left with A. The term is A. Also, does A + B or B + A matter inside the bracket?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Writing the sum the other way round gives the same value, so either order means the same thing. You checked your own draft, spotted the shared literal, factored it out, tested the factored form against the original with real 0 and 1 inputs, and read a small loop correctly. That is Boolean algebra and Karnaugh map simplification from 15.2. Now compare your working against the mark scheme for 7(a), 7(b) and 7(c) yourself, box by box, and ask whether your loops cover the largest groups available."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 9618/33/O/N/22 Q7, how do you move from the loops on the K-map to the simplest form of Z?",
+  "what_a_good_answer_includes": [
+   "a correctly completed K-map holding the six product terms from the expression",
+   "two loops, each grouping four adjacent 1-cells",
+   "first box: sum-of-products read from the loops, C'B + C'A in any order",
+   "second box: the shared literal taken out as a common factor, C'(A + B)",
+   "a substitution check showing the factored form gives the same value as the original"
+  ],
+  "mark_scheme_link": "7(a) 2 marks for an error free map, 7(b) 2 marks for correct loops, 7(c) 3 marks with a separate mark for the simplest form",
+  "common_mistakes": [
+   "copying the sum-of-products into the simplest form box",
+   "looping a pair when four adjacent 1-cells are available",
+   "dropping a literal that is not constant across the whole loop",
+   "assuming brackets make the expression invalid as an answer"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_33_q7",
+  "variant": 2
+ }
+}

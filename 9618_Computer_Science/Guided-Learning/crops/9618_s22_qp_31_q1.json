@@ -1,0 +1,280 @@
+{
+ "crop_id": "9618-2022-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary",
+   "Show understanding of user-defined composite data types"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/22\n© UCLES 2022\n1\nData types can be defined using pseudocode.\n\nThe data type, LibraryRecord, is defined in pseudocode as:\n\nTYPE LibraryRecord\n\n   DECLARE Title : STRING\n\n   DECLARE Fiction : BOOLEAN\n\n   DECLARE Author : STRING\n\n   DECLARE NumberOfCopies : INTEGER\n\nENDTYPE\n\nA variable, LibraryBook, is declared in pseudocode as:\n\n  DECLARE LibraryBook : LibraryRecord\n\n(a) Write pseudocode statements to assign",
+  "mark_scheme_excerpt": "1(b)(ii)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "field access with dot notation",
+   "range restriction inside a TYPE definition",
+   "bounded array for one or more values",
+   "split user-defined composite into its two parts"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full 1(a), 1(b)(i), 1(b)(ii) and 1(c) answers at once",
+   "Will not give mark allocations during dialogue",
+   "Redirects requests for complete answers to a prompt about the next small step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare a range with an array and to separate the two parts of user-defined composite before writing part (c)."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student compares their own pseudocode and explanation to the mark scheme instead of copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Prompts stay within 9618 pseudocode and the question wording for 1(a), 1(b)(i), 1(b)(ii) and 1(c)."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps final judgement with the student and teacher; no complete answer is issued in the dialogue."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on Q1. I get the TYPE block but I don't know how to write the assignments for Title and Fiction."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the declaration for LibraryBook. When you assign a value to a field of that variable, what do you write before the field name?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+     "reason": "Need the exact question text and pseudocode layout for Q1 before guiding",
+     "section_hint": "Question 1 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 defines TYPE LibraryRecord with fields Title, Fiction, Author and NumberOfCopies, then declares LibraryBook as LibraryRecord. Part (a) asks for assignments to Title and Fiction. Part (b)(i) asks for the updated NumberOfCopies line. Part (b)(ii) asks for an extra line for one or more integer accession numbers. Part (c) asks for an explanation of user-defined composite data type with another example."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now use the layout. For part (a), what goes on the left of the := for Title, and what value goes on the right?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "LibraryBook.Title := 'A Level Computer Science'. Then LibraryBook.Fiction := FALSE. Is the dot right?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "The dot is right. Check the string quotes and the boolean value. For part (b)(i), the type must limit NumberOfCopies to 1 to 10. What do you add after INTEGER?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Is it INTEGER RANGE 1 TO 10? My friend said ARRAY but that sounds wrong for one number."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Array is for part (b)(ii), not (b)(i). Why does a single number not need an array? Then for (b)(ii), what type holds one or more integers, and where does the upper bound come from?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "So (b)(i) uses a range. For (b)(ii) I drafted DECLARE AccessionNumber : ARRAY[1:10] OF INTEGER because the max copies is 10. Is that okay?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Your draft links the array bound to the copies, and each element is an integer. Now for part (c), split the phrase user-defined composite data type. Which part means the programmer creates it, and which part means it is built from other types?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "User-defined means the programmer makes it. Composite means made of parts. My draft says it is a type made by the programmer from multiple data items. Example: a record. But the question already uses record, so can I use class?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out field access, the 1 to 10 range, the bounded array for accession numbers, and the two halves of user-defined composite. You also proposed class as a different example. This is syllabus 13.1 User-defined data types. Check your final wording against the mark scheme for 1(a), 1(b)(i), 1(b)(ii) and 1(c); pay attention to your array bound and to whether your definition says the data items can be different types."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain what is meant by a user-defined composite data type, including an example other than a record.",
+  "what_a_good_answer_includes": [
+   "states that the type is defined by the programmer",
+   "states that it is built from multiple data items",
+   "states that the data items can be of different data types",
+   "gives a valid composite example such as a class",
+   "shows that the data items are grouped under one identifier"
+  ],
+  "mark_scheme_link": "1(c)",
+  "common_mistakes": [
+   "Only repeats the word record",
+   "Says composite means all items are the same type",
+   "Gives a primitive type such as INTEGER as the example",
+   "Omits the programmer-defined part",
+   "For 1(b)(ii), gives an unbounded array or misses the integer element type"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_31.txt"
+  ],
+  "validation_flags": [
+   "dialogue_does_not_reveal_full_mark_scheme_answers"
+  ]
+ }
+}

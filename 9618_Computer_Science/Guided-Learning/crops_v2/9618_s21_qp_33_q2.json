@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618_s21_qp_33_q2-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of why user-defined types are necessary"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_33_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/21\n© UCLES 2021\n2\n(a) Describe the purpose of a user-defined data type.\n ...................................................................................................................................................\n ...................................................................................................................................................\n(b) Define, using pseudocode, the following enumerated data types:",
+  "mark_scheme_excerpt": "2(a) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nTo create a new data type (from existing data types)  \n• \nTo allow data types not available in a programming language to be \nconstructed // To extend the flexibility of the programming language \n2(b)(i) \n1 \nTYPE SchoolDay = (Monday, Tuesday, Wednesday, Thursday,  \n                  Friday) \nTYPE WeekEnd = (Saturday, Sunday) \n2(b)(ii) \n1 \n4 \n2(c)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify what the draft is trying to represent",
+   "test the draft against a different club meeting day",
+   "link field names to the roles named in the question",
+   "break ClubMeet into wrapper, field declarations and type references",
+   "use the mark scheme only as a final checking tool"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full ClubMeet type definition for the student",
+   "will not give all four mark scheme points in one turn",
+   "will not confirm a draft as fully correct before the student checks the wrapper and field types",
+   "will not answer non-syllabus requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test a draft against a different club meeting day instead of accepting the first version."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives feedback through questions and tells the student to check their own pseudocode against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the focus on the 9618 user-defined data type wording and the four-part mark scheme structure."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing and checking the final pseudocode; the tutor only prompts the next check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've drafted part (c) of question 2 and I want feedback before I write it up. My draft is: TYPE ClubMeet DECLARE FirstName : STRING DECLARE LastName : STRING DECLARE Monday : SchoolDay DECLARE Saturday : WeekEnd ENDTYPE. Does that work?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the whole draft, look at the two day fields. In your draft, are Monday and Saturday the names of the fields, or the values you expect those fields to hold?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "The values, I think. The club meets on Monday and Saturday. So I named the fields after the days."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Then test that with a different club. If a club met on Tuesday and Sunday instead, which part of your TYPE ClubMeet would have to change? Just point to the part, don't rewrite it yet."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The field names, Monday and Saturday. I'd have to change them to Tuesday and Sunday. That feels wrong."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+     "reason": "Need the exact wording of question 2 parts (b) and (c) before giving feedback on the student's ClubMeet draft",
+     "section_hint": "Question 2, parts (b)(i), (b)(ii) and (c)"
+    }
+   }
+  },
+  {
+   "turn": 7,
+   "role": "tool",
+   "text": "Question 2(c) says ClubMeet holds data about club members: first name and last name, and the two days they attend, one on a school day and one not on a school day. It says to use the enumerated types created in part (b). The mark scheme for 2(c) has four marking points, including TYPE ClubMeet with ENDTYPE, DECLARE FirstName and DECLARE LastName with correct data types, and DECLARE fields for the two days using the part (b) types."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "The source confirms the two day fields must use the enumerated types from part (b). Your draft does type them as SchoolDay and WeekEnd, so the types are not the main problem. What is the problem with using Monday as a field name?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It ties the field to one value. But how do I name it instead? Can I call the field SchoolDay and give it type SchoolDay?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That would be legal in pseudocode, but it can confuse a reader because the field name and type name look the same. What two role names come straight from the question wording, one for a school day and one for a non-school day?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "SchoolDay and WeekEnd? That's the same as the types. Wait, maybe DayInSchool and DayOutOfSchool."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Those role names are clearer. Now go back to the whole composite type. A composite data type groups several declarations. What must come immediately after the last DECLARE line to close the TYPE block?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "ENDTYPE. And before the declarations it needs TYPE ClubMeet."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. Now check the order of your four DECLARE lines. The question lists first name and last name, then the two days. Which field uses the SchoolDay enum, and which uses WeekEnd? Answer in words, not code."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "First name and last name are STRING. The school day field uses SchoolDay, the non-school day field uses WeekEnd. So four declarations."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That gives you the structure. One last check: where must the two enumerated types from part (b) be declared, relative to ClubMeet? Think about what the word use in the question means."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Before ClubMeet. If they're after, ClubMeet can't use them. And part b defines them first."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that the day fields should be named by role, not by a fixed day value, because a club can meet on different days. You also worked out that ClubMeet needs a TYPE line, four DECLARE lines with correct types, and ENDTYPE, and that the two enumerated types from part (b) must be declared before ClubMeet. This is syllabus topic 13.1, user-defined data types. Check your final pseudocode against the mark scheme for question 2(c) yourself, line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In question 2(c), why should the two day fields in ClubMeet be declared using the enumerated types from part (b) rather than as STRING?",
+  "what_a_good_answer_includes": [
+   "explains that the field must hold one value from a fixed set of days",
+   "uses the type names from part (b), SchoolDay and WeekEnd",
+   "recognises that ClubMeet is a composite type with declarations between TYPE and ENDTYPE",
+   "names the day fields by role so the type still works when the actual meeting day changes"
+  ],
+  "mark_scheme_link": "9618/33/M/J/21 Mark Scheme, question 2(c), four marking points",
+  "common_mistakes": [
+   "naming fields after actual days such as Monday",
+   "forgetting the ENDTYPE line",
+   "using STRING for the day fields instead of the enumerated types",
+   "declaring the enumerated types after ClubMeet instead of before it"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_33.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_33_q2",
+  "variant": 2
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "crop_id": "9618-2022-mj-q39-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a CASE structure",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write a post-condition loop",
+   "Use pseudocode to write a pre-condition loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 9,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n9\nA program allows a user to save passwords used to log in to websites. A stored password is then\ninserted automatically when the user logs in to the corresponding website.\n\nA student is developing a program to generate a strong password. The password will be of a fixed\nformat, consisting of three groups of four alphanumeric characters, separated by the hyphen\ncharacter '-'.\n\nAn example of a password is: \"FxAf-3hzV-Aq49\"",
+  "mark_scheme_excerpt": "9(a) \n   DECLARE Password, Group : STRING \n   DECLARE NextChar : CHAR \n   DECLARE ACount, BCount : INTEGER \n   CONSTANT HYPHEN = '-' \n   \n   Password  \"\" \n   \n   FOR ACount  1 TO 3 \n      Group  \"\" \n      FOR BCount  1 TO 4  \n         REPEAT   \n            NextChar  RandomChar()   \n         UNTIL Exists(Group, NextChar) = FALSE \n         Group  Group & NextChar \n      NEXT BCount \n      Password  Password & Group & HYPHEN \n   NEXT ACount \n   Password  LEFT(Password, 14)  // remove final hyphen \n   RETURN Password \nENDFUNCTION",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "password format checklist",
+   "module role recall",
+   "loop type choice",
+   "uniqueness condition",
+   "hyphen removal",
+   "return type check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the complete Generate() pseudocode for you.",
+   "I will not give the mark scheme line by line.",
+   "I will not answer questions outside the 9618 syllabus.",
+   "I will not use the chat to store or share real passwords."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to derive the loop conditions from the password rules instead of copying a solution."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the complete Generate() pseudocode and asks the student to write and check their own answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the 9(a) mark scheme criteria to sequence hints about variables, loops, uniqueness, hyphens and return."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for the final pseudocode and for checking it against the published mark scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Tutor keeps each step small and asks one question at a time to reduce overload."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Tutor declines non-syllabus requests and redirects to the programming task; no personal data is requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't get what Generate() is supposed to do. Do I need to write all the code for random characters too?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "No, RandomChar() and Exists() are given modules. I will pull the exact wording and mark scheme first. While I do that, what does the question say a valid password must look like?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact question wording for 9(a) before prompting the student.",
+     "section_hint": "Question 9(a) Generate() pseudocode"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 9(a) asks for pseudocode for Generate(). The mark scheme rewards up to 7 marks for variable setup, a three group loop, an inner four character loop, using RandomChar() with Exists() to keep characters unique in a group, concatenating characters and groups, handling the hyphens, and returning Password."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The summary says a valid password has three groups of four alphanumeric characters with hyphens between groups. What should the first line of your pseudocode set up for the password? Name a variable and its type."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "DECLARE Password : STRING and set Password to empty?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That gives you somewhere to build the password. Now you have three groups. What loop would repeat three times, and what goes inside it before you add a group to Password?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A FOR loop 1 TO 3? Inside another loop for 4 characters?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, a count-controlled outer loop for three groups and an inner loop for four characters. But characters must not repeat within the same group. Which module tells you if a character already exists in the group?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Exists()? It searches a string for a character. But it's case sensitive, so 'a' and 'A' are different."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the right module. How would you keep asking RandomChar() until the character is not already in Group? Which loop type fits a repeat-until idea?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "I tried: REPEAT NextChar <- RandomChar() UNTIL Exists(Group, NextChar) = TRUE. Is that the uniqueness loop?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That condition is backwards. Exists returns TRUE when the character is already in the group. You want to stop repeating when Exists returns FALSE. What should the UNTIL condition compare Exists(Group, NextChar) to?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "So UNTIL Exists(Group, NextChar) = FALSE. Then Group <- Group & NextChar."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now the hyphen. Each group is separated by a hyphen. How would you add a hyphen after each group, and what goes wrong after the last group?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "You get a hyphen at the end, so password length 15 not 14. Could use LEFT(Password, 14) to remove it?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That handles the final hyphen. Before you write the whole module, what does Generate() need to return, and what type is it?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "It returns Password, a string. Can I try a quick practice version with two groups before I write the full one?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That practice is a useful check, but write your full answer first. You have worked out the variable setup, the three group loops, the four character inner loop, the uniqueness repeat condition, the hyphen handling and the return type. This is topic 11.3 structured programming. Now write the complete pseudocode for Generate() and check every line against the mark scheme for 9(a)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What must the inner loop in Generate() do before a random character is added to a group?",
+  "what_a_good_answer_includes": [
+   "declare and initialise Password as STRING",
+   "outer loop for three groups",
+   "inner loop for four characters",
+   "use RandomChar() and Exists() so each character is unique within its group",
+   "repeat until Exists(Group, NextChar) = FALSE",
+   "concatenate NextChar to Group",
+   "concatenate Group and a hyphen to Password",
+   "remove the final hyphen with LEFT(Password, 14)",
+   "return Password"
+  ],
+  "mark_scheme_link": "9618/23/M/J/22 mark scheme 9(a), marks 1 to 7",
+  "common_mistakes": [
+   "checking Exists with TRUE instead of FALSE",
+   "using a FOR loop for uniqueness instead of a conditional loop",
+   "forgetting to reset Group to an empty string for each new group",
+   "adding the hyphen after the last group and not removing it",
+   "declaring Password as CHAR or INTEGER instead of STRING"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

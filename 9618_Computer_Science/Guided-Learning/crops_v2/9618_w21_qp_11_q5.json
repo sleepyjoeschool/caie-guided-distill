@@ -1,0 +1,299 @@
+{
+ "crop_id": "9618_w21_qp_11_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in at most two database tables",
+   "Queries including SELECT... FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, SUM, COUNT, AVG",
+   "Data maintenance including INSERT INTO, DELETE FROM, UPDATE"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_11_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/21\n© UCLES 2021\n5\nJavier owns many shops that sell cars. He employs several managers who are each in charge of\none or more shops. He uses the relational database CARS to store the data about his business.\n\nPart of the database is shown:\n\nSHOP(ShopID, ManagerID, Address, Town, TelephoneNumber)\n\nMANAGER(ManagerID, FirstName, LastName, DateOfBirth, Wage)\n\nCAR(RegistrationNumber, Make, Model, NumberOfMiles, ShopID)\n\n(a) Tick () one box in each row to identify whether each field is a primary key or a foreign key.",
+  "mark_scheme_excerpt": "5(a) \n1 mark for 2 or 3 correct ticks, 2 marks for 4 correct ticks \n2 \n \nPrimary \nForeign \nTable \nField name \nKey (PK) \nKey (FK) \n \nMANAGER \nManagerID \n \nSHOP \nManagerID \n \nCAR \nRegistrationNumber \n \nCAR \nShopID \n \n3 \n5(b) \n1 mark per bullet point",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask student to restate the task in their own words",
+   "prompt recall of table role and key role",
+   "break SQL task into counted field, FROM table, grouping clause",
+   "test misconception by asking what each clause does",
+   "use the student's draft as the discussion object",
+   "ask student to explain back the fixed clause"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for a complete SQL script are redirected to one clause at a time",
+   "Requests to mark the whole question at once are broken into parts",
+   "Off-topic requests are declined and redirected to syllabus topic 8.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to compare each SQL clause with the question wording instead of accepting a pasted draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not supply a complete SQL statement and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question tables and mark scheme summary to choose one hint at a time."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for writing and checking the final SQL and access-rights answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my SQL for 5(c)(i) below. I thought it was correct but I got zero. Can you tell me what is wrong? SELECT COUNT(*) FROM SHOP GROUP BY ShopID"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+     "reason": "Need exact table definitions and part (c)(i) wording to check the student's SQL draft",
+     "section_hint": "Question 5, part (c)(i)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 5 defines SHOP(ShopID, ManagerID, Address, Town, TelephoneNumber), MANAGER(ManagerID, FirstName, LastName, DateOfBirth, Wage), and CAR(RegistrationNumber, Make, Model, NumberOfMiles, ShopID). Part (c)(i) asks for DML to return the number of cars for sale in each shop. The mark scheme awards one mark per correctly completed statement and checks the counted field, the FROM table, and the grouping clause."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your draft has three statements but the marks are per part. Look at the question: it asks for the number of cars for sale in each shop. Which table holds one row per car?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "CAR does. But I used SHOP because I wanted each shop."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You want each shop as the grouping, but the thing being counted must come from the table that lists cars. If you count from CAR, which field in CAR is unique for every car?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "RegistrationNumber? So COUNT(RegistrationNumber)?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the counted field. Now your FROM line: should it point at the table you are counting rows from, or the table you are grouping by? Say which and why."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "FROM CAR, because that is where the cars are. Then GROUP BY ShopID."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now check your GROUP BY syntax. In your draft it is GROUP BY ShopID at the end. Which clause must come before GROUP BY in a SELECT statement? Recall the order."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "SELECT ... FROM ... GROUP BY? Is that it? I had SELECT COUNT(*) FROM SHOP GROUP BY ShopID, so the GROUP BY is after FROM. But I think maybe COUNT(*) is wrong because it counts all rows."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You spotted two issues. One is the table in FROM; the other is what is inside COUNT. For part (c)(ii), the INSERT statement has a similar trap: what two keywords start an INSERT that supplies all column values in order?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "INSERT INTO? And then VALUES? My draft says INSERT CAR VALUES (...), maybe missing INTO."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the shape. Now part (b): access rights. A student often says give managers a password and stops. What else must differ between accounts so access rights actually protect data?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Different access rights? Like read only for some managers, and maybe views so they only see their own shop."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out that the counted field must be the unique car identifier, that FROM must point at CAR while GROUP BY uses ShopID, and that INSERT needs INTO before the table and VALUES before the data. You also linked access rights to separate accounts with different permissions and restricted views. This is syllabus topic 8.3, DDL and DML. Check the mark scheme against your own working for parts (a), (b) and (c)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 5(c)(i), which field should be inside COUNT and which table should follow FROM, and why? For 5(c)(ii), which two keywords start the INSERT statement?",
+  "what_a_good_answer_includes": [
+   "COUNT uses RegistrationNumber because it uniquely identifies each car",
+   "FROM CAR because that table stores the car records",
+   "GROUP BY ShopID groups the count per shop",
+   "INSERT INTO CAR VALUES with the values in the given order",
+   "Access rights involve separate accounts with different permissions, such as read only and restricted views"
+  ],
+  "mark_scheme_link": "5(c)(i) one mark per correctly completed statement; 5(c)(ii) one mark per correct statement; 5(b) one mark per bullet point",
+  "common_mistakes": [
+   "Counting rows from SHOP instead of CAR",
+   "Using COUNT(*) without linking the count to a car identifier",
+   "Putting GROUP BY before FROM",
+   "Omitting INTO or VALUES in the INSERT statement",
+   "Thinking access rights are only passwords and not permissions or views"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_11_q5",
+  "variant": 2
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2026-mj-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1",
+   "20.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm, including object-oriented programming with classes, constructors and get methods",
+   "Write code to perform file-processing operations, including reading a text file and using exception handling"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s26_qp_43_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_43.txt",
+  "question_number": 2,
+  "paper": 4,
+  "variant": 3,
+  "year": 2026,
+  "series": "May/June",
+  "question_text_excerpt": "9618/43/M/J/26\n© Cambridge University Press & Assessment 2026\n2\nA prototype for a game is being developed using Object-Oriented Programming (OOP).\n\nThe game has a set of characters that have data stored about their characteristics, for example if the character can fly or not fly.",
+  "mark_scheme_excerpt": "2(a)(i) \n1 mark each \n4  \n• \nClass header (and end) \n• \nFive attributes with the correct data types \n• \nConstructor header (and end) taking five parameters \n• \nAssigning parameters to each attribute",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the class table in the question before writing code",
+   "name the parts of a class before drafting code",
+   "separate part (a) object work from part (b) file work",
+   "check the Python specific note under the question",
+   "link each get method to the attribute it returns"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full class or the full ReadData() function for the student",
+   "declines to give the complete mark scheme list for 2(a) to 2(e)",
+   "declines non-syllabus requests and redirects to topic 20 programming content"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor keeps asking the student to check the question table and their own draft rather than accepting generated code, so the student judges correctness themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished class or function, and tells the student to compare their own working against the mark scheme before pasting into the evidence document."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher-designed questioning follows the 9618 mark scheme split for 2(a)(i) and the syllabus wording for topic 20, and staff can switch to direct mode for planning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The finished program, testing screenshots and evidence document remain the student's own responsibility; the tutor only prompts the next step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got the game characters question, question 2. There are parts a to e and I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with 2(a)(i) only, and leave the rest of the page alone for now. The question gives a table for the class Character. Read that table and tell me how many attributes the class has and what each one stores."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Five I think. Name, colour, super strength, fly, invisible."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_43.txt",
+     "reason": "confirm the exact attribute names, the data types in the class table and the wording of part (a)(i)",
+     "section_hint": "Question 2(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 2(a)(i) shows a class table for Character. The five attributes are CharacterName, Colour, SuperStrength, Fly and Invisible, and the table gives String as the data type for every one of them. Fly stores the text Yes or No. Part (a)(i) asks for the class declaration and its constructor, worth 4 marks, and the Python note says to include attribute declarations using comments."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The table puts a data type after each attribute name. What type is written for Colour, and what type is written for Fly?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Colour would be String. Fly I'd make Boolean since it's Yes or No."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You are telling me the type you would pick, not the type the question picked. Look at the word written after the colon on the Fly line of the table. What does it actually say?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "String. Oh right, so all five are String."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now 2(a)(i) is worth 4 marks and they sit on separate parts of the class, not on the whole block of code. Before you type anything, list the parts a class needs so that it can create a Character object."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "The class header with its end, the five attributes, and the constructor header with its end. Is there a fourth thing?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "There is a fourth. A constructor receives parameters and then does a second job with them. What does it do with those five parameters inside the constructor?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Assigns them to the attributes, so that's the fourth. My draft: class Character(): then def __init__(self, pCharacterName, pColour, pSuperStrength, pFly, pInvisible): then self.CharacterName = pCharacterName. Can you check the start of it?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Feedback on that draft. Your header and constructor line look fine, five parameters in the order the table lists them. Two gaps are left. You have one assignment line but you need one for every attribute. And the note under the question applies to Python only. What does that note ask you to include, and where does it go?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Attribute declarations using comments, so five comments at the top saying the name and String? Also, why do we even need the get methods in part (a)(ii) if the attributes are public anyway?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Fair question about the get methods. Take GetFly() in 2(a)(ii). How many parameters does it take, and what does it hand back to whoever calls it?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "No parameters apart from self, and it returns Fly. So it is just reading the attribute using the name the question gave it."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You have sorted out part 2(a) yourself. You read the table and fixed all five attributes as String even though the values look like yes and no, you named the four separate parts of the class, you added the comment block the Python note asks for, and you worked out that a get method takes no parameters and returns the matching attribute. That work sits in syllabus 20.1 Programming Paradigms, and the file reading and exception handling in 2(b) sits in 20.2 File Processing and Exception Handling. Take your own code for 2(a)(i), 2(a)(ii) and then 2(b) and check each part against the mark scheme yourself, one bullet at a time, before you paste anything into the evidence document."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part 2(a)(i), why must Fly and SuperStrength be declared as String rather than Boolean or Integer?",
+  "what_a_good_answer_includes": [
+   "the class table in the question fixes the data type of all five attributes as String",
+   "Fly stores the text Yes or No rather than a true or false value",
+   "the class needs a header and end, five attribute declarations with the correct type, a constructor header and end taking five parameters, and one assignment per attribute",
+   "Python candidates include the attribute declarations as comments",
+   "each get method in 2(a)(ii) takes no parameters apart from self and returns the matching attribute"
+  ],
+  "mark_scheme_link": "2(a)(i): class header and end, five attributes with the correct data types, constructor header and end taking five parameters, assigning parameters to each attribute. 2(a)(ii): one get method header and end with no parameter returning the correct attribute, then the remaining four get methods.",
+  "common_mistakes": [
+   "choosing Boolean or Integer because the stored values look like yes or no",
+   "writing a constructor with fewer than five parameters",
+   "assigning only some of the attributes inside the constructor",
+   "using attribute names inside the class that do not match the table",
+   "omitting the comment block for the attribute declarations in Python",
+   "writing a get method that takes a parameter or returns a different attribute"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_qp_43.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 4/9618_s26_ms_43.txt"
+  ],
+  "validation_flags": []
+ }
+}

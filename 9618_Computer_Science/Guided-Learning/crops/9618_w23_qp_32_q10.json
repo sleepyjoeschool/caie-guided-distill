@@ -1,0 +1,304 @@
+{
+ "crop_id": "9618-2023-on-q210-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of RISC and CISC processors",
+   "Show understanding of the features and purpose of SIMD and MISD computer architectures within parallel processing"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_32_q10",
+  "source_file": "9618_w23_qp_32.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/23\n© UCLES 2023\n[Turn over\n10 Describe the features of the SIMD and MISD computer architectures.\nSIMD ................................................................................................................................................\n..........................................................................................................................................................\nMISD ................................................................................................................................................\n[4]",
+  "mark_scheme_excerpt": "",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "unpack the acronym letter by letter",
+   "split the four marks into two per architecture",
+   "contrast one architecture against the other",
+   "turn the student's spoken idea into an exam sentence",
+   "explain back in the student's own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full four mark answer for the student",
+   "will not give the mark allocation for each feature before the student attempts it",
+   "declines non-syllabus questions and redirects to topic 15.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished description and makes the student build SIMD and MISD from the acronym letters, then test their own wording against the mark scheme."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is asked to write their own answer lines and check them against the published mark scheme rather than copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps the questioning inside syllabus 15.1 and leaves the final judgement of the answer to the teacher and the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the answer text; the tutor only prompts and never supplies the finished response."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Wrong attempts are treated as normal and expected, so a student who mixes up the acronyms is not made to feel behind."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor only uses the supplied question paper file and will not accept unrelated personal data pasted into the chat."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 10 asks for features of SIMD and MISD. I always mix those two up. Where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the letters, not the definition. What does each letter in SIMD stand for?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+     "reason": "To confirm the exact wording of question 10 and how many answer lines and marks are given",
+     "section_hint": "Question 10"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 10, Paper 3 variant 2, October/November 2023: 'Describe the features of the SIMD and MISD computer architectures.' It is worth 4 marks, with a labelled SIMD section and a labelled MISD section, four dotted lines under each. No mark scheme file is present in this crop."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Four marks, two labelled boxes, so roughly two marks each. Back to the letters. Say what S, I, M and D each stand for in SIMD."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Single, Instruction, Multiple, Data. So one instruction and lots of data."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now turn that into a sentence about the processors. In the same clock cycle, what is each processor doing?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "They all do the same instruction but on different data. Like adding two arrays together, element by element, all at once."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That example works. Now do MISD the same way with the letters. Get it down even if it feels odd."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Multiple instructions, single data? So different instructions all working on the same piece of data at the same time."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Careful with 'at the same time'. If several processors each run a different instruction on that one data item, how does the data reach them? And have you ever seen MISD in a real machine spec?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Not really, I have only seen SIMD in graphics cards. So the data must go through the processors one after another, each doing a different instruction on it, like a pipeline."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is the point the examiner wants, including that it is rare. Now write the two answers as short exam sentences, two lines each, no more."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "SIMD: one instruction is applied to many data items at the same time by several processors. MISD: many instructions are applied to one data item in sequence, and it is rarely used in practice."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You built both descriptions yourself from the acronym letters, and you added the simultaneity for SIMD and the sequential, rarely used structure for MISD. That work sits under 9618 topic 15.1, processors and parallel processing. Take your two sentences and check them line by line against the published mark scheme for this paper, then decide which of your lines would actually score."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the features of the SIMD and MISD computer architectures.",
+  "what_a_good_answer_includes": [
+   "SIMD: a single instruction is applied to multiple data items at the same time",
+   "SIMD: several processors each carry out the same instruction on different data elements in one clock cycle",
+   "SIMD: suited to repetitive element by element work such as graphics or array processing",
+   "MISD: multiple instructions operate on a single data stream",
+   "MISD: the data item passes through processors in sequence, each applying a different instruction, pipeline style",
+   "MISD: rarely used in practice, mostly theoretical"
+  ],
+  "mark_scheme_link": "Mark scheme file 9618_w23_ms_32 is not included in this crop. Check the published mark scheme for the split of the four marks between SIMD and MISD.",
+  "common_mistakes": [
+   "Swapping the two definitions",
+   "Describing MIMD instead of MISD",
+   "Saying SIMD means multiple instructions on single data",
+   "Leaving out that the SIMD operations happen at the same time",
+   "Claiming MISD is common in everyday computers",
+   "Writing a long example instead of stating the features"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_32.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_not_supplied",
+   "mark_scheme_excerpt_empty"
+  ]
+ }
+}

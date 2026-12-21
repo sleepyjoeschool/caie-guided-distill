@@ -1,0 +1,308 @@
+{
+ "crop_id": "9618_s23_qp_22_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a design presented as structured English or a table of outputs",
+   "Use pseudocode to write a count-controlled loop and an IF statement including the ELSE clause",
+   "Define and use a procedure with a parameter and local variables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/23\n© UCLES 2023\n6\nA procedure Square() will take an integer value in the range 1 to 9 as a parameter and output a\nnumber square.\n\nThe boundary of a number square is made up of the character representing the parameter value.\nThe inside of the number square is made up of the asterisk character (*).\n1\nParameter value\nOutput\n2\n3\n4\n",
+  "mark_scheme_excerpt": "6 \n2(c) \n \nOne mark per array definition bullet: \n \n A (1D) array containing 7 elements \n of type STRING \n \nOne mark per Step: \n \nStep1: Assign value \"Sunday\" to first element, \"Monday\" to second element etc. \n \nStep2: Use the function DAYINDEX() to return / find the day number from \nMyDoB \n \nStep3: Use the returned value as the array index / to access the element that \ncontains the name / string \n",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the student's own draft against the table column for one parameter value",
+   "write the expected rows out by hand before editing the pseudocode",
+   "separate the question into boundary rows, inside rows, and the output statement",
+   "check small parameter values (1 and 2) against the table",
+   "ask the student to restate the row rule in words before writing code"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not paste a finished procedure",
+   "does not state mark allocations or say how many marks a line earns",
+   "declines off-topic requests and returns to the number square problem",
+   "will not edit the student's file directly, only questions the student's own draft"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own draft against the table instead of being handed a corrected procedure, so the reasoning stays with them."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints and checks understanding but never supplies a finished answer the student could copy into the exam paper."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside question 6 and syllabus 11.1 to 11.3 and points the student to the mark scheme for the final judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student decides the final loop bounds and boundary condition; the tutor only tests their reasoning and asks them to verify against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at Square() and pasted my draft below. It looks right to me but when I ran it with N = 4 the last line came out with stars in it and I can't see why.\n\nPROCEDURE Square(N : INTEGER)\n  DECLARE Row : STRING\n  DECLARE I : INTEGER\n  DECLARE J : INTEGER\n  Row ← \"\"\n  FOR J ← 1 TO N\n    Row ← Row & NUM_TO_STR(N)\n  NEXT J\n  OUTPUT Row\n  FOR I ← 2 TO N\n    Row ← NUM_TO_STR(N)\n    FOR J ← 1 TO N - 2\n      Row ← Row & \"*\"\n    NEXT J\n    Row ← Row & NUM_TO_STR(N)\n    OUTPUT Row\n  NEXT I\nENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+     "reason": "Need the exact wording of question 6 and the note about how OUTPUT behaves before giving any hint",
+     "section_hint": "Question 6"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6, 9618/22/M/J/23, Paper 2, 6 marks. Square() takes an integer in the range 1 to 9 and outputs a number square. The boundary of the square is the character representing the parameter value and the inside is the asterisk character. The pseudocode OUTPUT command starts each output on a new line. Parameter validation is not required. A table gives the expected output for parameter values 1 to 9."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we touch the code, trace your own draft with N = 4 and write out the four lines it actually prints. Then set those lines beside the column for parameter value 4 in the table and tell me which line disagrees."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I traced it. I get 4444, then 4**4, then 4**4, then 4**4. The table's column for 4 ends with 4444."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the last line is the odd one out. Look at that column again and tell me which rows contain no asterisk at all, and what those rows have in common."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Rows one and four. They are all fours, no stars anywhere in them."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "11",
+     "subtopic": "11.3"
+    }
+   }
+  },
+  {
+   "turn": 9,
+   "role": "tool",
+   "text": "Syllabus 11.3 Structured Programming: define and use a procedure, including its parameter and local variables. Related assessed skills: 11.1 implement pseudocode from a given design, and 11.2 use an IF statement with ELSE and a count-controlled loop."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Now put the code aside. In words, with no pseudocode, say which row numbers of a number square hold the inside asterisks for a general N."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Only the rows between the top and the bottom, so row 2 up to row N - 1. For 4 that is rows 2 and 3."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Your second loop runs from 2 to N, so it keeps painting the inside on row N as well. Which line of the loop bound would you change, and what still needs printing after that loop finishes?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I could stop the loop at N - 1 and then print one more all digit row after it. Or keep the loop going to N and add an IF so row N takes the solid branch."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Both of those would work. Test the small values before you commit: run your procedure with N = 1 and with N = 2 and compare each with the table. Say what you get."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "N = 1 gives a single 1, which matches. N = 2 gives 22 and then 22, which also matches. So the tiny values are already fine even with my loop going to N."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You have worked out the rule for yourself: the first and last rows are solid digits built from the parameter, only the rows between them carry asterisks, and there are N - 2 of those, so for N = 1 and N = 2 there is no inside at all. You also spotted that one OUTPUT per finished row is what keeps the square from falling apart into single characters. That sits in 9618 topic 11.3, defining and using a procedure, with the loops and selection from 11.2. Rewrite Square() in your own words, then put your version beside the mark scheme for question 6 and judge each of your own lines against it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for the procedure Square() for question 6 of 9618/22/M/J/23. Your procedure takes the integer parameter, builds each row, and outputs the number square, with the boundary made of the digit and the inside made of asterisks.",
+  "what_a_good_answer_includes": [
+   "a PROCEDURE header with the integer parameter and the local variables declared inside",
+   "each row built up as a string and output with a single OUTPUT, so the row is not broken across lines",
+   "the first row and the last row made only of the digit character, repeated N times",
+   "the rows between the boundary holding the digit, then N - 2 asterisks, then the digit",
+   "a count-controlled loop or an IF with ELSE controlling which rows are solid and which are hollow",
+   "correct behaviour for N = 1 and N = 2, where no inside row exists"
+  ],
+  "mark_scheme_link": "Mark scheme for question 6, 9618/22/M/J/23 Paper 2. Read the six mark points there and compare them with your own procedure.",
+  "common_mistakes": [
+   "treating only the first row as a solid boundary row and leaving asterisks on the last row",
+   "using OUTPUT on each character inside a loop, so every character lands on its own line",
+   "getting the asterisk count wrong, for example N asterisks instead of N - 2 between the boundary digits",
+   "concatenating a digit to a string without converting it with NUM_TO_STR",
+   "forgetting to check the small parameter values where the inside of the square is empty"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_22.txt",
+   "Inserts/9618_s23_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s23_qp_22_q6",
+  "variant": 2
+ }
+}

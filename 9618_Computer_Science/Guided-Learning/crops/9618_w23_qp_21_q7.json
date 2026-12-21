@@ -1,0 +1,322 @@
+{
+ "crop_id": "9618-2023-on-q17-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "An algorithm is represented by a state-transition diagram.\n\nThe table shows the inputs, outputs and states for the algorithm:\nCurrent state\nInput\nOutput\nNext state\nS1\nA1\nX1\nS2\nS2\nA3\nnone\nS1\nS2\nA2\nX4\nS5\nS5\nA1\nX1\nS5\nS5\nA4\nX2\nS2\nS5\nA3\nnone\nS3\nS1\nA9\nX9\nS3\nS3\nA9\nX9\nS4",
+  "mark_scheme_excerpt": "7 \n5 \nMP1 S2 labelled \nMP2 S3, S4 and S5 added \nMP3 Line from S1 to S3 \nMP4 All three lines between S2 and S5 (including S5 to S5) \nMP5 Line from S5 to S3 AND from S3 to S4",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read one table row at a time",
+   "match current state and next state to an arrow",
+   "label input and output separately",
+   "check whether a state is missing from the diagram",
+   "compare every row with every arrow drawn"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for the completed diagram",
+   "asking for mark scheme answers before attempting",
+   "off-topic or non-educational requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to read table rows, match them to arrows and find missing states instead of copying a completed diagram."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student builds the diagram from the supplied table and checks their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the syllabus topic and mark scheme checks to sequence short prompts and hints."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final diagram and for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got the table and a partly drawn diagram. I don't understand what the arrows are supposed to show."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the table headings. Read row one and tell me what the current state, input, output and next state are."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+     "reason": "Need the exact Q7 table and the partial state transition diagram to guide without giving the answer",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Q7 is worth 5 marks. It asks you to complete a state transition diagram from a table with columns Current state, Input, Output and Next state. The table has rows starting at S1, S2 and S5. The mark scheme awards marks for correctly labelled states and for the transitions drawn between them."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now use row one. Which state does the START arrow enter, and what label belongs on the arrow leaving that state?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "START goes into S1. Row one is S1, input A1, output X1, next S2. So the arrow from S1 to S2 is A1 | X1. That bit is already there."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Right. Now find a row where the output is none. What label should that arrow carry?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Maybe just the input? So A3 from S2 back to S1?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes. Check S2 now. List the rows that start at S2 and say where each one goes."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "S2 A3 none S1, and S2 A2 X4 S5. So S2 needs a line back to S1 and a line to S5. But S5 is not on the diagram yet."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That means you need to add S5. Before you do, look at S1 again. Is every row from S1 shown?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "No. S1 A9 X9 goes to S3, and S3 is missing too."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Add S3. Now what row involves S3 as the current state, and where does it go?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "S3 A9 X9 to S4. So S3 to S4 labelled A9 | X9. S4 has no row, so it stops there."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good. Now the S5 rows. Take them one at a time. What does S5 with input A1 and output X1 do?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It goes to S5, so a self loop labelled A1 | X1."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now the other S5 row with output X2. Where does it go and what is the label?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "S5 A4 X2 to S2, so S5 to S2 labelled A4 | X2. And S5 A3 none to S3 is A3 only. Can I try one more quickly?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Make a practice row: if current state is S2 and input is A2, what arrow does that produce?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "S2 to S5, labelled A2 | X4."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You worked out how to read each table row as an arrow: current state to next state, input written on the line with output after it when output is not none, and new states added when they appear in the table. You also checked the diagram for missing states and transitions. This is syllabus 9 Algorithm Design and Problem-solving, state transition diagrams. Check your completed diagram against the mark scheme and your own table row by row."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How do you turn a row of a state transition table into an arrow on a state transition diagram?",
+  "what_a_good_answer_includes": [
+   "Current state is the start of the arrow and next state is the end",
+   "Input is written on the arrow, with output after a vertical bar when output is not none",
+   "A next state that is not yet drawn must be added",
+   "A transition back to the same state is drawn as a loop",
+   "Every table row must appear once as an arrow",
+   "A row with output none is labelled with input only"
+  ],
+  "mark_scheme_link": "Q7 mark scheme: MP1 S2 labelled; MP2 S3, S4 and S5 added; MP3 line from S1 to S3; MP4 all three lines between S2 and S5 including S5 to S5; MP5 line from S5 to S3 and from S3 to S4.",
+  "common_mistakes": [
+   "Writing output first and input second",
+   "Adding an X label when the output is none",
+   "Forgetting the self loop on S5",
+   "Missing the S1 to S3 transition",
+   "Drawing an arrow out of S4",
+   "Treating the table like a program trace rather than a set of arrows"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

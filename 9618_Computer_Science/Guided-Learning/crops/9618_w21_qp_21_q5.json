@@ -1,0 +1,325 @@
+{
+ "crop_id": "9618-2021-w21-q15-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a count-controlled loop",
+   "Define and use a procedure or function, including parameters and return values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21\n© UCLES 2021\n5 The following data items will be recorded each time a student successfully logs on to the school\nnetwork:\nData item\nExample data\nStudent ID\n\"CJL404\"\nHost ID\n\"Lib01\"\nTime and date\n\"08:30, June 01, 2021\"\n\nThe Student ID is six characters long. The other two data items are of variable length.\n\nA single string will be formed by concatenating the three data items. A separator character will\nneed to be inserted between items two and three.",
+  "mark_scheme_excerpt": "5(a) \nOne mark for the character and one for the corresponding reason.   \n2 \n \n• \nCharacter: Any except alphabetic, numeric, ',' ':' or space \n \n• \nReason: character doesn't occur in data to be recorded \n5(b) \nDesign \n1 \n© UCLES 2021 \nPage 7 of 11",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words before any code",
+   "split the function into header, loop, test, action, file handling, return",
+   "point back to the bullet list in the question when the student is stuck",
+   "remind the student to check the insert for the string function signatures",
+   "ask the student to justify a choice with a property rather than a feeling"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not produce a full worked pseudocode answer for part (c)",
+   "will not confirm a mark count for the student's draft",
+   "will not answer off-topic or non-syllabus requests; redirects to topic 11 programming"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student chooses the separator and justifies it with a property, and builds the function body in chunks rather than receiving finished code."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "No complete pseudocode solution is generated; the student is pushed to draft and self-check against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolds follow the question's own bullet list and the insert's STRING function list, not generic advice."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor hands judgement back to the student and the class teacher, who owns the final marking."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 5(c). It's seven marks and I don't know where to start. Also, is a comma alright for 5(a)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with (a), it's quick. Read the third data item, the time and date, slowly. What punctuation mark already sits inside it?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_in_21.txt",
+     "reason": "Need the exact STRING function signatures and file handling wording from the insert before guiding part (c)",
+     "section_hint": "STRING Functions / LEFT"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618_w21_in_21 page 2 lists the STRING functions. LEFT(ThisString : STRING, x : INTEGER) RETURNS STRING returns the leftmost x characters, e.g. LEFT(\"ABCDEFGH\", 3) returns \"ABC\". LENGTH and MID are also listed. The insert gives no file handling syntax; the question itself says LogArray holds 2000 elements and unused elements contain an empty string."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The date has a comma in it. So a comma separator would be confusing. What about a space or a letter?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Check the data yourself. Is there a space in the date? And are letters and digits already present in the Student ID and Host ID? Then tell me the property the separator has to have."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "There is a space in the date. And letters and digits are all over the IDs. So something odd like a vertical bar. Reason is it doesn't appear in the data."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Word the reason as that property rather than just saying it looks safe. Now part (b), one mark. Which stage of the program development life cycle is where a data structure gets chosen?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Design? We listed analysis, design, development, testing, implementation."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes. Leave (a) and (b) there. For (c), one sentence first: what does LogEvents take in, and what does it hand back?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It takes a Student ID as a parameter, and it returns how many lines it added to the file."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So write just the header line. What is the parameter type, and what type comes back?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "FUNCTION LogEvents(StudentID : STRING) RETURNS INTEGER"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Now the loop. How many elements are there, and how do you pull the Student ID out of a stored string when the other two parts vary in length?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "2000, so FOR Index <- 1 TO 2000. The ID is the first six characters, LEFT(LogArray[Index], 6) = StudentID. Then I run out of ideas."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Your test is right. Inside that IF the question asks for three separate jobs, not one. Reread the bullet points under (c). What are they?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Write the array element to the file, add one to the count, set the element to an empty string. Do I open the file before the loop?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That is the right thing to be asking. Which OPENFILE mode adds to an existing file without wiping it? Where does Count start from, and what has to happen to the file at the end and to the variables you have introduced?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "FOR APPEND. Count <- 0 before the loop and CLOSEFILE after the loop. And I need to DECLARE Count and FileData near the top."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You have worked out the separator rule and its reason, the life cycle stage, the function header with its parameter and return type, the loop over the 2000 elements, the LEFT test on the first six characters, the three jobs inside the IF, append mode with a matching close, and the counter starting at zero. That is the whole shape of the answer. The syllabus topic here is 9618 topic 11, Programming, structured programming and file processing with a 1D array. Write your full pseudocode out now, then open the mark scheme for 5(a), 5(b) and 5(c) and tick your own lines against each marking point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the separator character must not appear in any of the three data items, and outline what the function LogEvents must do on each array element that matches the Student ID parameter.",
+  "what_a_good_answer_includes": [
+   "a separator character that is not alphabetic, not numeric, not a comma, not a colon and not a space",
+   "a reason that the chosen character does not occur in the data being recorded, so the string can be split reliably",
+   "the life cycle stage named as design",
+   "a function heading with a STRING parameter and an INTEGER return type, plus matching ENDFUNCTION",
+   "a count-controlled loop over the full 2000 elements of LogArray",
+   "extraction of the first six characters of the array element and comparison with the Student ID parameter",
+   "writing the whole element to the open file, incrementing a declared and initialised counter, and assigning an empty string to the element",
+   "opening the file for append, closing it after the loop, and returning the counter"
+  ],
+  "mark_scheme_link": "5(a) character plus reason, 2 marks; 5(b) Design, 1 mark; 5(c) seven marking points from function heading to return of the declared and initialised Count",
+  "common_mistakes": [
+   "choosing a comma or a colon as the separator even though those characters already appear in the date or time",
+   "choosing a space or a letter",
+   "using OPENFILE FOR WRITE and wiping the existing log file instead of appending",
+   "comparing the whole array element with the Student ID instead of the first six characters",
+   "forgetting to clear the array element after writing it to the file",
+   "forgetting to declare or initialise Count before the loop",
+   "looping only over used elements or looping a hard-coded number that is not 2000",
+   "leaving the file open, or returning Count without a return type in the header"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "crop_id": "9618_w23_qp_23_q8-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a post-condition loop",
+   "Use pseudocode to write a pre-condition loop",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_23_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/23\n© UCLES 2023\n8\nA class of students are developing a program to send data between computers. Many computers\nare connected together to form a wired network. Serial ports are used to connect one computer to\nanother.\n\nEach computer:\n•\nis assigned a unique three-digit ID\n•\nhas three ports, each identified by an integer value\n•\nis connected to between one and three other computers.\n\nMessages are sent between computers as a string of characters organised into fields as shown:\n\n\n<STX><DestinationID><SourceID><Data><ETX>",
+  "mark_scheme_excerpt": "8(a) \n7 \n   DECLARE FileData     : STRING \n   DECLARE CharCount    : INTEGER \n   CONSTANT Terminator = \"****\" \n \n   OPENFILE FileName FOR WRITE \n   FileData  GetData() \n   CharCount  0 \n \n   WHILE FileData <> Terminator \n      WRITEFILE FileName, FileData \n      CharCount  CharCount + LENGTH(FileData) \n      FileData  GetData() \n   ENDWHILE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Re-read the module table and name the exact field GetData() returns before touching the draft",
+   "Trace the draft loop with two concrete strings typed and received",
+   "Introduce a Boolean flag as a small, named idea rather than as code",
+   "Check the message field order against the table, one field at a time",
+   "Push the student to rewrite rather than accept a corrected version"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not output completed pseudocode for part (c) or any other part",
+   "Will not confirm a draft is correct or give a mark out of seven",
+   "Will not answer non-syllabus or non-question requests; redirects to the module table",
+   "Will not reveal mark scheme wording directly, only the idea behind a mark point"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student traces their own loop with typed and received strings instead of being handed correct pseudocode."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to grade or complete the draft and sends the student to the published mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are sequenced by the tutor against the module table and the mark scheme ideas, and the class teacher keeps the final judgement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the rewrite; the tutor only points at where to look and never claims the code is finished."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've had a go at part (c) and I want you to check it before I write it up properly. PROCEDURE Chat(Destination : STRING, Port : INTEGER) REPEAT Data <- GetData() OUTPUT Data INPUT Data Transmit(STX & MyID & Destination & Data & ETX, Port) UNTIL Data = \"Bye\" ENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not mark it, but we can find the problems together. First thing to settle: read the module table for GetData(). Which field of the message does it hand back to you?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+     "reason": "Check the exact wording of the GetData(), Transmit() and Chat() module descriptions in question 8 before commenting on the student draft",
+     "section_hint": "Question 8, module tables and message field table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8 module table: GetData() returns the data field from a message that has been received, and waits if no message is available. Transmit() takes a message string and a port integer. Chat() takes a string Destination ID and an integer Port, outputs the data from GetData(), forms and sends a message from user input using Transmit(), and repeats until either the output string or the sent string is \"Bye\". Message order is STX, DestinationID (three numeric characters), SourceID (three numeric characters), Data, ETX. MyID is a global string holding this computer's ID. The insert lists ASC() and CHR() among the character functions."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So when your first GetData() returns, what exactly is in the variable Data? Is it the whole message, or one field of it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "One field. Just the text the other person typed. No STX, no IDs. So my OUTPUT line is fine, but my UNTIL is looking at the wrong thing then."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Trace it concrete. Someone sends you \"hi\", you type \"hello\", then you type \"Bye\" and send it. What does your REPEAT do and when does it stop?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It stops after I send Bye, because Data is still Bye when it hits UNTIL. But if they send me Bye first, I would still send a reply back. Which is wrong."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the gap. The loop has to recognise the terminator in both directions, and it must not reply once it has received one. How could the procedure remember that the conversation is already over, so the send step gets skipped?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "What would I remember it with? Is a flag just a BOOLEAN variable I make up myself?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Yes, a named BOOLEAN that acts like a switch. You set it once before the loop and change it when something happens. Which value should it start at, and which two moments in this procedure should flip it?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Starts FALSE. Flips to TRUE after I output Bye, and after I send Bye. Then I test it before doing the reply part. Something else in my Transmit line looks wrong but I cannot see what."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Go back to the message field table. Reading left to right after STX, which ID comes first and which comes second? Then look at your own concatenation. Also, you use STX and ETX without ever creating them, and the insert gives you ASC() and CHR(). Which of those turns ASCII 2 into the start character?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Table says STX, DestinationID, then SourceID. Mine has MyID first, so it should be STX & Destination & MyID & Data & ETX, since Destination is who I am sending to and MyID is me. And CHR(2) gives me the STX character, CHR(3) for ETX, so I declare them as constants."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that GetData() returns only the data field, so your single UNTIL was testing the wrong string. You worked out that the terminator has to be checked on the received string and on the sent string, and that a BOOLEAN flag set before the loop and flipped at those two points lets you skip the reply. You worked out the field order, Destination before MyID, and that CHR(2) and CHR(3) give you the start and end characters. That is topic 11 Programming, sections 11.2 constructs and 11.3 structured programming. Rewrite part (c) in full now, then compare your version line by line with the published mark scheme for 8(c) and see which of your lines matches which mark point."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for module Chat(), given the module descriptions for GetData() and Transmit(), the global MyID, and the message field order STX, DestinationID, SourceID, Data, ETX.",
+  "what_a_good_answer_includes": [
+   "A conditional loop that repeats until the conversation is finished",
+   "A terminator test on the received data and again on the data being sent",
+   "GetData() used to obtain the data from a received message",
+   "OUTPUT of the received data inside the loop",
+   "INPUT of the reply data inside the loop",
+   "An attempt to use Transmit() to send the reply inside the loop",
+   "Correct formation of the Transmit() parameters: STX & Destination & MyID & Data & ETX with the port"
+  ],
+  "mark_scheme_link": "Question 8(c), mark points MP1 to MP7, seven marks",
+  "common_mistakes": [
+   "Testing for the terminator only once, usually only on the string the user typed",
+   "Treating the value returned by GetData() as the whole message and trying to slice the IDs out of it",
+   "Swapping Destination and MyID when building the outgoing message",
+   "Using STX and ETX as bare identifiers without declaring them, instead of CHR(2) and CHR(3)",
+   "Replying after a terminator has already been received",
+   "Declaring the parameters in a different order or type from the module table"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w23_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_23_q8",
+  "variant": 2
+ }
+}

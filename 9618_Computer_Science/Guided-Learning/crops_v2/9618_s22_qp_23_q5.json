@@ -1,0 +1,305 @@
+{
+ "crop_id": "9618_s22_qp_23_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 5,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n5\nA program will store attendance data about each employee of a company.\n\nThe data will be held in a record structure of type Employee. The fields that will be needed are as\nshown:\nField\nTypical value\nComment\nEmployeeNumber\n123\nA numeric value starting from 1\nName\n\"Smith,Eric\"\nFormat: <last name>','<first name>\nDepartment\n\"1B\"\nMay contain letters and numbers",
+  "mark_scheme_excerpt": "5(a)(i) \n   DECLARE EmployeeNumber : INTEGER \n   DECLARE Name : STRING \n   DECLARE Department : STRING \n   DECLARE Born : DATE \n   DECLARE Attendance : REAL \nENDTYPE \n \nOne mark for each: \n \n1. \nTYPE Employee and ENDTYPE \n2. \nFields: EmployeeNumber and Name and Department \n3. \nField: Born \n4. \nField: Attendance \nDECLARE Staff : ARRAY [1:500] OF Employee",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "match each field to its typical value in the question table",
+   "separate a datatype rule from a validation rule",
+   "read an array bound as lower and upper index",
+   "use an impossible field value as a marker for an unused record"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a full worked answer to part (a) or part (c)",
+   "will not give mark allocations as a checklist during the dialogue",
+   "declines questions outside the 9618 syllabus and redirects to data types and arrays"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor keeps the student matching field types to the question table and deciding the Born datatype themselves instead of copying a declaration."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor gives hints only and tells the student to check their own work against the published mark scheme before submitting."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 pseudocode conventions and the wording of the mark scheme, and keeps out of the way while the student drafts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student, or their teacher, remains responsible for the final answer; the tutor never presents its hints as the finished solution."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done part (a) but I'm not sure about it. Here's my draft:\nTYPE Employee\n  EmployeeNumber : INTEGER\n  Name : STRING\n  Department : STRING\n  Born : STRING\n  Attendance : INTEGER\nENDTYPE\nDECLARE Staff : ARRAY[500] OF Employee\nCan you tell me what's wrong before I go on to (b)?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s22_in_23.txt",
+     "reason": "The draft uses INTEGER for Attendance and STRING for Born, so I need to check what the insert actually lists before I respond.",
+     "section_hint": "Page 2 and page 3, functions and datatype information"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Insert for 9618/23/M/J/22, pages 2 and 3: the listed functions are the string and character ones (LEFT, RIGHT, MID, LENGTH, LCASE, UCASE, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM) plus IS_NUM and ASC. The extract gives no table of record field datatypes and does not mention a date type. Question 5 gives the Born typical value as 13/02/2006 with the comment 'Must not be before 04/02/1957'."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your TYPE block opens and closes correctly, so leave that alone. Put the Typical value column next to each of your five field lines. Which field's datatype does not fit what the table shows?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Attendance? 97.40 is a percentage, so INTEGER sounded right to me."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Imagine that field as a box that only accepts whole numbers. What happens to the .40 when 97.40 is stored in it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "It gets cut off. Or rounded. So it needs to be REAL then."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now Born. You typed STRING. Read the comment on that row again. Is it telling you what to store, or what the program has to check later on?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "What to check later, I think. But we've never used DATE in pseudocode, so I played safe with STRING. Is that ok?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s22_qp_23_q5",
+     "part": "5(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 11,
+   "role": "tool",
+   "text": "5(a)(i) is worth 4 marks. TYPE Employee together with ENDTYPE carries one mark. EmployeeNumber, Name and Department share one mark as a group. Born has its own mark and the scheme's answer treats Born as a date type, not STRING. Attendance also has its own mark. 5(a)(ii) is marked per underlined phrase and the array declaration includes a lower bound and an upper bound."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So the scheme does not accept STRING for Born. Write that line as you now think it should read, then look at your array line. ARRAY[500] gives no bounds. Give me a lower and upper bound that holds exactly 500 elements starting at index 1."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Born : DATE. And the array line becomes ARRAY[1:500] OF Employee."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That has the right shape. Now part (c). Absentees() steps through the array and some elements are never filled. Pick one field and one value that a real employee could never have, so the loop can tell an empty record from a live one."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "EmployeeNumber. It starts from 1, so I could use -1 to mean empty."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You did the reasoning here. You checked each field against its typical value, changed Attendance from INTEGER to REAL once you saw the fractional part mattered, decided Born needed a date type after working out that the 04/02/1957 comment is a validation rule rather than a datatype rule, put both bounds into the array declaration, and chose an impossible EmployeeNumber value to mark empty records. The topic is 10.1 Data types and records with 10.2 arrays, inside Data Types and Structures. Check your own (a) and (c) answers against the published mark scheme, and see whether your Absentees() loop skips those empty records before it tests Attendance."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How would you declare a record type for an employee, and how would you store 500 of these records in an array?",
+  "what_a_good_answer_includes": [
+   "a TYPE Employee block closed with ENDTYPE",
+   "EmployeeNumber as INTEGER, Name and Department as STRING",
+   "Born as a date type rather than STRING",
+   "Attendance as REAL",
+   "ARRAY [1:500] OF Employee with both bounds",
+   "an impossible field value used to mark unused records",
+   "a loop that skips unused records before checking Attendance <= 90 and outputs both fields"
+  ],
+  "mark_scheme_link": "5(a)(i), 5(a)(ii), 5(b)(i), 5(b)(ii), 5(c)",
+  "common_mistakes": [
+   "Attendance declared as INTEGER",
+   "Born declared as STRING",
+   "array written as ARRAY[500] with no bounds",
+   "loop never checks for unused records",
+   "outputting only EmployeeNumber or only Name"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_23.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_23_q5",
+  "variant": 2
+ }
+}

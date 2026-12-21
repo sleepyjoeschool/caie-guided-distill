@@ -1,0 +1,334 @@
+{
+ "crop_id": "9618-2022-mj-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of ways of exposing and avoiding faults in programs",
+   "Show understanding of the purpose of a development life cycle"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 2,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "A program has been written to implement a website browser and maintenance is now required.\n\nOne type of maintenance is called perfective.\n\nName two other types of maintenance that the program may require and give a reason for each.\nType 1 ... Reason ... Type 2 ... Reason ... [4]",
+  "mark_scheme_excerpt": "2 \n1 mark for all rows correct \n \n \n1(b)(ii) \nOne mark from: \n1 \n \nTo terminate a (conditional) loop when a value has been found \nWhen the variable can take only one of two possible values \n(Accept by example): When a variable is recording when an action has been done e.g. Yes or No // light is on",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall the categories of program maintenance",
+   "separate the type of maintenance from the reason it was needed",
+   "rehearse the answer in exam wording before checking",
+   "use a real scenario (browser on a new operating system) to prompt a prediction"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not name the two missing types outright when asked directly, prompts recall instead",
+   "does not list the final four mark answer in the dialogue",
+   "declines non computer science requests and redirects to syllabus topic 12.3"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to produce both the category name and the trigger for the change before any confirmation is given, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never posts the completed four mark answer; the student writes their own pairs and is sent to the mark scheme to self-assess."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the question wording and the mark scheme split of type plus reason rather than general talk about fixing software."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final judgement on whether the answer earns the marks sits with the student and the teacher, not with the tool."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 2, the maintenance one. It says perfective is one type, but I don't actually know what perfective means."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Park perfective for a moment. In your own words, what does it mean to maintain a program?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact wording of question 2 before guiding the student",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 2, Paper 2 variant 3, May/June 2022. A program has been written to implement a website browser and maintenance is now required. Perfective is given as one type. The student must name two other types of maintenance and give a reason for each. The part is worth 4 marks, so there are two type and reason pairs to produce."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You now have the wording in front of you. How many marks is this part worth, and how do you think those marks split across the two types?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Four marks. So two marks each, one for the type and one for the reason."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That split sounds right. Tell me what maintenance means in software terms, using your own words."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Changing the program after it has already been released and people are using it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "So it is change after release. Two different programmers could both be changing the browser but for very different reasons. Give me one reason someone would go back and change a released program, and name the type of maintenance it belongs to."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Corrective? Someone found a bug so you fix it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Corrective is one type. Your reason is close, but it describes what the programmer does. The reason mark comes from the trigger for the change, so say when and why that change became necessary."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "It's needed because a fault turned up after release. Users hit it and reported it."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That reason names the trigger, which is the kind of wording the mark scheme wants. One pair left. Think about the browser being used on a new version of an operating system or on a new type of device. What kind of maintenance is that, and what has caused it?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Adaptive? Because the environment changed, so the program has to change with it."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_s22_qp_23_q2",
+     "part": "2"
+    }
+   }
+  },
+  {
+   "turn": 16,
+   "role": "tool",
+   "text": "Marks for this part are given for a named type of maintenance paired with a reason that explains why that change was needed. Up to 4 marks across two pairs. A reason that could be attached to any type is not enough on its own."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have two names and two triggers. Write both pairs out the way you would in the exam, one line each, type first then reason."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Corrective, because a fault was found after the program was released. Adaptive, because the operating system was updated and the browser had to work on the new version."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Read those back and check the adaptive line. Does it say what changed outside the program, or only what the team did inside it?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "It says the operating system changed, so that's outside the program."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Explain back to me in one sentence what separates a type of maintenance from its reason in this question."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "The type is the kind of change and the reason is why that change was needed. Also can you give me a quick practice one so I can test myself?"
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "You worked out that maintenance is change made to a program after release, that this question holds two pairs and each pair needs one mark for the type and one for a reason, and that the reason has to name the trigger outside the program rather than describe the programmer's actions. You also wrote corrective and adaptive pairs in exam wording. This sits in syllabus topic 12.3, Program Testing and Maintenance. For practice, cover the reason column and write two more type and reason pairs from memory, then open the mark scheme and check your own wording against it before we look at it together."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Name two types of maintenance, other than perfective, that a released program may require, and give a reason for each.",
+  "what_a_good_answer_includes": [
+   "a named maintenance type that is not perfective",
+   "a reason that states the trigger or cause for that type of change",
+   "a second named type, different from the first",
+   "a separate reason matched to the second type, not a repeat of the first"
+  ],
+  "mark_scheme_link": "Question 2, Paper 2 variant 3, May/June 2022, 4 marks, awarded per type and matched reason pair",
+  "common_mistakes": [
+   "naming a type but writing a reason that could fit any type",
+   "describing what the programmer does instead of why the change was needed",
+   "repeating perfective, which is already given in the question",
+   "giving two types with only one reason between them",
+   "writing vague reasons such as to make it better without saying what caused the change"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

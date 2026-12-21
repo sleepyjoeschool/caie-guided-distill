@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618-2021-mj-q12-4-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts",
+   "Trace the execution of a small assembly language program using registers and memory"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_12_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/21\n© UCLES 2021\n4\nThe table shows part of the instruction set for a processor. The processor has one general purpose\nregister, the Accumulator (ACC), and an Index Register (IX).\nInstruction\nExplanation\nOpcode\nOperand\nLDM\n#n\nImmediate addressing. Load the number n to ACC\nLDD\n<address>\nDirect addressing. Load the contents of the location at the given address to\nACC\nSTO\n<address>\nStore contents of ACC at the given address\nADD\n<address>\nAdd the contents of the given address to the ACC\nINC\n<register>\nAdd",
+  "mark_scheme_excerpt": "4(a) \n1 mark for each shaded section / bullet point \n4 \n \n• \nLoad 65 into ACC \n• \nLoad 100 into ACC, increment and store in 102 \n• \nLoad 68 into ACC \n• \nLoad 101 into ACC, decrement and store in 102 \n \nMemory address \nInstruction \nACC \naddress \n100 \n101 \n102 \n \n \n68 \n65 \n100 \n70 \n65 \n \n \n \n71 \n \n \n \n \n72 \n \n \n \n \n73",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Establish the start address before any row of the trace table is filled",
+   "Work one instruction at a time, asking for the register value and the memory value separately",
+   "Column by column comparison of ACC against the memory dump",
+   "Use the ASCII table as the only source for input values",
+   "Link the AND instruction to the bit that must survive the mask"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not produce the completed trace table or the finished instruction for the student",
+   "Will not give the denary value for part (b)(i) outright; asks the student to add the place values",
+   "Will not write the answer line for (b)(iii); asks the student which bits the mask must keep",
+   "Declines non-computer-science requests and redirects to assembly language and bit manipulation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the trace rows or the mask value. The student has to read the instruction table, apply the JPE condition and decide each register and memory value themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Worked rows stay with the student. The tutor asks them to explain their own pass back and points them to the published mark scheme for checking, not to a finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the 9618 instruction set and mark scheme wording, and hands the final judgement on the student's trace to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who decides what goes in the trace table and in the answer line, and who checks it against the mark scheme afterwards."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 4 part (a), the trace table with inputs A and D. I have never really done one of these, where do I even start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start where the processor starts, not where the writing starts. Look at the memory dump and tell me which address holds the first instruction the program runs."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+     "reason": "Need the instruction set table, the initial memory dump and the ASCII codes for question 4 so the trace starts from the printed values",
+     "section_hint": "Question 4 instruction set, memory contents and ASCII table"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 4 gives an instruction set with LDM #n, LDD <address>, STO <address>, ADD <address>, INC <register>, DEC <register>, CMP <address>, JPE <address>, JPN <address>, JMP <address>, IN, OUT and END. Memory starts with IN at 70, CMP 100 at 71, JPE 80 at 72, CMP 101 at 73, JPE 76 at 74, JMP 80 at 75, LDD 102 at 76, INC ACC at 77, STO 102 at 78, JMP 70 at 79, LDD 102 at 80, DEC ACC at 81, STO 102 at 82 and JMP 70 at 83. Address 100 holds 68, address 101 holds 65 and address 102 holds 100. The ASCII table gives A as 65, B as 66, C as 67 and D as 68."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. Address 70 is IN. When the first key pressed is A, what does IN put into ACC? Use the ASCII table, not a guess."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "65? Because A is 65 in the table."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. The next instruction is at 71, CMP 100. What two values is that comparing, and is the comparison true or false?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It compares ACC with what is in address 100. Address 100 has 68, so 65 against 68. Not equal, so false."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now the instruction at 72 is JPE 80. With a false comparison, does the program jump to 80 or carry on to 73? Say why before you answer."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "JPE only jumps when the compare is true, so it does not jump and goes on to 73. But I keep muddling LDD and LDM, what is the difference again?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "LDM loads the number written after it, LDD loads the contents of the address written after it. Keep that in mind and work through 73 to 78 one at a time. What is in address 101, and does the compare this time jump?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "73 compares ACC with 101, and 101 holds 65. 65 against 65 is true, so JPE 76 jumps to 76 and skips 74 and 75. Then 76 LDD 102 loads 100 into ACC, 77 INC makes it 101, 78 STO 102 puts 101 into address 102."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That first pass looks right. Explain back in one sentence why addresses 100 and 101 never change. Then tell me what instruction 79 does and what the second input D will change."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Nothing ever stores to 100 or 101, so they stay as they are. 79 is JMP 70 so it goes back to IN and D gets keyed in, so ACC becomes 68. Could you quiz me on part (b) quickly? And does STO change ACC or just memory?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "STO only writes ACC into memory, ACC keeps its value. One check before the D pass. Address 300 holds 0110 0110. Which bit is bit number 2, and what place value does that bit carry? Then say which single bit an AND mask must keep in order to test it."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Bit 2 is the third one from the right, so the place value is 4. The mask keeps just that bit, so AND #4."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have worked out the start address, the effect of IN and the ASCII value, why JPE did not jump after CMP 100 but did jump after CMP 101, how LDD, INC and STO changed ACC and address 102, and which place value bit 2 has and why the mask for it is 4. That is syllabus topic 4 Processor Fundamentals, with 4.2 Assembly Language and 4.3 Bit Manipulation. Finish your own trace rows for the D input and your answer for (b)(iii), then check your working line by line against the published mark scheme and bring anything that does not match to your teacher."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the first input A, explain why the program did not jump at instruction 72 but did jump at instruction 74, and state what ACC and address 102 held just after instruction 78.",
+  "what_a_good_answer_includes": [
+   "ACC holds 65 after IN at address 70",
+   "CMP 100 compares 65 with 68 at address 100, so the compare is false and JPE 80 is not taken",
+   "Execution continues at 73 where CMP 101 compares 65 with 65, so the compare is true and JPE 76 is taken",
+   "At 76, LDD 102 loads 100 into ACC, 77 INC makes ACC 101, 78 STO 102 writes 101 into address 102 while ACC stays 101",
+   "Addresses 100 and 101 keep their original values 68 and 65 because no instruction stores to them"
+  ],
+  "mark_scheme_link": "Part (a) awards 1 mark for each of the four shaded sections of the trace table, including loading 65 into ACC and loading 100, incrementing and storing in 102. Part (b)(ii) awards 1 mark for AND. Part (b)(iii) awards 1 mark for AND and 1 mark for #15.",
+  "common_mistakes": [
+   "Treating JPE as a jump when the compare is false, or confusing JPE with JPN",
+   "Tracing LDM as if it loaded the contents of an address instead of the number itself",
+   "Writing a new value into address 100 or 101 when nothing stores there",
+   "Changing ACC when STO writes to memory",
+   "Using #2 instead of #4 for the bit 2 test, or clearing bits 0 to 3 instead of keeping them"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

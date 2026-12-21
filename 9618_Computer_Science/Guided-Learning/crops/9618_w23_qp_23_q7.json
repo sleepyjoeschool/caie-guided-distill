@@ -1,0 +1,319 @@
+{
+ "crop_id": "9618-2023-w23-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks",
+   "Express the parameters passed between the various modules, procedures and functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/23\n© UCLES 2023\n7\nA structure chart shows the modular structure of a program:\nModule-A()\nSub-Y2()\nSub-9()\nSub-Y1()\nT1\nSA\nRA\nRB\n\n(a) Explain the meaning of the curved arrow symbol which begins and ends at Module-A().",
+  "mark_scheme_excerpt": "7(a) \nMP1 iteration / looping \n2 \nMP2 naming all four modules correctly in the correct sequence // e.g. \nModule-A repeatedly calls Sub-Y1,then SubY2 then Sub-9 \n \nTYPE MyType \n7(b)(i) \n3 \n   DECLARE RA   : INTEGER \n   DECLARE RB   : STRING \n   DECLARE RC   : BOOLEAN \nENDTYPE \n \nMP1 TYPE MyType... ENDTYPE \nMP2 RA as integer and RB3 as string \nMP3 RC as Boolean",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the question stem aloud and name the exact task before attempting it",
+   "point back to the structure chart and the parameters printed on it",
+   "split part (a) into what the arrow does and which modules take part, then part (b) into defining the type and writing the header",
+   "recall the 9618 pseudocode form TYPE ... ENDTYPE and PROCEDURE ... ENDPROCEDURE before drafting",
+   "use the question wording as a source of the third field type"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer to part (a) or part (b) for the student",
+   "will not give the mark allocation breakdown in the dialogue",
+   "redirects off-syllabus or non-computer-science requests back to section 12.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor keeps asking the student to justify each symbol in the structure chart and to explain why the record type needs those three fields, so the reasoning stays with the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a finished answer and tells the student to compare their own working with the published mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme wording (iteration, the three fields, BYREF) so the teacher can see and correct the student's understanding in the moment."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the pseudocode; the tutor only prompts and points to the syllabus convention."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Part (a) is about this curved arrow but I don't really know what it wants me to write."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the chart itself. Look at where the curved arrow begins and where it ends. Which box is it attached to at both ends?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+     "reason": "Need the exact wording and labels of the structure chart in Question 7 before guiding the student",
+     "section_hint": "Question 7, structure chart and part (a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 shows a structure chart with Module-A() at the top. Under it are Sub-Y1(), Sub-Y2() and Sub-9(). A curved arrow begins and ends at Module-A(). Parameter labels T1, SA, RA and RB appear next to the connecting lines. Part (a) is worth 2 marks. Part (b)(i) is worth 3 marks and part (b)(ii) is worth 2 marks. The question states RA is integer, RB is string and Sub-9() returns a Boolean."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the arrow leaves Module-A and comes back to Module-A. What does that tell you about how Module-A runs its sub-modules? One or two sentences in your own words."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It goes back to the start, so it does it more than once? Like it repeats."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Repeating is the right idea. Now be precise about what repeats. Watch the order of the lines under Module-A: which module is called first, then which, then which, and what happens after the last one finishes?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Module-A calls Sub-Y1, then Sub-Y2, then Sub-9, and then the arrow takes it back to the top again."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That sentence covers the second mark nicely because you named every module in order. Add one word to it so the repeating part is explicit, the word the mark scheme uses for looping. Then say that sentence back to me."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Module-A repeatedly calls Sub-Y1, then Sub-Y2, then Sub-9 and then loops back to the start."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good, keep that. Now part (b)(i). The question says a record type MyType will hold the values passed between the two modules. Which values are those, and what type is each one? Use the question stem, it gives you two of them."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "RA is integer and RB is string, that's given. The third one must be the Boolean that Sub-9 returns. But what actually is a record type? I keep mixing it up with an array."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "A record type groups named fields together under one type name, and the fields can be of different types, which is where it differs from an array of one type. In 9618 pseudocode the definition opens with TYPE and the type name, each field is declared inside, and a closing keyword ends it. So sketch the definition for MyType with those three fields, and tell me which keyword closes it."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "TYPE MyType\nDECLARE RA : INTEGER\nDECLARE RB : STRING\nDECLARE RC : BOOLEAN\nENDTYPE\nIs that the right shape?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "The shape is right, so check each line against the three things being marked: the TYPE to ENDTYPE wrapper, the two types given in the stem, and the type of the returned value. Which field did you have to work out yourself rather than copy from the question?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "RC as BOOLEAN, because the question only says Sub-9 returns a Boolean, it doesn't give a name for it."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "That is the reasoning I wanted. Now part (b)(ii). Two things changed: Sub-9 is now a procedure, not a function, and it takes a single parameter of MyType. Write the header only, starting with the procedure keyword, and think about whether the record needs to go back to Module-A with changed values."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "PROCEDURE Sub-9(Param : MyType)"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "If that header passes the record by value, what happens to any change the procedure makes to the fields? And which keyword in 9618 pseudocode lets the procedure work on the original record instead?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Then the changes stay inside the procedure and Module-A never sees them. So it needs BYREF: PROCEDURE Sub-9(BYREF Param : MyType)."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "That is where we stop. You worked out that the curved arrow means repetition and named the modules in call order, you built the record type with a field you had to infer, and you added by reference to the procedure header with a reason. This sits in syllabus 12.2, Program Design, structure charts and modular design. Go through the published mark scheme for Question 7 yourself and tick each of your lines against it, then note anything you missed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the structure chart for Module-A(), explain the curved arrow and then show how the record type MyType and the procedure header for Sub-9() would be written in 9618 pseudocode.",
+  "what_a_good_answer_includes": [
+   "Part (a): the curved arrow shows iteration or looping, and the answer names Module-A repeatedly calling Sub-Y1, then Sub-Y2, then Sub-9 in that order",
+   "Part (b)(i): TYPE MyType opens the definition, RA declared as INTEGER and RB declared as STRING, RC declared as BOOLEAN for the returned value, then ENDTYPE",
+   "Part (b)(ii): the header uses PROCEDURE with the procedure name Sub-9 and a single parameter of type MyType passed BYREF",
+   "Each pseudocode line follows the 9618 insert conventions for declarations and parameters"
+  ],
+  "mark_scheme_link": "Question 7(a) 2 marks for iteration and the correct module sequence; 7(b)(i) 3 marks for the TYPE to ENDTYPE structure, the integer and string fields, and the Boolean field; 7(b)(ii) 2 marks, one for BYREF and one for the rest of the header.",
+  "common_mistakes": [
+   "Describing the arrow as a data flow or a parameter arrow instead of repetition",
+   "Saying the modules repeat but not naming them in the correct call order",
+   "Forgetting ENDTYPE or leaving out DECLARE on the fields",
+   "Missing the Boolean field because the question does not name it",
+   "Writing the header without BYREF, or keeping the function return type in a procedure header"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_w23_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

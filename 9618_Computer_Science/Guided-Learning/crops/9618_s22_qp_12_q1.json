@@ -1,0 +1,316 @@
+{
+ "crop_id": "9618-2022-mj-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_12_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/22\n© UCLES 2022\n1\n(a) Draw one line from each image representation term to its correct definition.\n\n\nTerm\nDefinition\nPixel\nBit depth\nImage resolution\nFile header\nThe number of pixels wide by the number of\npixels high\nThe smallest identifiable component of an\nimage\nStores data about the image file, e.g. file\nformat, number of bits per pixel, file size\nThe number of bits used to represent each\ncolour\n\n[3]",
+  "mark_scheme_excerpt": "1(a) \n1 mark for 1 correct line \n3 \n2 marks for 2 or 3 correct lines \n3 marks for all 4 correct lines \n \nTerm \n \nDefinition \n \nThe number of pixels \nwide by the number of \nPixel \npixels high \n \n \n \n \nThe smallest identifiable \nBit depth \ncomponent of an image \n \n \n \n \nStores data about the \nimage file, e.g. file \nImage resolution \nformat, number of bits \nper pixel, file size",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the wording of the task before answering",
+   "one term at a time in part (a)",
+   "prompt for the powers of two link to 256 colours",
+   "ask student to say the working line aloud before writing it",
+   "separate the pixel count from the bit count from the byte count",
+   "ask for the increase and the decrease side of colour depth"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the finished answer for the student",
+   "will not give the mark allocation for each point",
+   "will not confirm a draft as fully correct, only ask what is missing",
+   "declines off topic requests and returns to question 1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify 8 bits from 256 colours and to build the file size working line themselves instead of being handed it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not finish the answer, so the work the student submits stays their own, and the student is sent to the mark scheme to check their own attempt."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher can see the prompts used and adjust, since the crop follows the 9618 mark scheme wording on bit depth, resolution, file header and run length encoding."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps the student in charge of the final written answer, and the teacher remains accountable for checking it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am stuck on question 1 part a. Four terms and four definitions and I have to draw lines. I do not know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the term you can already say in your own words. Out of pixel, bit depth, image resolution and file header, which one feels most familiar, and what do you think it means?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+     "reason": "Need the exact wording of question 1 and the bitmap grid so the prompts stay on the real wording",
+     "section_hint": "Question 1 parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1 from 9618/12/M/J/22 read. Part (a) is a matching task with four terms: pixel, bit depth, image resolution, file header, worth 3 marks. Part (b) shows a section of a bitmap 10 pixels wide and 5 pixels high, each colour written as a letter, and states the complete image can have up to 256 colours. Part (b)(i) asks for the smallest number of bits per colour. Part (b)(ii) asks for an estimate of the file size of the section in bytes, using the answer to (b)(i), with working. Part (c) asks how changing the colour depth affects file size, worth 2 marks. Part (d) gives the first row of ten B pixels and asks how it can be compressed losslessly, worth 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Take pixel first. If you kept zooming into a photo until you could not zoom any further, what would you be looking at?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "The tiny dots that make up the picture. So a pixel is the smallest part of the image?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Now put that into one short phrase, the way a definition would read. Then tell me which of the two remaining ideas, bit depth or image resolution, describes an image that can show 256 colours."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Bit depth, because that is how many bits each colour uses. And resolution must be the 10 by 5, how many pixels wide and high."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That leaves file header. Say in your own words what it stores, then check that all four lines are drawn on the paper. When that is done, tell me what you would put for part (b)(i)."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "File header keeps data about the file, like the format and the file size. All four lines are drawn now. For b(i) I put 8 bits."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Back the 8 up with powers of two before you trust it. Then for part (b)(ii), which numbers would you multiply to get from the grid to a file size in bytes?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "2 to the power 8 is 256, so 8 bits gives 256 combinations. For b(ii) I did 10 times 5 is 50, so 50 bytes."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Careful, 50 is the count of pixels, not bytes yet. Each pixel carries a colour, so how many bits does each pixel cost, and what do you do to bits to turn them into bytes? Write the whole working line before you write the answer."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "10 times 5 times 8 is 400 bits. Then 400 divided by 8 is 50 bytes. So the answer is 50 bytes."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now part (c). If the colour depth goes up, what happens to the number of bits per pixel, and then to the file size? Do not stop at the increase, say what happens when colour depth goes down too."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "More bits per pixel, so more data stored, so the file is bigger. Does that get both marks or do I need the other direction as well?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Two points are needed, so link the increase in one sentence and the decrease in another. Then part (d): the first row is ten B pixels in a row. How could you store that row using fewer values, without losing anything?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "That is run length encoding, you record the colour blue and the number 10 instead of writing ten Bs. Would that be enough for part d?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that a pixel is the smallest identifiable component of an image, that bit depth is the bits used per colour and 8 bits covers 256 colours, that resolution is pixels wide by pixels high, and that a file header stores data about the file. You also built the file size from pixels times bits per pixel divided by 8, said file size grows with colour depth and falls when colour depth drops, and named run length encoding for the row of ten blue pixels. That sits in topic 1.2 Multimedia Graphics and topic 1.3 Compression. Check your written answers for question 1 against the mark scheme and see which of your own lines match it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Question 1: match the four image representation terms to their definitions, state the smallest number of bits per colour for an image with up to 256 colours, estimate the file size of a 10 by 5 pixel section in bytes, describe how changing colour depth affects file size, and explain how a row of ten identical blue pixels can be compressed losslessly.",
+  "what_a_good_answer_includes": [
+   "Pixel matched to the smallest identifiable component of an image",
+   "Bit depth matched to the number of bits used to represent each colour",
+   "Image resolution matched to the number of pixels wide by the number of pixels high",
+   "File header matched to data about the image file such as format, bits per pixel and file size",
+   "8 bits, justified because 256 is 2 to the power 8",
+   "Working of 10 by 5 by 8 bits, then divided by 8, giving 50 bytes",
+   "A linked statement that increasing colour depth means more bits per pixel and more data so a larger file, and the reverse for decreasing",
+   "Run length encoding named, with the colour stored once plus the count of 10"
+  ],
+  "mark_scheme_link": "9618/12/M/J/22 mark scheme, question 1 parts (a), (b)(i), (b)(ii), (c) and (d)",
+  "common_mistakes": [
+   "Swapping bit depth and image resolution",
+   "Reading 256 colours and writing 256 bits, or writing 16 bits instead of 8",
+   "Giving 50 without the working line, or writing 50 bytes straight after multiplying pixels",
+   "Multiplying pixels by bits but forgetting to divide by 8 to reach bytes",
+   "Giving only the increasing side in part (c) and missing the decreasing side",
+   "Describing lossy compression or a general reduction in part (d) instead of run length encoding with a count"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

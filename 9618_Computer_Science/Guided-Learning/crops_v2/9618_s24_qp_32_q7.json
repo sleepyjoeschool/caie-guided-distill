@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618_s24_qp_32_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the methods of file organisation",
+   "Select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n7\n(a) Outline what is meant by direct access as a method of file access.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................",
+  "mark_scheme_excerpt": "7(b)(i)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the wording of each part before answering",
+   "split the item into (a), (b)(i) and (b)(ii) and take them one at a time",
+   "prompt for the key term before the explanation",
+   "test the student's own draft wording against a counter case",
+   "ask for a one sentence explain back before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write a model answer or a full paragraph for any part",
+   "declines to hand out marks or mark allocations before the student has attempted the part",
+   "declines off-syllabus requests and redirects back to 13.2 file organisation and access"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student has to test their own draft phrase 'without any searching' against the sequential case rather than accept it."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not produce answer text, so the sentences the student submits stay their own work."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor works from the real question wording and syllabus 13.2, and the teacher keeps control of the feedback loop."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the answer and on the mark sits with the student and the teacher, not with the tool."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "The item is broken into small parts so a blank page does not turn into a panic about all four marks at once."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The student is asked to paste the question lines and their own draft only, not names or real records from any system."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done part (a) and left the rest blank. My draft says: 'direct access means the file is read straight away without any searching, so the record is always in the same place.' Is that worth the 2 marks? I'm stuck on (b)(i) after that."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I'll fetch the exact question and the syllabus line before I touch your draft. One thing first: you wrote 'without any searching'. When a program asks for record 412, does something still have to work out where record 412 sits on the disk?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Need the verbatim wording of question 7 parts (a) and (b) before giving feedback on the student's draft",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(a) is worth 2 marks and asks for an outline of direct access as a method of file access. Part (b) asks how direct access is used to locate a specific record in sequential files (b)(i), 2 marks, and in random files (b)(ii), 2 marks. Syllabus 13.2 covers file organisation and access, including selecting an appropriate method of file organisation and file access for a given problem."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Two marks in (a) means two separate points, and your draft really only makes one claim. That claim 'always in the same place' holds for one kind of file and not the other. Which kind were you picturing when you wrote it?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Random files, I think. Record 412 is just the 412th slot so it's in a fixed spot. But sequential files are stored in order, so my sentence probably doesn't fit them at all."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Keep that draft for the random case for now. For (a), think about what the system does not have to do to the records sitting before the one it wants. Say it in your own words."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It doesn't have to read them all. So direct access is getting to the record without passing through the ones in front of it?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the plain version. Now make it exam-shaped. Instead of saying 'getting to', what does the system hold or use so it can jump at all? What is a record identified by in a file?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A key? Like a student ID, or just the record number."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Hold that for (a). Now (b)(i). A sequential file is stored in key order, so you cannot do the record 412 arithmetic on it. What extra structure lets the system jump near the record instead of starting at record 1?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "An index at the front of the file. You use it to find the right block, then read a few records from there until you hit the key you want."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Give me that as one sentence I could hold against the mark scheme, using the word index and the idea of a short search. Then for (b)(ii), what has to be true about the length of every record before the record number arithmetic works?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "'Direct access locates a record using a key without reading the records before it, and in a sequential file an index narrows it to a block that is searched in order.' For the length one, they all have to be the same size, otherwise you can't multiply record number by record length. Can you set me a quick practice question on choosing between the file types?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You sorted out that direct access still uses a key, that a sequential file needs an index to jump near the record, and that fixed record length is what makes the position calculable in a random file. That is syllabus 13.2, file organisation and access. Take your three sentences and check each one against the mark scheme for 7(a), 7(b)(i) and 7(b)(ii) before you commit them. For the practice task: a monthly payroll run reads every record in employee number order, and a seat booking system jumps to one seat on demand. Decide which file organisation and access method suits each, and note one reason for each choice."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Outline direct access as a method of file access, then explain how it is used to locate a specific record in (i) a sequential file and (ii) a random file.",
+  "what_a_good_answer_includes": [
+   "direct access locates a record without reading all the records before it",
+   "a key or record number is used to identify the target record",
+   "sequential file: an index is used to locate a block or area of the file, then a short sequential search within it",
+   "random file: the address of the record is calculated from the record number or a hash of the key, which needs fixed length records"
+  ],
+  "mark_scheme_link": "9618_s24_ms_32.txt, question 7 parts (a), (b)(i) and (b)(ii)",
+  "common_mistakes": [
+   "describing sequential access when the question asks about direct access",
+   "claiming direct access needs no searching or no key at all",
+   "saying a sequential file is searched by calculating an address from the record number",
+   "forgetting that random file address arithmetic depends on every record being the same length",
+   "writing one vague sentence for a 2 mark outline instead of two distinct points"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_32_q7",
+  "variant": 2
+ }
+}

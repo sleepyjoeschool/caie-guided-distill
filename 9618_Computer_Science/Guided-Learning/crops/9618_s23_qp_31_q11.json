@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618-2023-mj-q111-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching",
+   "methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q11",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 11,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/31/M/J/23\n© UCLES 2023\n11 Pseudocode is to be written to implement a queue Abstract Data Type (ADT) with items of the\nstring data type. This will be implemented using the information in the table.\nIdentifier\nData type\nDescription\nFrontPointer\nINTEGER\npoints to the start of the queue\nRearPointer\nINTEGER\npoints to the end of the queue\nLength\nINTEGER\nthe current size of the queue\nQueue",
+  "mark_scheme_excerpt": "11(a) \nOne mark per mark point (Max 3) \n \ncorrectly defined constant  \n \ncorrectly defined array \n \nthree correctly defined integers  \n \nCONSTANT MaxSize = 60 \n \nDECLARE Queue : ARRAY[1:60] OF STRING // DECLARE Queue : \nARRAY[0:59] OF STRING // DECLARE Queue : ARRAY[1:MaxSize] \nOF STRING // DECLARE Queue : ARRAY[0:MaxSize - 1] \nOF STRING",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "table mapping identifiers to data types",
+   "line-by-line pseudocode template",
+   "stack reversal story",
+   "mark scheme self-check after attempt"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the full answer before an attempt are redirected to the next small step",
+   "Queries outside the syllabus topic are declined and redirected back to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to derive declarations, pointer changes and stack steps from the question table instead of copying an answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student writes pseudocode first and checks against the mark scheme only after attempting each part."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses only the supplied question, mark scheme and syllabus extract, with no invented exam facts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final pseudocode and explanation, with the tutor only prompting."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one hint at a time reduce overload and keep the task manageable."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only syllabus file paths are fetched, and no personal data is requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 11, the queue one. Part (a) looks like just declarations but I don't know which lines get what type."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the table. Which identifier is the constant, and what value does the question give it? Then say how the array should be bounded."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+     "reason": "Need exact question wording for the queue ADT parts (a) to (c)",
+     "section_hint": "Question 11"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Summary from 9618_s23_qp_31.txt, Question 11: The table lists FrontPointer, RearPointer and Length as INTEGER. Queue is a STRING 1D array. MaxSize is a constant that limits the queue to 60 items. Part (a) asks for declarations. Part (b) asks for Dequeue code. Part (c) asks how to add an element using two stacks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. For part (a), write just the constant line and the array declaration first. Use the table for the array type and the 60 limit."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "CONSTANT MaxSize = 60\nDECLARE Queue : ARRAY[1:60] OF STRING\nIs that enough for the array mark?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Your constant and array line fit the table. Now list the three identifiers that are INTEGER and declare them. Which three are they?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "FrontPointer, RearPointer and Length. So DECLARE FrontPointer : INTEGER and the same for the other two?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes. Now part (b). The Dequeue function checks Length > 0 before it removes an item. If the queue is not empty, what should Item be set to, which pointer changes, and what happens to Length?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Item gets Queue[FrontPointer]? Then FrontPointer goes up by 1 and Length goes down by 1."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the main removal. Now look at the IF FrontPointer > MaxSize branch. What value should FrontPointer take so the queue wraps to the start?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "1? And if Length becomes 0 call Initialise to reset the pointers."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Correct idea. For part (c), picture two stacks. To add a new element, why can't you just push it straight onto stack 1?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Because the newest item would be at the top, but a queue needs it at the back? So pop all from stack 1 to stack 2 first, push the new item, then move them back."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out the declaration lines, the order of removal in Dequeue and the two-stack reversal. This sits under topic 19, computational thinking and problem-solving, section 19.1 algorithms. Check your own pseudocode against the mark scheme now and note any line you missed."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode to declare a queue of up to 60 string items and complete Dequeue so it removes the front item, updates the pointers and length, wraps FrontPointer, and resets when empty. Then explain how a new item is added using two stacks.",
+  "what_a_good_answer_includes": [
+   "CONSTANT MaxSize = 60",
+   "DECLARE Queue : ARRAY[1:60] OF STRING, or an equivalent bound such as 0:59 or MaxSize",
+   "DECLARE FrontPointer : INTEGER; DECLARE RearPointer : INTEGER; DECLARE Length : INTEGER",
+   "IF Length > 0 THEN Item ← Queue[FrontPointer]; FrontPointer ← FrontPointer + 1; Length ← Length - 1",
+   "IF Length = 0 THEN CALL Initialise ELSE IF FrontPointer > MaxSize THEN FrontPointer ← 1",
+   "Two-stack add: pop all elements from stack 1 onto stack 2, push the new element, then pop all elements from stack 2 back onto stack 1 so the order is reversed back"
+  ],
+  "mark_scheme_link": "Mark scheme 11(a) 3 marks, 11(b) 4 marks, 11(c) 4 marks, with lines as shown in the source mark scheme",
+  "common_mistakes": [
+   "Forgetting the CONSTANT keyword for MaxSize",
+   "Using a bound that does not match the 60-item limit",
+   "Forgetting to declare all three INTEGER identifiers",
+   "Moving RearPointer instead of FrontPointer during Dequeue",
+   "Forgetting to decrease Length when an item is removed",
+   "Not resetting FrontPointer to 1 after it passes MaxSize",
+   "Thinking a new item can be pushed straight onto stack 1 without reversing the stack order"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "crop_id": "9618-2021-mj-q21-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_12_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/21\n© UCLES 2021\n1\nRaj owns houses that other people rent from him. He has a database that stores details about\nthe people who rent houses, and the houses they rent. The database, HOUSE_RENTALS, has the\nfollowing structure:\n\nCUSTOMER(CustomerID, FirstName, LastName, DateOfBirth, Email)\n\nHOUSE(HouseID, HouseNumber, Road, Town, Bedrooms, Bathrooms)",
+  "mark_scheme_excerpt": "1(a) \n6 \n1 mark for definition, 1 mark for appropriate example in each  \n \nTerm \nDefinition and example \nA column/attribute in a table \nField \ne.g. CustomerID in the table CUSTOMER \nAnything that data can be stored about  \nEntity \ne.g. A customer or a house  \nA field in one table that is linked to a Primary Key in another \ntable e.g. CustomerID / HouseID in table RENTAL \nForeign \nKey",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask for the student's own definition first",
+   "use examples from HOUSE_RENTALS tables",
+   "check dependence when testing 3NF",
+   "compare sample data values with data types",
+   "build the DML query one clause at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Requests for the complete answer are redirected to the next small step.",
+   "Non-syllabus or unrelated queries are declined.",
+   "Requests to bypass the student's own attempt are refused."
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor prompts the student to test field as row versus column and to justify 3NF with a dependency example instead of accepting a guess."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the full script; the student drafts the query and checks their own work against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the question wording and mark scheme to choose short prompts and keeps the student doing the reasoning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Tutor keeps final judgement with the student and teacher; it does not award marks or confirm a full answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1. There are definitions, a 3NF choice, then DDL and DML. Where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with part (a). It needs a definition and an example for three terms. Which term do you want to pin down first?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "Field and entity. Foreign key I sort of know."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+     "reason": "Need the exact wording of question 1 so the prompts stay grounded in the paper.",
+     "section_hint": "Question 1 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 1 from 9618/12/M/J/21 has four parts. Part (a) asks for definitions of field, entity and foreign key with an example from HOUSE_RENTALS. Part (b) asks whether the database is in 3NF and needs a justification using examples. Part (c)(i) asks the student to complete a DDL statement to define RENTAL. Part (c)(ii) asks for a DML script to return the first name and last name of all customers who have not paid their deposit. The mark scheme rewards a definition and an appropriate example for each term, a dependency based 3NF justification, correct DDL lines including data types and primary key, and DML selection, tables, deposit condition and join."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Let's check field. You said field. Is a field a row in a table or a column? Test it with CustomerID in CUSTOMER."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "CustomerID is a column. So field is a column or attribute? Example CustomerID in CUSTOMER."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now entity and foreign key. What two main things is the database storing data about, and which field in RENTAL links to another table's primary key?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Customers and houses. So entity can be a customer. Foreign key is CustomerID in RENTAL linking to CUSTOMER?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That works. Part (b) asks about 3NF. If you say it is in 3NF, what must be true about every field in CUSTOMER? Try the phrase fully dependent."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Every field depends fully on CustomerID. So it is in 3NF?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Careful. 3NF also rules out a field depending on a non-key field. Check RENTAL. Is MonthlyCost dependent on HouseID, or on the whole rental? Give one example you could justify."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Maybe MonthlyCost depends on HouseID, so not in 3NF? I'm guessing."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That guess needs evidence. Now look at (c)(i). HouseID values like 15B5L and MonthlyCost like 1000.00. What data type and size would you use for each, and what constraint is missing for RentalID?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "HouseID VARCHAR(5). MonthlyCost REAL. Missing PRIMARY KEY (RentalID). For (c)(ii) I drafted SELECT FirstName, LastName FROM CUSTOMER, RENTAL WHERE DepositPaid = No. Is that enough?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That draft has the select and the unpaid filter. You still need to link the two tables, so check how CUSTOMER and RENTAL rows pair up before you check the mark scheme. You have worked out field as a column, entity as a customer or house, foreign key as the link to another primary key, and you tested 3NF by looking for dependence. You also chose data types and the primary key for the DDL. This is the Databases topic, sections 8.1 and 8.3. Check your own working against the mark scheme for question 1."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does RENTAL.CustomerID count as a foreign key, and what does it link to?",
+  "what_a_good_answer_includes": [
+   "A foreign key is a field in one table that links to a primary key in another table",
+   "An example such as CustomerID or HouseID in RENTAL",
+   "For 3NF, all fields in all tables depend fully on the primary key and no non-key field",
+   "For DDL, CREATE TABLE RENTAL with suitable data types and PRIMARY KEY (RentalID)",
+   "For DML, SELECT FirstName, LastName FROM CUSTOMER and RENTAL with WHERE DepositPaid = No and a join on CustomerID"
+  ],
+  "mark_scheme_link": "Question 1(a), 1(b), 1(c)(i), 1(c)(ii) in 9618/12/M/J/21 mark scheme",
+  "common_mistakes": [
+   "Calling a field a row or a record",
+   "Giving an entity example that is a field",
+   "Saying 3NF without a dependency example",
+   "Forgetting the join condition in the DML script",
+   "Using a numeric type for HouseID"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

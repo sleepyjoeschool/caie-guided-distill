@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618-2021-mj-q33-9-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_33_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9 (a) Describe what is meant by an imperative (procedural) programming language. [2] (b) Describe what is meant by a declarative programming language. [2] (c) Identify the programming paradigm for each of these program code examples. male(john). female(ethel). parent(john, ethel). FOR Counter = 1 TO 20 X = X * Counter NEXT Counter Start: LDD Counter INC ACC STO Counter public class Vehicle { private speed; public Vehicle() { speed = 0; } } [4]",
+  "mark_scheme_excerpt": "9(a) One mark for each correct marking point (Max 2) - Imperative languages use variables - ... which are changed using (assignment) statements - ... they rely on a method of repetition / iteration. - The statements provide a sequence of commands for the computer to perform - ... in the order written / given - ... each line of code changes something in the program run. 9(b) One mark for each correct marking point (Max 2) - Instructs a program on what needs to be done instead of how to do it",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "plain English meaning of the word imperative before the technical definition",
+   "recall of sequence, selection and iteration from Paper 1",
+   "contrast between how and what to separate the two descriptions",
+   "row by row classification of the code table with a reason for each",
+   "asking the student to explain one row back in their own words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the four table answers as a list",
+   "declines to write the student's part (a) or part (b) sentences for them",
+   "redirects off topic requests back to syllabus 20.1 programming paradigms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student must justify each paradigm choice from features in the code instead of being handed a list of four words."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the final 2 mark descriptions, so the words submitted stay the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the 9618 mark scheme wording ideas and leaves the marking judgement to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final turn sends the student to check their own sentences against the mark scheme, keeping the student in charge of the conclusion."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 9 is on programming paradigms. Parts (a) and (b) want me to describe imperative and declarative languages and I am stuck on the describing. The table in (c) looks easier. Can we do a practice one at the end?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+     "reason": "Need the exact wording of question 9 and the four code examples in the table before questioning the student.",
+     "section_hint": "Question 9"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 9 from 9618/33/M/J/21. Part (a): describe what is meant by an imperative (procedural) programming language, 2 marks. Part (b): describe what is meant by a declarative programming language, 2 marks. Part (c): a table of four program code examples with a blank paradigm column, 4 marks. The rows are Prolog style facts, a FOR Counter = 1 TO 20 loop, LDD and INC and STO mnemonics, and a Java public class Vehicle with a constructor that sets speed to 0."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Start with the word itself. In everyday English, what does imperative mean? What is someone doing when they give an imperative?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Like giving an order. Telling someone what to do, step by step."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Keep that idea. Now think back to Paper 1. Every program you wrote used the same three constructs, and each line did something to the program state. What were those three constructs, and what does a line like X = X + 1 actually change?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Sequence, selection and iteration. And X = X + 1 changes the value stored in X, so the state of the program changes."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "So an imperative language is built around variables, assignment statements and repetition, with the lines run in the order written. Put that into two sentences in your own words, as if you were writing part (a)."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "An imperative language uses variables and the values are changed using assignment statements. Each line is a command and they are carried out in the order they are written, and it uses iteration to repeat steps."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That draft already covers the assignment and order marking points, and the repetition point is in your last phrase. Now part (b). If imperative tells the computer how to do something, step by step, what does a declarative language focus on instead?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "What needs to be done? But I do not get how a program runs with no steps and no order. And the mark scheme seems to mention two styles and I do not know what those are."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "20.1",
+     "subtopic": "Programming Paradigms"
+    }
+   }
+  },
+  {
+   "turn": 13,
+   "role": "tool",
+   "text": "Syllabus 20.1 Programming Paradigms. Outcome: understanding what is meant by a programming paradigm. The section covers imperative and procedural languages, declarative languages split into logical and functional, and recognising a paradigm from given code."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The two styles are logical and functional, and you only need one line on each. A declarative program is written as facts and rules, and the user sends queries. Look at male(john). and parent(john, ethel). What would you call those lines, and what does the user send to the program?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Those lines are facts. The user sends a query to satisfy a goal. So (b) is about stating what is true and asking queries instead of writing the steps. Logical states relations as facts and functional applies functions to arguments."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That is part (b) in your own words. Now the table, all four rows. Give me one paradigm word for each row and a few words of why, in the order they appear."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Row 1 declarative, because they are facts. Row 2 procedural or imperative, because there is a FOR loop and a variable being changed. Row 3 assembly and low-level, because LDD and STO look like mnemonics. Row 4 object oriented, because there is a class with a constructor."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You worked out that imperative is about how something is done, step by step, and declarative is about what is true, using facts, rules and queries. You wrote your own two mark descriptions for parts (a) and (b), and you classified all four code examples with a reason each. This sits in topic 20.1 Programming Paradigms in Further Programming. Read the mark scheme for question 9 and check it against your own sentences, marking which points your wording already hits. For practice, write one short snippet of your own for each paradigm and classify it without looking at the table."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In one or two sentences each, explain why the FOR Counter = 1 TO 20 loop is not declarative, and why the class Vehicle code is not imperative.",
+  "what_a_good_answer_includes": [
+   "the loop changes a variable with assignment statements and repeats, so it is a sequence of commands in the order written",
+   "the loop tells the computer how to reach the result rather than stating what is true",
+   "the class declares a class with a private field and a constructor that sets an initial state, which is the object oriented style",
+   "reserved words such as class and the constructor name matching the class name are the giveaway"
+  ],
+  "mark_scheme_link": "9(c) awards one mark per row: declarative for the facts, procedural or imperative for the FOR loop, low-level or assembly for LDD and INC and STO, object oriented for the class with the constructor.",
+  "common_mistakes": [
+   "calling the FOR loop declarative because it looks short",
+   "calling the Java class imperative just because it contains code",
+   "using the word procedural in part (b) where declarative is required",
+   "writing only the paradigm word in part (c) with no idea of why, which makes it easy to guess wrong",
+   "describing declarative as having no order of execution at all instead of saying it states what is true and is run by queries"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_33.txt",
+   "9618_syllabus_2026_topic20_programming_paradigms.txt"
+  ],
+  "validation_flags": []
+ }
+}

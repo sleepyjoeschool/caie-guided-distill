@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618-2024-mj-q17-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how encryption works"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_31_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "7\n9618/31/M/J/24\n© UCLES 2024\n[Turn over\n7\n(a) Describe what is meant by a digital certificate.\n ...................................................................................................................................................\n ...................................................................................................................................................",
+  "mark_scheme_excerpt": "7(a) \n7(b) \n9618/31 \n \n \n===== PAGE 11 =====\nMay/June 2024 \n3 \n1 \n4 \n \n3 \nMarks \nMarks \nwww.dynamicpapers.com\nall correct Boolean operators and punctuation (allow , for AND) and no additional lines of code \n… to create an artificial neural network to learn and make intelligent decisions on its own. \nDeep learning learns by finding hidden patterns that are undetectable to humans.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify command words describe and explain",
+   "separate certificate from password misconception",
+   "prompt for contents, issuer and trust",
+   "ask for a one sentence draft",
+   "link certificate to public key verification"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not provide a complete model answer in chat",
+   "Will not invent mark scheme points that are not in the source",
+   "Will not answer non-syllabus requests"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the password misconception and justify the contents of a certificate instead of accepting a definition."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor prompts the student to draft their own sentences and check them against the published mark scheme rather than copying a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The dialogue stays inside syllabus topic 17.1 and the question wording, leaving final judgement to the teacher or student using the mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final wording; the tutor gives hints and asks for explanation back, not a completed answer."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Turns are short and the tutor treats a wrong first idea as a starting point, not a failure."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The tutor declines non-educational requests and keeps the exchange focused on the digital certificate question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 7a I put that a digital certificate is a password that proves who you are. Is that close enough?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Check the command word first. Part (a) says describe. What is the difference between describing a digital certificate and explaining how one is used?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+     "reason": "Check the exact wording and mark allocation for Q7 before prompting the student.",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "The source file confirms Q7(a) asks describe a digital certificate for 3 marks and Q7(b) asks explain the role of a digital certificate in creating a digital signature for 2 marks. No insert or diagram is used."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Now think about part (a) as a description. What needs to be in a description of a digital certificate to make it complete rather than vague?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "It needs to say what it is and what is inside it. Not just that it proves identity."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Your password idea is still there. A password is private and secret. Is a digital certificate kept secret by its owner, or shared so other people can check it? What does that tell you about its contents?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It is shared. So not a password. It probably contains a public key and the owner's name."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Who issues the certificate, and what does that issuer add so other people can trust the public key inside it?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A certificate authority. It signs the certificate with its private key, and others check the signature with the CA public key."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Now draft one sentence for part (a). Include what it is, what it contains, and who guarantees it. Send only that sentence."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A digital certificate is an electronic document that holds an owner's public key and identity details, and it is digitally signed by a certificate authority to show it is genuine."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That draft covers the description. For part (b), the sender creates the signature with a private key. What does the certificate do so the receiver can trust the matching public key and verify the signature?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The certificate proves the public key belongs to the sender, so the receiver can use it to verify the signature and confirm the sender. Is that the role?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You worked out that a digital certificate is an electronic document with the owner's public key and identity, signed by a certificate authority for trust. For part (b), you linked the certificate to the receiver verifying the signature with the sender's public key and confirming the sender. This is topic 17.1, Encryption, Encryption Protocols and Digital Certificates. Check your two answers against the mark scheme for Q7 and compare your wording with the points there."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How would you describe a digital certificate and explain its role in creating a digital signature?",
+  "what_a_good_answer_includes": [
+   "A digital certificate is an electronic document or data structure.",
+   "It contains the owner's public key and identity information.",
+   "It is digitally signed by a trusted certificate authority.",
+   "The certificate authority signature allows others to trust that the public key belongs to the owner.",
+   "For part (b), the receiver obtains the sender's public key from the certificate.",
+   "The receiver uses that public key to verify the sender's digital signature.",
+   "Verification supports confirmation of the sender's identity and integrity of the signed data."
+  ],
+  "mark_scheme_link": "The question allocates 3 marks to 7(a) and 2 marks to 7(b). Compare your wording with the published UCLES mark scheme points for digital certificate contents and digital signature verification.",
+  "common_mistakes": [
+   "Calling a digital certificate a password.",
+   "Saying the certificate contains the owner's private key.",
+   "Saying the certificate itself creates the digital signature.",
+   "Forgetting the certificate authority and its signature.",
+   "Using the certificate to encrypt the whole message rather than linking a public key to an identity."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_31.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt_is_partial_and_contains_unrelated_page_content"
+  ]
+ }
+}

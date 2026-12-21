@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618-2023-mj-q21-q4-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write an IF statement including the ELSE clause",
+   "Define and use a procedure or function"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_21_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/23\n© UCLES 2023\n4\nFunction Replace() will:\n\n1.\ntake three parameters:\n•\na string (the original string)\n•\na char (the original character)\n•\na char (the new character)\n\n2.\n form a new string from the original string where all instances of the original character are\nreplaced by the new character\n\n3.\nreturn the new string.\n\nWrite pseudocode for function Replace().",
+  "mark_scheme_excerpt": "4 \n \nCould set a breakpoint to stop the program at a particular point / instruction \nthen the value of variables could be checked using a report/watch window \nwhile single stepping can be used to execute one statement/line at a time. \n \nMarks available as follows: \n \nOne mark for each underlined term",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "11-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "re-read the question wording before writing code",
+   "name the parameter types using the insert",
+   "write the function header only before the body",
+   "trace one iteration of the loop with a small example",
+   "separate the two IF branches in plain words"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full six mark pseudocode for the student",
+   "declines to state the mark scheme wording verbatim",
+   "declines off-syllabus requests and redirects to topic 11 pseudocode practice"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the finished function; the student has to justify the function choice, build the header, and test the LEFT misconception themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to write their own pseudocode and then compare it with the published mark scheme rather than being given the model answer in chat."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 pseudocode conventions for functions, LENGTH and MID from the insert, so the teacher can pick the dialogue up and steer it."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The teacher keeps the marking and the final judgement; the tutor only scaffolds steps and points the student back to the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 4 asks me to write a function called Replace. I have only written procedures before. Where do I even start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the question wording, not the code. Point 3 says the routine returns the new string. In 9618 pseudocode, which one sends a value back, a function or a procedure? Say which one and why."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "A function returns a value, so it has to be a function. Procedures just do something and stop."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_21.txt",
+     "reason": "The question refers to string handling and single characters, so I need the insert list of allowed string and character functions before prompting the student.",
+     "section_hint": "page 2 string and character functions"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Insert page 2 lists the String and Character Functions. LENGTH(ThisString : STRING) RETURNS INTEGER gives the number of characters. MID(ThisString : STRING, x : INTEGER, y : INTEGER) RETURNS STRING returns a string of length y starting at position x. A string of length 1 may be either CHAR or STRING, and a CHAR may be assigned to, or concatenated with, a STRING."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have the insert now. Point 1 says three parameters. Name each parameter and give its type using the insert's type names. One line each is enough."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The original string is STRING. The original character and the new character are both single characters, so CHAR."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Now write the FUNCTION header line only, with the name Replace, the three parameters and their types, and the return type. Show me that one line."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "FUNCTION Replace(Original : STRING, OldChar : CHAR, NewChar : CHAR) RETURNS STRING"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That line has the three parameters and a return type, which is what the question asks for. Next part of the job: the function has to visit every character of Original. Because the count is known, which loop type fits best here?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A count-controlled loop. FOR i = 1 TO LENGTH(Original) ... NEXT i."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "A student in another class used IF LEFT(Original, 1) = OldChar inside that loop. When i is 3, what does LEFT(Original, 1) actually give back, and why is that a problem?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "LEFT always starts at position 1, so it keeps checking the first character and never looks at the third. I need MID(Original, i, 1) to pick out the character at position i."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Two things left. Where does the new string live before the loop starts, and how do you add a character to it? Answer that, then say in plain words what goes in each branch of your IF."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The new string starts as an empty string, then I concatenate to it. If MID(Original, i, 1) = OldChar then I concatenate NewChar, else I concatenate the character itself. Then RETURN the new string after the loop. Can I try a similar one after this?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You worked out the shape of it yourself: a function, not a procedure, because a value comes back. You built a header with three typed parameters and a STRING return type. You chose a count-controlled loop using LENGTH, you used MID to reach the character at position i instead of LEFT, you started an empty string and built it with concatenation, and you used IF with an ELSE before the RETURN. That all sits in topic 11 Programming, mainly 11.3 Structured Programming with the string handling from the insert, and the loop and IF come from 11.2. Go back to question 4 in 9618/21/M/J/23 and check your own written pseudocode against the mark scheme, line by line, before you decide you are finished. For practice, rewrite the same idea as a function that removes all instances of a character instead of replacing them."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for function Replace() that takes an original string, an original character and a new character, and returns a new string with every instance of the original character changed to the new character.",
+  "what_a_good_answer_includes": [
+   "A FUNCTION heading named Replace with three typed parameters and RETURNS STRING",
+   "A local variable for the new string, initialised to an empty string before the loop",
+   "A count-controlled loop running from 1 to LENGTH of the original string",
+   "MID used to take the single character at position i",
+   "An IF with an ELSE that concatenates NewChar when the character matches, otherwise concatenates the original character",
+   "A RETURN of the new string after the loop has finished, not inside it"
+  ],
+  "mark_scheme_link": "9618/21/M/J/23 mark scheme, question 4, 6 marks, function Replace()",
+  "common_mistakes": [
+   "Writing a procedure with no return type",
+   "Using LEFT or RIGHT instead of MID so only the first or last character is checked",
+   "Not initialising the new string to an empty string before the loop",
+   "Putting RETURN inside the loop so only part of the string is returned",
+   "Looping to LENGTH(Original) 1 or starting the loop at 0"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s23_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

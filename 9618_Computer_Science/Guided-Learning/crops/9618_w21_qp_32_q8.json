@@ -1,0 +1,316 @@
+{
+ "crop_id": "9618-2021-w21-q32-q8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 17,
+  "topic_name": "Security",
+  "syllabus_sections": [
+   "17.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how encryption works",
+   "Show understanding of encryption protocols and digital certificates within 17.1"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_32_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/21\n© UCLES 2021\n8\n(a) Describe the purpose of the Secure Sockets Layer (SSL) and Transport Layer Security (TLS)\nprotocols.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [2]",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correct marking point (Max 2) \n2 \n \n• \nThe SSL and TLS protocols provide communications security over the \ninternet / network \n• \n… they provide encryption \n• \nThey enable two parties to identify and authenticate each other \n• \n… and communicate with confidentiality and integrity. \n8(b) \nOne mark for each correct marking point (Max 4) \n4",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall prompt before new content",
+   "one hint per turn",
+   "chunk part (b) into ordered steps",
+   "student draft then brief feedback",
+   "no-notes practice check before wrap-up"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full 2 mark and 4 mark answers for the student",
+   "Will not hand over the marking points before the student has attempted each part",
+   "Declines off-topic requests and returns to syllabus 17.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student builds the handshake sequence themselves instead of receiving it, and is asked to explain it back in order."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the model answer, so the work the student submits stays their own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps to the mark scheme wording for 9618 17.1 and leaves the judgement of the final answer to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their own wording against the mark scheme rather than trust the tutor's summary."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I am on question 8, the SSL and TLS one. Part (a) is two marks, describe the purpose, and I am stuck on how to start it."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I open the paper, tell me what you already know. Have you seen SSL or TLS mentioned anywhere, maybe in a browser?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+     "reason": "Need the exact wording of question 8 before guiding the student",
+     "section_hint": "question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "File loaded: 9618_w21_qp_32.txt. Question 8(a) asks for the purpose of SSL and TLS protocols, 2 marks. Question 8(b) asks how SSL and TLS protocols are used when a client-server communication is initiated, 4 marks. Part (b) is a sequence of steps."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I have seen the padlock in the corner of the browser. It says the connection is secure. Is that SSL doing that?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That padlock is a good anchor. It appears when a secure connection is set up. So what is it that SSL and TLS are actually providing on that connection? Think about the data travelling between the client and the server."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The data gets scrambled so nobody in the middle can read it. So it is encryption?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Encryption is one marking point, so that is one. For two marks you need one more idea, and it is about the two parties being sure who they are talking to. What do you know about digital certificates?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "A certificate is like an ID card for a website. It proves the site is who it says it is. So the two sides can identify each other."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Closer. Now put part (a) into one sentence of your own, without using the word scrambled. Keep it to what the protocols do."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "SSL and TLS provide security for communication over a network by encrypting the data, and they let the two parties identify and authenticate each other."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That covers the points for part (a). Now part (b) is four marks and it is a sequence, so order matters. Who starts the connection?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The client I think, because it is the one asking for the web page. And then there is a handshake or something before any real data goes?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right, the application that starts it becomes the client and the one receiving it becomes the server, and every new session begins with a handshake. During that handshake the server sends something to the client. What is it, and what does the client do with it?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The server sends its digital certificate. The client checks that it is valid, then takes the public key out of it."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Good. Two marks left in part (b). After the certificate is checked, what do the two sides have to agree on, and what kind of key is created for that session?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "They agree on the encryption algorithms, then they generate session keys. Is the session key symmetric, one shared key for both directions? Also can I have a quick practice check after this?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Symmetric means the same key does the encrypting and the decrypting, so that is the idea behind a shared session key. Practice check now, no notes: give me part (b) as short steps in the order they happen."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "The application that starts the connection becomes the client. Every session starts with a handshake. The server sends the certificate, the client verifies it and gets the public key. Then the algorithms are agreed and the session keys are made."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "You worked out that the protocols give security over a network through encryption, and that the two parties identify and authenticate each other. You also built the part (b) sequence yourself, from the client starting the connection through the handshake, the certificate check and the public key, to the agreed algorithms and the session keys. That is syllabus 17.1, Encryption, Encryption Protocols and Digital Certificates. Now go through the mark scheme for question 8 with your own wording and tick off which points you actually wrote down."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how SSL and TLS protocols are used when a client-server communication is initiated. (4 marks)",
+  "what_a_good_answer_includes": [
+   "an application initiates the connection and becomes the client",
+   "the application that receives the connection becomes the server",
+   "every new session begins with a handshake",
+   "the client requests the server's digital certificate, or the server sends it to the client",
+   "the client verifies the certificate and obtains the server's public key",
+   "the encryption algorithms are agreed",
+   "symmetric session keys are generated or defined"
+  ],
+  "mark_scheme_link": "9618_w21_ms_32 question 8(b), one mark per correct marking point, maximum 4",
+  "common_mistakes": [
+   "describing what SSL and TLS are for instead of the sequence of steps",
+   "saying the client sends its own certificate to the server",
+   "missing out the handshake or the certificate check",
+   "mentioning keys without the agreement of encryption algorithms or the symmetric session keys",
+   "writing about passwords or firewalls instead of certificates and keys"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

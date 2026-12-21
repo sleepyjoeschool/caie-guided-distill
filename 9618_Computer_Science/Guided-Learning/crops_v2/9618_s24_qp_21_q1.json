@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618_s24_qp_21_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with data types"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/24\n© UCLES 2024\n1\nAn algorithm is developed in pseudocode before being coded in a programming language.\n\n(a) The following table shows four valid pseudocode assignment statements.\n\n\nComplete the table by giving an appropriate data type to declare each of the variables A, B, C\nand D.\nAssignment statement\nData type\nA\n LEFT(MyName, 1)\nB\n Total * 2\nC\n INT(ItemCost) / 3\nD\n \"Odd OR Even\"",
+  "mark_scheme_excerpt": "1(a) \n4 \nAssignment statement \nData type \nA  LEFT(MyName, 1) \nCHAR / STRING \nB  Total * 2 \nINTEGER / REAL \nC  INT(ItemCost) / 3 \nREAL \nD  \"Odd OR Even\" \nSTRING \n \nOne mark per row \n \n1(b) \n4 \nExpression \nEvaluates to \nTries < 10 AND NOT Sorted \nTRUE \nTries MOD 4 \n1 \nTO_LOWER(MID(ID, 3, 1)) \n'a' // \"a\" \nLENGTH(ID & \"xx\") >= Tries \nTRUE",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the statement from the right side first",
+   "separate the inner function from the outer operator",
+   "use the given values one at a time",
+   "write the result before checking it"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not supply a full set of table answers",
+   "will not confirm every row at once",
+   "will not solve a later part while an earlier one is unfinished",
+   "declines off-topic requests and returns to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds each type and result and asks the student to justify the choice from the statement and the given values."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student checks their own table against the mark scheme at the end; the tutor never posts a completed answer set."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Staff can reorder the hints or move to direct instruction; the student version stays with short prompts and waits."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the final answers and the checking step; the tutor only scaffolds the route to them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done part (a) already. I put A STRING, B INTEGER, C INTEGER, D STRING. For (b) I got FALSE for the first one and 2 for the MOD one. Can you check row C first?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's look at row C and read it from the right side. What does INT(ItemCost) hand back on its own? Then say what happens to that value in the rest of the statement."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Inserts/9618_s24_in_21.txt",
+     "reason": "Check the return type of each string function and the note about length 1 strings so row A and the part (b) string row can be guided from the insert",
+     "section_hint": "String and character functions, insert page 2"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert page 2: LEFT returns a STRING; a string of length 1 may be treated as CHAR or STRING; MID returns a STRING; TO_LOWER returns the same datatype it is given; LENGTH returns an INTEGER. The insert does not define INT, so row C has to be decided from the statement itself: INT(ItemCost) / 3."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So INT(ItemCost) is a whole number. In pseudocode the / operator is not integer division. What does that mean for the type of the result when the whole number is divided by 3? Try a small value like 10 / 3."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Oh, 10 / 3 gives 3.33, so it can have a decimal part. That makes C REAL, not INTEGER."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Put REAL in that row, then move to part (b). Sorted is False. What does NOT Sorted evaluate to, and what does that do to the AND in the first expression?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "NOT False is True. 9 < 10 is True too. True AND True is TRUE. I had put FALSE before."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Second expression: Tries MOD 4 with Tries = 9. In your own words, say what MOD does before you compute it."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "MOD is the remainder after division. 9 divided by 4 is 2 remainder 1, so the answer is 1. I wrote 2 because I was treating it like division."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Third expression has two steps. ID is \"ZGAC001\". In MID(ID, 3, 1), which character sits at position 3? Then what does TO_LOWER do to that character?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Counting Z, G, A, position 3 is A. MID gives \"A\" and TO_LOWER turns it into \"a\"."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Last expression. ID & \"xx\" joins the two parts. Count the characters in ID, add the two x's, then compare that total with Tries. What do you get?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "ZGAC001 is 7 characters, plus 2 is 9. 9 >= 9 is TRUE."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Now part (c). In (i), what is missing from a name like C when you read the program later? And for (iii), which other good programming practice could you name besides sensible variable names?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "A, B, C don't say what they store, so later it's hard to debug or maintain. Another practice is adding comments."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked through this yourself: you corrected row C by looking at the division, you used the given values to evaluate all four expressions in part (b), and you explained why single letter names cause problems and named another good practice. This sits in 10.1 Data Types and Records. Check your table against the mark scheme for question 1 and compare each row with your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why the data type for INT(ItemCost) / 3 is REAL, and evaluate Tries MOD 4 when Tries = 9.",
+  "what_a_good_answer_includes": [
+   "recognises INT(ItemCost) is a whole number",
+   "explains that the / operator can produce a fractional part, so the result needs REAL",
+   "defines MOD as the remainder after division",
+   "computes 9 MOD 4 as 1"
+  ],
+  "mark_scheme_link": "9618/21/M/J/24 mark scheme, question 1(a) row C and question 1(b) row 2",
+  "common_mistakes": [
+   "writing INTEGER for row C because of the INT function",
+   "treating MOD as ordinary division and writing 2 or 2.25",
+   "thinking NOT Sorted is False so the AND gives FALSE",
+   "misreading the MID start position and returning the wrong character"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_in_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_21.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_21_q1",
+  "variant": 2
+ }
+}

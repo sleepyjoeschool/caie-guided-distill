@@ -1,0 +1,287 @@
+{
+ "crop_id": "9618_w21_qp_11_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of how sound is represented and encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_11_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/21\n© UCLES 2021\n7\nBobby is recording a sound file for his school project.\n\n(a) He repeats the recording of the sound several times, with a different sample rate each time.\n\n\n(i) Describe the reasons why the sound is closer to the original when a higher sample rate\nis used.",
+  "mark_scheme_excerpt": "7(a)(i) \n1 mark per bullet point \n \n• \nSmaller time gaps between the samples \n• \nMakes the digital sound wave more accurate \n• \nSmaller quantisation errors \n2 \n7(a)(ii) \n1 mark per bullet point \n \n• \nMore samples/data are taken/recorded \n… so more bits are stored altogether \n• \n7(b)(i) \n1 mark per bullet point \n2",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 6,
+  "scaffolds": [
+   "separate the two sub-parts before judging the draft",
+   "link file size to a practical email problem",
+   "test whether lossless compression can delete data",
+   "prompt for a repeating pattern in sound data"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer for the student",
+   "will not give all mark scheme bullets at once",
+   "will not accept a misconception without asking the student to test it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test whether lossless compression can delete samples, so the student reasons from the meaning of lossless."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor does not rewrite the student's draft into a final answer and tells the student to compare their own wording with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the question wording and mark scheme concepts to guide the student through the two sub-parts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps control of the written answer, and the tutor only prompts and checks reasoning."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I pasted my draft for 7(b). For (b)(i) I wrote \"Bobby compresses the file because it is good practice.\" For (b)(ii) I wrote \"Lossless compression works by deleting extra samples that are not needed, so the sound still plays the same.\" Can you check it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will check it, but first separate the two parts. Which sentence in your draft is answering (b)(i), and which is answering (b)(ii)?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+     "reason": "Read the exact wording of question 7(b) before giving feedback on the student's draft.",
+     "section_hint": "Question 7(b)(i) and 7(b)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(b) says Bobby wants to email the sound file and compresses it before sending. It then says he uses lossless compression and asks how lossless compression can compress the sound file."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Your first sentence is meant for (b)(i). Bobby is emailing a sound file, not just saving space on his laptop. What practical problem with email could a smaller file solve?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Maybe the attachment limit? If the file is too big, it won't send."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You have the cause: a smaller file. What does that make faster for Bobby or the receiver?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Sending and downloading? So it transmits faster."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now take the second sentence. If lossless compression deleted samples, could Bobby's original file be rebuilt exactly from the compressed one?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "No, because missing samples are gone. So lossless cannot delete data."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right. So lossless has to spot a pattern in the sound data and store that pattern more compactly. What kind of pattern in a sound file repeats a lot?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Maybe the same sample value over and over in a quiet bit?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes. If a value repeats many times, what two things would you need to store so the receiver can rebuild the run?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The value and how many times it repeats? That would be less data than writing every sample."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You separated your two draft lines, linked a smaller file to faster transmission and to email attachment limits, and challenged the idea that lossless compression can delete samples. The syllabus topic is 1.3 Compression, with 1.2 sound sampling behind it. Check your own wording against the mark scheme for 7(b)(i) and 7(b)(ii) and see which of your points match the bullets."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How can lossless compression make a sound file smaller without losing any of the original sound data?",
+  "what_a_good_answer_includes": [
+   "a reason for compressing before email, such as smaller file size or faster transmission",
+   "recognition that lossless compression keeps all original data",
+   "a method such as run-length encoding, storing a repeated sample value and the number of repeats"
+  ],
+  "mark_scheme_link": "7(b)(i) and 7(b)(ii) mark scheme bullets",
+  "common_mistakes": [
+   "saying lossless compression deletes samples or removes parts of the sound",
+   "giving only \"smaller file size\" without a reason such as email limits or faster transmission",
+   "confusing lossless compression with a lower sample rate"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_11_q7",
+  "variant": 2
+ }
+}

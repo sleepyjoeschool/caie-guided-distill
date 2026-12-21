@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618-2024-mj-q13q6-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Combine logic gates into logic circuits and work out outputs from truth tables"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_13_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/24\n© UCLES 2024\n6\nEach of the following truth tables has three inputs (A, B and C) and one output (X).\n\nDraw one line to match each truth table with its logic expression.\n\nTruth table\nLogic expression\n\nA\nB\nC\nX\n0\n0\n0\n0\n0\n0\n1\n1\n0\n1\n0\n0\n0\n1\n1\n0\n1\n0\n0\n1\n",
+  "mark_scheme_excerpt": "6 \n1 mark for each correct line: \n3 \n \n \n© Cambridge University Press & Assessment 2024 \nPage 7 of 9",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the X column of each table before touching the expressions",
+   "use the rarest output value as the first clue",
+   "evaluate one candidate expression gate by gate on a single row",
+   "confirm the match on a second row before drawing the line",
+   "recall the truth table of each gate only when it is needed"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the three matching lines outright in student mode",
+   "declines requests to skip the working and just be told the answers",
+   "redirects off-syllabus chat back to logic gates and truth tables"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor never supplies the three matching lines; the student has to test candidate expressions against table rows and justify each match."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces their own working on each truth table and is told to compare it with the published mark scheme rather than copy a model answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the teacher's chosen method of reading outputs first, then evaluating gates, with the teacher able to override the pace."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the lines they draw and the checks they make; the tutor only prompts the next check."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 6 is three truth tables and five expressions and I have to draw one line for each table. Do I really have to test every expression on every row? That is like 40 checks."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let me open the printed page first so we are both looking at the same tables. While that loads, how many rows does a truth table with three inputs have?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+     "reason": "Need the three truth tables and the five logic expression boxes exactly as printed for question 6",
+     "section_hint": "Question 6, page 13"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Page 13, question 6. Three truth tables, each with inputs A, B, C and output X, eight rows per table. Five expression boxes are printed: NOT (A XOR B) AND C; (A OR C) AND NOT B; A NAND B NAND C; (A NAND B) OR C; NOT (A AND B AND C). The instruction is to draw one line to match each truth table with its logic expression, and each correct line is worth 1 mark."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Eight rows, so five expressions on eight rows for three tables is a lot of work. You do not need all of it. Look at the X column of each table first. Which table is almost all 1s, and how many rows are different from the rest?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Table 3 is nearly all 1s. There is only one 0, in the row A=1, B=1, C=0."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That single 0 is your best clue, because only one expression has to produce it. So for that row, what has to be true of A, B and C? And quick recall before we test anything: what does NAND do to its two inputs?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "For the 0 row, A and B are both 1 and C is 0. And NAND is AND then NOT, so 1 and 1 gives 0, and the other three cases give 1."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good. Now take the candidate (A NAND B) OR C and put it on that row, 1 1 0. Work it gate by gate and tell me what comes out."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "A NAND B is 0 because both are 1, then 0 OR 0 is 0. So it gives 0 on that row, which fits table 3. Is that the line done then?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "One row is not a match yet, any wrong expression could also give 0 there. Predict what (A NAND B) OR C gives on row 0 0 0, then check that row against table 3."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "A NAND B with 0 and 0 is 1, so 1 OR 0 is 1, and table 3 does show 1 there. So table 3 goes with (A NAND B) OR C. For table 2 the X column is mostly 0s with only two 1s. The rows are 001 and 111, and in both of them A and B are the same and C is 1. Also, what does XOR actually do again?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "XOR gives 1 only when the two inputs differ, and 0 when they are the same. Take that to row 0 0 1 of table 2. What is A XOR B there, what does NOT of it give, and what does the whole expression NOT (A XOR B) AND C produce?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "A and B are both 0 so A XOR B is 0. NOT gives 1, C is 1, so 1 AND 1 is 1. Table 2 has 1 on that row. Then on 000 the AND with C would give 0, which matches too. So table 2 looks like NOT (A XOR B) AND C."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You have worked out the method yourself: read the X column before testing anything, use the rarest output value as the first clue, evaluate one candidate gate by gate on a single row, then confirm on a second row before drawing the line. You matched table 3 to (A NAND B) OR C and checked NOT (A XOR B) AND C against table 2. The topic is 9618 section 3.2, logic gates and logic circuits, matching truth tables to Boolean expressions. Finish table 1 the same way, step through the remaining expressions on its rows, and then compare your own working line by line with the published mark scheme for question 6."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Which logic expression matches each of the three truth tables in question 6?",
+  "what_a_good_answer_includes": [
+   "Truth table 1 matches (A OR C) AND NOT B",
+   "Truth table 2 matches NOT (A XOR B) AND C",
+   "Truth table 3 matches (A NAND B) OR C",
+   "A check of at least two rows per table, including one row where the output is 1 and one where it is 0",
+   "Recognition that A NAND B NAND C and NOT (A AND B AND C) are the two unused expressions"
+  ],
+  "mark_scheme_link": "9618/13/M/J/24 question 6: 1 mark for each correct line, 3 marks available",
+  "common_mistakes": [
+   "Testing all five expressions on every row instead of starting from the rarest output value",
+   "Treating A NAND B NAND C as the same as NOT (A AND B AND C)",
+   "Matching on one row only and not confirming on a second row",
+   "Confusing XOR with OR, so NOT (A XOR B) is read as NOT (A OR B)",
+   "Forgetting that NOT (A AND B AND C) is 1 on seven of the eight rows"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

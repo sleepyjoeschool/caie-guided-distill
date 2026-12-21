@@ -1,0 +1,338 @@
+{
+ "crop_id": "9618_w21_qp_11_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 4,
+  "topic_name": "Processor Fundamentals",
+  "syllabus_sections": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the basic Von Neumann model for a computer system and the stored program concept",
+   "Show understanding of the relationship between assembly language and machine code",
+   "Show understanding of and perform binary shifts"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/21\n© UCLES 2021\n[Turn over\n6\n(a) There are two errors in the following register transfer notation for the fetch-execute cycle.\n\n1 MAR [PC]\n2 PC [PC] - 1\n3 MDR [MAR]\n4 CIR [MDR]\nComplete the following table by:\n• identifying the line number of each error\n• describing the error\n• writing the correct statement.",
+  "mark_scheme_excerpt": "6(a) 1 mark for identification of line and description of error 4 1 mark for the correct statement Line Description of the error Correct statement number 2 Program Counter should be incremented, PC ← [PC] + 1 not decremented 3 It should be the contents of the address in MDR ← [[MAR]] the MAR",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "operand type check against the instruction set note",
+   "one row at a time",
+   "write the shift out step by step",
+   "explain back the difference between immediate and address operands",
+   "compare own table with the mark scheme rather than with the tutor"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a completed four row table",
+   "will not confirm a corrected statement before the student has reasoned it out",
+   "will not give the line numbers for part (a) outright",
+   "declines non-syllabus requests and returns to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each row against the instruction set note rather than accepting the tutor's verdict, so the checking is done by the learner."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor checks the student's own draft and never supplies a finished table to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning stays inside the 9618 instruction set and the fetch-execute cycle as taught, leaving the teaching judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final table and is told to verify it against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I did 6(b) at home. OR 101 I put 11110000, XOR #15 I put 11110000, LSR #2 I put 10101000, AND 104 I put 01010101. Can you look at it before I hand it in?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+     "reason": "Need the instruction set table, the note on # and <address>, and the memory contents for question 6(b)",
+     "section_hint": "Question 6(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Opened 9618_w21_qp_11.txt, question 6(b). Instruction set includes OR, AND, XOR, LSL and LSR, each with either #n or <address>. Note under the table: '<address> can be an absolute or symbolic address' and '# denotes a denary number, e.g. #123'. Memory contents: 100 = 00001111, 101 = 11110000, 102 = 01010101, 103 = 11111111, 104 = 00000000. Four rows to complete: 11111111 OR 101; 00000000 XOR #15; 10101010 LSR #2; 01010101 AND 104."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Your table is in front of me. Start with row one only. The operand there is 101 with no hash in front of it. What does the note under the instruction set say that kind of operand is?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It says address can be absolute or symbolic. So 101 is an address."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So for OR 101, where does the second value actually come from?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Contents of address 101. That is 11110000. So 11111111 OR 11110000, and every bit has a one in one of them, so I get 11111111. Same as what was already there."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Hmm wait, that means my 11110000 was just the memory value. I copied it across and never did the OR."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the trap in row one. Leave it as you now have it. Second row, XOR #15. What is the hash telling you about that 15?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Denary. So 15 is 00001111, not a pattern out of memory. 00000000 XOR 00001111 gives 00001111. My 11110000 was nowhere near."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Two rows left. Read the LSR entry in the table word for word. Which end of the byte do the zeros come in at?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Zeros on the left. I went the wrong way, I shifted left. So 10101010 goes to 01010101, then 00101010."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Last row, AND 104. What is stored at address 104, and then what does AND with that value do to the accumulator?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Address 104 holds 00000000. Anything AND 0 is 0, so the whole row is 00000000. I had just kept the original bits."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Before we move on, say back in your own words the difference between OR 101 and OR #101."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "#101 is the number 101 itself. 101 alone is an address, so you use the value sitting at that address."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w21_qp_11_q6",
+     "part": "6(b)"
+    }
+   }
+  },
+  {
+   "turn": 18,
+   "role": "tool",
+   "text": "Mark scheme for 9618/11/O/N/21 Q6: part (a) is worth 4 marks, given as 1 mark for the line number together with the error description and 1 mark for the correct statement, for two lines. Part (b) is worth 4 marks, 1 mark for each correct row."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "Now part a, which you have not touched. Look at line 3, MDR <- [MAR]. What does the single pair of square brackets give you there?"
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "The address itself, I think. So line 3 loads the address in MAR and never brings back the data at that address. Is that one of the errors?"
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "You started from your own draft and reworked it. You spotted that a plain address operand means the contents of that location, which fixed the OR row. You turned #15 into 00001111 for the XOR row, you corrected your shift direction for LSR #2, and you reasoned that AND with 00000000 clears every bit. You also worked out that [MAR] is only the address, so line 3 as written does not return the data. That is topic 4, Processor Fundamentals, covering 4.1 CPU architecture, 4.2 assembly language and 4.3 bit manipulation. Take your table and that line 3 note to the mark scheme and check each row and each corrected statement against your own working."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Complete the four rows of the table in 6(b) and identify the two errors in the fetch-execute notation in 6(a).",
+  "what_a_good_answer_includes": [
+   "row 1 recognises 101 as an address and ORs 11111111 with the contents of address 101, giving 11111111",
+   "row 2 treats #15 as denary, converts it to 00001111 and XORs it with 00000000",
+   "row 3 shifts right, not left, moving zeros in at the left end so 10101010 becomes 00101010",
+   "row 4 uses the contents of address 104, which is 00000000, giving an all zero result",
+   "part (a) line 2 identified with the description that the Program Counter must be incremented and the statement PC ← [PC] + 1",
+   "part (a) line 3 identified with the description that the contents of the address held in MAR are needed and the statement MDR ← [[MAR]]"
+  ],
+  "mark_scheme_link": "9618/11/O/N/21 mark scheme, question 6: 4 marks for 6(a) split between line number with description and correct statement, 4 marks for 6(b) with 1 mark per correct row",
+  "common_mistakes": [
+   "reading 101 in an operand as a binary number or as data instead of an address",
+   "copying the memory value straight into the accumulator without carrying out OR, XOR or AND",
+   "treating #15 as a binary bit pattern",
+   "shifting the accumulator the wrong way for LSR",
+   "thinking AND with 00000000 leaves the accumulator unchanged",
+   "using [MAR] instead of [[MAR]] in the line 3 correction",
+   "decrementing the Program Counter in line 2"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_11.txt"
+  ],
+  "validation_flags": [
+   "variant_of_existing_crop",
+   "no_full_answer_revealed",
+   "tool_call_before_explanation"
+  ],
+  "parent_crop_id": "9618_w21_qp_11_q6",
+  "variant": 2
+ }
+}

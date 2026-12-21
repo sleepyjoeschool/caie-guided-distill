@@ -1,0 +1,386 @@
+{
+ "crop_id": "9618-2022-on-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "8.1 Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "8.2 Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "8.3 Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "8.3 Write an SQL script to query or modify data (DML) which are stored in (at most two) database tables, including SELECT ... FROM, WHERE, COUNT, SUM, AVG"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 2,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n2\nThe relational database ASTRONOMY is used to store data about telescopes, the companies that\nown the telescopes and the photographs taken by the telescopes.\n\nThe database has these three tables:\n\nCOMPANY(TelephoneNumber, CompanyID, CompanyName)\n\nPHOTOGRAPH(PhotoID, TelescopeID, DateTaken, TimeTaken, Elevation)\n\nTELESCOPE(TelescopeID, CompanyID, SerialNumber)",
+  "mark_scheme_excerpt": "2(a) \n1 mark for each correct answer. \n3 \n \nItem \nAnswer \nCompanyID \na suitable field for the primary key in COMPANY  \nSerialNumber // \na candidate key in TELESCOPE  \nTelescopeID \nthe degree of relationship between TELESCOPE \n1:M / 1 to many \nand PHOTOGRAPH  \n2(b) \nLogical schema \n1 \n2(c) \n1 mark for each correctly completed missing part: \n4 \n \nSELECT COUNT (TelescopeID) \nFROM TELESCOPE \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one box or one blank at a time",
+   "read the table definitions back before answering",
+   "test each candidate answer with a repeat-check question",
+   "rewrite the SQL skeleton line by line before filling blanks",
+   "state the SQL keyword group (DDL or DML) before writing the script"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full SQL script or the finished table for the student",
+   "will not confirm a mark or a grade",
+   "will not answer non-syllabus requests, redirects to the current part of the question",
+   "will not give more than one hint before asking the student to try again"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor keeps the student doing the reasoning, testing CompanyName as a key and checking the LIKE wildcard rather than being handed the completed answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The final turn tells the student to mark their own written lines against the published mark scheme instead of being given a finished answer to copy."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the published mark scheme wording and the 9618 topic 8 outcomes, and leaves marking decisions to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answers, and the teacher checks them against the official mark scheme."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Work is chunked into one small box or blank at a time so a long six part question does not become overwhelming."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "The student is asked for their own draft SQL lines only, and no personal or identifying data is requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 2. Part (a) has three boxes and I don't know what to write in any of them."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "One box at a time, not all three. Start with the field for the primary key in COMPANY. What must a primary key be?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "unique? like no two rows the same"
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Need the exact table definitions and the three rows of the part (a) table so the prompts match the paper wording",
+     "section_hint": "Question 2 parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 2 gives three tables: COMPANY(TelephoneNumber, CompanyID, CompanyName), PHOTOGRAPH(PhotoID, TelescopeID, DateTaken, TimeTaken, Elevation) and TELESCOPE(TelescopeID, CompanyID, SerialNumber). Part (a) is a three row table worth 3 marks: a suitable field for the primary key in COMPANY, a candidate key in TELESCOPE, and the degree of relationship between TELESCOPE and PHOTOGRAPH."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have the three tables now. COMPANY holds TelephoneNumber, CompanyID and CompanyName. A phone number can be shared or missing, and names can repeat. Which of those three identifies one company and nothing else?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "CompanyID"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Why not CompanyName? Say it in one sentence."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "because two companies can have the same name so it isn't unique"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the test to use every time. Second box: a candidate key in TELESCOPE, whose fields are TelescopeID, CompanyID and SerialNumber. Which field repeats across rows, and which one is different for every telescope?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "CompanyID repeats, one company owns lots of telescopes. SerialNumber is different each time. But isn't TelescopeID already the key?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "It is, and that is exactly why the box asks for a candidate key rather than the primary key. So what is left as the answer?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "SerialNumber"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Third box: degree of relationship between TELESCOPE and PHOTOGRAPH. Does each photograph row hold one TelescopeID or several, and can one telescope take many photographs?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "one TelescopeID each, and a telescope takes loads of photos. So 1 to many."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Write it in the notation the paper expects and part (a) is finished. On to part (c). FROM is TELESCOPE and COUNT needs a field inside the brackets. Which field will you count, and what go inside the brackets of COUNT?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "TelescopeID. Here's my draft: SELECT COUNT (TelescopeID) FROM TELESCOPE WHERE CompanyID LIKE 'HW';"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "The structure of your draft is fine. Look only at the LIKE part now. The pattern has to match anything that begins with HW. Which wildcard character stands for any following characters, and does the pattern stay inside single quotes?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "the % sign, so 'HW%'?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Keep that. Part (d): add a field called Resolution to PHOTOGRAPH for values like 1920 × 1068. Is adding a field a change to the structure of the table or to the data inside it?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "structure, so it's the DDL side. ALTER TABLE PHOTOGRAPH ADD Resolution VARCHAR(11)? I'm just guessing the length."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Two keywords in the right order. Which data type would you choose for something like 1920 × 1068, and why that one rather than a short fixed length?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "TEXT then, no need to guess a length. and a semicolon at the end like the SELECT one"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "part f is the query processor bit, I don't really know what that does"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "8",
+     "subtopic": "8.2"
+    }
+   }
+  },
+  {
+   "turn": 26,
+   "role": "tool",
+   "text": "Syllabus 8.2 Database Management Systems covers the features a DBMS provides that address the issues of a file based approach. Part (f) of the question carries 2 marks and asks for the purpose of a query processor, answered as up to two separate jobs."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "Two marks means two separate jobs. What does the query processor do with the criteria a user enters, and what does it do with the data it finds?"
+  },
+  {
+   "turn": 28,
+   "role": "student",
+   "text": "it lets you enter criteria, searches for the data that meets them, then sorts out the results to show you"
+  },
+  {
+   "turn": 29,
+   "role": "student",
+   "text": "can we do a quick practice one on keys? like give me another table and I say which field is the candidate key"
+  },
+  {
+   "turn": 30,
+   "role": "tutor",
+   "text": "You worked out yourself why CompanyID is the primary key of COMPANY and why CompanyName fails the unique test, why SerialNumber is the candidate key once TelescopeID is used up, and that the telescope to photograph link is one to many. You also rebuilt the COUNT query with the 'HW%' wildcard and wrote the add-field statement as ALTER TABLE with a suitable text type. On part (f) you gave the query processor's two jobs in your own sentence. The topic is 9618 Databases, sections 8.1 database concepts, 8.2 DBMS features and 8.3 DDL and DML. Parts (b) and (e) you have not tried yet, so attempt those alone first. Then take the published mark scheme and mark your own written lines, one part at a time, against the printed totals."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the ASTRONOMY database, explain why SerialNumber is a candidate key in TELESCOPE rather than TelescopeID or CompanyID, and write the SQL that returns the total number of telescopes owned by the company whose ID begins with HW.",
+  "what_a_good_answer_includes": [
+   "States that TelescopeID is already the primary key of TELESCOPE so it cannot also be offered as the candidate key",
+   "States that CompanyID repeats because one company can own many telescopes, so it is not unique",
+   "Names SerialNumber as unique to each telescope and therefore the candidate key",
+   "Writes SELECT COUNT (TelescopeID) FROM TELESCOPE WHERE CompanyID LIKE 'HW%'; with COUNT, the field name, and the % wildcard in single quotes",
+   "Uses the DDL keywords ALTER TABLE PHOTOGRAPH followed by ADD Resolution with a text or variable character type for the resolution field"
+  ],
+  "mark_scheme_link": "Question 2 mark scheme: 2(a) three one mark rows, 2(c) four one mark missing parts, 2(d) two one mark bullets, 2(f) up to two marks for the query processor purpose",
+  "common_mistakes": [
+   "Offering TelescopeID as the candidate key when it is already the primary key",
+   "Using CompanyName or TelephoneNumber as the primary key of COMPANY when they are not guaranteed unique",
+   "Writing COUNT without a field name inside the brackets",
+   "Writing LIKE 'HW' with no % wildcard, or leaving the pattern outside single quotes",
+   "Using an UPDATE or INSERT statement in part (d) instead of a structure change",
+   "Describing the query processor as storage or backup rather than as handling criteria, searching and organising results"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

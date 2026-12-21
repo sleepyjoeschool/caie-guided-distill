@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618_s22_qp_22_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps",
+   "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed",
+   "Use logic statements to define parts of an algorithm solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/22\n© UCLES 2022\n6\nA string represents a series of whole numbers, separated by commas.\n\nFor example:\n\n\n\"12,13,451,22\"\n\nAssume that:\n•\nthe comma character ',' is used as a separator\n•\nthe string contains only the characters '0' to '9' and the comma character ','.\n\nA procedure Parse will:\n•\ntake the string as a parameter\n•\nextract each number in turn\n•\ncalculate the total value and average value of",
+  "mark_scheme_excerpt": "6 \n4(a) \n   DECLARE ThisLine, LineX, LineY, LineZ : STRING \n \n   OPENFILE ThisFile FOR READ \n \n   LineY  \"\" \n   LineZ  \"\" \n \n   WHILE NOT EOF(ThisFile) \n      READFILE Thisfile, ThisLine        // read a line \n      LineX  LineY \n      LineY  LineZ \n      LineZ  ThisLine \n   ENDWHILE \n \n   CLOSEFILE ThisFile",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the bullet list before touching the draft",
+   "use the insert function list as the toolset",
+   "trace the draft on \"12,13,451,22\"",
+   "track the start of each number",
+   "handle the final number with no trailing comma",
+   "guard the average when count is zero"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full Parse procedure",
+   "will not jump straight to a corrected average line",
+   "will not invent string functions not listed in the insert",
+   "will not mark the student's answer for them"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to trace their own draft and decide which part fails, rather than supplying a corrected procedure."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to check their revised pseudocode against the Q6 mark scheme, keeping the final judgement with the student."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the syllabus outcome for algorithm design and the exact insert function list, not generic coding advice."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor stays with prompts and checks, and the student remains responsible for producing and testing the final pseudocode."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at Q6 and pasted my draft below. It only seems to pick up the first number. Also my average is total divided by 2 but there are four numbers in the example. Is the whole thing wrong?\nPROCEDURE Parse(InString : STRING)\n  Total <- 0\n  Count <- 0\n  FOR i <- 1 TO LENGTH(InString)\n    IF MID(InString, i, 1) = \",\" THEN\n      Num <- MID(InString, 1, i - 1)\n      Total <- Total + STR_TO_NUM(Num)\n      Count <- Count + 1\n    ENDIF\n  NEXT i\n  Average <- Total / 2\n  OUTPUT \"Total \", Total, \" Average \", Average\nENDPROCEDURE"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's check your draft against the task before rewriting anything. Read the bullet list under Parse. Which output values does the procedure have to produce, and over what set of numbers?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "It has to output the total and the average of all the numbers in the string. So the average should use every number, not just a fixed 2."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+     "reason": "Need the exact question wording and the insert function list before commenting on the student's draft",
+     "section_hint": "Question 6 Parse procedure"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 6 asks for a PROCEDURE Parse(InString : STRING) that takes a comma-separated string of digits, extracts each whole number, totals them, averages them, and outputs both values with a message. The insert lists MID(ThisString, x, y), LENGTH(ThisString) and STR_TO_NUM(x) among the string functions. No SPLIT function is listed."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "From that summary, name two available functions that could help walk a string one character at a time and turn a digit string into a number. Keep it to names for now, not code."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "LENGTH and MID for walking, and STR_TO_NUM for converting the number part."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "In your draft, what does MID(InString, 1, i - 1) do when i reaches the second comma? Trace it with \"12,13,451,22\"."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It takes everything from character 1 up to before the second comma, so it gives \"12,13\". That is not one number."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the first parameter cannot stay at 1. If a Start variable marks the first character of the number being read, what should Start be before the loop, and what should it become just after a comma?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Start <- 1 before the loop. After a comma Start <- i + 1. Then Num <- MID(InString, Start, i - Start). But what about the last number? There is no comma after 22."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "You have spotted the last number problem. At the end of the string, what could you use with Start and LENGTH(InString) to extract that final number without reading past the end?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "After the loop, use MID(InString, Start, LENGTH(InString) - Start + 1). Then add it to total and count it."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That covers the last number. Your average still divides by 2. What should the divisor be, and what happens if the string has no numbers?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Divisor is Count. If Count is 0 there is a division by zero, so I need a check before calculating."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "In this session you corrected your own draft: you found that MID needs a moving start position, that the final number has no trailing comma, that every extracted number must be added and counted, and that the average must divide by the count with an empty string guard. This is syllabus 9.2 Algorithms, procedure design and string processing. Check your revised pseudocode against the Q6 mark scheme and your own working, line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for PROCEDURE Parse(InString : STRING) that extracts each comma-separated whole number, totals them, averages them, and outputs both values with a message.",
+  "what_a_good_answer_includes": [
+   "PROCEDURE heading with InString as a STRING parameter and matching ENDPROCEDURE",
+   "local variables for total, count, current number, start position and average",
+   "a loop across the string using LENGTH and MID",
+   "tracking the start of the current number and extracting it when a comma is found",
+   "extracting the final number when the loop ends",
+   "converting the extracted digit string with STR_TO_NUM before adding it",
+   "incrementing the count for every number added",
+   "calculating average from total divided by count, with a check for count being zero",
+   "output of total and average with a suitable message"
+  ],
+  "mark_scheme_link": "Q6 mark scheme, procedure Parse, extracting numbers, total and average",
+  "common_mistakes": [
+   "using a fixed start position in MID so later numbers include earlier text",
+   "forgetting the last number because it has no comma after it",
+   "dividing by a fixed value instead of the count",
+   "not counting every number that is added to the total",
+   "not checking for an empty string before calculating the average",
+   "using a string function that is not in the insert"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s22_in_22.txt"
+  ],
+  "validation_flags": [
+   "tool_call_before_explanation",
+   "variant_mode",
+   "no_full_answer"
+  ],
+  "parent_crop_id": "9618_s22_qp_22_q6",
+  "variant": 2
+ }
+}

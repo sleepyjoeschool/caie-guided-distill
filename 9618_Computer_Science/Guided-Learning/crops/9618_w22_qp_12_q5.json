@@ -1,0 +1,315 @@
+{
+ "crop_id": "9618-2022-on-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation and modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query or modify data (DML) stored in at most two database tables, including INSERT INTO"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_12_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+  "question_number": 5,
+  "paper": 1,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/22\n© UCLES 2022\n[Turn over\n5\nA relational database, GARDEN, has the following tables:\n\nOWNER(OwnerID, FirstName, TelephoneNo, TreeID, TreePosition)\n\nTREE(TreeID, ScientificName, MaxHeight, FastGrowing)\n\n(a) The database is not in Third Normal Form (3NF).\n\n\nExplain how the database can be normalised to 3NF.",
+  "mark_scheme_excerpt": "5(a) \n1 mark for each bullet point (max 3): \n3 \n \nSolution 1: \n• \nremoving the many-to-many relationship between Owner and Tree \n• \n... by removing TreeID and TreePosition from the Owner table \n• \n... and creating a linking table between Owner and Tree \n• \n... that contains OwnerID, TreeID and TreePosition \n• \n... (composite) primary key of the linking table should be OwnerID and",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the table definitions before any normalisation talk",
+   "recall 1NF, 2NF, 3NF in one line each",
+   "name the relationship between OWNER and TREE before removing anything",
+   "build the linking table one attribute at a time",
+   "check each written point against a mark scheme bullet without giving the wording",
+   "test the INSERT statement for keyword, value order and quoting"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 3NF answer or the full SQL script for the student",
+   "will not give mark allocations before the student has attempted the part",
+   "declines non-syllabus requests and redirects to topic 8 Databases"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to judge which table breaks 3NF and to check their own wording against the mark scheme bullets instead of accepting a model answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The SQL line is only checked after the student drafts it, and the final turn sends them to the published mark scheme rather than supplying finished exam text."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays inside the 9618 outcomes for 8.1, 8.2 and 8.3 and leaves marking decisions to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the normalisation answer and the INSERT statement; the tutor only prompts and tests."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on Question 5 of 9618/12 Oct/Nov 2022. Part (a) says the database is not in 3NF and I have to explain how to normalise it. I read it twice and I still don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with what is written in front of you rather than the theory. How many tables are given, and which one looks like the problem table?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+     "reason": "Need the exact OWNER and TREE table definitions and the wording of parts (a) to (d) before prompting.",
+     "section_hint": "Question 5"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5 gives two tables. OWNER has OwnerID, FirstName, TelephoneNo, TreeID, TreePosition. TREE has TreeID, ScientificName, MaxHeight, FastGrowing. Part (a) is worth 3 marks and asks how the database can be normalised to 3NF. Part (b) is a 3 mark SQL INSERT for a new TREE record. Part (c) is 1 mark on a candidate key. Part (d) is 2 marks on a data dictionary and 2 marks on a logical schema."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Before we touch OWNER, remind me in your own words what has to be true for a table to be in 3NF. What does 3NF remove that 2NF does not?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "3NF means no repeating groups? I always get 1NF and 2NF mixed up, so I'm not sure what is left for 3NF."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Keep it to one line each. 1NF strips repeating groups, 2NF strips partial dependencies, 3NF strips transitive dependencies. Now look at the OWNER attributes: TreeID and TreePosition describe a link between an owner and a tree. What relationship does that create between OWNER and TREE?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "One owner can have lots of trees, and one tree can belong to lots of owners. So it's many to many. That means TreeID shouldn't be sitting in OWNER."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the key idea. So what happens to TreeID and TreePosition, and what would the new table be called? Name it and say what its key would be."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Make an OwnerTree table with OwnerID, TreeID and TreePosition in it. The key would be OwnerID plus TreeID together, because neither one alone is unique."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good. Now try to say the whole answer in three separate points, one about removing the many to many, one about the new linking table and its contents, one about its primary key. Say them out loud before you write."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "First, remove the many to many between Owner and Tree. Second, create a linking table holding OwnerID, TreeID and TreePosition. Third, the primary key of that table is OwnerID and TreeID together. Is that enough for 3 marks? And can I try the SQL part now?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Check it yourself against the wording: does each point say something different from the other two? If yes, you are on the right shape. Now for part (b). Which two keywords start an INSERT statement, and what value order do you need to follow?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "INSERT INTO TREE, then VALUES with brackets. The order should be the same as the TREE attributes, so TreeID, ScientificName, MaxHeight, FastGrowing. Do the text values need quotes around them?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Yes, text needs single quotes, a numeric value like 30.00 does not, and TRUE stays as TRUE with no quotes. Write your full line and paste it here and I will check whether it earns the keyword mark, the value mark and the order mark."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "INSERT INTO TREE VALUES ('LOW_1276', 'Salix_Alba', 30.00, TRUE);"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "The keywords, the quoting and the order all look consistent. One other version is allowed, the one that lists the column names after the table name. How would that line start? Then answer part (c): what is a candidate key?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "So INSERT INTO TREE(TreeID, ScientificName, MaxHeight, FastGrowing) VALUES with the same values. For (c), a candidate key is an attribute that could be made the primary key, like OwnerID could be for OWNER."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out yourself that OWNER is not in 3NF because of the many to many link, that removing TreeID and TreePosition into a linking table with a composite key fixes it, that INSERT INTO needs the values in attribute order with text quoted, and that a candidate key is an attribute that could serve as the primary key. That sits under topic 8 Databases, with the SQL side in section 8.3. Have a go at part (d) on your own, then compare every written answer to the mark scheme for 9618/12/O/N/22 Question 5 and see which bullet points your wording matches."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the GARDEN database, OWNER contains TreeID and TreePosition. Explain how the database can be normalised to 3NF, then state one reason why a candidate key matters.",
+  "what_a_good_answer_includes": [
+   "identifying the many to many relationship between Owner and Tree as the reason OWNER is not in 3NF",
+   "removing TreeID and TreePosition from OWNER, or an alternative split that removes the dependency",
+   "a linking table containing OwnerID, TreeID and TreePosition",
+   "a composite primary key of OwnerID and TreeID in the linking table",
+   "a candidate key described as an attribute or set of attributes that could be a primary key"
+  ],
+  "mark_scheme_link": "9618/12/O/N/22 mark scheme Question 5(a), 5(b) and 5(c)",
+  "common_mistakes": [
+   "saying only that the table has repeated data without naming the many to many relationship",
+   "leaving TreePosition in OWNER while moving TreeID out",
+   "giving a linking table with no primary key or with a single attribute key",
+   "putting quotes around 30.00 or TRUE in the INSERT statement",
+   "writing the INSERT values in a different order from the table attributes",
+   "describing a candidate key as a foreign key"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

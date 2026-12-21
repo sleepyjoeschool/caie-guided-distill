@@ -1,0 +1,313 @@
+{
+ "crop_id": "9618-2023-on-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_22_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/23\n© UCLES 2023\n7\nA program contains six modules:\nPseudocode module header\nPROCEDURE Module-A()\nPROCEDURE Module-X(T1 : INTEGER, S2 : REAL)\nPROCEDURE Reset(BYREF Code : INTEGER)\nFUNCTION Restore(OldCode : INTEGER) RETURNS BOOLEAN\nFUNCTION Module-Y(RA : INTEGER, RB : BOOLEAN) RETURNS BOOLEAN",
+  "mark_scheme_excerpt": "7(a) \n4 \n \n \nOne mark per point: \n1 Module names \n2 Parameters with labels to Module-X and between Module-X and Reset \n3 Parameter (with label) to Module-Z and return from Module-Z \n4 Parameters with labels to Module-Y and Restore and return values from \nModule-Y \n7(b) \nMeans that Module-A calls either one of Module-X, Module-Y or Module-",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the six module headers before drawing anything",
+   "split procedures from functions using the RETURNS keyword",
+   "match each arrow label to the parameter list in the header",
+   "decide data direction from which module calls which",
+   "name the module that sits at the top of the chart",
+   "check a candidate answer against the mark scheme wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests to draw the whole completed chart for the student",
+   "declines to state both part (b) marks in one reply",
+   "declines non-syllabus or non-educational requests and redirects to topic 12.2",
+   "declines to confirm a full draft answer as correct before the student self-checks it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student read the module headers and test the loop misconception themselves instead of handing over a finished chart."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to check their own chart against the mark scheme rather than submit a tutor-written answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps each turn short and stays inside the mark scheme points for 7(a) and 7(b), leaving judgement about the final chart to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the drawing and wording of both parts; the tutor only prompts and hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 7 part (a) says complete the structure chart for six modules. What is a structure chart even for? I have only used flowcharts."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Keep it simple for now: a structure chart shows which modules make up a program and what data passes between them. The question gives you six module headers. Read them and tell me which three are procedures, and what tells you the other three are functions."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+     "reason": "Need the exact module headers for question 7 and the part (a) and (b) wording so hints match the paper.",
+     "section_hint": "Question 7, part (a) and part (b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 lists six headers: PROCEDURE Module-A(), PROCEDURE Module-X(T1 : INTEGER, S2 : REAL), PROCEDURE Reset(BYREF Code : INTEGER), FUNCTION Restore(OldCode : INTEGER) RETURNS BOOLEAN, FUNCTION Module-Y(RA : INTEGER, RB : BOOLEAN) RETURNS BOOLEAN, FUNCTION Module-Z(SA : INTEGER) RETURNS INTEGER. It also states Module-X() calls Reset() and Module-Y() calls Restore(). Part (a) is worth 4 marks for module names and labelled parameters and returns. Part (b) is worth 2 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "You have the headers now. So which three are procedures, and how do you know the other three are functions rather than procedures?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Module-A, Module-X and Reset are procedures. The other three say RETURNS so they send a value back."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Good. Now the top of the chart. Module-A sits above everything with a diamond under it. In a structure chart, what does the box at the top usually represent?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The main program? The one that calls the others."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, the controlling module. Look at the two arrows running from the diamond down to Module-X. They are labelled T1 and S2. Why are those labels on the chart?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Because Module-X takes them as parameters. T1 is INTEGER and S2 is REAL, that is what the header says."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right, and both arrows point into Module-X, so they are inputs. Now Module-X calls Reset. Reset's header is PROCEDURE Reset(BYREF Code : INTEGER). What label belongs on the line from Module-X to Reset, and does that value travel one way or both ways?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Code. It is BYREF so it goes down and comes back changed. Do I need two arrows then?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The mark scheme asks only for the labelled parameter there, not a second arrow, so keep it to one label. Leave the rest of the chart for now. Part (b): what does the diamond under Module-A mean to you?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Is it a loop? Like it repeats one of the modules?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Test that against the diagram. Three different modules hang off that diamond. If it were a loop, which module would run again?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The same one again and again. But they are three different modules, so it cannot be a loop."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "So what is it instead? Say it back as one full sentence using the word selection, and check that you name every module the diamond chooses between."
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Draft: the diamond means Module-A selects one of Module-X, Module-Y or Module-Z, and which one is called is decided while the program runs. Does that cover both marks?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out the split between procedures and functions from the RETURNS keyword, and you matched the T1 and S2 labels to Module-X's parameter list. You also identified Code as the labelled parameter between Module-X and Reset because it is passed by reference, and you tested the loop idea and rejected it, replacing it with selection decided at runtime naming all four modules. That sits in 9618 topic 12.2, program design with structure charts and modular decomposition. Now compare the chart you have drawn and your part (b) sentence against the mark scheme and see which labelled arrows you still owe on Module-Z and on Module-Y."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In part (a), where exactly do the parameter labels go on the structure chart, and what does the diamond in part (b) mean?",
+  "what_a_good_answer_includes": [
+   "Module names shown on every box in the chart",
+   "Labelled parameters T1 and S2 on the arrows from the diamond into Module-X",
+   "A labelled parameter Code on the link between Module-X and Reset",
+   "A labelled parameter SA going to Module-Z with a return arrow from Module-Z",
+   "Labelled parameters RA and RB going to Module-Y, plus return values from Module-Y and from Restore",
+   "Part (b): Module-A calls one of Module-X, Module-Y or Module-Z, and which one is called is decided at runtime",
+   "Part (b) names all four modules correctly, including Module-A"
+  ],
+  "mark_scheme_link": "7(a) one mark per point: module names; parameters with labels to Module-X and between Module-X and Reset; parameter with label to Module-Z and return from Module-Z; parameters with labels to Module-Y and Restore with return values. 7(b) one mark for reference to selection and one mark for naming all four modules correctly.",
+  "common_mistakes": [
+   "Writing T1 and S2 as module names inside the boxes",
+   "Forgetting the return arrows for the functions Module-Y, Module-Z and Restore",
+   "Drawing the diamond as a loop or iteration instead of selection",
+   "Leaving Module-A out when naming the four modules in part (b)",
+   "Showing Code only going one way and ignoring that it is passed by reference"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w23_in_22.pdf"
+  ],
+  "validation_flags": []
+ }
+}

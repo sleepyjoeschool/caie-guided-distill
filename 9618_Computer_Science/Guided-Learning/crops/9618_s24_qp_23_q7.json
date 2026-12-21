@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618-2024-mj-q37-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_23_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+  "question_number": 7,
+  "paper": 2,
+  "variant": 3,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/24\n© UCLES 2024\n7\nSeven program modules form part of a program. A description of the relationship between the modules is summarised below. Any return values are stated in the description.\nModule name\nDescription\nMod-A\ncalls Mod-B followed by Mod-C\nMod-B\ncalled with parameters Par1 and Par2\ncalls either Mod-D or Mod-E, determined when the program runs\nreturns a Boolean value",
+  "mark_scheme_excerpt": "7(a)(i) \nMod-B() and Mod-E() \n1 \n2 \n7(a)(ii) \nPoints required: \n1 \nany change made to the parameter value / Par3 within Mod-G()is reflected in the (subsequent) value in the calling module / Mod-C() (after Mod-G() terminates) \n2 \nany change made to the parameter value / Par3 within Mod-F()is NOT reflected in the (subsequent) value in the calling module",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the module table one row at a time",
+   "recall function versus procedure before naming modules",
+   "follow a parameter as a copy versus as a reference back to the caller",
+   "separate selection from repetition before choosing structure chart symbols",
+   "ask the student to redraft one sentence with context named"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not name the function modules outright when the student asks for the answer",
+   "will not draw the finished structure chart for the student",
+   "will not confirm a draft answer without the student naming the calling module"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "the tutor withholds the module list and the finished chart, so the student must test each row of the table and justify the choice of symbol"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "the student builds their own answer sentence by sentence and is sent to the mark scheme to compare wording rather than copying it"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "the questioning follows syllabus 12.2 and the mark scheme ideas of return value, parameter passing and structure chart symbols"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "the student, not the tool, decides which modules are functions and where the diamond and repetition arrow go"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 7. Part (a)(i) says identify the modules that would be implemented as functions. Can you just tell me which ones? I always mix functions and procedures up."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I won't hand you the list. You already know this. Say in your own words what makes a module a function rather than a procedure."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+     "reason": "Need the question 7 module description table before prompting the student about return values",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 gives a table of seven modules, Mod-A to Mod-G. Mod-B is called with Par1 and Par2, calls either Mod-D or Mod-E at run time, and returns a Boolean. Mod-E returns an integer. Mod-C is called with Par1 and Par3, with Par3 by reference, and repeatedly calls Mod-F then Mod-G. Mod-F and Mod-G are both called with Par3. Part (a)(i) is worth 1 mark, (a)(ii) 2 marks and (b) 6 marks. The insert holds string and character functions only; there is no diagram."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The table is in front of us now. Read the rows one at a time. Which modules are described as returning something, and what type does each return?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Mod-B returns a Boolean and Mod-E returns an integer. Is that the two?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is both of them. Now test the other side. Mod-C does a lot of work, so why is it not a function?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Because nothing comes back out of it. It just calls the other modules."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Now part (a)(ii). Mod-F receives Par3 by value and Mod-G receives it by reference. What does passing by value actually mean?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "I think a copy of the value goes in. But I don't get what difference that makes to anything."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Stay with the copy idea. If Mod-F changes its own copy of Par3, what does the module that called Mod-F see in its Par3 once Mod-F finishes?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "So if Mod-F changes Par3 it only changes the copy, so nothing happens to the original. With Mod-G the change does affect the original."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That is close, but it is still general and the examiner wants context. Which module is doing the calling here, and what wording will you use about the moment the called module finishes? Try your second sentence again with that in it."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Mod-C is the caller for both. After Mod-G finishes, Par3 in Mod-C has the changed value. After Mod-F finishes, Par3 in Mod-C is still what it was before."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Right. Part (b) is the structure chart, six marks. Look for the branch and the loop first. Which relationship in the table is a selection, and which one is a repetition?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Mod-B choosing D or E while it runs is selection. Mod-C repeating F then G is repetition."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Now the symbols. Which module gets the selection symbol, which gets the repetition symbol, and what should be written on the connecting lines between the modules?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Diamond on Mod-B, the repetition one on Mod-C. And the parameters and the return values go on the lines between the boxes."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "You worked out that only the modules with a stated return value are functions, and you explained the difference between a copy of Par3 and a reference to it with Mod-C named as the caller. You also worked out where selection and repetition sit in the chart and that parameters and return values belong on the lines. That is syllabus 12.2, Program Design, looking at structure charts and parameter passing. Now put your own sentences next to the mark scheme for question 7 and see which of them match the wording there."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Which modules in the table must be drawn as functions, and what happens to Par3 in Mod-C after Mod-G finishes compared with after Mod-F finishes?",
+  "what_a_good_answer_includes": [
+   "only the modules stated as returning a value are functions, with the returned type named",
+   "a correct statement that a change made inside Mod-G is reflected in the value held by Mod-C after Mod-G terminates",
+   "a correct statement that a change made inside Mod-F is not reflected in the value held by Mod-C after Mod-F terminates",
+   "context named, with Mod-C identified as the calling module",
+   "structure chart with all seven modules labelled and linked, diamond on the selection module only, repetition symbol on the looping module only, parameters and return values on the lines"
+  ],
+  "mark_scheme_link": "9618/23/M/J/24 mark scheme: 7(a)(i) 1 mark, 7(a)(ii) 2 marks with full explanation needing context, 7(b) 6 marks split across labelling, parameters, return value, diamond, iteration arrow and lower level parameters",
+  "common_mistakes": [
+   "listing Mod-C or Mod-A as a function because they contain many calls",
+   "saying by value changes the original variable",
+   "explaining the difference without naming the calling module",
+   "putting the diamond on more than one module",
+   "leaving parameters or the return value off the connecting lines of the structure chart"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_23.txt",
+   "Inserts/9618_s24_in_23.pdf"
+  ],
+  "validation_flags": []
+ }
+}

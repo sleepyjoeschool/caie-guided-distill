@@ -1,0 +1,303 @@
+{
+ "crop_id": "9618_s21_qp_32_q5-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1",
+   "19.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods",
+   "Show understanding of recursion"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_32_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/21\n© UCLES 2021\n[Turn over\n5\n(a)  Calculate the shortest distance between the base and each of the other towns in the diagram\nusing Dijkstra's algorithm.\n\nShow your working and write your answers in the table provided.\nBase\nTown 1\nTown 3\n4\n5\n5\n8\n2\n1\n7\n6\n1\n3\nTown 5\nTown 4\nTown 2\nTown 6\n[5]\n(b)  Explain the use of graphs to aid Artificial Intelligence (AI).",
+  "mark_scheme_excerpt": "5(a) \nWorking (Max 3) \nMay be seen on diagram \n• Initialisation: setting Base to 0  \n• and the rest of the towns to infinity  \n• Evidence to show values at nodes being updated   \n• Evidence to show 'visited node(s)' \nMay be seen in working section of paper \n• Evidence to show calculation of at least one route \n• Evidence to show more than one route has been calculated for at least one town \nCorrect Answer (Max 2) \nOne mark for four correct values, one mark for all values correct",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "reuse the part (a) graph as a concrete anchor before moving to AI",
+   "ask the student to name nodes and edges in their own words",
+   "separate the three marking points so each is tested one at a time",
+   "supply a one line definition only when the student asks for the term",
+   "use the student's pasted draft as the object of feedback rather than rewriting it"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not state the six part (a) distances for the student",
+   "will not write the finished three mark answer to 5(b)",
+   "will not give a mark total for the student's draft",
+   "declines requests outside 9618 topic 19 and redirects to algorithms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "the student has to decide for themselves which of their three points are already on the mark scheme and which one still needs an example"
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "the tutor refuses to hand over the table values or a finished answer and pushes the student back to their own working"
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "the hint sequence follows the mark scheme wording for 5(b) and leaves the judgement of the student's draft wording with the teacher"
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "the student remains the author of the working and the answer, and is told to check it against the published mark scheme"
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've finished part (a) and got Town 1 = 3, Town 2 = 5, Town 3 = 2, and Town 4 = 9. Then 5(b) asks about graphs aiding AI. Is it about bar charts of AI data? I don't see what graphs have to do with AI at all."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Park the bar chart idea for a moment. I want the mark scheme wording for 5(b) in front of me before I hint at anything, so the answer stays yours. While it loads, tell me which of your part (a) values you trust least and why."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt",
+     "reason": "Need the exact marking points for 5(b) so hints stay grounded and the student keeps the answer",
+     "section_hint": "Question 5(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 5(b) is worth 3 marks, one per correct marking point, maximum 3. The listed points are: Artificial Neural Networks can be represented using graphs; graphs provide structures for relationships between nodes; AI problems can be defined or solved as finding a path in a graph; graphs may be analysed by a range of algorithms; naming an algorithm such as A* or Dijkstra's; use in machine learning; and an example method such as back propagation of errors or regression. Part (a) carries up to 3 working marks for initialisation, node updates, visited nodes and route calculations, and up to 2 marks for the set of six distances."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So the marks in 5(b) are for structure, for relationships and for algorithms, not for describing a chart. Go back to what you did in part (a). That drawing had two ingredients. What were they, in your words?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Towns joined by roads. So nodes and edges, and the edges have numbers on them."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Those edge numbers are weights, and that is why a route has a cost. Now take that same structure and move it across to AI. In an AI system, what could a node stand for, and what could an edge stand for?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A node could be a state or a choice the system is in. An edge would be a move from one state to another."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is the mark scheme idea about relationships between nodes. It also says an AI problem can be defined as finding a path in a graph. Give me a real job where an AI has to find a best path."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Route finding in a satnav, I guess. But I still don't get what counts as a path in a graph, that bit is fuzzy for me."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "A path is the sequence of nodes and edges you follow from a start node to a goal node, and its cost is the sum of the edge weights. The mark scheme also credits naming an algorithm. Which algorithm did you use on that diagram ten minutes ago that could also find a path in an AI system?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Dijkstra's. Someone in my class said A* and I've never met that. Can I just write Dijkstra's?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Dijkstra's appears on the mark scheme, so yes. A* is a path finder that adds a heuristic guess of the distance left to the goal, so it opens fewer nodes than plain Dijkstra's. That is all you need on it. Now write your three points down and paste them here."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Here's my draft. 1 Graphs give structure for relationships between nodes. 2 AI problems can be defined as finding a path in a graph. 3 Graphs are used in machine learning."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Points one and two are worded close to the mark scheme. Point three is a bare claim with nothing behind it, so what named method or example could you attach to machine learning to make it stick?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Back propagation of errors? Or regression methods."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out for yourself that the graph in this question is nodes and weighted edges, not a chart of AI data. You worked out that an AI problem can be framed as a path from a start node to a goal node with a cost, that graphs carry the relationships between nodes, that a named algorithm such as Dijkstra's is what earns the algorithm point, and that your machine learning point only counts once you attach a named method to it. That sits under topic 19, Computational thinking and Problem-solving, in the algorithms area. Before you move on, go back to part (a) and price a second route to Town 4, then hold your whole answer up against the published mark scheme, line by line, yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how a graph structure can be used to support an Artificial Intelligence system.",
+  "what_a_good_answer_includes": [
+   "reference to an Artificial Neural Network being represented as a graph",
+   "graphs giving structure for the relationships between nodes",
+   "an AI problem being defined or solved as finding a path in a graph",
+   "graphs being analysed by a range of algorithms",
+   "a named algorithm such as A* or Dijkstra's",
+   "use within machine learning with a named example method such as back propagation of errors or regression"
+  ],
+  "mark_scheme_link": "Question 5(b), one mark per correct marking point to a maximum of 3",
+  "common_mistakes": [
+   "treating a graph as a bar chart or a data display",
+   "describing Dijkstra's steps instead of explaining the role of graphs in AI",
+   "naming machine learning with no example method attached",
+   "listing part (a) distances in place of an explanation for part (b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s21_ms_32.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_32_q5",
+  "variant": 2
+ }
+}

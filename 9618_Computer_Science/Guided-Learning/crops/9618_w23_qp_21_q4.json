@@ -1,0 +1,307 @@
+{
+ "crop_id": "9618-2023-w23-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_21_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/23\n© UCLES 2023\n4\nA global array is declared in pseudocode as follows:\n\n\nDECLARE Data : ARRAY[1:150] OF STRING\n\nA function TooMany() will:\n\n\n1.\ntake two parameters:\n•\na string (the search string)\n•\nan integer (the maximum value)\n\n2.\ncount the number of strings in the array that exactly match the search string\n\n3.\nreturn TRUE if the count is greater than the maximum value, otherwise will return FALSE\n\n(a) Write pseudocode for the function TooMany().",
+  "mark_scheme_excerpt": "4(a)\n6\nBOOLEAN\nDECLARE Count, Index : INTEGER\nCount <- 0\nFOR Index <- 1 TO 150\nIF Data[Index] = Search THEN\nCount <- Count + 1\nENDIF\nNEXT Index\nIF Count > Max THEN\nRETURN TRUE\nELSE\nRETURN FALSE\nENDIF\nENDFUNCTION\nMP1 Function heading, ending and return type\nMP2 Declare Count and Index as integers\nMP3 Initialise Count\nMP4 Loop (any type) for 150 iterations",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "name the parts of a function before writing code",
+   "build the loop line before the body",
+   "write the counter before the ending",
+   "separate part (a) from part (b)",
+   "use the given variable names Row and Search"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not output a full worked answer to 4(a) or 4(b)",
+   "will not confirm a draft as complete",
+   "will not give mark-scheme wording verbatim",
+   "declines non-computer-science requests and redirects to arrays and pseudocode"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the finished function and makes the student justify loop bounds, counter placement and the return position."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Draft feedback names the flaw in the student's own code but never supplies a submission-ready answer, so the work stays the student's."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the 9618 pseudocode conventions and the mark-scheme order of marks, leaving sequencing decisions to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains accountable for checking their final pseudocode against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 4 part (a) is asking me to write the whole TooMany function in pseudocode. I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the outline the question gives you. It says the function takes a string and an integer and returns TRUE or FALSE. So what return type goes on the function heading, and how many parameters sit inside the brackets?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w23_in_21.txt",
+     "reason": "Need the exam pseudocode rules and available string functions before guiding the function heading and loop.",
+     "section_hint": "Page 2 string and character functions"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert 9618_w23_in_21.pdf loaded, 4 pages. Page 2 lists the string and character functions available in the exam pseudocode: LEFT, RIGHT, MID, LENGTH, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM and ASC. It also states that an error is generated if a function call is not properly formed or if parameters are of an incorrect type or value. None of the listed functions counts occurrences of a value in an array."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Nothing in that list does the counting for you, so you build it yourself. Inside the function you need one variable for the running total and one for walking the array. What type would you declare each of them as, and what value should the total hold before the loop starts?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Both INTEGER I think. And the total starts at 0 before the loop?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That works. Put the total above the loop so it is set before counting starts. Now the loop: the array is Data : ARRAY[1:150] OF STRING. Write the FOR line you would use, and say what the IF inside it needs to compare."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Draft: FUNCTION TooMany(Search : STRING, Max : INTEGER) RETURNS BOOLEAN, DECLARE Count, Index : INTEGER, Count <- 0, FOR Index <- 1 TO 150, IF Data[Index] = Search THEN Count <- Count + 1, RETURN Count > Max, ENDIF, NEXT Index, ENDFUNCTION. Does that look right?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Look at where you put the RETURN. When the first matching string turns up, what happens to the other elements that have not been checked yet?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It stops there. So the count would be too small if there are more matches later in the array."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "So the TRUE or FALSE decision has to sit in a different place. Where should it go, and which two values should it compare?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "After NEXT Index. It compares Count with Max, and if Count is bigger than Max it returns TRUE, otherwise FALSE."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That finishes part (a). Part (b) gives you Row and Search already, so no loop heading is needed. Which arithmetic operator tells you a row number is even, and what does it produce when Row is 4?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "MOD. Row MOD 2 gives 0 when Row is 4."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Good, that is your even-row test. The second condition is about both columns of the same row. Which two array elements would you compare with Search, and how do you combine those two comparisons so matching either one is enough?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Data[Row, 1] = Search OR Data[Row, 2] = Search. Then join that with the even test using AND."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Before you commit to that, picture it written as Data[Row, 1] = Search AND Data[Row, 2] = Search. What would a row need to look like for that version to match? Have a go at the final wording of the IF line, then check your own answer against the published mark scheme for question 4 and see which of the three part (b) marks your version earns. You worked out the function outline, the counter and loop, why the return sits outside the loop, the MOD 2 test and the OR between the two columns. That is the array traversal work in syllabus 10.2, so compare your lines with the mark scheme wording yourself rather than trusting mine."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for TooMany() and for the part (b) condition check on a 150 by 2 array.",
+  "what_a_good_answer_includes": [
+   "Function heading with both parameters and RETURNS BOOLEAN, plus ENDFUNCTION",
+   "Count and Index declared as INTEGER",
+   "Count set to 0 before the loop",
+   "A loop covering all 150 elements",
+   "Comparison of Data[Index] with the search string, with the counter incremented on a match",
+   "After the loop, comparison of Count with Max returning TRUE and FALSE in both branches",
+   "Part (b): an even-row test using MOD 2 with a single IF using AND, or nested IFs, or a STEP 2 loop",
+   "Part (b): either column compared to Search, joined with OR"
+  ],
+  "mark_scheme_link": "9618_w23_ms_21 question 4(a) MP1 to MP6 and 4(b) MP1 to MP3",
+  "common_mistakes": [
+   "Returning the TRUE or FALSE value inside the loop",
+   "Leaving out the return type or ENDFUNCTION",
+   "Testing Data[Index] = Search with the wrong variable name for the parameter",
+   "Part (b): using AND between the two column comparisons instead of OR",
+   "Part (b): testing Row MOD 2 = 1 for an even row",
+   "Part (b): forgetting that Row and Search are already given"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w23_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w23_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

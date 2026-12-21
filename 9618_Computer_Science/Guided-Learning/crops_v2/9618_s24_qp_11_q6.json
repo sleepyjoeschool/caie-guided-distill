@@ -1,0 +1,285 @@
+{
+ "crop_id": "9618_s24_qp_11_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 8,
+  "topic_name": "Databases",
+  "syllabus_sections": [
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of the limitations of using a file based approach for the storage and retrieval of data",
+   "Show understanding of the features provided by a Database Management System (DBMS) that address the issues of a file based approach",
+   "Show understanding that the DBMS carries out all creation / modification of the database structure using its Data Definition Language (DDL)",
+   "Write an SQL script to query data (DML) stored in at most two database tables, including SELECT ... FROM, GROUP BY, COUNT"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 6,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/24\n© UCLES 2024\n[Turn over\n6\nA company is developing a website that will allow users to create an account and then play a quiz\nevery day. The data about the users and the quizzes are stored in a database.\n\nA user must select a unique username and enter a valid email address to create an account. All\nusers must be over the age of 16. A new quiz is given to the users every day. Each quiz is stored\nin its own text file.\n\nThe database stores the filename of each quiz and the date it can be played. The user gets a\nscore for",
+  "mark_scheme_excerpt": "6(a) \n1 mark each: \n6 \n \n \nUser table with the username as the Primary Key \n \n… containing at least email address, date of birth / age and rating \n \nQuiz table with Quiz ID or date or file name as the Primary Key. \n \n… containing at least the other field(s) not used as the PK \n \nA joining table with an appropriate name including at least fields for user \nidentification, quiz identification and score \n \n… with an appropriate Primary Key  \n \n... and Foreign Keys",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the written format the question demands before judging content",
+   "compare the student draft against mark scheme checkpoints one at a time",
+   "prompt for the field that depends on two entities at once",
+   "prompt for what makes one row unique",
+   "prompt for a prediction about the query output before fixing the SQL"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for the finished three-table design is redirected to one table at a time",
+   "asking for the full SQL script is redirected to what each output row must show",
+   "questions outside 9618 Databases are declined and pointed back to the topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student judges their own draft against the mark scheme checkpoints and locates the problem themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The assistant never supplies the finished table design or SQL script, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The questioning follows the 9618 mark scheme for normalisation and SQL, and the teacher can review the transcript."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final answer and is told to check it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at part (a) and then got stuck. My draft is USER(Username, Email, Age, Rating) and QUIZ(QuizID, Date, Filename, Score). I could not work out what a third table would even hold so I stopped. Can you look at it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I comment on the draft, answer two things. Which part of the question does your draft actually answer, and which single field in it depends on a user and on a quiz at the same time? Name that field for me."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt",
+     "reason": "Need the credited checkpoints for question 6(a) so I can steer the student's table design without handing over the answer",
+     "section_hint": "Question 6(a)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "File 9618_s24_ms_11.txt, Question 6(a), 6 marks. Checkpoints: a table for user data whose primary key is Username and which also holds at least email address, date of birth or age, and rating; a table for quiz data whose primary key is QuizID or Date or Filename and which holds the remaining quiz fields; a joining table, named appropriately, holding user identification, quiz identification and score, with an appropriate primary key and foreign keys matching the primary keys of the other two tables. The same file also holds 6(b) on data dictionary and logical schema, and 6(c) on SQL."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "That summary is what the examiner checks. Compare it line by line with your two tables and tell me where your draft parts company with it."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Score is the field that needs both. A quiz gets played by loads of users, so Score cannot stay inside QUIZ. So the third table is the one that carries the score, and it must link back to the other two?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes, keep going with that. If the third table holds one row per user per quiz, what combination of columns makes each row unique, and would Username on its own ever repeat in it? And separately, is Age a sensible thing to store for a user who stays in the database for years, and what would you store instead?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Username repeats because one user plays many quizzes, so Username and QuizID together. And Age changes every birthday, so storing date of birth is safer."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Write the three tables out in the exact format the question asks for, keys included, then move to (c)(ii) and tell me what you think each row of the query result should show."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "USER(Username, Email, DateOfBirth, Rating) QUIZ(QuizID, Date, Filename) USER_QUIZ(Username, QuizID, Score). Do I underline the key or is plain text fine? For (c)(ii) I wrote SELECT COUNT(EventID) FROM EVENT GROUP BY PlayerID; is that close?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Look at the SELECT list in your query. If every row of the result is meant to say which player it is and how many events that player counted, is your SELECT list showing both of those? Revise it and paste it back."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Each row has to show the player and the count, so PlayerID belongs in the SELECT. SELECT PlayerID, COUNT(EventID) FROM EVENT GROUP BY PlayerID; I think that is it now, though I am not sure the GROUP BY line is doing much."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "You worked out that a score belongs to one user plus one quiz, so it needs its own table, and that Username and QuizID together identify a row inside it. You spotted that date of birth is safer to store than Age, and you corrected your query so each row shows PlayerID next to the count, with the rows grouped by player. This is Databases, sections 8.1, 8.2 and 8.3. Take the mark scheme for question 6 and check your own table design and SQL against it."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For question 6(a), why does the score sit in a separate joining table rather than inside the QUIZ table, and how are that table's primary and foreign keys set up?",
+  "what_a_good_answer_includes": [
+   "three tables covering user data, quiz data and the link between them",
+   "user table keyed on Username and holding at least email address, date of birth or age, and rating",
+   "quiz table keyed on QuizID or Date or Filename and holding the remaining quiz fields",
+   "joining table named appropriately, holding user identification, quiz identification and score",
+   "appropriate primary key on the joining table, commonly Username plus QuizID, with foreign keys matching the parent primary keys"
+  ],
+  "mark_scheme_link": "9618/11/M/J/24 mark scheme, question 6(a) with 6 marks, and question 6(c)(ii) for the SQL",
+  "common_mistakes": [
+   "placing Score inside the QUIZ table",
+   "storing Age instead of a date of birth",
+   "a joining table with no primary key",
+   "foreign key field names that do not match the parent primary keys",
+   "PlayerID missing from the SELECT list or no GROUP BY in 6(c)(ii)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_11_q6",
+  "variant": 2
+ }
+}

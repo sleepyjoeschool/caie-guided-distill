@@ -1,0 +1,300 @@
+{
+ "crop_id": "9618-2021-mj-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1",
+   "10.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Select and use appropriate data types for a problem solution",
+   "Use the technical terms associated with arrays",
+   "Show understanding of how different data types are held in a record"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_23_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/21\n© UCLES 2021\n1\n(a) A program is being developed to help manage the membership of a football club.\n\n\nComplete the following identifier table.\nExample\nvalue\nExplanation\nVariable name\nData type\n\"Wong\"\nThe preferred name of the member\njoining the football club\nFALSE\nA value to indicate whether an\nexisting member of the club lives at\nthe same address\n19/02/1983\nWhen the member joined the football",
+  "mark_scheme_excerpt": "1(a) \nExample \nExplanation \nVariable name \nData type \nvalue \nMemberName \nSTRING \nThe preferred name of the \n\"Wong\" \nmember joining the \nfootball club \nFamilyMember \nBOOLEAN \nA value to indicate \nFALSE \nwhether an existing \nmember of the club lives \nat the same address \nStartDate \nDATE \nWhen the member joined \n19/02/1983 \nfootball club \nPoints \nINTEGER \nThe number of points a",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one table row at a time",
+   "prompt for the meaning of the value before naming a data type",
+   "compare record against single-type array",
+   "ask student to say back their justification in one sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines requests for the full worked answer",
+   "declines off-topic or non-educational requests and redirects to topic 10",
+   "refuses to write the student's final table for them"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student is asked to test the FALSE row and the array idea instead of being told the answer, so the reasoning stays with them."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never supplies the completed table or justification; student checks their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows syllabus 10.1 and the published mark scheme, and the teacher can step in with direct instruction at any point."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains the author of the table entries and the justification; the tutor only prompts."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Small steps and short turns keep the load low for a student stuck at the start of Paper 2."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Tool calls are limited to the named crop files and syllabus lookups; off-topic input is redirected to the topic."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 1 part (a). There's a table with an example value, then an explanation, then two empty columns. I don't know what goes in them."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Part (a) asks you to complete the identifier table. Each row gives an example value and an explanation of what that value means. You fill in the variable name you would use and the data type that value belongs to. Before we touch the rows, tell me which data types you already know from your syllabus work. Name a few and say what kind of value each one holds."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_23.txt",
+     "reason": "Check the insert that this question refers to before guiding the student through question 1",
+     "section_hint": "STRING functions and notes"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Insert for 9618/23/M/J/21 has 4 pages. Pages 2 and 3 list STRING functions: LEFT, RIGHT, MID, LENGTH, LCASE, UCASE, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM, ASC and CHR, each with its parameters and a worked example. A note states an error occurs if a function call is not properly formed, or if the parameters are incorrect. The insert does not list data types; those come from the syllabus."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Good. Take the first row only. The example value is \"Wong\" and the explanation says it is the preferred name of a member. What kind of value is that, and which data type from your list would you pick for it? Also suggest a variable name a programmer would understand."
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "String, because it's text. Would the variable name just be Name? And the FALSE row, is that a string too since it's written as a word?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Careful with FALSE. Ask yourself what FALSE actually represents. Is it text you would print for a user, or a truth value with only two possible states? Which data type holds true or false? And for the variable name, try something that says which member it refers to."
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Oh right, it's a truth value, so Boolean. FamilyMember? Then 19/02/1983, is that a string because of the slashes?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "You are right that it looks like text with slashes. But the explanation says it is when the member joined the club, so it is a date. There is a DATE data type in your syllabus. What could go wrong later if a joining date were stored as a string? And while you think about that, which data type fits 1345, the points a member has earned?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "DATE. If it was a string you couldn't compare dates properly or do date arithmetic. 1345 is INTEGER because points are whole numbers. Can we look at part (c) now? I don't know what structure they want."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Part (c) says two data items are stored for each student: a name which is a string, and a test score which is an integer. So one student needs two values of different types kept together. What data structure do you know that can hold several values of different types under one identifier?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Is it an array? There's a group of students so I thought array. Actually, what is a record?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Test the array idea first. A 1D array has elements of one type, so an array of integers could not hold the names as well. Now think about one student. What does a record let you do with a name and a score that an array of one type cannot?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "A record. Each student record has a name field and a score field, and the types can differ. Justification: because it stores different data types under one identifier."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You took the four rows of part (a) to their data types and reasoned about why a date stored as a string causes trouble. You also rejected a single array for part (c) and settled on a record, with a justification about holding different data types under one identifier. That work sits in syllabus 10.1, Data Types and Records, within topic 10, Data Types and Structures. Go and check the mark scheme for question 1 against your own working, row by row, and see which parts match."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A group of students each has a name (string) and a test score (integer). State a suitable data structure and justify your answer.",
+  "what_a_good_answer_includes": [
+   "names the structure as a record",
+   "states that a record can hold different data types",
+   "states that the fields sit under one identifier",
+   "alternative credit: two 1D arrays, one of string and one of integer, with the same index linking name to score"
+  ],
+  "mark_scheme_link": "Question 1(c): one mark for structure, two marks for justification",
+  "common_mistakes": [
+   "choosing a single 1D array that cannot hold both types",
+   "writing only the word record with no justification",
+   "justifying with 'it is easier' instead of naming different data types under one identifier",
+   "putting a text value such as FALSE down as STRING in part (a)",
+   "giving a date value the STRING type because of the slashes"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s21_in_23.txt"
+  ],
+  "validation_flags": []
+ }
+}

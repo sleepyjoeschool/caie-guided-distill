@@ -1,0 +1,298 @@
+{
+ "crop_id": "9618-2022-s22-q32-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_33_q2",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+  "question_number": 2,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/33/M/J/22\n© UCLES 2022\n2\nA declarative language is used to represent the following facts about cats.\n\n01 type(leopard, wild).\n\n02 type(lion, wild).\n\n03 type(cheetah, wild).\n\n04 type(savannah, hybrid).\n\n05 type(persian, domestic).\n\n06\n\n07 hair(leopard, medium).",
+  "mark_scheme_excerpt": "2(c)(ii)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the fact table and identify predicate names",
+   "match arguments to the cat and value",
+   "check full stops in clauses",
+   "use the same variable across two conditions",
+   "separate conditions in a goal with a comma",
+   "check own work against the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asks for the full answer immediately",
+   "asks for code unrelated to the syllabus question",
+   "asks for live exam answers",
+   "asks to ignore the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student read the fact table, choose predicates and test one condition at a time rather than supplying the goal."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student is told to check their own clauses and goals against the mark scheme, and the tutor does not write the final combined goal."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the 20.1 declarative language outcome and the question fact table to sequence small scaffolds."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor keeps the student responsible for writing and checking the final goal, and tool use only fetches source content."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't understand this declarative language question. Are these lines facts in a database?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+     "reason": "Need the exact cat facts and subparts before guiding the student through clauses and goals",
+     "section_hint": "Question 2"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 2 on Paper 3 variant 3 uses a declarative language with cat facts. The predicates are type, hair and spots. Part (a) adds a caracal, part (b) asks for the result of hair(Cat, long), part (c)(i) asks for a goal using Pet for domestic cats, and part (c)(ii) asks for a goal using WildSpotty for wild cats with spots."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Yes, they are facts in a declarative language. Look at lines 01 to 05. What do those clauses have in common?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "They all start with type and tell you what kind of cat it is?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Right. The predicate is type and it takes two arguments. For part (a), the caracal is wild and has short hair. Which two predicate names from the table will you use?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "type and hair? So type(caracal, wild). hair(caracal, short)."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Check the full stop at the end of each clause. Now part (b). hair(Cat, long) asks for cats with long hair. Which line matches, and what is Cat?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Line 11 is persian. Cat = persian?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the result. Part (c)(i) wants all domestic cats. Which predicate stores domestic, and what goal with Pet would you write?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "type(Pet, domestic)."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Now part (c)(ii). You need wild cats with spots. Which two facts must both be true for the same cat? Give me one fact first."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "type(WildSpotty, wild)?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That finds wild cats. What other fact must also be true for spots?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "spots(WildSpotty, yes)."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You now have both conditions. Write them as one goal using the same variable, and check the separator in the mark scheme. Today you worked on declarative facts and goals from 20.1 Programming Paradigms. Check your clauses and goals against the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In a declarative language, how do you write facts and goals for the cat data?",
+  "what_a_good_answer_includes": [
+   "Part (a): type(caracal, wild). and hair(caracal, short). with full stops.",
+   "Part (b): Cat = persian.",
+   "Part (c)(i): type(Pet, domestic).",
+   "Part (c)(ii): type(WildSpotty, wild), spots(WildSpotty, yes). using the same variable for both conditions.",
+   "Each clause ends with a full stop, and a goal with two conditions uses a comma between them."
+  ],
+  "mark_scheme_link": "Question 2(c)(ii) mark scheme",
+  "common_mistakes": [
+   "Forgetting the full stop at the end of a clause.",
+   "Using the wrong predicate name, such as kind instead of type.",
+   "Writing two separate clauses when a single goal with two conditions is needed.",
+   "Using different variables for the two conditions in part (c)(ii).",
+   "Expecting a list output instead of a single Cat value in part (b)."
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s22_ms_33.txt"
+  ],
+  "validation_flags": [
+   "student_mode_only",
+   "final_answer_not_in_dialogue"
+  ]
+ }
+}

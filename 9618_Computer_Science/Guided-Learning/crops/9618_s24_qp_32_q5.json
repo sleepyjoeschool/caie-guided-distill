@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618-2024-mj-q25-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 19,
+  "topic_name": "Computational thinking and Problem-solving",
+  "syllabus_sections": [
+   "19.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of linear and binary searching methods"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q5",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 5,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n5\n(a) Write this infix expression in Reverse Polish Notation (RPN):\n\n\n(7 - 2 + 8) / (9 - 5)",
+  "mark_scheme_excerpt": "5(a) \n9618/32 \n4 \n===== PAGE 6 =====\nMay/June 2024 \n4 \n3 \nMarks \nwww.dynamicpapers.com\nCambridge International AS & A Level Mark Scheme \n30 \nPUBLISHED \n15 \nAnswer \n2",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Name RPN as postfix notation",
+   "Split the expression at the two brackets",
+   "Keep the main division until both bracket results exist",
+   "Trace the stack one operator at a time",
+   "Rebuild RPN into infix by working operands first"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Do not give the completed RPN string",
+   "Do not fill in the full stack table",
+   "Do not give the final infix expression",
+   "Redirect off-syllabus requests back to question 5"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test operand order and stack order rather than accepting a guessed string."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds full answers and asks the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the exact question parts and mark scheme structure to sequence one hint at a time."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps control of the final written answer and checks it against the official mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I do not get this RPN question. Is RPN the same as postfix, and where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Need the exact wording and parts for question 5 before guiding the student",
+     "section_hint": "Question 5 parts a, b and c"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Source summary: Question 5 has three parts. Part (a) asks for the RPN form of an infix expression. Part (b) asks to evaluate an RPN expression and show the changing stack for a=6, b=3, c=7, d=9. Part (c) asks for the infix form of an RPN expression. The parts carry 2, 4 and 3 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Yes, RPN is another name for postfix. The file confirms three parts. Which part do you want to start with: changing infix to RPN, the stack trace, or changing RPN back to infix?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Part a, I think. I tried (7 - 2 + 8) / (9 - 5) and wrote 7 2 + 8 - 9 5 - /. Is that close?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You have the right idea that the operator comes after its operands. Check the first bracket: 7 - 2 + 8. Do you do the + before the -, or after the result of 7 - 2? Work left to right inside that bracket."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Left to right, so 7 2 - 8 + for the top? Then 9 5 - for the bottom."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good. Keep the two bracket chunks separate for now. Once both chunks are ready, where should the main / go in the RPN string?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "At the end? Because it needs both results before it can divide."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes. Now part b. In a stack trace, what do you do when you read a number and what do you do when you read an operator?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Push a number. For an operator, pop two values and apply it. But I get mixed up about which is left and right."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "The first value popped is the right operand, the next popped is the left. Start with a d + using a=6 and d=9. Push the first two numbers, then do the +. What is on the stack after that step?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Can I try a quick one after this? I still need part c, but I think push 6 then 9. Pop 9 and 6, 6 + 9 is 15, so the stack has 15."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have worked out that RPN is postfix, that operators follow their operands, and that the two bracket chunks must be finished before the main division. You also traced the first stack step for a d + with the first pop as right operand. The syllabus topic is 19.1 Algorithms. For part c, use the same operand-first rule on b a c - + and check the mark scheme against your own working rather than copying a final string."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Can you explain the two stack rules for evaluating an RPN expression and the operand order for one operator?",
+  "what_a_good_answer_includes": [
+   "RPN is another name for postfix notation",
+   "Operators are placed after their operands",
+   "Inside a bracket, + and - are handled left to right",
+   "Numbers are pushed onto the stack",
+   "For an operator, pop the right operand first and the left operand second",
+   "The stack contents are shown after each step",
+   "RPN is converted back to infix by rebuilding sub-expressions from operands and operators"
+  ],
+  "mark_scheme_link": "Use the 9618/32/M/J/24 mark scheme for question 5 parts (a), (b) and (c), and compare your own working line by line.",
+  "common_mistakes": [
+   "Putting the + before the - inside the first bracket without checking left-to-right order",
+   "Forgetting that the main division needs both bracket results",
+   "Popping the left operand before the right operand",
+   "Not showing the changing stack after every step",
+   "Ignoring brackets or operator order when changing RPN back to infix"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

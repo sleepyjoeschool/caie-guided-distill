@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618-2021-w21-q32-q9-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 18,
+  "topic_name": "Artificial Intelligence (AI)",
+  "syllabus_sections": [
+   "18.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how graphs can be used to aid Artificial Intelligence (AI)",
+   "Show understanding of how artificial neural networks enable machine learning",
+   "Apply the A* algorithm to find a shortest path using g, h and f values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_32_q9",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+  "question_number": 9,
+  "paper": 3,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/32/O/N/21\n© UCLES 2021\n[Turn over\n9\n(a) The diagram shown represents an artificial neural network.\nInput\nLayer\nHidden\nLayer 1\nHidden\nLayer 2\nHidden\nLayer 3\nOutput\nLayer\n\n\n(i) State the reason for having multiple hidden layers in an artificial neural network.\n ........................................................................................................................................... [1]",
+  "mark_scheme_excerpt": "9(a)(i) \nOne mark for correct statement (Max 1) \n1 \n \n• \nEnables deep learning to take place \n• \nWhere the problem you are trying to solve has a higher level of complexity it requires more layers to solve \n• \nTo enable the neural network to learn and make decisions on its own \n• \nTo improve the accuracy of the result. \n9(a)(ii)",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the diagram layer by layer before answering",
+   "one marking point at a time",
+   "student rewrites the answer in their own words and reads it back",
+   "connect g, h and f to the two rows already completed in the table",
+   "prompt the student to compare two candidate nodes before choosing"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the final answer for 9(a)(i), 9(a)(ii) or 9(b)",
+   "declines to fill in the A* table rows for the student",
+   "declines off-topic or non-syllabus requests and redirects to topic 18.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test the claim that hidden layers store data and to reason from a simple versus complex problem instead of accepting a sentence to copy."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never writes the final answer and asks the student to check their own wording against the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the actual mark scheme points in a fixed order, one hint at a time, so the student builds the answer under guidance rather than receiving it."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the written answer and the A* table, and the tutor points them to the mark scheme for the final judgement."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 9a(i) I put \"so it can learn more\" but that feels like a guess. What are the extra hidden layers actually doing?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Start with the diagram. It shows an input layer, three hidden layers and one output layer. Tell me in your own words what the input layer receives and what the output layer hands back."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+     "reason": "Need the exact wording and diagram labels for question 9 before prompting the student",
+     "section_hint": "Question 9(a)(i) and 9(a)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 9(a) shows an artificial neural network with an input layer, hidden layers 1, 2 and 3, and an output layer. 9(a)(i) asks for one reason for having multiple hidden layers, worth 1 mark. 9(a)(ii) asks how artificial neural networks enable machine learning, worth 4 marks. Part 9(b) is an A* table with columns Node, Cost from Home node (g), Heuristic (h) and Total (f = g + h). The first two rows are already completed: Home 0, 14, 14 and A 1, 10, 11."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The source confirms the structure: input, three hidden layers, output. So answer my earlier question. What goes into the input layer, and what comes out of the output layer?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Input gets the data, output gives the answer. The hidden layers in between just hold the data, like storage between the two."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "If the hidden layers only held data, why would the mark scheme mention complexity and accuracy? Test it this way. If the problem were simple, say sorting three numbers, would that network need three hidden layers?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Probably not. So more hidden layers are for harder problems. Maybe each layer pulls out something different from the data?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is close to the idea of feature extraction and deep learning. Now write 9(a)(i) as one sentence using the word complexity, keep it short, then read it back to me."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Multiple hidden layers are needed when the problem is more complex, so the network can learn deeper. For 9a(ii) though, what is a weight? I keep seeing it in mark schemes and I do not really get it."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Picture each line joining two nodes with a number attached. That number is the weight. What do you think happens to those numbers while the network is being trained?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Maybe they change. If the output is wrong the network turns the weights up or down until the answer is better. Here is my draft for 9a(ii): \"ANN copy the brain. Data goes in at the input layer, gets analysed in the hidden layers, weights are changed, the output layer gives the result.\""
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Your draft has the brain idea, the input layer, analysis in the hidden layers, changing weights and the output layer. Two marking points are still missing. One is about how often training happens and what it is aiming for, the other is about correcting errors. Which one can you add first?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "The repeating one: training is repeated many times to get the best output. And back propagation fixes the errors? Can I have a quick practice question on the A* part before I finish?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "One thing at a time, and this is your practice question. In 9(b), say what f = g + h stands for, then tell me which node you would expand after A and why."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "g is the cost so far from Home, h is the heuristic guess to School, f is the total. After A, B has f of 11 and E has f of 10, so I would take E."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out three things yourself today. Hidden layers are there because a more complex problem needs more layers to learn it, and deeper learning improves the result. An ANN takes data in at the input layer, analyses it in the hidden layers, and adjusts the weights on the connections as it trains, repeating that training to get the best output and using back propagation to correct errors. On the graph side you explained g, h and f and chose the next node by the lowest total. This sits in topic 18.1, Artificial Intelligence, covering neural networks and the A* search. Go back to the mark scheme now and check your own sentences and table rows against it part by part, because the wording you choose is what gets the marks."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how an artificial neural network enables machine learning, and state one reason for having multiple hidden layers.",
+  "what_a_good_answer_includes": [
+   "hidden layers allow deep learning and are needed when the problem has a higher level of complexity",
+   "multiple layers improve the accuracy of the result",
+   "the network is modelled on the way the human brain works",
+   "weights or values are assigned to each connection between nodes",
+   "data enters at the input layer and is analysed in each hidden layer where characteristics are extracted and outputs are calculated",
+   "training or learning is repeated many times to reach optimum outputs, and back propagation corrects errors",
+   "decisions can be made without being specifically programmed"
+  ],
+  "mark_scheme_link": "9(a)(i) 1 mark for one valid statement; 9(a)(ii) up to 4 marks from the listed marking points; 9(b) up to 5 marks for the table calculations plus 1 mark for the final path Home, A, E, F, School",
+  "common_mistakes": [
+   "saying hidden layers store data rather than process it",
+   "repeating the input and output layer descriptions without mentioning weights or training",
+   "writing that the network is programmed with rules instead of learning from data",
+   "missing the repetition of training and the correction of errors by back propagation",
+   "using g, h and f interchangeably in 9(b), or expanding a node without comparing the totals"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w21_ms_32.txt"
+  ],
+  "validation_flags": []
+ }
+}

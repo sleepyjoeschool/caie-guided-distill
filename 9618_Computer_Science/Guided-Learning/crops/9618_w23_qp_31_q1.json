@@ -1,0 +1,352 @@
+{
+ "crop_id": "9618-2023-on-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_31_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "Real numbers are stored in a computer using floating-point representation with: 12 bits for the mantissa, 4 bits for the exponent, two’s complement form for both the mantissa and exponent. (a) Write the normalised floating-point representation of +65.25 in this system. Show your working.",
+  "mark_scheme_excerpt": "1(a) One mark for working (Max 1) 3 • conversion of 65.25 to binary seen e.g. 1000001.01 = 65.25 // 64 + 1 + 0.25 / ¼ One mark per mark point (Max 2) • correct mantissa • correct exponent Mantissa Exponent 0 1 0 0 0 0 0 1 0 1 0 0 0 1 1 1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask for the binary conversion before mentioning bits",
+   "name the two fields separately, mantissa then exponent",
+   "prompt for the shift count so the exponent comes from the student's own working",
+   "ask the student to state the normalisation rule in their own words",
+   "for part (b) prompt a binary expansion of 0.20 before naming rounding"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer or the final bit pattern for the student",
+   "will not give mark scheme wording as a model answer",
+   "declines non-syllabus requests and redirects to floating-point representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student converts, shifts and checks the exponent themselves; the tutor only asks the next question."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished bit pattern and tells the student to compare their own working with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question wording and mark scheme points are taken from the supplied paper file, so the teacher can audit the sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final answer and the working shown under the question."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Small steps and short turns keep the load low for a 3 mark conversion question."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Only the question file and syllabus references are used; no student data is requested."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Q1 on this paper. Floating point, 12 bit mantissa, 4 bit exponent, both two's complement. Part (a) wants the normalised version of plus 65.25. I don't know where to start."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+     "reason": "Need the exact wording and bit allocations for question 1 before guiding the student",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1: real numbers stored using floating-point with 12 bits for the mantissa, 4 bits for the exponent, two's complement for both. Part (a) asks for the normalised representation of +65.25 with working, 3 marks. Part (b) asks to explain the problem storing +65.20, 2 marks. No insert, no diagram."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the question open. Before any bits, tell me what each field is for. What does the 12 bit mantissa hold, and what does the 4 bit exponent do to it?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "The mantissa is the digits and the exponent moves the binary point? I sort of get it but I always shift the wrong way."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "We will fix the direction later. Start with the number itself. Convert 65.25 to binary, integer part and fraction part separately. What do you get for each part?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "64 plus 1 gives 1000001. And 0.25 is 0.01. So 1000001.01. Is the .01 right?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That conversion is worth a mark on its own. Now normalising, and this is only for the mantissa. For a positive number with a 12 bit mantissa, where does the binary point have to sit, and what must the bit just after it be?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "The point sits right after the sign bit. And the next bit has to be a 1 so nothing gets wasted? So it looks like 0.1 something."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. So take 1000001.01 and shift the point until it sits after the sign bit. How many places do you move it, and what bits end up after the point?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Seven places. So 0.100000101. Then I pad to 12 bits with zeros and get 010000010100. That's my mantissa."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Your mantissa looks sound. Now the exponent, which has to describe your shift. How many places did the point move, and what is that value as a 4 bit two's complement number?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Seven places, so the exponent is 7. In 4 bit two's complement that is 0111, since positives are plain binary. I had written 0100 before, which was 4."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Say your final pair out loud, mantissa then exponent, and add one sentence on why that mantissa counts as normalised."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Mantissa 010000010100, exponent 0111. It is normalised because the sign bit is 0 and the next bit is 1, so those two differ and the point sits right after the sign."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Part (a) is settled, so move to part (b). What is different about 65.20 compared with 65.25? Try writing 0.20 as a binary fraction, just a few places, and see what the pattern does."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "0.20 gives 0.0011 0011 0011 and it keeps repeating. So it never stops."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "If the pattern never stops and you only have 12 bits of mantissa, what has to happen to the value that actually gets stored? Give me the name of the effect."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "It gets rounded or cut off. So the stored number is near 65.20 but not exactly it. Loss of precision?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Yes. Now write it as an exam sentence with both ideas in it, one about the fraction and one about the effect on the stored value. Two sentences is enough."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "0.20 cannot be represented exactly in binary because it recurs, so the nearest value is stored and there is a loss of precision from the rounding."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "That covers both mark points. Do you want one to try yourself before we stop?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "Yeah, give me another one. Same system, or different bits?"
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Same system, and write the working, not just the bits. Try -12.75 and give me the mantissa and the exponent. The sign bit is the part to watch this time."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "I'll do that on paper later. Quick check on part b, is saying loss of precision because of rounding enough, or do I need the nearest values?"
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "You worked out the hard parts yourself today. You converted 65.25 into binary, moved the point to normalise the mantissa, read the exponent off the number of places you shifted, and then showed why 0.20 recurs and ends up rounded with a loss of precision. That is topic 13.3, floating-point representation and the format of binary floating-point real numbers. Go and put your own working next to the mark scheme for 1(a) and 1(b), and check which mark points you actually wrote down."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In the same 12 bit mantissa, 4 bit exponent two's complement system, how would you show that a value such as 0.1 cannot be stored exactly, even if the mantissa were made longer?",
+  "what_a_good_answer_includes": [
+   "the fractional part is a recurring binary fraction so it has no exact finite form",
+   "the mantissa has a fixed number of bits, so the stored value is the nearest representable one",
+   "this produces a rounding error or truncation and therefore a loss of precision",
+   "the error gets smaller with more mantissa bits but does not disappear"
+  ],
+  "mark_scheme_link": "Part (b) mark points: the decimal fraction cannot be represented exactly, therefore a loss of precision from rounding or truncation.",
+  "common_mistakes": [
+   "converting only the integer part and forgetting the fraction",
+   "shifting the point the wrong way, or writing an exponent that does not match the shift",
+   "writing the exponent as plain binary when a negative exponent is needed",
+   "describing part (b) as overflow or as the number being too large to store",
+   "saying the value cannot be stored at all instead of saying it is stored with reduced precision"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

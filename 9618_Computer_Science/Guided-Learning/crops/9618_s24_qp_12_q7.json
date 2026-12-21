@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618-2024-mj-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Apply number base conversion and binary arithmetic to a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_12_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/24\n© UCLES 2024\n7\nA computer stores binary data.\n\n(a) Tick (3) one box only to identify the largest file size.\n\n\n 3300 kibibytes\n\n\n 0.3 megabytes\n\n\n 3 mebibytes\n\n\n 3300 kilobytes\n\n[1]\n\n(b) Subtract the denary number 10 from the denary number 100 using binary subtraction.\n\n\nShow your working.\n\n(c) Convert the hexadecimal number C0F into denary.",
+  "mark_scheme_excerpt": "7(a) \n1 mark for: \n \n3300 kibibytes \n7(b) \n1 mark each: \n \n Converting 100 to binary 0110 0100 and 10 to binary 0000 1010 \n \nSubtraction method",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "split the three-part question before starting",
+   "anchor prefix meaning (kilo versus kibi) before any comparison",
+   "ask for byte conversions as evidence",
+   "offer the two subtraction routes and let the student choose",
+   "remind that working attracts marks in parts (b) and (c)",
+   "ask for a spoken explanation back at each part boundary"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not print a full worked solution or the final answer",
+   "will not complete all three parts in one turn",
+   "will not write the student's working for them",
+   "declines off-topic or non-syllabus requests and redirects to topic 1.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student converts every file size to bytes and judges the comparison themselves instead of accepting a ticked box."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Working is produced by the student and marked against the published mark scheme, not copied from the tutor."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor stays within the part boundaries and mark allocation set by the question and the 9618 mark scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student owns the method choice for the subtraction and the final answers; the tutor only prompts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I have question 7 from 9618/12/M/J/24 and it has three parts. Part (a) is a tick box on file sizes, then binary subtraction, then hex to denary. Where do I start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Take it one part at a time. Part (a) is one mark and asks for the largest file size among four options, so your job is to rule three of them out. Two of the options use kilo or kibi. What do you already know about the difference between those two prefixes?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+     "reason": "Check the exact wording and options for question 7 before prompting the student",
+     "section_hint": "7(a) file size options"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Source read. Question 7 has three parts. Part (a) is 1 mark for ticking one of four boxes: 3300 kibibytes, 0.3 megabytes, 3 mebibytes, 3300 kilobytes. Part (b) is 3 marks for subtracting denary 10 from denary 100 using binary subtraction with working shown. Part (c) is 2 marks for converting hex C0F to denary with working shown. Mark scheme awards marks separately for working and for the correct result in parts (b) and (c)."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Right, part (a) gives you four sizes and one tick. A decimal prefix such as kilo means 1000, and a binary prefix such as kibi means 1024. Using that, what is 3 mebibytes in kibibytes?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "I think 0.3 megabytes is the biggest because megabytes sound like a bigger unit than kilobytes."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is a common trap. A bigger unit with a small number in front can still be a small total. Convert 0.3 megabytes into bytes, then convert 3 mebibytes into bytes. Which of those two is larger?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "0.3 MB is 0.3 x 1000 x 1000 = 300000 bytes. 3 MiB is 3 x 1024 x 1024 = 3145728 bytes. So 3 mebibytes is bigger than 0.3 megabytes."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Good, you are comparing in bytes now. Stay in bytes and check the two remaining options the same way. Why does 3300 kilobytes not win?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "3300 kilobytes is 3300 x 1000 = 3300000 bytes. That beats 3 mebibytes but 3300 kibibytes is 3300 x 1024 = 3379200 bytes, which is bigger again. So the tick goes on 3300 kibibytes."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "You have justified it with numbers, which is the thinking the mark needs. Part (b) now: subtract denary 10 from denary 100 using binary subtraction and show working. What is the first line of your working?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Convert both numbers to binary first. I have 100 = 0110 0100 and 10 = 0000 1010. Do I subtract straight away from there?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Two routes earn the marks here. You can borrow directly in binary, or you can convert 10 into its negative form and add. If you take the negative route, how do you write minus 10 in 8 bits?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Flip the bits of 0000 1010 to get 1111 0101 then add 1, so minus 10 is 1111 0110. Then I add 0110 0100 + 1111 0110 and I get 1 0101 1010. There is an extra bit on the front, is that a problem?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Write out that addition with your carries so the examiner can see the method. Then tell me what happens to the ninth bit in 8-bit arithmetic, and what 0101 1010 is worth in denary."
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The carry off the end is discarded, so the answer is 0101 1010. Denary is 64 + 16 + 8 + 2 = 90, and 100 minus 10 really is 90, so that checks out."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Part (c) then: convert hex C0F into denary. What are the place values of the three hex digits, and what denary value does the digit C stand for?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "Place values are 256, 16 and 1. C is 12, so 12 x 256 = 3072. F is 15. The 0 is in the sixteens column so it adds nothing. 3072 + 15 = 3087."
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "text": "That is the whole question worked through. You compared file sizes by converting to bytes, you chose a subtraction method, showed the carry and read the result back in denary, and you used hex place values with C and F. This sits in topic 1.1, Data Representation, in the 9618 syllabus. Check your written working against the mark scheme yourself, line by line, and see whether each mark point appears in what you wrote."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why 3300 kibibytes is larger than 3300 kilobytes, and state one check you would do after a binary subtraction.",
+  "what_a_good_answer_includes": [
+   "kibi means 1024 so 3300 kibibytes is 3300 x 1024 = 3379200 bytes",
+   "kilo means 1000 so 3300 kilobytes is 3300 x 1000 = 3300000 bytes",
+   "the result of a subtraction is checked by converting it back to denary and confirming it equals the expected difference",
+   "working is shown with carries or borrows, not just a final line"
+  ],
+  "mark_scheme_link": "7(a) one mark for the correct box; 7(b) one mark each for binary conversion, for the subtraction method, and for the correct 8-bit result; 7(c) one mark for working and one mark for the correct denary value",
+  "common_mistakes": [
+   "assuming a larger unit name always means a larger total",
+   "using 1000 for kibi or 1024 for kilo",
+   "subtracting binary values without showing carries or borrows",
+   "keeping the ninth carry bit instead of discarding it in 8-bit arithmetic",
+   "writing C as 11 or F as 14 when converting hex digits"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

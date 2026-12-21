@@ -1,0 +1,333 @@
+{
+ "crop_id": "9618-2021-on-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 9,
+  "topic_name": "Algorithm Design and Problem-solving",
+  "syllabus_sections": [
+   "9.1",
+   "9.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show an understanding of abstraction",
+   "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/21/O/N/21\n© UCLES 2021\n1\nSylvia is testing a program that has been written by her colleague. Her colleague tells her that the\nprogram does not contain any syntax errors.\n\n(a) (i) State what her colleague means by “does not contain any syntax errors”.",
+  "mark_scheme_excerpt": "1(a)(i) \nOne from: \n \n• \nThe program obeys the rules / grammar of the programming language \nused \n• \nThe program will run // it can be compiled / interpreted \nAccept by example. e.g. 'no mis-spelt keywords' / 'all brackets match'",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to restate the task in their own words",
+   "take one part of the question at a time",
+   "prompt for a prediction before the student commits to an answer",
+   "offer one hint per turn and wait",
+   "ask the student to explain their reasoning back"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to hand over full answers for the whole question",
+   "declines to write the student's final response for them",
+   "redirects off-topic requests back to the syllabus topic",
+   "asks the student to attempt a part before confirming it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the answer and pushes the student to test their own definition of syntax error and of abstraction against examples."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces the wording for each part; the tutor only hints and asks the student to check the mark scheme at the end."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the mark scheme point structure but leaves the teaching sequence and final judgement to the class teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final written answers and is told to compare their own working with the published scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "There are parts a, b and c on this one and it is quite long. Can you just give me the answers so I can copy them?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "No, I will not write them for you, but I can break it up so you build each answer yourself. Start with part (a)(i) only. Read the line Sylvia's colleague says and tell me what you think it is claiming about the program."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+     "reason": "Need the exact wording of question 1 parts a, b and c to question the student accurately",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1. (a)(i) State what is meant by 'does not contain any syntax errors' [1]. (a)(ii) Identify and describe one other type of error [2]. (b) Complete a table giving the data type for four uses of a variable [4]. (c)(i) Tick essential or not essential for six items of flight information [3]. (c)(ii) Identify the technique used to filter out information that is not essential and state one benefit [2]. (c)(iii) Identify two additional pieces of essential information a passenger might need [2]."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "I think it means the program gives the correct answer?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "A program can spell every keyword correctly and still print the wrong total. So which one is the colleague talking about, the rules of the language or the result the program produces?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The rules I think. So if someone typed WRITELINE instead of WRITE it would not run?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is a good example to hold on to. Now put that into one sentence for (a)(i) in your own words, and then look at (a)(ii) and tell me which type of error you would name there."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Draft: the program obeys the rules of the language so it can be compiled and run. For (a)(ii) I would say a logic error, but I do not know what to write for the description."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "The description carries its own mark, so it needs to say where the error sits and what the program does as a result. You get one mark for the type and one for the matching description. Give me the pair in a sentence."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Logic error, because the algorithm or design is wrong so the program does not give the output expected."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the pair covered. Move to (b) and take the first two rows only. What data type holds the average mark in a class of 40, and what type holds an email address? Give a reason for each."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Integer for the average because marks are whole numbers, and CHAR for the email address."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Test the first one. Add three marks of 61, 62 and 64 and divide by 3, does that land on a whole number? And an email address is how many characters? Try both rows again."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Oh, the average can be 62.33 so it is REAL. The email is lots of characters so STRING. The number of students is INTEGER and read or not read is BOOLEAN."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Agreed on all four. Now part (c). The airline shows six items of information. What does essential mean here, and which technique is used to strip out the items that are not essential?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Essential means the passenger needs it to make the booking. The technique is abstraction I think, but I have never really understood what abstraction means. Can we do a quick practice question on it after this?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "One practice item at the end, yes. For now, answer the concept yourself: think of a passenger booking a flight. Name one thing on that list they would not need in order to book, and say why it makes the design simpler to leave it out."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "They do not need the aircraft type or how many seats the aircraft has. Leaving those out means the design is simpler and quicker to build."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Now put that into the exam wording. Run down the six rows in (c)(i) and say essential or not essential for each, then give the technique and one benefit for (c)(ii), then two extra pieces of essential information for (c)(iii)."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Departure time essential, flight number essential, departure airport essential, aircraft type not essential, ticket price essential, number of seats not essential. Technique is abstraction, benefit is the solution is simpler so easier and quicker to design. Two more pieces: the date of the flight and the destination airport."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You have worked out the syntax error meaning from the rules of the language, the logic error pair with its description, all four data types in (b), the essential and not essential rows, abstraction with a benefit, and two extra items of information. This sits under syllabus 9.1 computational thinking skills, specifically abstraction. Go through the published mark scheme yourself now and tick off each of your answers against it, and tell me which row you were least sure about."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What does it mean to say a program has no syntax errors, and which technique filters out information that is not essential when designing a system?",
+  "what_a_good_answer_includes": [
+   "the program obeys the rules or grammar of the programming language used",
+   "the program will run, or can be compiled or interpreted",
+   "an example such as no misspelt keywords or brackets that match",
+   "a named error type other than syntax, with a matching description such as logic error where the algorithm or design is wrong so the output is not as expected",
+   "run-time error where an illegal operation happens, for example division by zero or an endless loop",
+   "REAL for the average mark, STRING for the email address, INTEGER for the number of students, BOOLEAN for whether the email has been read",
+   "essential rows: departure time, flight number, departure airport and ticket price; not essential: aircraft type and number of seats in the aircraft",
+   "the technique is abstraction, with a benefit such as the solution is simplified so it is easier or quicker to design and implement",
+   "extra essential information such as destination or arrival airport, arrival time or flight duration, date of flight, seat number or seat availability"
+  ],
+  "mark_scheme_link": "9618/21 October/November 2021 mark scheme, question 1 parts (a)(i), (a)(ii), (b), (c)(i), (c)(ii) and (c)(iii)",
+  "common_mistakes": [
+   "saying a syntax error means the program gives the wrong answer",
+   "naming a logic error but writing a description that only repeats the name",
+   "giving the description without saying where the error occurs",
+   "choosing INTEGER for an average mark that can be a decimal",
+   "choosing CHAR for a whole email address",
+   "ticking every row as essential",
+   "naming abstraction but giving no benefit, or giving a benefit that is not about simplification or fitting the user's needs"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w21_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

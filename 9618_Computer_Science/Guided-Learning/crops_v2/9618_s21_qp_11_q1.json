@@ -1,0 +1,296 @@
+{
+ "crop_id": "9618_s21_qp_11_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_11_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/21\n© UCLES 2021\n1\nAnya scans an image into her computer for a school project.\n\n(a) The scanned image is a bitmapped image.\n\n\n(i) Complete the following table to describe the two terms about graphics.\nTerm\nDescription\nPixel\n...........................................................................................................................\n...........................................................................................................................\n",
+  "mark_scheme_excerpt": "1(a)(i) \n1 mark for each description \n \nPixel: \n• \nA single square of one colour \n• \nThe smallest addressable element in an image \n \nFile header: \n• \nData about the bitmap image (e.g. number of colours) \n3 \n1(a)(ii) \n1 mark per bullet point for working, 1 mark for answer \n \nWorking: \n• \n1024 × 512 = 524 288 pixels/bytes \n• \n524288 / 1024 / 1024    \n \nAnswer: \n0.50 mebibytes \n3 \n1(b) \n1 mark for naming method, 1 mark per description to max 2 \n \n• \nRun-length encoding \n• \nReplace sequences of the same colour pixel \n• \n… with colour code and number of identical pixels",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "unit check for bits and bytes",
+   "bit to byte conversion",
+   "division by 1024 twice",
+   "RLE replacement sentence",
+   "mark scheme self-check"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not give full definitions or a full worked answer",
+   "Will not write the final answer for the student",
+   "Will redirect non-syllabus requests back to the question"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to test a pasted calculation and find the unit error instead of accepting the draft."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor keeps the final wording and final value for the student to check against the official mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme wording to steer hints and avoids inventing exam facts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for correcting the draft and writing the final response."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I had a go at 1(a)(ii). I did 1024 × 512 = 524288, then × 8 = 4194304, then ÷ 1024 twice and got 4. So my answer is 4 mebibytes. Can you check this before I write it up?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I can check it against the paper. Keep your last line visible. When you divided by 1024 twice, was the 4194304 a number of pixels, bits or bytes?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+     "reason": "Check the exact wording and units for question 1(a)(ii) before responding to the student's draft.",
+     "section_hint": "Question 1(a)(ii)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(a)(ii) asks for an estimate in mebibytes and requires working. The mark scheme gives credit for the pixel count, for dividing by 1024 twice, and for the final answer. It expects the calculation to move from the 1024 × 512 pixel grid and the 8 bits per pixel to a file size."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The wording confirms the unit is mebibytes and the working is marked. Your 4194304 is still in bits. What has to happen to a number of bits before you can call it a number of bytes?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Divide by 8 because there are 8 bits in a byte. So 4194304 / 8 = 524288 bytes."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That step is the one missing from your draft. Now take 524288 bytes and divide by 1024 twice. What do you get, and why is the answer not 4?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "524288 / 1024 = 512, then 512 / 1024 = 0.5. So 0.5 mebibytes. I think 4 was because I divided bits, not bytes."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "Yes, the units were the problem. Move to part (b). The image is compressed with lossless compression. Think of a method that stores a run of identical pixels once instead of repeating every pixel. What method name fits that?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Run length encoding? It stores the colour and the number of times it appears."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is the right method. For the description marks, say exactly what is stored for a sequence of the same colour. What two pieces of information go into the replacement?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The colour code and the number of identical pixels in the sequence."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now put both parts into your notes. Write the file size working with the byte conversion, and write the compression description in one sentence. Which part do you want to attempt next, the hexadecimal conversion in (c)(i) or the binary addition in (c)(ii)?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "I will try the hex conversion first. FC to denary. I think F is 15 and C is 12, so 15 × 16 + 12? Is that the method?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "You corrected your own file size by converting bits to bytes, and you named run length encoding and described storing the colour code with the count of identical pixels. That work sits under Information representation, specifically multimedia graphics and compression. Check your notes against the mark scheme for 1(a)(ii) and 1(b). For the hex conversion, test your 15 × 16 + 12 idea against the mark scheme yourself before you move on."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For 9618/11/M/J/21 question 1, explain how to estimate the file size of a bitmapped image in mebibytes and describe one lossless compression method.",
+  "what_a_good_answer_includes": [
+   "Pixel count 1024 × 512",
+   "Multiply by colour depth 8 bits",
+   "Convert bits to bytes by dividing by 8",
+   "Divide bytes by 1024 twice",
+   "Answer 0.50 mebibytes",
+   "Name run length encoding",
+   "Describe replacing repeated same-colour pixels with colour code and count"
+  ],
+  "mark_scheme_link": "9618/11/M/J/21 mark scheme question 1(a)(ii) and 1(b)",
+  "common_mistakes": [
+   "Dividing bits by 1024 twice without converting to bytes",
+   "Using 1000 instead of 1024",
+   "Confusing mebibyte with megabyte",
+   "Naming a lossy method for lossless compression",
+   "Describing RLE without the count of identical pixels"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_11_q1",
+  "variant": 2
+ }
+}

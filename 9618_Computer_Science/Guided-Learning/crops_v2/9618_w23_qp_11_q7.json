@@ -1,0 +1,293 @@
+{
+ "crop_id": "9618_w23_qp_11_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for input, output, primary memory and secondary (including removable) storage",
+   "Show understanding of the purpose and role of hardware components within a computer system"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_11_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+  "question_number": 7,
+  "paper": 1,
+  "variant": 1,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/11/O/N/23\n© UCLES 2023\n7\n(a) Describe the principal operations of a 3D printer.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) Describe the purpose of a temperature sensor within the 3D printer.",
+  "mark_scheme_excerpt": "7(a) \n1 mark for each bullet point (max 3) \n3 \n \nGeneric mark points: \n• \nAdditive manufacturing \n• \nUses a digital 3D model or a Computer Aided Design (CAD) (file) \n• \nBuilds up the model one layer at a time \n• \n...starting from the bottom \n• \n...using x, y and z co-ordinates \n• \nThe material is fused / cured together layer by layer",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to locate the faulty verb in their own draft",
+   "name the mark scheme heading only, not the explanation",
+   "split the question into its three parts and take them one at a time",
+   "prompt recall of RAM differences through cost and density rather than a definition",
+   "ask the student to restate each point in their own words before moving on"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the final answers for (a), (b) or (c)",
+   "will not paste a model answer or a full mark scheme list",
+   "will not mark the student's work for them",
+   "will not answer questions outside the 9618 syllabus, redirects to topic 3.1"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own draft against the mark scheme heading and corrects the subtractive misconception themselves rather than receiving a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor refuses to supply model answers and asks the student to produce the points in their own words before comparing with the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolds and hints are sequenced by the tutor and remain under teacher review; staff can switch to direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written answer and is told to verify their working against the mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I wrote a draft for 7(a) and 7(b). Can you check it? I put: the 3D printer cuts the shape out of a block of plastic using a laser beam, it takes a picture from the computer, and the sensor keeps the room at the right temperature so nothing melts."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I open the paper, read your first sentence back. Find the verb that says the plastic is being taken away. Which word is it?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+     "reason": "Need the exact wording of question 7 parts (a) to (c) so the student's draft can be checked against the real question.",
+     "section_hint": "Question 7"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7 has three parts. Part (a) is 3 marks and asks for the principal operations of a 3D printer. Part (b) is 2 marks and asks for the purpose of a temperature sensor inside the printer. Part (c) is 2 marks and asks for two advantages of the printer having DRAM instead of SRAM. The mark scheme for part (a) opens with the heading additive manufacturing, then refers to a digital 3D model or CAD file, building layer by layer, and x, y and z co-ordinates. Part (b) rewards points about temperature of the object and temperature of the material. Part (c) rewards cost, bit density and access speed."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "The mark scheme's first heading for 7(a) is additive manufacturing. Your draft has a laser cutting material away. In one sentence, what do you think additive means here?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Adding something? So it is not cutting it out of a block, it puts material on instead."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "You wrote that it takes a picture from the computer. What would the mark scheme call that file instead?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "A CAD file? I do not know what CAD stands for though."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "CAD is Computer Aided Design, and the file holds the digital 3D model. So in order: what does the printer do with that model, and which extra axis does it need that a normal page printer does not use?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "It adds the material one layer at a time, starting at the bottom. And it uses x, y and z, so z is the new one."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "That is three points for part (a), so put the pen down on that part. Now your draft said the sensor keeps the room at the right temperature. Where does the sensor actually sit, what is it measuring there, and what could go wrong if it were missing?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "The temperature of the material being used, and maybe the object being printed too. Without it the material could overheat or not be hot enough to push through."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Part (b) is covered. Last part: the printer has 1 GB of DRAM rather than SRAM. Think about cost per unit and how many bits fit on one chip. What does that tell you about why DRAM is picked here?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "DRAM is cheaper per bit and you get more bits on a chip. And the printer does not really need fast access, so the slower speed is fine."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Stop there and write your three answers out. You worked out for yourself that 3D printing is additive rather than subtractive, that it works from a CAD file, that it builds layer by layer from the bottom using x, y and z, that the temperature sensor watches the material and the object being printed to stop overheating or underheating, and that DRAM wins on cost per unit, bit density and not needing fast access. That is syllabus 3.1, hardware and computers and their components. Now open the mark scheme for question 7 and check each of your points against it yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Describe the principal operations of a 3D printer, the purpose of its temperature sensor, and two advantages of using DRAM rather than SRAM in the printer.",
+  "what_a_good_answer_includes": [
+   "part (a): that 3D printing is additive manufacturing",
+   "part (a): that it works from a digital 3D model or CAD file",
+   "part (a): that the model is built one layer at a time, starting from the bottom, using x, y and z co-ordinates",
+   "part (a): a named method and a matching detail, for example FDM with heated material pushed through a nozzle, SLA with UV laser and photosensitive resin, DLP with arc lamps and liquid resin, SLS with a laser and powdered material",
+   "part (b): to prevent overheating or to ensure the material is hot enough, by identifying the temperature of the object being printed and the temperature of the material being used",
+   "part (c): lower cost per unit, higher bit density so more data per chip, and fast access speed not being needed"
+  ],
+  "mark_scheme_link": "9618/11/O/N/23 mark scheme, question 7 parts (a), (b) and (c)",
+  "common_mistakes": [
+   "describing 3D printing as cutting or removing material, like a milling machine",
+   "calling the source file a picture or image instead of a digital 3D model or CAD file",
+   "saying the temperature sensor measures the room temperature",
+   "describing the sensor as a safety cut out only, with no mention of the material or the object being printed",
+   "saying DRAM is faster than SRAM instead of focusing on cost and density"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_11.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w23_qp_11_q7",
+  "variant": 2
+ }
+}

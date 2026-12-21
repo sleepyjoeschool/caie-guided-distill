@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_w22_qp_31_q7-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Produce truth tables for logic circuits including half adders and full adders",
+   "Use Karnaugh maps to simplify Boolean expressions"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_31_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "7\n9618/31/O/N/22\n© UCLES 2022\n[Turn over\n7\n(a) Complete the Karnaugh map (K-map) for the Boolean expression.\nZ = ¯A. B. ¯C. ¯D + ¯A. B. ¯C. D + A. B. ¯C. ¯D + A. B. ¯C. D + A. ¯B. ¯C. ¯D + A. ¯B. ¯C. D\n00\n00\n01\n11\n10\nAB\nCD\n01\n11\n10\n\n[2]\n\n(b) Draw loop(s) around appropriate group(s) in the K-map to produce an optimal sum-of-products.",
+  "mark_scheme_excerpt": "7(a) \nTwo marks if no errors present \n2 \nOne mark if one error present \n \n \nAB \n00 \n01 \n11 \n10 \nCD \n00 \n0 \n1 \n1 \n1 \n01 \n0 \n1 \n1 \n1 \n11 \n0 \n0 \n0 \n0 \n10 \n0 \n0 \n0 \n0 \n7(b) \nOne mark for correct loop (Max 2) \n2 \n© UCLES 2022",
+  "insert_used": false,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Read the Gray code headings on both axes before placing any 1s",
+   "Map one product term to one cell, then repeat",
+   "Compare group sizes 1, 2, 4, 8 and reject groups of three",
+   "Allow a 1 to sit in more than one loop when it makes a bigger group",
+   "Identify the literals that stay constant across a group",
+   "Factor out a literal shared by two product terms"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I will not write the final simplified expression for you; I will ask you to test your own loops and factorising",
+   "I will not confirm a full answer before you have checked your grouping against the question",
+   "I will redirect off-topic requests back to question 7 and K-map simplification"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each loop and explains why a larger overlapping group changes the product term."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not supply the final expression, so the student must complete and check the working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor uses the mark scheme structure to sequence prompts and leaves the final judgement to the student and teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final answer and for checking it against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've filled in the K-map for 7a and drawn loops for 7b. I put a loop of four on the left and a loop of two on the right because I didn't want to reuse any 1s. Can you check if my loops are right?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+     "reason": "Need the exact wording and K-map grid for question 7 before checking the student's draft",
+     "section_hint": "Question 7, parts (a) to (c), K-map grid and Boolean expression"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 7 gives a 4x4 K-map with AB across the top in the order 00, 01, 11, 10 and CD down the side in the order 00, 01, 11, 10. Part (a) asks the student to complete the map for Z, which has six product terms. Part (b) asks for loops that produce an optimal sum-of-products. Part (c) asks for a simplified sum-of-products and then the simplest form."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let's check your grid before the loops. Pick the term A' B C' D' and tell me which column and row it lands in, using the AB and CD headings. Which cell do you mark with a 1?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "A' is 0 and B is 1, so AB is 01. C' is 0 and D' is 0, so CD is 00. That is row 00, column 01. The rest should follow the same pattern."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "tool_call": {
+    "name": "get_mark_scheme_summary",
+    "arguments": {
+     "question_id": "9618_w22_qp_31_q7",
+     "part": "7(a)-(c)"
+    }
+   }
+  },
+  {
+   "turn": 7,
+   "role": "tool",
+   "text": "Mark scheme summary: 7(a) is worth 2 marks, 2 if no errors and 1 if one error. 7(b) is worth 2 marks, 1 mark for each correct loop. 7(c) is worth 3 marks: one for any correct Boolean term, one for correct terms and operator with no other terms, one for the simplest form."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That cell is right. Now the loops. You kept the right-hand 1s in their own pair so no 1 was reused. In part (b), what do you think the word optimal means for a K-map?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Smallest expression? So the biggest loops possible, I think. But if I make a bigger loop I have to reuse a 1, and I thought that was not allowed."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That is the belief to test. A 1 can sit inside more than one loop if it helps make a larger group. Look at columns 01 and 11 in rows 00 and 01. What group size could those cells make together?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "They are next to each other, so four cells. But those cells are already in my left loop. Do you mean I can draw another loop over them?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes, overlapping loops are allowed and often needed. Now try a second group of four using columns 11 and 10 in rows 00 and 01. Which literals stay the same across that block?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "A is 1 in both of those columns, and C is 0 in both rows. So the term is A C' with a bar over the C? And the left loop gives B C'? I can see both terms have C' with a bar."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out the loop rule yourself: you tested your pair, found that sharing 1s is allowed, and turned it into a second group of four. You also spotted the literal shared by your two product terms. That is K-map simplification in 15.2 Boolean algebra and logic circuits. Finish the factorising step in your own words, then compare your looped map and final line with the mark scheme to see which parts of 7(b) and 7(c) your working matches."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Complete the K-map for Z, draw the optimal loops, and write the simplified and simplest sum-of-products forms.",
+  "what_a_good_answer_includes": [
+   "Six 1s placed in the correct cells using the AB and CD Gray code headings",
+   "Two overlapping loops of four cells, one covering columns 01 and 11 in rows 00 and 01 and one covering columns 11 and 10 in the same two rows",
+   "The product term for the left loop and the product term for the overlapping right loop",
+   "A simplified sum-of-products with no redundant terms",
+   "A simplest form obtained by factoring the literal common to both terms"
+  ],
+  "mark_scheme_link": "7(a) 2 marks for an error-free map, 1 mark for one error; 7(b) 1 mark per correct loop, maximum 2; 7(c) 1 mark for any correct Boolean term, 1 mark for correct terms and operator with no other terms, 1 mark for the simplest form.",
+  "common_mistakes": [
+   "Trying to loop a group of three 1s",
+   "Refusing to overlap loops, which leaves a redundant pair and an extra term",
+   "Swapping the AB and CD axes when filling the map",
+   "Forgetting to factor the common literal in the final step so the expression is simplified but not simplest"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_31_q7",
+  "variant": 2
+ }
+}

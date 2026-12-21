@@ -1,0 +1,343 @@
+{
+ "crop_id": "9618-s22-qp-21-q1-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Select and use appropriate data types for a problem",
+   "solution"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "1(a) A programmer draws a program flowchart to show the sequence of steps required to solve a problem. Give the technical term for a sequence of steps that describe how to solve a problem. [1] (b) The table lists some of the variables used in a program. (i) Complete the table by writing the most appropriate data type for each variable. Temp Stores the average temperature / PetName Stores the name of my pet / MyDOB To calculate the number of days until my next birthday / LightOn Stores state of light; light is only on or off [4]",
+  "mark_scheme_excerpt": "1(a) An algorithm 1 1(b)(i) Variable Use of variable Data type Temp Stores the average temperature REAL / PetName Stores the name of my pet STRING / MyDOB To calculate how many days until my next birthday DATE / LightOn Stores state of light; light is only on or off BOOLEAN / One mark for each data type 1(b)(ii) One mark for variable name, and one for reason. Variable: Temp. Reason: Name does not indicate what the variable is used for",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall of data type meanings before naming a type",
+   "read the function signature from the insert before evaluating",
+   "work each expression inside out",
+   "check each answer against the use of the variable in the table"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give full written answers to the whole question",
+   "declines off-topic requests and redirects to syllabus topic 10",
+   "declines to confirm marks or grades"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student evaluates each expression and justifies each data type choice rather than copying answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the completed table; the student writes their own answers and checks them against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor follows the 9618 mark scheme and insert function definitions as supplied, and hands final marking to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays accountable for the final wording of each answer and for checking their own working."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Can you just give me the answers for question 1? I missed this lesson."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I will not fill in the table for you, but I will walk you through it piece by piece. Start with part (a): a flowchart shows a sequence of steps that solve a problem. What is the one technical term for that sequence of steps?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "A program? Or maybe pseudocode?"
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+     "reason": "Need the exact wording of question 1 and the variable table before hinting",
+     "section_hint": "Question 1 parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 1(a) asks for the technical term for a sequence of steps describing how to solve a problem, 1 mark. 1(b)(i) is a four row table: Temp stores the average temperature, PetName stores the name of my pet, MyDOB is used to calculate days until next birthday, LightOn stores state of light, on or off. 1(b)(ii) asks for the variable that is not good practice plus a reason, 2 marks. 1(c) asks for four expressions to be evaluated: INT((31 / 3) + 1), MID(TO_UPPER(\"Version\"), 4, 2), TRUE AND (NOT FALSE), NUM_TO_STR(27 MOD 3)."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Neither of those words matches the definition of a set of steps that solves a problem. Think of the planning stage before code: programmers write a named, step by step set of instructions. What word starting with A describes that?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Algorithm? Is that right?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the word you want, so write it in the answer line for 1(a). Now to part (b)(i). Take the first row only: Temp holds an average temperature, which can be something like 21.6. Which data type allows a number with a fractional part?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Integer? Because 21.6 could be rounded?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Careful. INTEGER holds whole numbers only. The word average suggests the value can have a decimal part, so which type keeps that decimal part? Say the word and also say why INTEGER would lose information."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Real then. Integer would chop off the .6. What about PetName, is that just a string?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Yes, PetName holds text, and the data type for text is STRING. Now the row MyDOB: it is used to work out how many days until the next birthday. Can you store that as a string and still do the days calculation easily? What type is designed for a date?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "DATE. And LightOn is only on or off so that is boolean."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Good. Now part (b)(ii): one of those four names is poor practice. Look at Temp and compare it with MyDOB and LightOn. Which name fails to say what the variable is used for?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Temp? Because it could be temperature or temporary? The others say what they are."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "That reasoning fits the mark scheme point about the name not indicating what the variable is used for, so write it as one mark for the variable and one for the reason. Now part (c). Start with INT((31 / 3) + 1). Do the division first, then add 1, then apply INT. What do you get after each of those three steps?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "31 divided by 3 is 10.333, plus 1 is 11.333. INT makes it 11."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "That is the first row done. Next is MID(TO_UPPER(\"Version\"), 4, 2). Work from the inside out. What does TO_UPPER(\"Version\") give you, and then which two characters does MID pick out starting at position 4?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "TO_UPPER gives VERSION. Positions: V is 1, E is 2, R is 3, S is 4. So positions 4 and 5 are S and I. Is the answer SI in quotes?"
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "The function returns a string, so it needs the quotes. Keep that habit. Now TRUE AND (NOT FALSE). What does NOT FALSE evaluate to first, and then what does TRUE AND that value give?"
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "NOT FALSE is TRUE, so TRUE AND TRUE is TRUE."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Last row: NUM_TO_STR(27 MOD 3). What is 27 MOD 3, and what does NUM_TO_STR do to that value, given it returns a string?"
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "27 MOD 3 is 0 because 27 divides exactly. So the string is \"0\". Wait, does MOD give the remainder or the division result?"
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "MOD gives the remainder, which is what you used to get 0. So write the answer as the string \"0\" with quotes. Now explain back to me in one sentence why MyDOB gets DATE rather than STRING, so I know the reasoning is yours."
+  },
+  {
+   "turn": 25,
+   "role": "student",
+   "text": "Because a date is its own data type and the program needs to do date arithmetic on it, like counting days to the next birthday. A string would just be characters."
+  },
+  {
+   "turn": 26,
+   "role": "tutor",
+   "text": "That is the reasoning I wanted. You worked out the term algorithm, chose REAL, STRING, DATE and BOOLEAN from how each variable is used, spotted Temp as the poor name, and evaluated all four expressions inside out. This sits under 9618 topic 10, data types and structures, section 10.1 on selecting appropriate data types. Check each of your written answers against the mark scheme yourself, part by part, and mark your own working before you hand it in."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the variable MyDOB, why is DATE a better choice than STRING, and what data type would you choose for a variable storing an average temperature that can have decimals?",
+  "what_a_good_answer_includes": [
+   "DATE is a distinct data type that supports date calculations such as finding days until a birthday",
+   "a string would only hold characters and would need converting before date arithmetic",
+   "an average temperature can have a fractional part so REAL is needed, not INTEGER",
+   "answers should use the exact data type names from the 9618 insert: INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE"
+  ],
+  "mark_scheme_link": "1(b)(i) awards one mark per row for the data type matching the stated use of the variable: REAL, STRING, DATE, BOOLEAN",
+  "common_mistakes": [
+   "choosing INTEGER for an average temperature",
+   "using STRING for a date because it looks like text",
+   "forgetting quotes around string results in 1(c)",
+   "applying MID positions from 0 instead of 1",
+   "confusing MOD with division and giving 9 instead of 0"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "Inserts/9618_s22_in_21.pdf"
+  ],
+  "validation_flags": []
+ }
+}

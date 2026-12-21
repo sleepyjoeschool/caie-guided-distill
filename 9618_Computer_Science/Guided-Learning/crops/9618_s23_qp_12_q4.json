@@ -1,0 +1,351 @@
+{
+ "crop_id": "9618-2023-mj-q24-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Represent data in binary, one's complement and hexadecimal, and apply logical shifts to binary values"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_12_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "9618/12/M/J/23\n© UCLES 2023\n[Turn over\n4\nData in a computer is stored in binary form.\n\n(a) State the number of unique binary values that can be represented in 16 bits.\n ............................................................................................................................................. [1]\n\n(b) Give the 8-bit one's complement representation of the denary number −120.\n\n\n",
+  "mark_scheme_excerpt": "4(a) \n216 // 65536 \n1 \n2 \n4(b) \n1 mark for working; 1 mark for answer \n \n \nWorking: +120 = 0111 1000 \n \nAnswer: 1000 0111 \n© UCLES 2023 \nPage 6 of 10",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "start each part with a smaller example before the exam numbers",
+   "ask for the rule in the student's own words before applying it",
+   "separate working line from final answer line",
+   "use the wording of the question to resolve confusion between one's and two's complement",
+   "ask the student to trace a shift one place at a time"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to hand over the four part answers on request",
+   "declines to write the full worked solution as a block",
+   "redirects off-syllabus or unrelated requests back to topic 1 data representation"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student works out the doubling pattern, the flip-only rule and the shift result, with the tutor questioning rather than supplying answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor refuses the request for direct answers and frames the mark scheme as something the student checks their own working against."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the paper wording and mark allocation to target the known confusion between one's and two's complement."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final checking of answers stays with the student and the teacher, not with the AI."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 4, the one with 16 bits, one's complement, hex A04 and a shift. There are four parts and I don't know where to start. Can you just give me the answers?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+     "reason": "Need the exact wording and mark allocation for question 4 before scaffolding each part",
+     "section_hint": "Question 4, parts (a) to (d)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 has four parts. (a) one mark, number of unique binary values in 16 bits. (b) two marks, 8-bit one's complement of -120, working shown. (c) two marks, convert hexadecimal A04 to denary, working shown. (d) one mark, result of a 2-place left logical shift on 0100 1111. No insert and no diagram are used."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the paper open. I won't hand you four answers, but we can walk down the parts. Start with (a) and forget 16 bits for a moment. How many different values can one single bit hold?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Two. A 0 and a 1."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now put two bits together, write out every combination you can make, and count them."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "00, 01, 10, 11. That's four. So each extra bit doubles it, and 16 bits is 2 to the 16, which is 65536."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is part (a) settled, and it only wants the number. Part (b) asks for the one's complement of -120 in 8 bits. Park the minus sign and tell me what +120 looks like in 8 bits."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "64, 32, 16 and 8 are set, so 0111 1000."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Write that as your working line. Now for the complement itself, what do you do to each of those eight bits?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "You flip them all. So 1000 0111. Then do I add 1 and get 1000 1000? What even is one's complement?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Two complements get mixed up here. One flips the bits and stops. The other flips the bits and then adds 1 to the least significant bit. Which one adds the 1, and which one does part (b) name?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Two's complement adds the 1. One's complement is just the flip, so my answer is 1000 0111."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The mark scheme splits that part into a mark for the working and a mark for the answer. What two lines will the examiner see in your answer space?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Working: +120 = 0111 1000, then invert each bit. Answer: 1000 0111."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Part (c) now. A04 is hexadecimal, so the three digits sit in different columns. Starting from the right, what is each column worth?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Right is 1, middle is 16, left is 256. And A means 10."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "So write the calculation that uses those place values, then give the total."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "10 times 256 is 2560, the 0 in the middle adds nothing, then plus 4. Total 2564."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Keep that working line visible because it earns a mark. Last part. Before you shift 0100 1111, tell me what a logical shift does to the bits and what fills the empty places."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "It slides the bits sideways. Left means two zeros come in at the right end. So 01001111 becomes 0011 1100."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Show me the two stages rather than jumping to the end, and tell me what happens to the bits pushed off the left end."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "First shift gives 10011110, second gives 00111100, so 0011 1100. The bits that fall off the left end are lost."
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Can you set me one more shift to try on my own before we finish?"
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Try a 1-place right logical shift on 1011 0100. Give me the result and say which bit is lost."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "Right shift by one, so 0101 1010, and the last 0 on the right drops off."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You worked all four parts yourself: the doubling pattern behind part (a), the flip-only rule for one's complement and how it differs from the version that adds 1, the place value method for turning hexadecimal into denary, and a left shift with zeros filling in while lost bits fall off the left end. This is topic 1, Information representation, the data representation work on binary, complements, hexadecimal and shifts. Now take your own working lines and your own answers and check each one against the mark scheme yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain in your own words how an 8-bit one's complement negative number is produced, and what a 2-place left logical shift does to an 8-bit pattern.",
+  "what_a_good_answer_includes": [
+   "states the positive value in 8-bit binary as the working step",
+   "inverts every bit for one's complement and does not add 1",
+   "names two's complement as the version that adds 1 to the least significant bit",
+   "left shift moves bits towards the most significant end with zeros entering at the right",
+   "two shifts multiply the value by four and the two leftmost bits are discarded",
+   "shows working before the answer where the part awards a working mark"
+  ],
+  "mark_scheme_link": "Part (b) 1 mark for working and 1 mark for the answer; part (c) 1 mark for working and 1 mark for the answer; parts (a) and (d) each one mark for the correct value",
+  "common_mistakes": [
+   "adding 1 after the flip in part (b), which gives the two's complement pattern",
+   "writing 2 to the power 16 as working only, or giving a value other than 65536 for part (a)",
+   "reading A as 11 or as 1 instead of 10 in part (c)",
+   "using place values of 16, 8, 1 or starting the columns from the left",
+   "shifting the opposite direction in part (d) or filling the gap with ones instead of zeros",
+   "giving a final answer with no working shown where the working carries a mark"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s23_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

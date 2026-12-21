@@ -1,0 +1,330 @@
+{
+ "crop_id": "9618-2022-on-q31-8-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 16,
+  "topic_name": "System Software",
+  "syllabus_sections": [
+   "16.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of how an OS can maximise the use of resources",
+   "Memory management is part of the purposes of an operating system, including virtual memory, paging and segmentation"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_31_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 1,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "8\n8\nVirtual memory, paging and segmentation are used in memory management.\n\n(a) Explain what is meant by virtual memory.\n ...................................................................................................................................................\n ...................................................................................................................................................\n ............................................................................................................................................. [3]\n\n(b) State one difference between paging and segmentation in the way memory is divided.",
+  "mark_scheme_excerpt": "8(a) \nOne mark for each correct point (Max 3) \n3 \n \n• \nDisk / secondary storage is used to extend the RAM / memory available \n• \n… so the CPU appears to be able to access more memory space than the available RAM  \n• \nOnly the data in use needs to be in main memory so data can be swapped between RAM and virtual memory as necessary \n• \nVirtual memory is created temporarily. \n8(b) \nOne mark for a correct statement about the difference between paging and segmentation e.g. \n1 \n \n• \nPaging allows the memory to be divided into fixed size blocks and \nSegmentation divides the memory into variable sized blocks.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "clarify the mark allocation before writing anything",
+   "recall what RAM does before introducing secondary storage",
+   "ask the student to predict what happens when RAM is full",
+   "take each mark in part (a) as a separate small step",
+   "ask the student to compare their draft with the key idea without giving the wording",
+   "use a wrong classmate statement to test the paging and segmentation difference"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to write the full answer for the student",
+   "declines to give mark scheme wording before the student has attempted the part",
+   "declines requests to finish the whole question in one turn",
+   "redirects off-topic or non-syllabus requests back to memory management in the OS"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to predict, justify and test a classmate's claim about paging rather than accepting a definition."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor will not supply finished answer wording and pushes the student to draft part (a) in their own words first."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The steps follow the teacher's plan for section 16.1, with each mark in part (a) handled as a separate idea."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the final written response and is told to check it against the mark scheme themselves."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 8 says explain virtual memory. I have read it twice and I still do not know what to write. Can you just tell me?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+     "reason": "Need the exact wording and mark allocation of question 8 before guiding the student.",
+     "section_hint": "Question 8, parts a and b"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 8 states that virtual memory, paging and segmentation are used in memory management. Part (a) asks the student to explain what is meant by virtual memory for 3 marks. Part (b) asks for one difference between paging and segmentation in the way memory is divided for 1 mark."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I will not hand you the answer, but I can get you there. Part (a) is worth three marks, so the examiner wants three separate points. Start with what RAM is doing while a program is running."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "RAM is where the running program and its data sit. It is fast."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good. Now imagine RAM is full but the CPU needs to work on another program. What other storage in the computer is still available, even if it is slower?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The hard drive or SSD. But that is really slow compared to RAM."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Yes, secondary storage. So if part of a program is kept on disk and only the parts in use stay in RAM, what does that do to the amount of memory the CPU seems to have?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "It makes it look bigger than the real RAM. Like the CPU thinks there is more memory than there actually is."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "16.1",
+     "subtopic": "Purposes of an Operating System, memory management"
+    }
+   }
+  },
+  {
+   "turn": 11,
+   "role": "tool",
+   "text": "Topic 16.1 Purposes of an Operating System. The outcome is showing understanding of how an OS can maximise the use of resources. Memory management appears under this section of the syllabus."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That fits, the OS is squeezing more use out of a limited resource. The third mark is about movement. If the CPU needs a page that is currently on disk, what has to happen, and who does it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The OS swaps it into RAM when it is needed and swaps something else out to disk."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Right. Draft part (a) now in your own words as three short points, then show me what you wrote before we move to part (b)."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Virtual memory uses secondary storage to extend the RAM. The CPU can access more memory than the actual RAM. Data is swapped between RAM and virtual memory when needed."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Each sentence is a separate point, which is what three marks needs. Check your second sentence though. Does it say the CPU appears to have more memory, or that it really has more memory? Which word matters there?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Appears. It does not really have more, it just looks like it does."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Now part (b), one mark only. Someone in my class said paging splits memory into blocks of different sizes. What do you make of that claim?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "That sounds wrong. I thought paging is fixed size blocks and segmentation is the one with different sizes."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Good correction. So write one sentence for part (b) that states the difference in how memory is divided, and tell me which one the compiler is responsible for."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "Paging divides memory into fixed size blocks and segmentation divides it into variable size blocks. The compiler works out the segment size."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "You worked out that virtual memory uses secondary storage to extend RAM, that the CPU appears to have access to more memory than the real RAM, and that data is swapped in and out as needed. You also corrected the claim about block sizes and gave a fixed versus variable difference. This is topic 16, System Software, section 16.1 on memory management in the operating system. Check your written answers for question 8 against the mark scheme and see which of your points match the accepted wording."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain what is meant by virtual memory for 3 marks and state one difference between paging and segmentation for 1 mark.",
+  "what_a_good_answer_includes": [
+   "a statement that disk or secondary storage is used to extend the available RAM",
+   "a statement that the CPU appears to be able to access more memory space than the RAM actually provides",
+   "a statement that only the data in use needs to be in main memory, with data swapped between RAM and virtual memory when needed",
+   "a correct contrast in how memory is divided, such as fixed size pages against variable size segments"
+  ],
+  "mark_scheme_link": "9618/31 October/November 2022 mark scheme, question 8: part (a) up to 3 marks with one mark per correct point, part (b) 1 mark for a correct difference statement",
+  "common_mistakes": [
+   "saying the CPU physically has more RAM rather than that it appears to",
+   "describing cache or ROM instead of virtual memory",
+   "saying paging uses variable size blocks",
+   "giving a part (b) difference that is not about how memory is divided"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

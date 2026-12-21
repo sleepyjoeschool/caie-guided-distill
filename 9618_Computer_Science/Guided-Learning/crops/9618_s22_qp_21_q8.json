@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2022-mj-q18-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an IF statement including the ELSE clause and nested IF statements",
+   "Use pseudocode to write a CASE structure",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write a post-condition loop",
+   "Use pseudocode to write a pre-condition loop",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 8,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/22\n© UCLES 2022\n8\nA program allows a user to save passwords used to login to websites. A stored password is\ninserted automatically when the user logs into the corresponding website.\n\nA student is developing a program to generate a password. The password will be of a fixed format,\nconsisting of three groups of four alphanumeric characters. The groups are separated by the\nhyphen character '-'.",
+  "mark_scheme_excerpt": "8(a) \n  DECLARE ThisRange : INTEGER \n  DECLARE ThisChar : CHAR \n \n  //First select the range \n  ThisRange  INT(RAND(3)) + 1 // 1 to 3 \n   \n  CASE OF ThisRange \n    1: ThisChar  CHR(INT(RAND(26) + 65)) // 65 to 90:  \n                                              'A' to 'Z' \n       ThisChar  LCASE(ThisChar)      // 'a' to 'z'",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Clarify the function parameter and return type",
+   "Label the two columns of Secret",
+   "Separate the match case from the loop control",
+   "Test the empty row misconception",
+   "Ask for a short pseudocode draft before comparing with the mark scheme"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "I cannot write the full pseudocode for you",
+   "I will not read out the mark scheme line by line",
+   "Ask for the next hint instead of the final answer"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to derive the loop conditions and test a wrong stopping condition instead of accepting a finished answer."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts the pseudocode and is told to check their own work against the mark scheme, not copy tutor text."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are tied to the 9618 mark scheme points for 8(b), including column comparison, Decrypt and the not-found warning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The final check stays with the student and teacher, and the tutor names the syllabus topic without awarding marks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on 8(b), FindPassword. I don't see how to search Secret when empty rows can be anywhere. Can you just give me the loop?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_21.txt",
+     "reason": "Need the insert function list for CHR, LCASE, NUM_TO_STR and string functions so the pseudocode hints use only allowed syntax.",
+     "section_hint": "String and Character Functions"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Insert gives string and character functions including LEFT, RIGHT, MID, LENGTH, LCASE, UCASE, TO_UPPER, TO_LOWER, NUM_TO_STR, STR_TO_NUM, IS_NUM, ASC and CHR. The question points to CHR for character generation. RAND and INT are used for random numbers."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I can't give you the loop, but I can help you build it. First, what does FindPassword take in as a parameter, and what must it send back? Then tell me which column of Secret holds the website name."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "It takes a website name as a string and returns the password. Column 1 is the website name?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Yes. Column 2 holds the encrypted password. On a row where Secret[Index, 1] equals the name you were given, what should the function do with the value in column 2?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Use Decrypt on Secret[Index, 2]? Then store the result in Password."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Right. Now the loop. The question says empty strings may occur anywhere, so you cannot stop at the first empty row. What condition should keep the WHILE loop going?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "While Index <= 500 and Secret[Index, 1] <> \"\"? Because empty means unused."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Careful. That would stop at the first unused row and miss a real domain later in the array. Think about what you are waiting for: finding the password, or reaching the end of the array. Which two conditions belong in the WHILE?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Keep going while Password is still empty and Index <= 500."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Now draft the inside of the loop. On a match you fill Password. What must the ELSE branch do so the index moves on and the loop does not repeat the same row forever?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "IF Secret[Index, 1] = Name THEN Password <- Decrypt(Secret[Index, 2]) ELSE Index <- Index + 1 ENDIF. Do I need DECLARE at the top, and what about when the name is not found?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Your draft has the right shape. You worked out that the function takes a website name, compares column 1, uses Decrypt on column 2, keeps looping while Password is empty and Index <= 500, and moves the index in the ELSE branch. That is the 2D array search and subroutine topic from 11.1 to 11.3. Your questions about DECLARE and the not-found warning are the next things to check against the 8(b) mark scheme using your own working. Do not copy my words into your answer."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In FindPassword, why should the WHILE loop test Password = \"\" AND Index <= 500 instead of stopping when Secret[Index, 1] = \"\"?",
+  "what_a_good_answer_includes": [
+   "Empty strings may occur anywhere, so stopping at the first empty cell can miss a matching domain later in the array",
+   "The loop runs while the password has not been found and the index has not passed the last row, which is 500",
+   "The search compares Secret[Index, 1] with the website name parameter",
+   "On a match it calls Decrypt(Secret[Index, 2]) and stores the returned decrypted password",
+   "After the loop it outputs a warning if Password is still empty and returns the password string",
+   "Local variables such as Index and Password are declared"
+  ],
+  "mark_scheme_link": "8(b) mark scheme: declare local variables, conditional loop while not found and not end of array, compare column 1 with parameter, use Decrypt with column 2, use the Decrypt return value, output warning if not found, return a STRING value.",
+  "common_mistakes": [
+   "Stopping the loop at the first empty cell in column 1",
+   "Returning the encrypted value from column 2 without calling Decrypt",
+   "Using column 2 for the domain name comparison",
+   "Forgetting to increment Index in the ELSE branch",
+   "Looping to 1000 rows instead of 500 rows",
+   "Not returning a value after the warning"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_21.txt"
+  ],
+  "validation_flags": []
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "crop_id": "9618-2022-on-q38-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 7,
+  "topic_name": "Ethics and Ownership",
+  "syllabus_sections": [
+   "7.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for and purpose of ethics as a computing professional",
+   "Show understanding of open source and commercial software licences"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_13_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+  "question_number": 8,
+  "paper": 1,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/13/O/N/22\n© UCLES 2022\n8\n(a) (i) Explain why some programs are distributed under an open source licence.\n ...........................................................................................................................................\n ...........................................................................................................................................\n ...........................................................................................................................................\n ..................................................................................................................................... [2]\n\n\n(ii) Explain how a programmer benefits from distributing a program under a commercial\nlicence.",
+  "mark_scheme_excerpt": "8(a)(i) \n1 mark for each bullet point (max 2): \n2 \n \n• \nto allow users to customise the code \n• \nto allow errors to be reported / identified / fixed by users \n• \nto allow additional features to be added to the code \n• \nto allow for collaboration \n8(a)(ii) \n1 mark for each correct point (max 2) \n2 \n \nExample: \n• \nenables the program to be copyrighted \n• \nprevents illegal changes to the program / protects the source code \n• \nprevents illegal copies of the program being made",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to define the term in their own words before answering",
+   "separate the three parts of the question so only one is in play at a time",
+   "prompt for a cause and effect pair when a two part answer is needed",
+   "reflect the student's draft back and ask them to spot overlapping points"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the model answer for the student",
+   "will not list all mark scheme bullet points in one turn",
+   "declines off-topic requests and redirects to topic 7.1 licences"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student decides which two points are worth keeping instead of being handed the bullet list."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies a finished answer and tells the student to check their own working against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Scaffolding follows the order of the mark scheme parts (a)(i), (a)(ii), (b) and stays inside topic 7.1."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer; the tutor only prompts and asks for checks."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on question 8. Part (a)(i) says explain why some programs are distributed under an open source licence. I don't actually know what an open source licence is."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Let's take it in pieces. Before we touch the wording, tell me what you already know about software licences. What is a licence there for in the first place?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+     "reason": "Need the exact wording of question 8 parts (a)(i), (a)(ii) and (b) before prompting the student.",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 8 has three parts. (a)(i) asks why some programs are distributed under an open source licence, 2 marks. (a)(ii) asks how a programmer benefits from distributing under a commercial licence, 2 marks. (b) describes a garage using a commercial program with an AI diagnostic module and asks for one economic impact plus a description, 2 marks. The mark scheme gives one mark per distinct point for (a)(i) and (a)(ii), and one mark for the impact plus one for its description in (b). All three parts come from topic 7.1 on software licences."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Right, back to you. When a programmer publishes a program under an open source licence, what are they actually letting other people have?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Is it just that it's free? Like you don't pay for it."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Cost is only one slice of it, and the marks here are not really about price. Think about what the programmer hands over. Which part of the program can users see and work with once it is open source?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "The source code? So they can open it up and change bits of it."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That gives you one point. Now widen it. Thousands of users have the source code. What can they do when they spot a bug, and what becomes possible when several programmers work on the same project?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "They could report the bug, or fix it themselves. And with lots of programmers working on it they can make it better together and add new features. So: users can customise the code, users can fix errors, users can add features, and programmers can collaborate."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Four points there and you only need two, so check for overlap. 'Customise the code' and 'add features' are close enough to blur into one idea. Which two would you keep, and why would each one earn a separate mark? While you think, look ahead to (a)(ii): a commercial licence is the other route. What does the programmer gain from that? Money is one part, but think about control as well."
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "I'd keep customise and reporting and fixing errors. For commercial: they can charge a fee for the program, and they can copyright it so other people can't make illegal copies or change it."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "That covers both halves of the licence comparison. Now (b). 'Economic impact' means anything about money, so cost, profit or prices for the garage. Give me one impact on the garage and then a description that says why it happens."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "It reduces costs for the garage because the AI diagnoses faults quicker than a technician would."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Nearly there. Point at the two halves of your sentence: which half is the impact and which half is the description? Then test it. Does 'diagnoses faults quicker' actually say why the cost drops, or does it just restate the same idea in different words?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "The impact is reduced costs. The description should be the time side: diagnosis takes less time, so technicians spend more of the day repairing and the garage completes more jobs, which raises profit. And the other way round, if the AI module is expensive to buy and update, profit margins could fall."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have done the work yourself here. You worked out that open source gives users the source code so they can customise it and fix errors, and that a commercial licence lets the programmer charge a fee and use copyright to block illegal copies and changes. You also built a paired answer for (b) where the impact and the description each do a different job. That is topic 7.1, ethics and ownership, looking at open source and commercial software licences. Now put your three answers next to the mark scheme for question 8 and check each point against it yourself, including whether your two (a)(i) points are truly separate."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why some programs are distributed under an open source licence (2 marks), explain how a programmer benefits from a commercial licence (2 marks), and describe one economic impact of the AI module on the garage (2 marks).",
+  "what_a_good_answer_includes": [
+   "two distinct user benefits of open source, such as customising the code, having errors reported or fixed by users, adding features, or collaborating",
+   "two distinct programmer benefits of a commercial licence, such as copyright, preventing illegal changes or copies, protecting the source code, or charging a fee",
+   "one economic impact on the garage paired with a description that explains it, such as lower costs because less time is spent on diagnosis, or higher profit because more jobs are completed in a day"
+  ],
+  "mark_scheme_link": "Question 8 (a)(i), (a)(ii), (b), each 2 marks, one mark per distinct point and one mark for a matching description in (b).",
+  "common_mistakes": [
+   "saying only that open source software is free, without mentioning the source code",
+   "giving two points in (a)(i) that are the same idea reworded, such as customise and add features",
+   "describing an economic impact in (b) without a description that explains why it happens",
+   "writing about privacy or security issues instead of the economic effect asked for in (b)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w22_ms_13.txt"
+  ],
+  "validation_flags": []
+ }
+}

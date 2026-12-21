@@ -1,0 +1,357 @@
+{
+ "crop_id": "9618-2024-s24-q32-q10-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 20,
+  "topic_name": "Further Programming",
+  "syllabus_sections": [
+   "20.1"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Understanding what is meant by a programming paradigm",
+   "Recognise declarative programming as a paradigm built from facts and rules"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q10",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 10,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "10 A declarative programming language is used to allow clients to choose daily activities at the\nbeach.\n01 activity(paddleboarding).\n02 activity(sailing).\n03 activity(rowing).\n04 activity(kayaking).\n05 activity(jetskiing).\n06 client(stevie).\n07 client(antonio).\n08 client(henry).\n09 client(eliza).\n10 client(rebeka).\n11 client(danny).\n12 client(erik).\n13 client(simone).\n14 client",
+  "mark_scheme_excerpt": "10(a) \n10(b) \n10(c) \n9618/32 \n \n===== PAGE 14 =====\nMay/June 2024 \n3 \nMarks \nwww.dynamicpapers.com",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "anchor fact form on line 16 choice(petra, rowing)",
+   "use clause numbers 16 to 21 to reason about output order",
+   "split each sub-part into what is given and what is asked for",
+   "sentence frame for a rule head and body"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "asking for all three parts answered in one message",
+   "asking the tutor to write the finished clauses",
+   "off-topic requests that are not about programming paradigms"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student reads the clause list, works out the fact structure and checks output order against clause numbers rather than being given clauses."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the finished answer and sends the student to the mark scheme to mark their own working."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The tutor keeps every hint inside 9618 syllabus 20.1 and the paper wording, leaving judgement of the student's working to the teacher."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the author of the clauses and the rule; the tutor only asks the next question."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "This question looks odd, the code isn't like Python at all. What am I even looking at?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "It is a declarative language, so the program is a list of facts and one rule. Before I pull the paper up, tell me what parts (a), (b) and (c) each ask you to produce."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Need the exact clause numbering and wording of question 10 so hints match the printed paper",
+     "section_hint": "Question 10, parts (a) to (c)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 10 on paper 32. Lines 01 to 24 are facts in four forms: activity(?), client(?), choice(client, activity) and done(client, activity). Part (a) asks for four extra clauses numbered 25 to 28 about Jane, worth 4 marks. Part (b) asks for the value of List returned by choice(List, sailing), worth 1 mark. Part (c) asks for the body of the rule may_choose_activity(C, A), four lines, worth 4 marks."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Look at line 06 client(stevie) and line 16 choice(petra, rowing). Each fact has a name outside the brackets and arguments inside. What do you think the two arguments of choice stand for?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Is choice the client and the activity? So petra is the client and rowing is the activity she picked."
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "That is the shape. Now part (a): Jane wants surfing and has already done sailing. Which of the four fact forms will you need for her?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "client(jane) for sure. And choice(jane, surfing)."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is two lines and the question gives you four. Which two facts are still missing for those lines to work? Think about surfing itself and about what Jane has already done."
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "Oh, surfing isn't in the activity list, so activity(surfing). And she has done sailing so done(jane, sailing)."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Write all four out now as they would appear from line 25, and keep the argument order the same as the facts already printed. What order does line 22 done(henry, jetskiing) show you?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Client first, activity second. So 25 client(jane). 26 activity(surfing). 27 choice(jane, surfing). 28 done(jane, sailing)."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Now part (b). The example says choice(List, rowing) gives petra, eliza. Scan lines 16 to 21 and tell me which clients appear with sailing."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "frankie, erik and henry."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Before you commit, think about order. What made petra come before eliza in the rowing example, and does the same rule apply to your three names?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "Petra is line 16 and eliza line 19, so it's the order of the clauses. Then it's frankie, erik, henry."
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "Good, you are checking the printed order rather than guessing. Part (c) asks for a rule, not a fact. What do you already know about the difference between those two?"
+  },
+  {
+   "turn": 18,
+   "role": "student",
+   "text": "I'm not really sure, I missed that bit. Is a rule like an if-then statement?"
+  },
+  {
+   "turn": 19,
+   "role": "tutor",
+   "tool_call": {
+    "name": "lookup_syllabus_outcome",
+    "arguments": {
+     "topic_code": "20",
+     "subtopic": "20.1"
+    }
+   }
+  },
+  {
+   "turn": 20,
+   "role": "tool",
+   "text": "Syllabus 20.1 Programming Paradigms: the outcome is understanding what is meant by a programming paradigm, which includes declarative paradigms where the program states facts and rules and the language works out how to satisfy a goal. The syllabus does not dictate the exact syntax details of this language."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "So a rule has a head and a body: the head is true when every condition in the body is true. The head here is may_choose_activity(C, A). Which condition must be true about A before C can choose it?"
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "A has to be an activity, because if it isn't one it shouldn't be allowed."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "That is one condition. What must be true about C, and what fact would tell you C has already done A?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "C must be a client. And done(C, A) would mean they already did it, so that has to be false."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "Now put the three conditions together inside the rule and keep the capital letters, since they are variables. Then explain back to me why the check on A and the check on C are both needed."
+  },
+  {
+   "turn": 26,
+   "role": "student",
+   "text": "may_choose_activity(C, A) IF activity(A), client(C), not(done(C, A)). I need activity(A) so only real activities are offered, client(C) so only real clients can choose, and the not so nobody repeats one they've done."
+  },
+  {
+   "turn": 27,
+   "role": "tutor",
+   "text": "You have worked out how the facts are structured, written the four clauses for Jane, used the clause order to get the list for part (b), and built the rule body from its three conditions. This sits in 9618 topic 20.1, Programming Paradigms, where a declarative program is just facts plus rules. Now open the mark scheme for question 10 and compare it line by line with what you wrote, including your argument order and the order of your list."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the beach database, write the extra clauses for Jane and the rule may_choose_activity(C, A).",
+  "what_a_good_answer_includes": [
+   "Four separate clauses for Jane, one for each of the fact forms the database uses",
+   "Correct predicate name and argument order in every clause",
+   "The activity fact for surfing even though surfing is not in the original list",
+   "The complete list of clients who chose sailing, in the same order as the clauses are printed",
+   "A rule body with three conditions: A is an activity, C is a client, and C has not done A"
+  ],
+  "mark_scheme_link": "Part (a) carries 4 marks, one per correct clause on lines 25 to 28. Part (b) carries 1 mark for the returned list. Part (c) carries 4 marks for the clauses that make up the rule body.",
+  "common_mistakes": [
+   "Leaving out activity(surfing) because surfing is not one of the printed activities",
+   "Swapping the arguments, for example choice(surfing, jane)",
+   "Adding lines that are not clauses, such as comments or numbering with the wrong form",
+   "Listing clients for part (b) in the wrong order or including clients who appear only in done facts",
+   "Writing the rule without a client(C) condition",
+   "Expressing the negation in a form the language would not accept"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_text_in_record_is_misaligned_with_q10; tutor does not quote it and relies on the printed mark allocations only"
+  ]
+ }
+}

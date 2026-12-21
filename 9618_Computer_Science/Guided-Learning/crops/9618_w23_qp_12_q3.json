@@ -1,0 +1,284 @@
+{
+ "crop_id": "9618-2023-w23-q23-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w23_qp_12_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+  "question_number": 3,
+  "paper": 1,
+  "variant": 2,
+  "year": 2023,
+  "series": "October/November",
+  "question_text_excerpt": "9618/12/O/N/23\n© UCLES 2023\n3\n(a) State one difference between a kibibyte and a megabyte.\n ...................................................................................................................................................\n ............................................................................................................................................. [1]\n\n(b) (i)  Convert the denary value into a 12-bit two’s complement binary integer.\n−196\nAnswer  ........................................................................................................................ [1]",
+  "mark_scheme_excerpt": "3(a) \n1 mark for: \n1 \n \nEither \n• \nkibibyte = 1,024 bytes // 210 bytes and  \nmegabyte = 1000 kilobytes //1 000 000 bytes // 103 kilobytes // 106 bytes \nOr \n• \nkibi is binary prefix and mega is denary prefix \n3(b)(i) \n1111 0011 1100 \n1 \n3(b)(ii) \n865 \n1",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "one question part at a time",
+   "recall of binary and denary prefix meanings",
+   "12-bit field template for two’s complement",
+   "4-bit grouping frame for BCD",
+   "application plus justification sentence frame for part (c)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give all answers at once and redirects to the next small step",
+   "declines off-syllabus chat and returns to the current part",
+   "does not copy the mark scheme answer into the dialogue before the student attempts the part"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to choose one prefix difference, test the sign bit and group BCD digits instead of reading out answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the full worked answers and tells the student to check their own working against the mark scheme after each attempt."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints follow the question wording and mark scheme sequence, and staff can switch to direct mode for planning."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains responsible for the final written answers, while the tutor prompts method and checks understanding."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't get part (a). Is a kibibyte just the same as a kilobyte?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Part (a) asks for one difference between a kibibyte and a megabyte, not a full definition. Before we touch the number conversions, what does the prefix kibi usually mean compared with kilo?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+     "reason": "Need the exact wording of question 3 and its parts before I prompt the student.",
+     "section_hint": "Question 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 has five parts: (a) one difference between a kibibyte and a megabyte; (b)(i) convert denary -196 to a 12-bit two's complement binary integer; (b)(ii) convert BCD 100001100101 to denary; (b)(iii) convert unsigned 000111010110 to denary; (c) identify one practical application of BCD and justify it. The mark scheme gives 1 mark for each of (a), (b)(i), (b)(ii), (b)(iii), and 2 marks for (c), one for application and one for justification."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So kibibyte is 1024 bytes and megabyte is 1000 kilobytes? Is that the difference they want?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "The mark scheme wording accepts either comparing the byte values or naming the prefix type. You only need one single difference. Which one would you choose, and can you say it in one short line?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "I'd write kibi is a binary prefix and mega is a denary prefix. Now for (b)(i), negative 196. Do I just put a minus sign in front of the binary?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "No minus sign in two's complement. Start with a 12-bit field. What is the sign bit, and what do you write for positive 196 before you flip any bits?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "196 in binary is 11000100. It is only 8 bits, so do I add zeros on the left?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, pad it to 12 bits first. Then flip all bits and add 1. What 12-bit pattern do you get for positive 196, and what comes after the flip and add?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "0000 1100 0100. Flip: 1111 0011 1011, add 1 gives 1111 0011 1100. Is that the 12-bit answer?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Check the sign bit is 1 for a negative value. That method looks right. For (b)(ii), BCD is grouped in 4-bit chunks. What denary digit does each chunk represent?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "1000 0110 0101 gives 8, 6, 5, so 865. For (b)(iii) I get stuck because I keep looking for a sign bit. And for (c) I would say calculators but I can't explain why BCD helps."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have chosen a single prefix difference for (a), worked through the 12-bit two's complement method for (b)(i), and grouped BCD into 4-bit digits for (b)(ii). You also spotted that (b)(iii) is unsigned, so no sign bit, and that (c) needs an application plus a reason. The syllabus topic is Information representation, section 1.1. Finish your own (b)(iii) conversion and your one-sentence justification for (c), then check your working against the mark scheme."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain how to convert a negative denary integer to a 12-bit two's complement binary integer, and why BCD is used in one named application.",
+  "what_a_good_answer_includes": [
+   "Part (a): kibibyte is 1,024 bytes while a megabyte is 1,000,000 bytes, or kibi is a binary prefix while mega is a denary prefix",
+   "Part (b)(i): positive 196 in 12 bits, flip all bits, add 1, giving 1111 0011 1100 with sign bit 1",
+   "Part (b)(ii): split 100001100101 into 1000 0110 0101 and read the digits as 865",
+   "Part (b)(iii): treat 000111010110 as unsigned and convert it to 470",
+   "Part (c): a named application such as financial calculations or a digital display, plus a reason such as exact decimal values or easy conversion with denary"
+  ],
+  "mark_scheme_link": "9618/12/O/N/23 Question 3 mark scheme, parts (a) to (c)",
+  "common_mistakes": [
+   "Saying a kibibyte is 1000 bytes",
+   "Putting a minus sign in front of the binary instead of using two's complement",
+   "Forgetting to pad positive 196 to 12 bits before flipping",
+   "Treating the BCD string as one normal binary integer",
+   "Looking for a sign bit in the unsigned part (b)(iii)",
+   "Giving an application in part (c) without a matching justification"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_qp_12.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w23_ms_12.txt"
+  ],
+  "validation_flags": []
+ }
+}

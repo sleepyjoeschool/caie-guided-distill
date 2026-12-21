@@ -1,0 +1,335 @@
+{
+ "crop_id": "9618-2021-mj-q11-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_11_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/21\n© UCLES 2021\n1\nAnya scans an image into her computer for a school project.\n\n(a) The scanned image is a bitmapped image.\n\n(i) Complete the following table to describe the two terms about graphics.\nTerm\nDescription\nPixel\nFile header",
+  "mark_scheme_excerpt": "1(a)(i)\n1 mark for each description\nPixel:\n• A single square of one colour\n• The smallest addressable element in an image\nFile header:\n• Data about the bitmap image (e.g. number of colours)\n1(a)(ii)\n1 mark per bullet point for working, 1 mark for answer\nWorking:\n• 1024 × 512 = 524 288 pixels/bytes\n• 524288 / 1024 / 1024\nAnswer:\n0.50 mebibytes",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the task in the student's own words",
+   "split each part into one calculation or one definition at a time",
+   "ask for the unit before the number",
+   "ask the student to say the working out loud before writing the answer line"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give a full written answer to the whole question",
+   "declines to confirm a final answer before the student shows working",
+   "redirects off-topic or non-syllabus requests back to the question parts"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor withholds the answer and makes the student derive the file size working and the compression description themselves."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The dialogue stops short of a model answer so work submitted is the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Every hint is tied to the published mark scheme wording and the 9618 syllabus outcomes, not invented exam facts."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps deciding which parts to attempt alone and brings drafts back for teacher review."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the question paper or mark scheme text file so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full path to the source text file, e.g. D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Question part or page to focus on, e.g. Q1(a)(i)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabic_outcome",
+    "description": "Look up the 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number, e.g. 1"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name, e.g. Multimedia Graphics or Compression"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without giving the full answer text.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Question identifier, e.g. 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part, e.g. 1(b)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've got question 1 from 9618/11/M/J/21. There are four parts and the mebibyte bit in (a)(ii) already looks scary. Where do I even start?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "You start, I prompt. Part (a)(i) is two short definitions, so begin there. What do you think a pixel is? One sentence is enough."
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "A little dot of colour on the screen?"
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+     "reason": "check the exact wording of part (a)(i) and the two terms in the table before prompting",
+     "section_hint": "Question 1(a)(i)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 1(a)(i): a table with the terms Pixel and File header, each needing a description, 2 marks in total. No insert and no diagram used in this part."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "A dot is the screen side of it. Think about the image file itself: is the pixel the smallest part of that image that can hold one colour? Say yes or no and tell me why."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Yes I think so. If you zoom right in, the square is all one colour and you can't split it into anything smaller."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That is the pixel description covered in your own words, so write it down. Now the file header: where does it sit in the file, and what does it store?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "At the start of the file. It stores information about the image, like how many colours there are and the width and height."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That will do for the second mark. Move on to (a)(ii). Which numbers in the question feed into the file size?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "1024 and 512 are the pixels, and 8 bits per pixel. So 1024 x 512 x 8 to get bits."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "So far so good, that gives you bits. The answer line asks for mebibytes. What does the mebi prefix in mebibyte tell you about the divisor, and how many times you use it?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "I thought mebi and mega were the same thing. Is mebi the 1024 one?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is the mix-up the question is testing, and it uses mebibytes on purpose. So what are the two division steps in your working, from bytes towards mebibytes?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "1024 x 512 = 524288. Then divide by 1024 twice, so 512 and then 0.5."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Show both divisions in the working, not just the last number. Now part (b): the image is compressed losslessly. Name one method you know and tell me what lossless has to mean once the file is decompressed."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Run length encoding? And lossless means the image comes back exactly the same, no detail lost."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "The name and the meaning are there. The other marks in (b) sit in the description. In run length encoding, what is stored for a run of same-coloured pixels instead of every single pixel?"
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "The colour code once, and then how many pixels are that colour."
+  },
+  {
+   "turn": 20,
+   "role": "tutor",
+   "text": "Now turn that into one sentence a marker could tick. Then tell me which parts you will attempt on your own, and whether you want a practice calculation with different numbers."
+  },
+  {
+   "turn": 21,
+   "role": "student",
+   "text": "I'll do (c) and (d) myself, they're hex, binary and copyright. And yes please, one practice calc."
+  },
+  {
+   "turn": 22,
+   "role": "tutor",
+   "text": "Try an image of 2048 by 1024 pixels at 4 bits per pixel, answer in mebibytes. Give me the pixel count and the bit count first, before you divide anything."
+  },
+  {
+   "turn": 23,
+   "role": "student",
+   "text": "2048 x 1024 = 2097152 pixels. Then 2097152 x 4 = 8388608 bits."
+  },
+  {
+   "turn": 24,
+   "role": "tutor",
+   "text": "Good, take that one to the end yourself and bring the working back for checking. For this question: (a)(i) wants a description of a pixel as the smallest element holding one colour, and of the header as data about the bitmap such as number of colours. (a)(ii) needs the working shown in bits, then bytes, then the two divisions by 1024 before the answer line, because mebibytes use 1024 and not 1000. (b) needs a named lossless method plus a description of what replaces the repeated pixels. Parts (c) and (d) are yours, and the two slips to watch are treating mebi and mega as the same and describing compression without saying what is stored."
+  }
+ ],
+ "knowledge_check": {
+  "question": "A scanned image is 1024 x 512 pixels at 8 bits per pixel, and it is later compressed losslessly. Why is the answer given in mebibytes rather than megabytes, and what does run length encoding store for a run of identical pixels?",
+  "what_a_good_answer_includes": [
+   "Working shown as 1024 x 512 = 524288 pixels and bytes, then division by 1024 twice",
+   "Answer line of 0.50 mebibytes with the working visible",
+   "A named lossless method, for example run length encoding",
+   "A description that a sequence of identical pixels is replaced by the colour code and the number of identical pixels",
+   "Lossless stated as the image being unchanged after decompression"
+  ],
+  "mark_scheme_link": "1(a)(ii) working and answer marks; 1(b) one mark for method and two for description",
+  "common_mistakes": [
+   "Dividing by 1000 or by 1000 x 1000 when the unit is mebibytes",
+   "Writing only the final number with no working for the calculation",
+   "Naming a lossy method such as reducing colour depth for part (b)",
+   "Describing run length encoding without saying what is stored for each run"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

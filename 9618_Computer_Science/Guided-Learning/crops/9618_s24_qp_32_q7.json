@@ -1,0 +1,309 @@
+{
+ "crop_id": "9618-2024-mj-q27-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.2"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the methods of file organisation",
+   "select an appropriate method of file organisation and file access for a given problem"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_32_q7",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+  "question_number": 7,
+  "paper": 3,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/32/M/J/24\n© UCLES 2024\n7\n(a) Outline what is meant by direct access as a method of file access.\n ...................................................................................................................................................\n ...................................................................................................................................................\n\n(b) Explain how direct access is used to locate a specific record in sequential files and random\nfiles.",
+  "mark_scheme_excerpt": "7(b)(i)",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask for prior knowledge of sequential access",
+   "break question into part (a), part (b)(i), part (b)(ii)",
+   "use index as a jumping point",
+   "use fixed record length for address calculation",
+   "ask for a one-sentence draft",
+   "offer a short practice calculation"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "decline requests for the full answer",
+   "decline non-syllabus topics",
+   "redirect student to check own work against the mark scheme"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Tutor asks the student to compare sequential and direct access and to justify how an index helps locate a record."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor withholds the complete mark-scheme wording and asks the student to draft and then check their own answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Tutor uses the question structure in 7(a), 7(b)(i) and 7(b)(ii) and keeps hints tied to syllabus 13.2."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Student remains responsible for the final written answer; tutor only prompts the next step."
+   },
+   {
+    "id": "2.1",
+    "name": "Wellbeing",
+    "how": "Short turns and one hint at a time reduce overload when the topic feels confusing."
+   },
+   {
+    "id": "6.3",
+    "name": "Input protection",
+    "how": "Tutor declines off-topic or personal data requests and redirects to file access concepts."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm stuck on direct access. Is it the same as random files?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "I'll pull the exact question wording and the syllabus first. While I do, tell me what you think sequential access does."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+     "reason": "Get the exact wording of question 7 on direct access and file types",
+     "section_hint": "question 7 parts a and b"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 7(a) asks for direct access as a method of file access. 7(b)(i) asks about sequential files. 7(b)(ii) asks about random files. Mark scheme excerpt available for 7(b)(i) only. Syllabus 13.2 covers file organisation and file access."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "Sequential access reads records in order until it finds the target. What must direct access do instead?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "Jump straight to the record using a key or an address?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "Yes. Draft part (a) in one sentence using key or address and avoiding a sequential search. What would you write?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "Direct access means using a key to calculate the record address and going straight to it, without reading earlier records."
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That covers the definition. For part (b)(i), sequential files: what extra structure lets direct access work?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "An index? It stores where records or blocks start."
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Right. Then how do you use that index to locate a specific record?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Jump to the indexed position and read from there?"
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "Yes. For part (b)(ii), random files: what record property makes address calculation possible?"
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Fixed length records, so you can calculate start plus record number times length. Can I try a practice one?"
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Quick practice: 50-byte records, first record at address 1000, what is the address of record 4?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "1000 plus 3 times 50, so 1150?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You worked out the difference between sequential and direct access, the need for a key or index, and how fixed-length records allow address calculation. This is syllabus 13.2, file organisation and access. Check your answers against the mark scheme for question 7(a), 7(b)(i) and 7(b)(ii)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "What does direct access mean, and how is it used to locate a record in sequential files and in random files?",
+  "what_a_good_answer_includes": [
+   "A definition of direct access that mentions locating a record by key or address without reading every earlier record",
+   "For sequential files, use of an index to jump near the required record and then read from that point",
+   "For random files, fixed-length records allow the address to be calculated directly"
+  ],
+  "mark_scheme_link": "Mark scheme for 9618/32/M/J/24 question 7(b)(i) and question 7 parts (a), (b)(i), (b)(ii)",
+  "common_mistakes": [
+   "Treating direct access as the same thing as random files",
+   "Saying direct access only works in random files",
+   "Forgetting the role of an index when discussing sequential files",
+   "Not linking fixed record length to address calculation"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_qp_32.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s24_ms_32.txt"
+  ],
+  "validation_flags": [
+   "mark_scheme_excerpt_limited_to_7(b)(i)"
+  ]
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "crop_id": "9618-2022-on-q31-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 13,
+  "topic_name": "Data Representation",
+  "syllabus_sections": [
+   "13.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Describe the format of binary floating-point real numbers",
+   "Normalise a binary floating-point number"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_33_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+  "question_number": 1,
+  "paper": 3,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/33/O/N/22\n© UCLES 2022\n1\nReal numbers are stored in a computer system using floating-point representation with:\n•\n8 bits for the mantissa\n•\n8 bits for the exponent\n•\ntwo's complement form for both mantissa and exponent.\n\n(a) Write the normalised floating-point representation of +202 in this system.\n\n\nShow your working.\nMantissa\nExponent\nWorking ......",
+  "mark_scheme_excerpt": "1(a) \nTwo marks for working \n3 \nOne mark for correct answer \n \nWorking: \nConversion to binary + 202 = 11001010 // repeated division by 2 // 128 + 64 + 8 + 2 \nAppropriate shifting of binary point for + 202 = 0.1100101 28 // exponent = 8 \n \nAnswer: \n= 01100101 00001000 (stored as mantissa and exponent)  \n1(b) \nTwo marks for working \n3 \nOne mark for correct answer \n \nWorking: \n• \n",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "place value table for binary conversion",
+   "prompt to show every working step",
+   "reminder that the sign bit comes first in the mantissa",
+   "prompt to check the first two mantissa bits for normalisation"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to hand over a finished mantissa and exponent pair",
+   "declines to write the full working out for the student",
+   "redirects off-topic questions back to floating-point representation",
+   "will not confirm an answer until the student shows the conversion step"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to predict where the binary point sits and to test the normalisation rule against the given mantissa, so the reasoning comes from the student."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the final mantissa and exponent pair; the student assembles it and is told to compare against the mark scheme themselves."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questions and hints follow the mark scheme working marks (binary conversion, point shifting, exponent value) rather than generic advice."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the answer and the final check; the tutor only prompts the next small step."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "For 1(a) I don't know where to start. Do I convert 202 to binary first?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+     "reason": "Need the exact wording and bit sizes of question 1 so the prompts match the paper",
+     "section_hint": "Question 1"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1, 9618/33/O/N/22. Real numbers are stored with 8 bits for the mantissa and 8 bits for the exponent, two's complement for both. Part (a) asks for the normalised floating-point representation of +202 with working shown, worth 3 marks. Part (b) repeats this for -202, worth 3 marks. Part (c) gives a stored mantissa 00011110 and exponent 00011000, then asks in (c)(i) why the number is not normalised (1 mark) and in (c)(ii) for the normalised representation (2 marks)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Two fields, both 8 bits, both two's complement. So the mantissa and the exponent each get a sign bit. What is +202 in binary, and which place values add up to it?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "11001010 I think. 128 plus 64 plus 8 plus 2 is 202."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That conversion is fine. Now the mantissa has to be normalised, so the binary point does not sit at the end. Once the sign bit is taken, how many bits are left after the point in an 8-bit mantissa?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Seven? So 0.11001010 would need 8 bits after the point and that is one too many."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Right, one fractional bit has to go to fit the field. Which end would you drop it from, and what 8 bits would the mantissa then be?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Drop the last one, so 01100101. Then the exponent is 8? But 8 is bigger than the small numbers I normally store."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Careful, the exponent field is 8 bits and two's complement. What range of values can 8 bits in two's complement hold, and where does +8 sit inside that range?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "-128 up to 127. So 8 is just 00001000 and the sign bit stays 0."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Good. Before you write it out, look at part (c)(i). The stored mantissa is 00011110. What rule about the first two bits of a normalised mantissa are you testing there?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "The first two bits have to be different, 01 or 10. That one starts 00, so it is not normalised."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You worked out the binary conversion of 202, why the point shifts and how many fractional bits survive, that the exponent of +8 is stored as 00001000, and the normalisation rule for the first two mantissa bits. That is syllabus 13.3, floating-point representation and normalisation. Now put your own mantissa and exponent side by side, show each working line, and check it against the mark scheme yourself. Anything you cannot match, bring back here and we will take it apart step by step."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In an 8-bit mantissa and 8-bit exponent system using two's complement, explain how you would normalise the stored value with mantissa 00011110 and exponent 00011000.",
+  "what_a_good_answer_includes": [
+   "states that a normalised mantissa starts 01 or 10, never 00 or 11",
+   "notes the given mantissa starts 00 so the value must be shifted left",
+   "moves the binary point by two places and gives mantissa 01111000",
+   "reduces the exponent by the same number of shifts, giving 00010110",
+   "keeps the sign bit correct and the field lengths at 8 bits"
+  ],
+  "mark_scheme_link": "9618_w22_ms_33 Q1(c)(i) one mark for the mantissa not beginning 01/10 or beginning 00; Q1(c)(ii) one mark for correct mantissa and one mark for correct exponent. Q1(a) and Q1(b) award two marks for working (binary conversion and point shifting, with exponent 8) and one mark for the final mantissa and exponent pair.",
+  "common_mistakes": [
+   "converting 202 correctly but leaving the mantissa unnormalised",
+   "shifting the point without changing the exponent",
+   "writing the exponent as a small positive binary pattern that is not an 8-bit two's complement value",
+   "forgetting the sign bit in part (b) and using one's complement instead of two's complement",
+   "shifting the mantissa to the right when normalising, which changes the value"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_qp_33.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_w22_ms_33.txt"
+  ],
+  "validation_flags": []
+ }
+}

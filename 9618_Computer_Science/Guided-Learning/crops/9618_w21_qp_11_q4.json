@@ -1,0 +1,341 @@
+{
+ "crop_id": "9618-2021-w21-q14-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 7,
+  "topic_name": "Ethics and Ownership",
+  "syllabus_sections": [
+   "7.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the need for and purpose of ethics as a computing professional",
+   "Show understanding of the need for and purpose of ownership as a computing professional"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_11_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+  "question_number": 4,
+  "paper": 1,
+  "variant": 1,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "Francis is starting his first job as a software developer for a multinational company. (a) Francis has been advised to join a professional ethical body. Describe the benefits to Francis of joining a professional ethical body. [3] (b) Francis is shown the software he will be working on. He is unfamiliar with the Integrated Development Environment (IDE) he is required to use. (i) Describe the ways in which Francis can act ethically in this situation. [2]",
+  "mark_scheme_excerpt": "4(a) 1 mark per bullet point to max 3 e.g. He has ethical guidelines to follow ... so clients/other staff know the standards being applied ... so he does not have to decide what is ethical it's written down. Clients / staff know he is reputable ... recognition of his skills / knowledge ... there may be a test / requirements for entry. They provide help and support ... for example if he needs legal advice",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "prompt to name the job role and the situation in each part",
+   "recall of what a professional body does before listing benefits",
+   "split part (a) into guidelines, reputation and support",
+   "split part (b)(i) into who he tells and what he does next",
+   "sort IDE features from debugging tools",
+   "rehearse the phrase 'best interest of' before part (c)"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full answer to any part",
+   "will not list marks or mark scheme wording as a model answer",
+   "will not answer non-computing questions",
+   "will not do the work while the student waits"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to judge Francis's behaviour and justify each point instead of supplying a list."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds the model answer and asks the student to check their own points against the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The teacher keeps control of pacing and can switch to direct instruction; the crop models only the questioning sequence."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of every answer; the tutor hints and prompts but never completes a part for them."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I don't get what part (a) is asking for. Benefits of joining a professional ethical body? Like what?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+     "reason": "Need the exact wording of question 4 parts a, b and c before prompting the student",
+     "section_hint": "question 4"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 is about Francis, a new software developer. Part (a) asks for benefits of joining a professional ethical body, 3 marks. Part (b)(i) asks how he can act ethically when he is unfamiliar with the IDE, 2 marks. Part (b)(ii) asks for three other IDE tools besides debugging, 3 marks. Part (c) asks why deciding not to report a found error was unethical, 2 marks."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we write anything, tell me in your own words what a professional ethical body actually is. What do bodies like that exist for?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Isn't it like a union? They help you if your boss is unfair."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Partly, but unions focus on pay and conditions. A professional body is about standards of conduct in the job. So think of three things it gives a new developer: something written down to follow, how other people see him, and what he can get from the body itself. Which of those three feels easiest to explain?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The written down one. He has a code of conduct so he knows what's allowed, and clients know the standard he works to."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Good, that is one clear benefit with the effect on others attached. Now pick one of the other two and do the same: state the benefit and then say what it leads to for Francis. Which one will you take, reputation or support?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Support. They can give him legal advice if something goes wrong, and they run training so his skills stay current."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That covers part (a). Now part (b)(i). Francis is a new starter and does not know the IDE. Acting ethically here is about honesty plus what he does next. What should he say to his manager, and what should he do about the gap?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Say he hasn't used it before. Then... just Google it at home? Is that enough for 2 marks?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "One mark in each answer needs an action, not just a feeling. Your two actions are a bit thin. What could he ask the manager for, and what could he do to pick it up quickly in the team? Give me one sentence with both."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "He tells the manager he hasn't used this IDE and asks to be booked on training, and meanwhile he asks a more experienced colleague to mentor him."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "That is a solid b(i) answer. Now part (b)(ii) asks for three IDE features that support writing the program, and debugging is already given so it does not count. You have used an IDE before. What helps you type and read code faster?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Auto-complete, and colour coding. Is there a third? Maybe auto-correct?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Auto-complete and colour coding are both on the mark scheme list, and auto-correct is acceptable too. Do not stop there though, because you could also mention context sensitive prompts or collapsing code blocks. Can you say which of those you would actually use and why?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "Collapsing blocks, because a big file gets messy. Can we do part (c) now? Why was it unethical to stay quiet about the error?"
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Part (c) is two marks, so one reason plus one consequence. The mark scheme keeps using the phrase 'best interest of'. Best interest of what four things? Think product, client, company, profession. Pick two and say what goes wrong if he stays quiet."
+  },
+  {
+   "turn": 19,
+   "role": "student",
+   "text": "Not in the best interest of the client, because the product might fail and they've been let down. And the company, because fixing it early is cheaper than later."
+  },
+  {
+   "turn": 20,
+   "role": "student",
+   "text": "Also part (d) has blanks on language translators. I think the first is compiler and the second is a .exe file, but I'm not sure about the last two."
+  },
+  {
+   "turn": 21,
+   "role": "tutor",
+   "text": "Let's keep (d) for a moment. You have two parts of it right but you should check the third blank yourself: what translator works a line at a time and is useful while the program is still being written? Say the word before you check the mark scheme."
+  },
+  {
+   "turn": 22,
+   "role": "student",
+   "text": "Interpreter. And the last one is assembler goes to binary, so machine code."
+  },
+  {
+   "turn": 23,
+   "role": "tutor",
+   "text": "That is a full set. Only tell me one thing: in part (a) you gave guidelines and support, so what was the third benefit we skipped over, and why does it matter to a new starter?"
+  },
+  {
+   "turn": 24,
+   "role": "student",
+   "text": "Reputation. Clients and staff know he's reputable because there's a test to get in. It makes people trust him even though he's new."
+  },
+  {
+   "turn": 25,
+   "role": "tutor",
+   "text": "That is your own answer to all five parts, and you built each one from your own reasoning rather than copying a model. The topic is 7.1 Ethics and Ownership, so the thread running through it is what a computing professional owes to clients, employers and the profession. Go back to the mark scheme now and tick each of your points against it, and note any part where you only had one mark when two were available."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Explain why Francis deciding not to report an error he found in already-tested code is unethical, and describe the benefits to him of joining a professional ethical body.",
+  "what_a_good_answer_includes": [
+   "a named benefit of a professional body paired with its effect, such as written ethical guidelines or standards others can see applied",
+   "support functions of the body, such as legal advice or training that keeps skills current",
+   "reputation of the developer through membership and entry requirements",
+   "for b(i), an honest statement to the manager plus a concrete action such as asking for training, research, a mentor or practice",
+   "for c, acting against the best interest of product, client, company or profession, each with a stated consequence of not reporting"
+  ],
+  "mark_scheme_link": "Mark scheme points are awarded one per bullet, each made of a benefit or action followed by its effect (a: 3 marks, b(i): 2 marks, c: 2 marks).",
+  "common_mistakes": [
+   "describing a professional body as a trade union that only handles pay and conditions",
+   "giving a feeling such as 'he should be honest' without stating what he does next",
+   "listing debugging as an IDE feature in b(ii), where it is already given",
+   "answering part (c) with 'it is dishonest' and no reference to best interest of product, client, company or profession",
+   "mixing up compilers and interpreters in part (d)"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_w21_ms_11.txt"
+  ],
+  "validation_flags": []
+ }
+}

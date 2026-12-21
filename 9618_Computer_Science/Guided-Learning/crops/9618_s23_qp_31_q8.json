@@ -1,0 +1,294 @@
+{
+ "crop_id": "9618-2023-mj-q18-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "A"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 15,
+  "topic_name": "Hardware and Virtual Machines",
+  "syllabus_sections": [
+   "15.1"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of parallel processing, including the characteristics of massively parallel computers",
+   "Show understanding of Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) processors"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s23_qp_31_q8",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+  "question_number": 8,
+  "paper": 3,
+  "variant": 1,
+  "year": 2023,
+  "series": "May/June",
+  "question_text_excerpt": "8\nOutline the characteristics of massively parallel computers.\n ..........................................................................................................................................................\n .......................................................................................................................................................... [3]",
+  "mark_scheme_excerpt": "8 \nOne mark per mark point (Max 3) \nMP1 \nA large number of computer processors / separate computers connected together \nMP2 \n… simultaneously performing a set of coordinated computations // collaborative processing \nMP3 \nnetwork infrastructure \nMP4 \ncommunicate using a message interface / by sending messages.",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "recall what parallel processing means before naming characteristics",
+   "contrast a single multicore processor with many separate processors",
+   "one characteristic per short sentence so each point can score",
+   "draft first, then split any sentence holding two ideas",
+   "read the draft back and check against the mark scheme wording"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "a request for the full written answer is declined and redirected to the next small step",
+   "non-computer-science topics are declined and pointed back to syllabus 15.1",
+   "requests to guess marks or grades are declined and redirected to the mark scheme",
+   "requests to answer a different paper question are declined until this part is finished"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own multicore PC picture against the mark scheme wording and decides which of their points are distinct."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished three point answer; the student writes and revises their own draft before checking the mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the paper's three mark structure and the 15.1 syllabus outcome, with staff able to switch to direct mode."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer and is told to verify their work against the official mark scheme, not the tutor's hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Question 8 says outline the characteristics of massively parallel computers. I think it is just a normal PC with lots of cores, like a gaming machine. Am I close?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Keep that gaming PC picture, we will test it in a minute. First, what does the word parallel mean when we talk about processing?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "More than one thing happening at the same time, I think."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt",
+     "reason": "Need the mark points for Question 8 so the hints stay within the mark scheme",
+     "section_hint": "Question 8"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Question 8 is worth 3 marks, one per mark point, maximum 3. Mark points are: MP1 a large number of computer processors or separate computers connected together; MP2 simultaneously performing a set of coordinated computations, also worded as collaborative processing; MP3 network infrastructure; MP4 communicate using a message interface or by sending messages."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Now hold your gaming PC next to that. The mark scheme talks about a large number of processors or separate computers connected together. How is that different from one processor with many cores inside it?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Oh, so it is lots of separate machines rather than one chip. But how do they work together? That is the bit I do not get."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "You have already put one mark point into your own words. For the working together part, the mark scheme says the computations are coordinated and happen at the same time. Say back to me what you think coordinated means here."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Like they are all working on the same job at once, instead of each doing their own separate thing?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "That will do. There are two more points in the mark scheme about how these processors stay in touch. If you had a room full of separate computers, what would they need in order to pass data between them?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "A network? And they would have to send messages to each other."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Say that again as two separate points, because they score separately. Then write me a three line draft, one characteristic per line."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "1) A large number of separate computers or processors are connected together. 2) They perform coordinated computations at the same time. 3) They are linked by network infrastructure and they send messages to each other."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Your third line is carrying two mark points in one sentence. The question is worth three marks, so what would you do with that line?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Split it into two, so the network is one point and sending messages is another. That gives me four points but I only need three."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You started by assuming a massively parallel computer was one chip with many cores, and you tested that against the mark scheme wording and dropped it. You worked out that it is many separate processors joined together, that they run coordinated computations at the same time, and that the joining needs network infrastructure and message passing. That sits in syllabus 15.1, Processors, Parallel Processing and Virtual Machines, and it is recall, so AO1. Now open the mark scheme for Question 8 and check your own lines against the four mark points, then tell your teacher which one you would drop and why."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Outline the characteristics of massively parallel computers. [3]",
+  "what_a_good_answer_includes": [
+   "a large number of processors or separate computers connected together",
+   "the processors perform a set of coordinated computations simultaneously, which may be described as collaborative processing",
+   "the system relies on network infrastructure",
+   "the processors communicate by sending messages, often called a message interface",
+   "three distinct points, because each mark point scores one mark"
+  ],
+  "mark_scheme_link": "9618/31 May/June 2023, Question 8, one mark per mark point, maximum 3, from MP1 to MP4",
+  "common_mistakes": [
+   "describing a single multicore processor or a high specification desktop instead of many separate processors",
+   "repeating one idea in different words so only one mark can be awarded",
+   "giving fewer than three distinct points for a three mark question",
+   "naming processors and simultaneous processing but leaving out how the processors are linked and how they exchange data"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_qp_31.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 3/9618_s23_ms_31.txt"
+  ],
+  "validation_flags": []
+ }
+}

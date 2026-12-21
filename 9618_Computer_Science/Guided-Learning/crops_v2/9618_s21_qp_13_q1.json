@@ -1,0 +1,302 @@
+{
+ "crop_id": "9618_s21_qp_13_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 1,
+  "topic_name": "Information representation",
+  "syllabus_sections": [
+   "1.1",
+   "1.2",
+   "1.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding of binary magnitudes and the difference between binary prefixes and decimal prefixes",
+   "Show understanding of how data for a bitmapped image are encoded",
+   "Show understanding of the need for and examples of the use of compression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s21_qp_13_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 3,
+  "year": 2021,
+  "series": "May/June",
+  "question_text_excerpt": "9618/13/M/J/21\n© UCLES 2021\n1\nAnya scans an image into her computer for a school project.\n\n(a) The scanned image is a bitmapped image.\n\n(i) Complete the following table to describe the two terms about graphics.\nTerm\nDescription\nPixel\n...............................................................\nFile header\n...............................................................\n\n[2]\n\n(ii) The image is scanned with an image resolution of 1024 × 512 pixels, and a colour depth of 8 bits per pixel.\n\nCalculate an estimate for the file size, giving your answer in mebibytes.",
+  "mark_scheme_excerpt": "1(a)(i) \n1 mark for each description \n \nPixel: \n• A single square of one colour \n• The smallest addressable element in an image \n \nFile header: \n• Data about the bitmap image (e.g. number of colours) \n3 \n1(a)(ii) \n1 mark per bullet point for working, 1 mark for answer \n \nWorking: \n• 1024 × 512 = 524 288 pixels/bytes \n• 524288 / 1024 / 1024 \n \nAnswer: \n0.50 mebibytes",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to restate the task in their own words",
+   "check the unit of a number before dividing",
+   "separate the working marks from the answer mark",
+   "one hint at a time, then wait",
+   "ask for the description to be said back as a single sentence"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "does not give the final numeric answer",
+   "does not write the full mark scheme wording for the student",
+   "declines off-topic or non-syllabus requests and redirects to Information representation",
+   "does not confirm a mark without the student showing their working"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student checks their own 4 mebibyte figure and decides where the unit error sits before any correction is offered."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student drafts the lossless compression description themselves and is told to compare it with the mark scheme rather than receive the wording."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are tied to the mark scheme bullets for working and answer marks, keeping the order and pacing a teacher would use."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The tutor never closes the task; the student owns the final check against the published mark scheme."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I tried part (a)(ii) and got 4 mebibytes. 1024 times 512 times 8 is 4194304, then I divided by 1024 twice. Is that right? I'm stuck on part (b) after that."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+     "reason": "Need the exact wording of parts a(ii) and b, including the units asked for, before hinting at the calculation",
+     "section_hint": "Question 1(a)(ii) and 1(b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 1(a)(ii): image resolution 1024 x 512 pixels with colour depth 8 bits per pixel, estimate the file size in mebibytes and show working. Question 1(b): identify one lossless compression method and describe how it reduces the file size. Mark scheme for a(ii) gives one mark per working bullet plus one mark for the answer, and the working multiplies the pixel dimensions then divides by 1024 twice. Mark scheme for (b) gives one mark for naming the method and up to two for the description."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Let's check the number before we touch part (b). Your figure 4194304 came from 1024 x 512 x 8. What unit is that figure in, bits or bytes?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Bits, because every pixel carries 8 bits."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So the figure is in bits, and a mebibyte counts bytes. What one operation turns your bit count into bytes?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Divide by 8 then? That gives 524288 bytes. Then I divide by 1024 twice and get 512, then 0.5."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "0.5 is what you now have. Quick check on the prefix: is 0.5 mebibytes the same as 0.5 megabytes? Say which one divides by 1024 and which by 1000."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "I always mix those two up. Mebi is the 1024 one isn't it, and mega is 1000?"
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Yes, mebi is 2 to the power 10, so the 1024 divisions are right for the unit the question asks for. Now to part (b): name one lossless method you could use on that image."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "Run length encoding? But lossless means you lose a bit of quality, doesn't it?"
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Check that word again. If the quality dropped, the method would not be called lossless. Think about what run length encoding stores in place of the repeated pixels."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "A colour code and how many pixels are the same in a row? I'm still not sure how to write the description for the marks."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Put it into one sentence: name the method, then say what replaces what. Type it out and read it back to me."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "Run length encoding replaces a run of identical coloured pixels with the colour code and the number of identical pixels. Does that cover the two description marks?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You caught your own unit slip, took the bit count down to bytes and then to mebibytes using the 1024 divisions, and separated mebi from mega. You also corrected the lossless idea yourself and wrote a two part description of run length encoding, method plus what replaces what. This sits in Information representation, sections 1.2 Multimedia Graphics and 1.3 Compression. Take your working and that sentence and check them line by line against the published mark scheme for question 1 parts (a)(ii) and (b)."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For a 1024 x 512 image at 8 bits per pixel, explain how you get from the pixel count to a size in mebibytes, and explain why run length encoding is described as lossless.",
+  "what_a_good_answer_includes": [
+   "multiplying width by height for the pixel count",
+   "multiplying by the colour depth to get bits",
+   "dividing by 8 for bytes, then by 1024 twice for mebibytes",
+   "stating that 1024 is the binary prefix value",
+   "naming run length encoding as the lossless method",
+   "saying repeated identical pixels are replaced by a colour code and a count",
+   "stating that no data is permanently discarded so the original can be rebuilt"
+  ],
+  "mark_scheme_link": "1(a)(ii) one mark per working bullet plus one mark for the answer; 1(b) one mark for method name and up to two for description",
+  "common_mistakes": [
+   "leaving the size in bits instead of bytes",
+   "dividing by 1000 instead of 1024 for the mebibyte unit",
+   "stating 4 mebibytes instead of 0.5",
+   "confusing lossless with lossy and saying quality is reduced",
+   "naming the method without describing what replaces the repeated pixels"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_13.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_ms_13.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s21_qp_13_q1",
+  "variant": 2
+ }
+}

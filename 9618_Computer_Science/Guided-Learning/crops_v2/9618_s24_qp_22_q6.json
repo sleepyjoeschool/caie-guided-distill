@@ -1,0 +1,292 @@
+{
+ "crop_id": "9618_s24_qp_22_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "11.1 Implement and write pseudocode from a given design presented as structured English",
+   "11.2 Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "11.2 Use pseudocode to write a 'post-condition' loop",
+   "11.2 Use pseudocode to write a 'count-controlled' and a 'pre-condition' loop"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_22_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 2,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/22/M/J/24\n© UCLES 2024\n6\nA music player stores music in a digital form and has a display which shows the track being\nplayed.\n\n(a) Up to 16 characters can be displayed. Track titles longer than 16 characters will need to be\ntrimmed as follows:\n•\nWords must be removed from the end of the track title until the resulting title is less than\n14 characters.\n•\n",
+  "mark_scheme_excerpt": "6(a) \nExample solution: \n7 \n \nFunction Trim(Name : STRING) RETURNS STRING \n   CONSTANT Dots = \"...\" \n   CONSTANT Space = \" \"  \n    \n   IF LENGTH(Name) <= 16 THEN \n      RETURN Name \n   ENDIF \n \n   // Otherwise it has to be trimmed \n \n   WHILE LENGTH(Name) > 13",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "Test the student's own draft against a row of the given table",
+   "Separate the threshold check from the word boundary check",
+   "Trace with a named title from the question table",
+   "One hint per turn, always handing the next decision back",
+   "Name the string functions the insert provides rather than supplying the expressions"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "Will not write the full function for the student",
+   "Will not confirm a draft as correct or incorrect without the student testing it",
+   "Declines non-syllabus requests and redirects to the programming topic"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor refuses to grade the pasted draft and makes the student trace it against the question table to find the fault."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student builds the function themselves from hints; the complete worked solution is never produced in the dialogue."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hints are sequenced to the mark scheme ideas (early return, threshold, space check, trailing space, dots) so a teacher can see the scaffold."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The wrap-up tells the student to check their own written answer against the mark scheme rather than trusting the chat."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done 6(a) but I'm not sure about it. Here's my draft. Function Trim(Title : STRING) RETURNS STRING, WHILE LENGTH(Title) > 14, Title = LEFT(Title, LENGTH(Title) - 1), ENDWHILE, Title = Title & \"...\", RETURN Title, ENDFUNCTION. My mate says the dots are wrong but he won't say why."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+     "reason": "Need the exact trimming rules from Question 6(a) and the string functions listed on the insert before responding to the draft",
+     "section_hint": "Question 6(a) bullet rules and example table, plus insert page 2 string functions"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 6(a): titles up to 16 characters are displayed unchanged. Longer titles have words removed from the end until the resulting title is less than 14 characters, the space in front of each removed word goes too, and three dots are added only when one or more words were removed. Insert page 2 lists LEFT, RIGHT, MID and LENGTH as available functions, and a CHAR or STRING can be concatenated with a STRING."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I won't mark the draft for you. Test it yourself on the first row of the table, Bat out of Hull. That title has 15 characters. Step through your loop one character at a time and tell me the string your function returns at the end, and how long that string is."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "15 is bigger than 14 so it strips one character, that gives Bat out of Hul. Then the loop stops at 14. With the dots on the end it comes out at 17 characters. But the table shows Bat out of Hull with no dots at all."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "So your draft wrecked a title that should not have changed. Two things to re-read in the question: which titles actually get dots, and what length does the title have to reach before the dots are added? Answer both from the wording, not from memory."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "Dots only go on if at least one word was removed. And the panel has to be under 14 characters before the dots, so 13 or fewer. So the loop keeps running while the length is more than 13."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Threshold fixed. Now the bigger fault: your loop cuts single characters with no idea where a word ends. Using the Chris Sings the Blues row, what would you test each time you remove a character so you know you have reached the boundary of a whole word? The insert tells you which functions give you the last character."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Keep stripping until the last character is a space, so something like RIGHT(Title, 1) = \" \". For Chris Sings the Blues that leaves Chris Sings with a space stuck on the end. Then the dots would have a gap in front of them, but the table shows Chris Sings... with no gap."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good catch on the gap. So you know the loop leaves a trailing space. Tell me the line that gets rid of it, and tell me what the function still needs at the top for a title like Bohemian Symphony, which is 18 characters, or Bat out of Hull, which is 15, before any loop runs at all."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "After the loop I do Title = LEFT(Title, LENGTH(Title) - 1) to drop the space, then add the dots and return. At the start I need IF LENGTH(Title) <= 16 THEN RETURN Title ENDIF, otherwise the loop keeps eating short titles."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is your own structure now, found by tracing, not by guessing. Stick it together in proper pseudocode with the constants for the dots and the space, then try it against the Paperbook Writer row before you move on. Once you have that, look at (b)(i). Every sample is padded to eight characters with leading zeros. What does that padding cost you in the file that gets saved?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Each sample takes eight characters even when the value is tiny, so the file ends up far bigger than it needs to be. It's storing zeroes that carry no information."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You tested your own draft against the table and found the fault yourself, then moved the cut-off to 13 or fewer, added a loop that strips back to a space, dealt with the trailing space, and put in the early return for titles of 16 characters or less, plus constants for the dots. On (b)(i) you worked out that padding every sample to eight characters bloats the stored file with meaningless zeros. This sits under 9618 topic 11 Programming, sections 11.1 and 11.2, and it is about writing pseudocode from a set of rules. Write your final function out in full, then check it line by line against the mark scheme for 6(a) and 6(b)(i) and see which of your lines match the marking points and which need rewording."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write the pseudocode for the function Trim() so that it returns the display string described in Question 6(a).",
+  "what_a_good_answer_includes": [
+   "Function heading with a STRING parameter and a STRING return type, and a matching ENDFUNCTION",
+   "Early return of the original title when LENGTH(Name) <= 16",
+   "Outer loop that keeps trimming while the title is too long, with the condition based on 13 rather than 14",
+   "Inner strip that removes characters back to a space so a whole word is removed",
+   "Removal of the trailing space left by the strip",
+   "Three dots concatenated only when at least one word was removed, then the result returned"
+  ],
+  "mark_scheme_link": "6(a) marking points 1 to 8, maximum 7 marks; points cover heading, short title branch, outer loop, loop condition, word identification, strip back to space, word removal with final space removed, and dots plus return",
+  "common_mistakes": [
+   "Looping while LENGTH > 14 so a 14 character title still gets changed",
+   "Adding the dots to every title, including short ones that need no trimming",
+   "Stripping characters down to a fixed length instead of stopping at a space",
+   "Leaving the trailing space in place so the display shows a gap before the dots",
+   "Omitting the return type or the parameter in the function heading",
+   "Forgetting the early return, so the loop damages titles that already fit"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s24_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_s24_in_22.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s24_qp_22_q6",
+  "variant": 2
+ }
+}

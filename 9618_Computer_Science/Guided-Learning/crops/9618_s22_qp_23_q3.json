@@ -1,0 +1,306 @@
+{
+ "crop_id": "9618-2022-s22-q33-gsl",
+ "crop_type": "socratic_guided_learning",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design",
+   "Show understanding of the purpose of a development life cycle"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_23_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/23/M/J/22\n© UCLES 2022\n3\nFour program modules are defined as follows:\nPseudocode module header\nPROCEDURE Sub1_A(XT : INTEGER, PB : STRING)\nFUNCTION Sub1_B(RA : INTEGER) RETURNS BOOLEAN\nPROCEDURE Sub1_C(SB : INTEGER, BYREF SA : STRING)\nPROCEDURE Section_1()\n\n(a) A structure chart will be produced as part of the development process.\n\nDescribe the purpose of a structure chart.",
+  "mark_scheme_excerpt": "3(a) \nOne mark per point to show: \n \n module relationships / hierarchy / selection / repetition // how a problem is \nbroken down \n the parameters that are passed between the sub-tasks / modules // \nwhether a module is a function or a procedure \n5 \n3(b) \n \n \nOne mark for each: \n \n1 \nFour boxes linked as shown correctly labelled (Order of lower 3 not \nimportant) \n2 \nParameters to Sub1_A \n3 \nParameter to Sub1_B and return value",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the four module headers before drawing anything",
+   "separate part (a) purpose from part (b) drawing",
+   "build the chart top down, caller first",
+   "name the symbol for a run time choice before labelling lines",
+   "check each connecting line against a module header"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not draw or describe the finished structure chart for the student",
+   "will not list the mark scheme points as a ready made answer",
+   "declines off syllabus requests and redirects to structure charts and program design"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor asks the student to justify each box, line and symbol against the module headers instead of supplying the chart."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The student produces their own sketch and wording, then checks it against the mark scheme; the tutor never hands over the finished answer."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "The question, syllabus outcome 12.2 and mark scheme points drive every prompt, so the tutor stays inside the examined content."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays the author of the answer and the final judgement on their work rests with the teacher."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store. Use this before answering so that every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file, for example D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s21_qp_11.txt"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed at this point in the dialogue"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part or page to focus on, for example Q1(a)(ii)"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic so the tutor stays inside the specification and uses the right depth and terminology for the student's level.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Top-level syllabus topic number, for example 1 or 11"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code, for example Multimedia Graphics or 1.3"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of how marks are allocated for one question part, without revealing a complete model answer. Used to decide how many distinct ideas to prompt for.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "The classified question id, for example 9618_s21_qp_11_q1"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part to summarise, for example (a)(ii) or (c)"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I'm on question 3 and part (b) says draw the structure chart. I don't even know what a structure chart is. Is it just a flowchart?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Not the same thing, and part (a) asks you for the purpose before you draw anything. Start with the four module headers printed under the question. What do you notice about them?"
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+     "reason": "Need the exact module headers and the wording of question 3 parts a and b before prompting the student",
+     "section_hint": "Question 3, page 3"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 3 lists four headers. Section_1() takes no parameters. Sub1_A takes XT an INTEGER and PB a STRING. Sub1_B is a FUNCTION taking RA an INTEGER and returning a BOOLEAN. Sub1_C takes SB an INTEGER and SA a STRING by reference. Part (a) is worth 2 marks and asks for the purpose of a structure chart. Part (b) is worth 5 marks and asks for the chart to be drawn."
+  },
+  {
+   "turn": 5,
+   "role": "tutor",
+   "text": "So you have four modules. What does the word module mean here, in your own words?"
+  },
+  {
+   "turn": 6,
+   "role": "student",
+   "text": "A chunk of the program that does one job? Like a box on a flowchart that you go through in order?"
+  },
+  {
+   "turn": 7,
+   "role": "tutor",
+   "text": "A chunk doing one job, yes. But a structure chart is not about the order you go through boxes. It is about who calls whom and what gets handed over. Now part (a): how would you describe its purpose?"
+  },
+  {
+   "turn": 8,
+   "role": "student",
+   "text": "It shows how the problem is broken down into smaller parts?"
+  },
+  {
+   "turn": 9,
+   "role": "tutor",
+   "text": "That is one side of it, and part (a) is worth two marks. Think about the boxes being connected. What has to travel along those connections between modules?"
+  },
+  {
+   "turn": 10,
+   "role": "student",
+   "text": "The parameters that are passed to it?"
+  },
+  {
+   "turn": 11,
+   "role": "tutor",
+   "text": "Good, that is the second idea. Now part (b). Of the four modules, which one belongs at the top of the chart?"
+  },
+  {
+   "turn": 12,
+   "role": "student",
+   "text": "Section_1? Because it calls the other three, so it's above them."
+  },
+  {
+   "turn": 13,
+   "role": "tutor",
+   "text": "The caller sits at the top. The question says the module it calls is chosen while the program runs. How would you show a choice on a structure chart, and what would you write on the lines going down to the lower boxes? Sketch your chart in words and paste it here."
+  },
+  {
+   "turn": 14,
+   "role": "student",
+   "text": "Section_1 at the top. Under it a diamond, then three boxes side by side: Sub1_A, Sub1_B, Sub1_C. On the line to Sub1_A I write XT : INTEGER and PB : STRING. To Sub1_C I write SB : INTEGER and SA : STRING byref. To Sub1_B I write RA : INTEGER."
+  },
+  {
+   "turn": 15,
+   "role": "tutor",
+   "text": "Your parameters are in the right places. Sub1_B is not like the other two modules. What does it give back, and would the chart need to show that?"
+  },
+  {
+   "turn": 16,
+   "role": "student",
+   "text": "It returns a BOOLEAN. So I add the return value on its line as well as RA : INTEGER?"
+  },
+  {
+   "turn": 17,
+   "role": "tutor",
+   "text": "You have worked out that a structure chart shows how a problem is broken into modules and what passes between them, that the calling module sits at the top, that a run time choice becomes a diamond, and that every connecting line carries the parameters, with Sub1_B also showing a return value. That is topic 12.2, Program Design. Write up the sketch and the part (a) sentence yourself, then check each point against the mark scheme with your teacher."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In your own words, what is the purpose of a structure chart, and what must appear on the chart for this question?",
+  "what_a_good_answer_includes": [
+   "says the chart shows module relationships and hierarchy, how a problem is broken into sub-tasks, and can show selection or repetition",
+   "says the chart shows the parameters passed between modules and whether a module is a function or a procedure",
+   "places Section_1 at the top with three linked module boxes beneath it",
+   "gives the parameters to Sub1_A as XT : INTEGER and PB : STRING",
+   "gives the parameter to Sub1_B as RA : INTEGER and shows its return value",
+   "gives the parameters to Sub1_C as SB : INTEGER and SA : STRING by reference",
+   "uses a selection diamond for the module chosen while the program runs"
+  ],
+  "mark_scheme_link": "9618/23/M/J/22 mark scheme, question 3 parts (a) and (b)",
+  "common_mistakes": [
+   "drawing a flowchart in sequence rather than a hierarchy of modules",
+   "leaving out the selection diamond",
+   "forgetting the return value for Sub1_B",
+   "putting a parameter on the wrong module's line",
+   "writing only the breakdown point for part (a) and missing the data point"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_s22_in_23.pdf"
+  ],
+  "validation_flags": [
+   "answer_not_revealed",
+   "tool_call_before_explanation",
+   "student_turns_short"
+  ]
+ }
+}

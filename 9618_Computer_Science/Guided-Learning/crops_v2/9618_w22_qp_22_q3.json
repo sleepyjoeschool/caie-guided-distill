@@ -1,0 +1,289 @@
+{
+ "crop_id": "9618_w22_qp_22_q3-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 10,
+  "topic_name": "Data Types and Structures",
+  "syllabus_sections": [
+   "10.4"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Show understanding that an ADT is a collection of data and a set of operations on those data",
+   "Show understanding of how an ADT can be implemented using an array"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_22_q3",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+  "question_number": 3,
+  "paper": 2,
+  "variant": 2,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "A stack is used in a program to store string data which needs to be accessed in several modules. (a) A stack is an example of an Abstract Data Type (ADT). Identify one other example of an ADT and describe its main features. [3] (b) Explain how the stack can be implemented using an array. [5] (c) A second stack is used in the program. The diagram below shows the initial state of this stack. Value X is at the top of the stack and was the last item added.",
+  "mark_scheme_excerpt": "3(a) One mark for name, Max two for features (Max 3 in total) Name: Queue Features: 1 Each queue element contains one data item 2 A Pointer to the front / start of the queue 3 A Pointer to the back / end of the queue 4 Data is added at back / end and removed from front / start // works on a FIFO basis 5 May be circular",
+  "insert_used": true,
+  "diagram_used": true
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read the draft answer back against the mark scheme wording",
+   "count the distinct points already made",
+   "trace pointer values one operation at a time",
+   "draw the cell changes rather than describing them in prose",
+   "separate the array from the pointer variable"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not write the full 5 mark answer for part (b)",
+   "will not fill in the completed stack diagram for the student",
+   "declines non-syllabus requests and returns to topic 10.4",
+   "asks the student to attempt the step before confirming it"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student compares their own draft against mark scheme wording and traces pointer changes instead of being given the table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "Tutor never produces a submission-ready answer; the student's own working stays the artefact checked against the official mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Teacher sets the sequence of parts and can override hints; the crop defers to mark scheme wording supplied by the exam board."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "Final judgement on the diagram stays with the student and their teacher, the tutor only asks the checking questions."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've done part (b) but I'm not sure it's worth 5 marks. Here's what I wrote: 'Declare an array of STRING. Keep a variable called SP for the stack pointer. Push puts a new item on the stack and pop removes the top item.' Can you look at it?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Three sentences against five marks usually means something is missing. Before we check the wording, tell me what value SP would hold when the stack is completely empty, and why you would set it to that."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+     "reason": "Check the 3(b) mark scheme points against the student's draft answer",
+     "section_hint": "3(b)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "3(b) mark scheme points (max 5): declare a 1D array of data type STRING; number of array elements equals the stack size; declare an integer variable as the StackPointer; declare an integer variable for the stack size or maximum SP value; use the StackPointer as an index into the array; variables and pointers initialised to show an empty stack; each stack item stored as one array element; describe the push and pop operations; push and pop routines check for full and empty conditions."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "So I missed the initialising and the full and empty checks. One thing I'm stuck on though: when you pop, do all the items below the top shuffle up one place so the array stays packed?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Test that idea on a big stack. If you had 200 items and shuffled everything up on every pop, how much copying would that be? Then look at point five in the mark scheme, using the StackPointer as an index, and say what actually needs to change on a pop."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "That would be loads of copying, yeah. So only the pointer changes. Pop moves SP down and the old value is just left sitting there in the array?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now use that on the diagram in part (c). The initial state has X at 953, which is the top. Do the two pushes in Group 1 by hand and tell me the two memory locations that change and the number SP ends on."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "D goes into 954, E goes into 955, so SP is 955 after Group 1."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Group 2 is three pops. Name the three values that come off in order, then say what number SP holds once the third one has gone."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "E first, then D, then X, so SP should land on 952. But cells 955, 954 and 953 still show E, D and X on my sheet, which looks messy."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That mess is the point your earlier answer predicted. Work through Group 3 now and tell me the final SP value and what is sitting at 954 and at 953, then explain back why 955 still shows E when SP is 954."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Push A puts A at 953, push B puts B at 954, pop takes B off so SP goes to 953, then push C puts C at 954 and SP moves to 954. So C at 954 with SP there, A at 953, and E left at 955 above the pointer doing nothing."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You checked your own draft and found the missing initialisation and the full and empty checks, you argued that a pop changes the pointer rather than moving data, and you traced all three groups to get the final pointer. That is syllabus 10.4, introduction to Abstract Data Types, where the ADT is the data plus the operations on it and the array is only the implementation. Put your diagram next to the mark scheme for 3(b) and 3(c), compare cell by cell, and bring the differences to your teacher."
+  }
+ ],
+ "knowledge_check": {
+  "question": "How is a stack implemented using an array, and what happens to the array contents and the stack pointer when one item is pushed and then popped?",
+  "what_a_good_answer_includes": [
+   "a 1D array of the stack data type with one element per stack item",
+   "an integer StackPointer used as the array index",
+   "an integer for stack size or maximum pointer value",
+   "initialisation showing an empty stack",
+   "push and pop described, including checks for full and empty",
+   "pointer moves up on push and down on pop while old values stay in the cells"
+  ],
+  "mark_scheme_link": "3(b) points 1 to 9 and 3(c) marks 1 to 5 of the published 9618/22/O/N/22 mark scheme",
+  "common_mistakes": [
+   "saying pop shifts or deletes every remaining item",
+   "forgetting to initialise the pointer or the size variable",
+   "not mentioning full and empty checks",
+   "blanking cells in the diagram when the value should remain",
+   "putting SP on the next free cell instead of the current top"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_22.txt",
+   "Inserts/9618_w22_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_22_q3",
+  "variant": 2
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "crop_id": "9618_w21_qp_22_q4-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.2",
+   "11.3"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use pseudocode to write a pre-condition loop",
+   "Use pseudocode to write a count-controlled loop",
+   "Use pseudocode to write an IF statement including the ELSE clause",
+   "Define and use a procedure"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w21_qp_22_q4",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+  "question_number": 4,
+  "paper": 2,
+  "variant": 2,
+  "year": 2021,
+  "series": "October/November",
+  "question_text_excerpt": "9618/22/O/N/21\n© UCLES 2021\n4\nThe following is a procedure design in pseudocode.\n\nLine numbers are given for reference only.\n\n10  PROCEDURE Check(InString : STRING)\n\n11     DECLARE Odds, Evens, Index : INTEGER\n\n12\n\n13     Odds ← 0\n\n14     Evens ← 0\n\n15     Index ← 1\n\n16\n\n17     WHILE Index <= LENGTH(InString)",
+  "mark_scheme_excerpt": "4(a) \n5 \n \nAnswer \nA line number containing a variable being incremented \n19 / 21 / 23 \nThe type of loop structure \npre-condition \nThe number of functions used \n3 \nThe number of parameters passed to function \n1 \nSTR_TO_NUM() \nThe name of a procedure other than Check() \nResult \n",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "read one table row at a time against the numbered lines",
+   "define the term before applying it",
+   "count items inside brackets rather than counting names on the line",
+   "separate a count-controlled loop from a pre-condition loop by where the counting lives"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "declines to give the finished table",
+   "declines to confirm marks for a row, redirects to the definition instead",
+   "declines off-topic or non-syllabus requests and returns to question 4"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "Student tests each drafted row against a definition they supply themselves instead of accepting a corrected table."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor never supplies the finished answers and tells the student to check their own working against the published mark scheme."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question 4 and its mark scheme drive every prompt, and the teacher can review this transcript against the published scheme."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student stays responsible for the submitted answers; the tutor only asks questions and gives partial hints."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I've filled in part (a) but I don't trust it. My table says 19 for the increment, iteration for the loop type, 4 for the number of functions, 2 for the parameters, and Result for the procedure. Can you check it, especially the functions row?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+     "reason": "Need the exact numbered lines of the Check procedure so the student's draft can be checked against them",
+     "section_hint": "Question 4, lines 10 to 27"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Question 4 opens PROCEDURE Check(InString : STRING) on line 10 and closes on line 27. Lines 13 to 15 set Odds, Evens and Index to 0, 0 and 1. Line 17 is WHILE Index <= LENGTH(InString). Line 18 is IF STR_TO_NUM(MID(InString, Index, 1)) MOD 2 <> 0 THEN. Line 19 increments Odds, line 21 increments Evens, line 23 is Index <- Index + 1, line 24 closes ENDWHILE. Line 26 calls Result(Odds, Evens). Part (b) asks for three readability features. Part (c)(i) asks for a more appropriate loop and a justification, (c)(ii) asks for two line numbers that are removed."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "I have the numbered lines in front of me. Leave the functions row for a moment and put your own words on the word first. In pseudocode, what does a function do that an operator like MOD does not?"
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "MOD gives a value back as well though. That's why I counted it. It returns the remainder, so it looked the same as the others to me."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Fair point, both end up producing a value. Look at how each one is written on lines 17 and 18 instead. A function call is a name with brackets and values inside them. Which of your four items are written that way?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "MID has brackets, LENGTH has brackets, STR_TO_NUM has brackets. MOD just sits between the number and the 2. So it's an operator and the answer is three functions."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Now the parameters row. You wrote 2. Read line 18 again and look only at the brackets directly after STR_TO_NUM. How many items separated by commas sit inside those brackets?"
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Inside STR_TO_NUM it's just MID(InString, Index, 1). That's one item. So it's one parameter, and the three arguments belong to MID, not STR_TO_NUM."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Good. Now the loop type row. On line 17, does the test happen before the body runs or after it?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "It's checked at the top, before anything inside runs. So pre-condition. I wrote iteration because I ran out of ideas."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Two parts of (c) left. Part (c)(i) wants a better loop, so tell me what controls the number of repeats here and which loop type suits that. Then for (c)(ii), which two lines exist only to start the index and step it by one?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "It repeats once for each character, so the length of InString is known, which means a count-controlled loop. And the index lines are 15 which sets it to 1, and 23 which adds one, so those two come out."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You did the checking yourself in this session. You separated a function from an operator by looking at how it is written, not by whether it returns a value, you counted what sits inside STR_TO_NUM's own brackets, you named the loop from where its test sits, and you tied the repeat count to the length of InString before picking a count-controlled loop and spotting the two index lines. The topic is 9618 Programming, constructs and structured programming. Put your final table and your (c) answers next to the published mark scheme and compare them line by line yourself."
+  }
+ ],
+ "knowledge_check": {
+  "question": "In two sentences, explain why a count-controlled loop suits this design better than the WHILE loop on line 17.",
+  "what_a_good_answer_includes": [
+   "Names a count-controlled loop as the replacement",
+   "States that the number of iterations is known in advance",
+   "Links the number of repetitions to the length of InString",
+   "Recognises that the index no longer needs manual setting up or manual stepping"
+  ],
+  "mark_scheme_link": "9618_w21_ms_22, Question 4 parts (a), (b), (c)(i) and (c)(ii)",
+  "common_mistakes": [
+   "Treating MOD as a function because it returns a value",
+   "Counting the three MID arguments as parameters of STR_TO_NUM",
+   "Calling the WHILE loop a post-condition loop",
+   "Naming lines 13 and 14 as the removed lines instead of the index lines"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_qp_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w21_ms_22.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/Inserts/9618_w21_in_22.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w21_qp_22_q4",
+  "variant": 2
+ }
+}

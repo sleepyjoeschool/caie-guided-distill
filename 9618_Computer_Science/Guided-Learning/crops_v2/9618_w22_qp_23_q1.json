@@ -1,0 +1,286 @@
+{
+ "crop_id": "9618_w22_qp_23_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 12,
+  "topic_name": "Software Development",
+  "syllabus_sections": [
+   "12.1",
+   "12.3"
+  ],
+  "assessment_objective": "AO1",
+  "outcomes": [
+   "Show understanding of the purpose of a development life cycle",
+   "Show understanding of ways of exposing and avoiding faults in programs",
+   "Understand the maintenance categories applied to a completed program"
+  ]
+ },
+ "source": {
+  "question_id": "9618_w22_qp_23_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+  "question_number": 1,
+  "paper": 2,
+  "variant": 3,
+  "year": 2022,
+  "series": "October/November",
+  "question_text_excerpt": "9618/23/O/N/22\n© UCLES 2022\n1\nA program is required for a shopping website.\n\n(a) Part of the program requires four variables. The following table describes the use of each\nvariable.\n\n\nComplete the table by adding the most appropriate data type for each variable.\nVariable use\nData type\nStore the number of days in the current month\nStore the first letter of the customer’s first name",
+  "mark_scheme_excerpt": "1(a) \n4 \nOne mark per row \n \n \n \n \nVariable use \nData type \nStore the number of days in the current month \nINTEGER \nStore the first letter of the customer's first name \nCHAR \nStore an indication of whether a year is a leap \nBOOLEAN \nyear \nStore the average amount spent per customer \nREAL \nvisit",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "ask the student to define a keyword in everyday language before applying it",
+   "use the mark scheme wording as a check, not as an answer",
+   "separate maintenance types by the cause of the change",
+   "contrast two life cycles by what each does with the stages"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not list the full set of accepted mark scheme points for 1(c) or 1(d)",
+   "will not write the student's answers for them",
+   "will not answer questions outside the 9618 syllabus for this paper"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests their own draft reasons against the word adaptive instead of accepting a list of answers."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tool result is used to check wording, and the student is told to compare their own lines with the mark scheme rather than copy them."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Question wording and mark scheme categories guide the prompts; the tutor hints rather than supplies the final lines."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student remains the one who writes and defends the two reasons and the RAD comparison."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "hi, i did 1(d) like this: 'adaptive maintenance is needed to fix bugs found when testing the website' and 'to make the pages load faster'. can you mark it? also is RAD just waterfall but faster?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Two things in that message. We will take (d) first and come back to RAD. Before I react to your two reasons, I want to pull the mark scheme wording for 1(d). While I do that, tell me what adaptive means in everyday English, not the computer definition."
+  },
+  {
+   "turn": 3,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+     "reason": "check how the mark scheme words 1(d) adaptive maintenance so the student can test their own reasons without me giving the answer",
+     "section_hint": "1(d)"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "role": "tool",
+   "text": "Question 1(d) carries 2 marks, one per valid reason. The listed examples are change to website requirements, new technologies available to host the website or changes to library modules used, and change in relevant legislation. Faults and page speed are not among the listed examples."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "adaptive means adapting to something. so something changed and the program has to change with it?"
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "That is the sense of the word. Keep the website in view now. What kind of thing outside the program could change and force the code to be adapted?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "maybe they change to a new payment provider? or move the site to a new server?"
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Both of those sit in the technology group. I want a second reason from a different group. Think about rules the company must follow when it keeps customer details."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "the law changes. like data protection rules about what they can store about customers."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So you now have two reasons, both about adapting to something outside the program. Write each one as a one line answer that starts with the word change. Then park (d) and look at your RAD question: what does waterfall do with the stages, and what does RAD do with them?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "waterfall finishes one stage then starts the next. RAD does modules at the same time, as prototypes. so RAD is just the faster version, same thing really."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Careful with that. If RAD builds modules in parallel and does minimal detailed planning up front, what happens to the project manager who has to tell the client how long the whole site will take and what it will cost?"
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "thats hard to estimate then. and i guess documentation gets skipped because theyre rushing."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "Look at what you produced. You dropped the fault fixing reasons for (d) and rebuilt them as adaptations to an outside change: a new payment provider or hosting, and a change in legislation on customer data. You also separated RAD from waterfall by describing parallel modules and prototypes with minimal up front planning, and you worked out that this makes cost and time estimates harder. That is 9618 topic 12, Software Development: 12.1 program development life cycle and 12.3 program testing and maintenance. Read the mark scheme for 1(c) and 1(d) against your own lines and mark where your wording differs."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Why does adaptive maintenance mean adapting to an external change rather than fixing a bug, and why does RAD make cost and time estimates harder than waterfall?",
+  "what_a_good_answer_includes": [
+   "a link between adaptive and a change outside the program, such as new hosting technology, changed requirements or new legislation",
+   "recognition that fixing faults is corrective maintenance, not adaptive",
+   "RAD builds modules in parallel or as prototypes with minimal detailed planning",
+   "the consequence that whole project cost and duration are harder to predict, and documentation may be thin"
+  ],
+  "mark_scheme_link": "1(c)(i), 1(c)(ii) and 1(d) in 9618/23 October/November 2022",
+  "common_mistakes": [
+   "calling any maintenance adaptive, including debugging and performance work",
+   "listing only benefits for RAD and forgetting the single drawback",
+   "giving a drawback that describes waterfall rather than RAD",
+   "naming a principle of RAD that is really a stage of the waterfall model"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_qp_23.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_w22_ms_23.txt",
+   "D:/Crops/9618_Computer_Science/Inserts/9618_w22_in_23.pdf"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_w22_qp_23_q1",
+  "variant": 2
+ }
+}

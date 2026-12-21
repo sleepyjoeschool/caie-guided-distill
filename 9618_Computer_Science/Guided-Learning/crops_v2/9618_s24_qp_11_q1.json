@@ -1,0 +1,308 @@
+{
+ "crop_id": "9618_s24_qp_11_q1-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 3,
+  "topic_name": "Hardware",
+  "syllabus_sections": [
+   "3.2"
+  ],
+  "assessment_objective": "AO2",
+  "outcomes": [
+   "Use the following logic gate symbols: NOT, AND, OR, NAND, NOR, XOR",
+   "Understand and use truth tables for logic circuits",
+   "Apply logic expressions and gates to build a circuit from a given Boolean expression"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s24_qp_11_q1",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+  "question_number": 1,
+  "paper": 1,
+  "variant": 1,
+  "year": 2024,
+  "series": "May/June",
+  "question_text_excerpt": "9618/11/M/J/24 1 (a) Tick (✓) one box to identify the correct logic statement for this truth table. A B C X 0 0 0 1 0 0 1 0 0 1 0 0 0 1 1 0 1 0 0 0 1 0 1 0 1 1 0 1 1 1 1 0 ... NOT (A AND B AND C) ... (A XOR B) NOR C ... (A OR B OR C) NOR C ... NOT A AND NOT B AND NOT C [1] (b) Draw a logic circuit for the logic expression: X = NOT (NOT A AND (NOT B XOR C)) A X B C [2]",
+  "mark_scheme_excerpt": "1(a) 1 mark for: 1 (A XOR B) NOR C 2 1(b) 1 mark for NOT B XOR C 1 mark for NOT A and final AND plus NOT",
+  "insert_used": false,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "restate the student's own ticked option back to them",
+   "prompt row by row testing against the printed truth table",
+   "focus on bracket boundaries in the Boolean expression",
+   "ask for a spoken build order before any drawing"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not name the correct tick box for part (a)",
+   "will not draw or describe the finished circuit for part (b)",
+   "will not supply answers to other questions on the paper",
+   "declines off-topic requests and redirects to topic 3.2"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The student tests each tick box against the printed rows instead of accepting their first guess, so the reasoning stays visible and checkable."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor questions the draft and never confirms which box is correct, so the submitted tick remains the student's own judgement."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Questioning follows the mark scheme split of 1 mark for part (a) and 2 marks for part (b), covering the XOR bracket and the outer NOT."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student keeps ownership of the final circuit design and decides when their build order is sound enough to hand in."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "Here is my draft for Q1. For (a) I ticked NOT (A AND B AND C), because in the table only one row comes out as 0 so I thought that option matched. Can you tell me if it is right? I have not started (b) at all."
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+     "reason": "The student pasted a draft tick for part (a) and has not started part (b); I need the exact truth table rows, the four options and the Boolean expression before I question the draft.",
+     "section_hint": "Question 1 parts (a) and (b)"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "role": "tool",
+   "text": "Loaded Question 1. Part (a) prints an eight row truth table with inputs A, B, C and output X. X is 1 in the row A=0, B=0, C=0 and in the row A=1, B=1, C=0, and X is 0 in the other six rows. The four tick boxes are: NOT (A AND B AND C); (A XOR B) NOR C; (A OR B OR C) NOR C; NOT A AND NOT B AND NOT C. Part (b) asks for a logic circuit for X = NOT (NOT A AND (NOT B XOR C)) with inputs A, B and C already labelled. Mark allocation is 1 for (a) and 2 for (b)."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "text": "Before we talk about which box is right, go back to the table itself. Count the rows where X is 1 and tell me which rows they are."
+  },
+  {
+   "turn": 5,
+   "role": "student",
+   "text": "Two rows. Row 1 where A=0, B=0, C=0, and row 7 where A=1, B=1, C=0. So my idea about only one row being 0 is wrong."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "Good catch on your own reasoning. Now take your ticked option, NOT (A AND B AND C), and apply it to the row A=0, B=0, C=1. Work out what your expression gives, then compare it with what X says in that row."
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "A AND B AND C is 0 there, so the NOT makes it 1. But the table shows X as 0 in that row. So my tick cannot be right."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "That rules yours out with evidence. Try the option (A OR B OR C) NOR C on the row A=1, B=1, C=0. Watch the order of the operations: the OR first, then the NOR with C."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "A OR B OR C is 1. Then NOR with C means NOT (1 OR 0), which is 0. But the table says X is 1 in that row. That one is out as well."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "Two boxes gone. The remaining option uses XOR. Tell me from memory when A XOR B outputs 1, and when it outputs 0."
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "XOR gives 1 when the two inputs are different, so 1 and 0 or 0 and 1. It gives 0 when they are the same, like both 0 or both 1."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "Use that on the two rows where X is 1. In each of them, what does A XOR B give, and what does the NOR with C then do to it? Also try one row where C is 1."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "Row 1: 0 XOR 0 is 0, and NOR with C=0 is NOT (0 OR 0) which is 1. Row 7: 1 XOR 1 is 0, NOR 0 gives 1. Then a row with C=1, say A=0, B=1, C=1: A XOR B is 1 and NOT (1 OR 1) is 0, which matches the table. So the tick goes on (A XOR B) NOR C."
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "You have matched it row by row yourself, so check that reasoning against the mark scheme before you write it in. Now move to part (b). Read X = NOT (NOT A AND (NOT B XOR C)) and tell me which bracket has to be built first, and exactly where that bracket closes."
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The (NOT B XOR C) bracket comes first. It closes straight after C, so it is NOT B feeding the XOR along with C, not NOT of the whole B XOR C. I was not sure about that."
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "Right, the bracket boundary matters for the first mark. Now say the rest of the build order out loud, starting from that XOR output and ending at X. Do not draw it yet."
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "NOT B and C go into an XOR. That output goes with NOT A into an AND gate. Then the AND output passes through a final NOT gate to give X."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "You tested your own draft against the rows and rejected it with evidence, then pinned down the inner bracket before describing the gate order. That is syllabus topic 3.2, Logic Gates and Logic Circuits, and the skill is applying NOT, AND, OR, NOR and XOR rather than guessing. Take your corrected tick and your spoken build order, draw the circuit from that order, then compare your working with the mark scheme for both parts and see which marks your own steps earn."
+  }
+ ],
+ "knowledge_check": {
+  "question": "For the truth table in 1(a), which logic statement is correct, and what is the order of gates for X = NOT (NOT A AND (NOT B XOR C))?",
+  "what_a_good_answer_includes": [
+   "a row by row comparison of at least two tick boxes against the printed X values",
+   "recognition that A XOR B is 0 when the inputs are the same, so NOR with C=0 gives 1 in rows 1 and 7",
+   "the choice (A XOR B) NOR C justified by testing rows where C=1 as well",
+   "an inner gate group of NOT B fed into XOR with C",
+   "that XOR output combined with NOT A using an AND gate",
+   "a final NOT gate applied to the AND output to produce X"
+  ],
+  "mark_scheme_link": "1(a) 1 mark for (A XOR B) NOR C. 1(b) 1 mark for NOT B XOR C, 1 mark for NOT A and final AND plus NOT.",
+  "common_mistakes": [
+   "ticking NOT (A AND B AND C) because only the all ones row outputs 0",
+   "treating NOR as an OR gate and ignoring the inversion",
+   "reading NOT B XOR C as NOT of the whole B XOR C",
+   "missing the outer NOT gate so the circuit stops at the AND output",
+   "inverting A at the wrong point in the circuit"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_qp_11.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 1/9618_s24_ms_11.txt"
+  ],
+  "parent_crop_id": "9618_s24_qp_11_q1",
+  "variant": 2,
+  "validation_flags": []
+ }
+}

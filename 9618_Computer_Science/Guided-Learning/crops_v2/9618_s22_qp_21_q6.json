@@ -1,0 +1,310 @@
+{
+ "crop_id": "9618_s22_qp_21_q6-v2-gsl",
+ "crop_type": "socratic_guided_learning_variant",
+ "version": "1.0",
+ "language": "en",
+ "subject": {
+  "code": "9618",
+  "name": "Computer Science",
+  "board": "Cambridge International AS & A Level",
+  "level": "AS"
+ },
+ "syllabus": {
+  "year": 2026,
+  "topic_code": 11,
+  "topic_name": "Programming",
+  "syllabus_sections": [
+   "11.1",
+   "11.2"
+  ],
+  "assessment_objective": "AO3",
+  "outcomes": [
+   "Implement and write pseudocode from a given design presented as either a program flowchart or structured English",
+   "Use pseudocode to write an 'IF' statement including the 'ELSE' clause and nested IF statements",
+   "Use pseudocode to write a 'CASE' structure",
+   "Use pseudocode to write a 'count-controlled' loop"
+  ]
+ },
+ "source": {
+  "question_id": "9618_s22_qp_21_q6",
+  "source_file": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+  "question_number": 6,
+  "paper": 2,
+  "variant": 1,
+  "year": 2022,
+  "series": "May/June",
+  "question_text_excerpt": "9618/21/M/J/22\n© UCLES 2022\n[Turn over\n6\n(a) An algorithm will:\n•\noutput each integer value between 100 and 200 that ends with the digit 7, for example,\n107\n•\noutput a final count of the number of values that are output.\n\nWrite pseudocode for this algorithm.\n\nAny variables used must be declared.",
+  "mark_scheme_excerpt": "6(a) \nSimple Solution: \n \n  DECLARE ThisInt, Count : INTEGER \n  Count ← 0 \n \n  FOR ThisInt ← 100 TO 200 \n     IF ThisInt MOD 10 = 7 THEN  \n        OUTPUT ThisInt \n        Count ← Count + 1 \n     ENDIF \n  NEXT ThisInt",
+  "insert_used": true,
+  "diagram_used": false
+ },
+ "pedagogy": {
+  "mode": "student_socratic",
+  "approach": "guided questioning",
+  "target_years": "5-12",
+  "max_turns_before_answer": 3,
+  "scaffolds": [
+   "trace the given CASE structure with a sample value before rewriting it",
+   "isolate one branch of the rewrite and leave the rest blank",
+   "name the marking point the draft misses instead of supplying the code",
+   "point at the assignment symbol and the ENDIF count as self-check prompts"
+  ],
+  "socratic_moves": [
+   "clarify",
+   "recall",
+   "chunk",
+   "predict",
+   "misconception_test",
+   "hint",
+   "explain_back"
+  ],
+  "refusal_patterns": [
+   "will not paste a complete four-branch nested IF for the student to copy",
+   "will not confirm a draft is correct before the student has traced it with a test value",
+   "will not give all four marking points in one turn",
+   "declines non-syllabus requests and redirects to selection and iteration in pseudocode"
+  ],
+  "staff_mode_note": "Staff can switch to direct mode for lesson planning and admin; this crop is student mode only."
+ },
+ "framework_alignment": {
+  "source": "Australian Framework for Generative AI in Schools (2023)",
+  "principles": [
+   {
+    "id": "1.4",
+    "name": "Critical thinking",
+    "how": "The tutor makes the student trace their own flat IF draft with MySwitch = 1 before any judgement is offered, so the flaw is found by the student rather than announced."
+   },
+   {
+    "id": "1.6",
+    "name": "Academic integrity",
+    "how": "The tutor withholds a complete nested IF answer and asks for one branch plus a gap, so the submitted work stays the student's own."
+   },
+   {
+    "id": "1.3",
+    "name": "Teacher expertise",
+    "how": "Hinting follows the published mark points for 6(b): comparison tests, matching assignments, the default branch and correct IF syntax, with the teacher deciding when each is raised."
+   },
+   {
+    "id": "5.1",
+    "name": "Human responsibility",
+    "how": "The student is told to check their final pseudocode against the mark scheme and their own trace, and the tutor stops short of endorsing the answer."
+   }
+  ],
+  "guiding_statement_ids": [
+   "1.4",
+   "1.6",
+   "1.3",
+   "5.1",
+   "2.1",
+   "6.3"
+  ],
+  "content_filter": "non-educational queries are declined and redirected to the syllabus topic"
+ },
+ "tool_definitions": [
+  {
+   "type": "function",
+   "function": {
+    "name": "fetch_file_content",
+    "description": "Fetch the verbatim text of a question paper, mark scheme or insert from the local 9618 crop store so every hint is grounded in the real paper wording.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Full local path to the source text file"
+      },
+      "reason": {
+       "type": "string",
+       "description": "Why the file content is needed"
+      },
+      "section_hint": {
+       "type": "string",
+       "description": "Optional question part to focus on"
+      }
+     },
+     "required": [
+      "path",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_syllabus_outcome",
+    "description": "Look up the published 9618 syllabus outcome wording for a topic or subtopic.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic_code": {
+       "type": "string",
+       "description": "Syllabus topic number"
+      },
+      "subtopic": {
+       "type": "string",
+       "description": "Subtopic name or code"
+      }
+     },
+     "required": [
+      "topic_code",
+      "subtopic"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_mark_scheme_summary",
+    "description": "Return a short summary of mark allocation for one question part without revealing a full answer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question_id": {
+       "type": "string",
+       "description": "Classified question id"
+      },
+      "part": {
+       "type": "string",
+       "description": "Question part"
+      }
+     },
+     "required": [
+      "question_id",
+      "part"
+     ]
+    }
+   }
+  }
+ ],
+ "conversation": [
+  {
+   "turn": 1,
+   "role": "student",
+   "text": "I got through part (a) okay but part (b) has gone wrong somewhere. I wrote IF MySwitch = 1 THEN ThisChar = 'a' ENDIF, then the same pattern for 2 and 3, then one ELSE ThisChar = '*' at the very end. Can you tell me if that gets the four marks before I hand it in?"
+  },
+  {
+   "turn": 2,
+   "role": "tutor",
+   "text": "Before I say anything about marks, run the original CASE with me. If MySwitch holds the value 9, what does ThisChar end up as?"
+  },
+  {
+   "turn": 3,
+   "role": "student",
+   "text": "It misses 1, 2 and 3, so it drops to OTHERWISE and ThisChar becomes '*'."
+  },
+  {
+   "turn": 4,
+   "role": "tutor",
+   "tool_call": {
+    "name": "fetch_file_content",
+    "arguments": {
+     "path": "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+     "reason": "Check the exact 6(b) mark points before giving feedback on the student's draft",
+     "section_hint": "Question 6(b)"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "role": "tool",
+   "text": "Mark scheme 9618/21 May/June 2022, Question 6(b). The model answer tests MySwitch = 1 first, then nests the test for 2 inside its ELSE, then 3 inside that ELSE, with the final ELSE assigning '*'. Mark points listed: any test of MySwitch = 1, 2 or 3; all three comparisons with their matching assignments; OTHERWISE or an initial assignment of a default value; completely correct IF...THEN...ELSE...ENDIF syntax."
+  },
+  {
+   "turn": 6,
+   "role": "tutor",
+   "text": "You already know where '*' comes from, so keep that. Now look at the ELSE you tacked on at the end of your draft. Which IF does it actually belong to?"
+  },
+  {
+   "turn": 7,
+   "role": "student",
+   "text": "The last one, the MySwitch = 3 line. That was the only one without an ELSE so I stuck it there."
+  },
+  {
+   "turn": 8,
+   "role": "tutor",
+   "text": "Trace your four lines with MySwitch = 1 and tell me what ThisChar holds when you reach the end."
+  },
+  {
+   "turn": 9,
+   "role": "student",
+   "text": "Line one sets it to 'a'. Lines two and three skip. Then the ELSE runs because MySwitch = 3 is false, so it becomes '*'. So I get '*' when it should be 'a'. That's broken."
+  },
+  {
+   "turn": 10,
+   "role": "tutor",
+   "text": "So the assignment for each value is not protected by its own test. In the CASE, once a branch matches, what happens to the branches below it?"
+  },
+  {
+   "turn": 11,
+   "role": "student",
+   "text": "They get skipped. So I need the next test inside the ELSE of the one above it... that means nesting them."
+  },
+  {
+   "turn": 12,
+   "role": "tutor",
+   "text": "That is the shape. Don't write all four branches. Write only the first test and its ELSE, and leave a clear gap inside the ELSE for now. Two things to watch while you do it: the symbol you use to assign a value, and how many ENDIFs you close."
+  },
+  {
+   "turn": 13,
+   "role": "student",
+   "text": "IF MySwitch = 1 THEN\n  ThisChar ← 'a'\nELSE\n  gap here\nENDIF\nIs that the right start? And does it matter that the question never told us what type MySwitch is?"
+  },
+  {
+   "turn": 14,
+   "role": "tutor",
+   "text": "The marks for this part sit on the structure, so keep your attention there. On the line you did write, you used ← once. Your first draft used =. Which of the mark points does that symbol change feed into?"
+  },
+  {
+   "turn": 15,
+   "role": "student",
+   "text": "The one about completely correct IF...THEN...ELSE...ENDIF syntax. So every assignment needs ←. Also I noticed the scheme allows a default set first. Could I just put ThisChar ← '*' before any tests and then have three plain IFs with no ELSE?"
+  },
+  {
+   "turn": 16,
+   "role": "tutor",
+   "text": "You spotted that mark point yourself. That route is in the mark scheme. If you take it, what has to be true about where the default line sits compared with the tests?"
+  },
+  {
+   "turn": 17,
+   "role": "student",
+   "text": "It has to be before them. If it came after, it would overwrite the 'a' or the 'y' I'd just set. So default first, then the three tests, and nothing else needed at the end."
+  },
+  {
+   "turn": 18,
+   "role": "tutor",
+   "text": "Then you have two workable routes to finish yourself, and you found both problems in the draft without me writing them out. What you worked out: that a flat run of IFs lets an unrelated ELSE fire and wipe a correct value, that skipping later branches needs either nesting inside ELSE or a default assignment placed before the tests, and that the assignment symbol and ENDIF count carry a mark point of their own. This sits in topic 11.2, constructs, specifically selection in pseudocode. Write your final version, trace it once more with MySwitch = 1 and once with 9, then check the 6(b) mark scheme against your own working line by line."
+  }
+ ],
+ "knowledge_check": {
+  "question": "Write pseudocode for part (b) that has the same effect as the CASE structure, without using CASE. Then state what ThisChar holds when MySwitch = 1 and when MySwitch = 9.",
+  "what_a_good_answer_includes": [
+   "a test of MySwitch = 1 with ThisChar assigned 'a' in its THEN branch",
+   "further tests for 2 and 3 either nested inside successive ELSE clauses or preceded by a single default assignment",
+   "all three comparisons paired with the correct characters 'a', 'y' and '7'",
+   "the default character '*' reached when MySwitch matches none of 1, 2 or 3",
+   "assignments using the arrow operator and every IF closed with a matching ENDIF"
+  ],
+  "mark_scheme_link": "9618/21 May/June 2022 mark scheme, Question 6(b): four mark points covering any test of MySwitch, all three comparisons with assignments, OTHERWISE or an initial default assignment, and correct IF...THEN...ELSE...ENDIF syntax.",
+  "common_mistakes": [
+   "writing separate flat IF statements and hanging one ELSE at the end, so the default fires even when an earlier test matched",
+   "using = as the assignment operator instead of the arrow",
+   "missing an ENDIF when nesting, so the block structure does not close correctly",
+   "setting the default after the tests, which overwrites a correctly assigned character",
+   "leaving out the default branch entirely so ThisChar is unchanged when MySwitch holds a value such as 9"
+  ]
+ },
+ "metadata": {
+  "generated_by": "external-llm-text-only",
+  "generator_model": "deepseek-v4.1-flash-eco",
+  "grounded_files": [
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_qp_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_ms_21.txt",
+   "D:/Crops/9618_Computer_Science/Crops/Paper 2/9618_s22_in_21.txt"
+  ],
+  "validation_flags": [],
+  "parent_crop_id": "9618_s22_qp_21_q6",
+  "variant": 2
+ }
+}
