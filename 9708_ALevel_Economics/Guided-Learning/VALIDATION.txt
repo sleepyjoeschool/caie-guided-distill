@@ -1,0 +1,86 @@
+VALIDATION REPORT - GUIDED LEARNING CROPS
+Cambridge International AS & A Level Economics 9708
+
+STRUCTURAL VALIDATION
+  Script: _pipeline/validate.py
+  Scope: all 100 result files, 500 crop records
+  Checks: exact schema keys; topic code, chapter, level and mode match the
+  assigned syllabus subtopic; at least 6 turns and 3 tutor turns per crop;
+  every tutor turn contains a question mark; direct_answer_turns equals 0;
+  every record has a tool call in retrieval.tools and in the matching turn
+  with identical arguments; every file_path exists; every question id comes
+  from the prepared packet; no em dashes, banned AI filler phrases or bullets
+  inside dialogue text; coverage of misconception, concept request, further
+  query and draft/practice across each packet.
+  Result: 100 files, 500 crops, 0 errors.
+
+TOOL SCHEMA VALIDATION
+  500 out of 500 crops contain tool calls.
+  Function names used: fetch_mark_scheme (69), fetch_examiner_report (61),
+  fetch_general_knowledge (47), lookup_syllabus_outcome (28),
+  fetch_source_crop (4). All are in the allowed set.
+  All argument keys match the required JSON Schema for each function.
+  Retrieval tools and conversation turn tools match in 500 out of 500 crops.
+  No empty tool results and no empty retrieved_facts.
+
+GROUNDING VALIDATION
+  All 500 crops cite a real question id from the Cambridge 9708 question
+  dataset.
+  All tool results and retrieved_facts are short excerpts from the prepared
+  source packets, which were built from real question papers, mark schemes,
+  examiner reports, the 9708 syllabus and D:/ima/ECON/Convert notes.
+
+STYLE VALIDATION
+  0 em dashes in the assembled crop set.
+  0 occurrences of the listed AI filler phrases.
+  No bullets inside dialogue text and no mention of crops, training, models
+  or rubrics in any dialogue.
+
+EXTERNAL LLM QUALITY AUDIT
+  Script: _pipeline/llm_audit.py
+  The external model is used only to read and judge transcript text. It does
+  not operate the computer or run commands.
+  Four read-only judgements per sampled crop: socratic questioning, no finished
+  answer, natural voice, economics accuracy.
+  Sample: 12 crops spread across 11 chapters and all 4 crop types.
+  The audit prompt asks for a first-token YES or NO verdict to avoid the
+  small model's reasoning text being mistaken for the final answer.
+  Persistent results: _pipeline/audit_final.txt
+  Result: 7 of 12 passed all four judgements. Five crops were flagged for
+  manual review (one null verdict, two socratic, two no_finished_answer or
+  economics accuracy).
+
+MANUAL REVIEW OF FLAGGED CROPS
+  GL-ECON-03-33-03: null economics verdict. Transcript reviewed. Economics
+  correct; no change needed.
+  GL-ECON-04-44-04: socratic judgement false. Transcript reviewed. Every
+  tutor turn asks a question; no change needed.
+  GL-ECON-07-73-03: tutor ended with "Good, that is B", which revealed the
+  option letter. FIXED: the turn now withholds the letter and asks a further
+  question.
+  GL-ECON-07-77-02: economics judgement false. Transcript reviewed. The
+  definition was correct but repeated twice. FIXED: the repeated definition
+  was replaced with a prompt to recall the earlier definition.
+  GL-ECON-08-82-01: economics judgement false. Transcript reviewed. The
+  poverty trap explanation is correct for topic 8.2; no change needed.
+  After the fixes, the full structural validator was rerun: 500 crops,
+  0 errors. The assembled files were regenerated.
+
+INTERPRETATION
+  The structural and grounding checks are deterministic and cover all crops.
+  The LLM audit is a sampled qualitative check and is advisory. Two real
+  quality issues were found and fixed. Earlier audit runs also produced false
+  flags because the verdict parser read the word "no" inside reasons such as
+  "no em dashes". The parser now reads the first YES or NO of the answer.
+
+ADDITIONAL 300 CROPS (SCRIPT GENERATION, 5 CONCURRENT API CONNECTIONS)
+  Script: _pipeline/gen_500.py
+  Generated 6 new crops per subtopic (300 total) through the external LLM API
+  with a hard semaphore limit of 5 concurrent connections. Run duration
+  2636 seconds. 294 crops passed on the first pass; 6 failed only because a
+  source excerpt contained an em dash, and were regenerated after the fact
+  extractor was fixed. Final result: 300 new crops, 0 failures.
+  The API wrote only the dialogue. All metadata, tool calls, framework tags,
+  curriculum alignment and quality checks were built deterministically in
+  Python from the prepared packets, then validated.
+  Concurrency cap verified from the generator log: max 5 simultaneous calls.
